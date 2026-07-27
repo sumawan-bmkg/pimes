@@ -1,0 +1,41 @@
+# LAWS Operations Center (LOC) - Configuration 
+server:
+  host: "0.0.0.0"
+  port: 9000
+  workers: 1
+
+database:
+  host: "localhost"
+  port: 5432
+  name: "pocc"
+  user: "bmkg"
+  password: "Precursor@2026!"
+  pool_min: 2
+  pool_max: 5
+  readonly: true
+
+auth:
+  enabled: true
+  secret: "LOC-ops-center-2026"
+  users:
+    operator:
+      password_hash: ""
+      role: "operator"
+    auditor:
+      password_hash: ""
+      role: "auditor"
+    viewer:
+      password_hash: ""
+      role: "viewer"
+
+shadow:
+  start_date: "2026-07-23"
+  days: 30
+  end_date: "2026-08-22"
+
+production:
+  api_base: "http://localhost:8000"
+  backend_base: "http://localhost:8500"
+  collector_log: "/opt/pimes/pocc/collector/collector.log"
+  pipeline_runs_table: "pipeline_runs"
+  predictions_table: "predictions"

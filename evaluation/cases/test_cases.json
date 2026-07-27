@@ -1,0 +1,40 @@
+[
+  {
+    "id": "EQ001",
+    "type": "h5",
+    "station": "ALR",
+    "h5_path": "d:/opt/pimes/laws/h5/scalogram_ALR_20260101.h5",
+    "description": "Real earthquake event, ALR station, Jan 1 2026"
+  },
+  {
+    "id": "EQ002",
+    "type": "h5",
+    "station": "SCN",
+    "h5_path": "d:/opt/pimes/laws/h5/scalogram_SCN_20260128.h5",
+    "description": "Real earthquake event, SCN station, Jan 28 2026"
+  },
+  {
+    "id": "NE001",
+    "type": "synthetic",
+    "amplitude": 0.005,
+    "kp_norm": 0.2,
+    "dst_norm": 0.0,
+    "description": "Synthetic non-event, quiet baseline, low Kp"
+  },
+  {
+    "id": "NE002",
+    "type": "synthetic",
+    "amplitude": 0.008,
+    "kp_norm": 0.1,
+    "dst_norm": -0.1,
+    "description": "Synthetic non-event, moderate noise, low Kp"
+  },
+  {
+    "id": "NE003",
+    "type": "synthetic",
+    "amplitude": 0.003,
+    "kp_norm": 0.3,
+    "dst_norm": 0.05,
+    "description": "Synthetic non-event, very quiet, low Kp"
+  }
+]

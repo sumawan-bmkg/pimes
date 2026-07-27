@@ -1,0 +1,125 @@
+{
+  "total_cases": 39,
+  "evaluated": 39,
+  "errors": 0,
+  "scale_factor": 3422.6190476190473,
+  "class_distribution": {
+    "earthquake": 8,
+    "non_event": 31
+  },
+  "at_threshold_0.5": {
+    "correct": 31,
+    "tp": 0,
+    "fp": 0,
+    "tn": 31,
+    "fn": 8,
+    "accuracy": 0.7949,
+    "precision": 0,
+    "recall": 0.0,
+    "f1": 0
+  },
+  "optimal_threshold": {
+    "threshold": 0.005,
+    "f1": 0.4,
+    "accuracy": 0.8461538461538461,
+    "precision": 1.0,
+    "recall": 0.25,
+    "confusion": {
+      "TP": 2,
+      "FP": 0,
+      "TN": 31,
+      "FN": 6
+    }
+  },
+  "threshold_sweep": [
+    {
+      "threshold": 0.0,
+      "f1": 0.3404255319148936,
+      "accuracy": 0.20512820512820512,
+      "precision": 0.20512820512820512,
+      "recall": 1.0
+    },
+    {
+      "threshold": 0.005,
+      "f1": 0.4,
+      "accuracy": 0.8461538461538461,
+      "precision": 1.0,
+      "recall": 0.25
+    },
+    {
+      "threshold": 0.1,
+      "f1": 0.2222222222222222,
+      "accuracy": 0.8205128205128205,
+      "precision": 1.0,
+      "recall": 0.125
+    },
+    {
+      "threshold": 0.2,
+      "f1": 0.0,
+      "accuracy": 0.7948717948717948,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.3,
+      "f1": 0.0,
+      "accuracy": 0.7948717948717948,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.4,
+      "f1": 0.0,
+      "accuracy": 0.7948717948717948,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.5,
+      "f1": 0.0,
+      "accuracy": 0.7948717948717948,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.6,
+      "f1": 0.0,
+      "accuracy": 0.7948717948717948,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.8,
+      "f1": 0.0,
+      "accuracy": 0.7948717948717948,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.9,
+      "f1": 0.0,
+      "accuracy": 0.7948717948717948,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "threshold": 1.0,
+      "f1": 0.0,
+      "accuracy": 0.7948717948717948,
+      "precision": 0.0,
+      "recall": 0.0
+    }
+  ],
+  "event_prob_statistics": {
+    "eq_count": 8,
+    "eq_min": 0.001597,
+    "eq_max": 0.172871,
+    "eq_mean": 0.034061,
+    "eq_median": 0.002167,
+    "ne_count": 31,
+    "ne_min": 0.001239,
+    "ne_max": 0.002889,
+    "ne_mean": 0.002047,
+    "ne_median": 0.002018
+  }
+}

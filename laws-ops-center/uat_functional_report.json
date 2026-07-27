@@ -1,0 +1,192 @@
+{
+  "phase": "5.5",
+  "test_type": "functional",
+  "timestamp": "2026-07-23T04:29:06Z",
+  "total": 26,
+  "pass": 24,
+  "fail": 2,
+  "results": [
+    {
+      "name": "1. GET /health",
+      "status": "200",
+      "latency_s": 0.003,
+      "json_valid": true,
+      "verdict": "PASS"
+    },
+    {
+      "name": "2. GET /config",
+      "status": "200",
+      "latency_s": 0.005,
+      "json_valid": true,
+      "verdict": "PASS"
+    },
+    {
+      "name": "3. POST /auth/login (valid)",
+      "status": "200",
+      "latency_s": 0.007,
+      "json_valid": true,
+      "verdict": "PASS"
+    },
+    {
+      "name": "4. No token /executive (expect 401)",
+      "status": "401",
+      "latency_s": 0.001,
+      "json_valid": true,
+      "verdict": "PASS"
+    },
+    {
+      "name": "5. No token /pipeline (expect 401)",
+      "status": "401",
+      "latency_s": 0.001,
+      "json_valid": true,
+      "verdict": "PASS"
+    },
+    {
+      "name": "6. No token /governance/evidence (expect 401)",
+      "status": "200",
+      "latency_s": 0.002,
+      "json_valid": true,
+      "verdict": "FAIL"
+    },
+    {
+      "name": "7. Invalid token /executive",
+      "status": "401",
+      "latency_s": 0.004,
+      "json_valid": true,
+      "verdict": "PASS"
+    },
+    {
+      "name": "8. GET /executive",
+      "status": "200",
+      "latency_s": 0.01,
+      "json_valid": true,
+      "verdict": "PASS"
+    },
+    {
+      "name": "9. GET /executive/mini",
+      "status": "200",
+      "latency_s": 0.009,
+      "json_valid": true,
+      "verdict": "PASS"
+    },
+    {
+      "name": "10. GET /pipeline",
+      "status": "200",
+      "latency_s": 0.011,
+      "json_valid": true,
+      "verdict": "PASS"
+    },
+    {
+      "name": "11. GET /services",
+      "status": "200",
+      "latency_s": 0.005,
+      "json_valid": true,
+      "verdict": "PASS"
+    },
+    {
+      "name": "12. GET /trend/hourly",
+      "status": "200",
+      "latency_s": 0.008,
+      "json_valid": true,
+      "verdict": "PASS"
+    },
+    {
+      "name": "13. GET /trend/daily",
+      "status": "200",
+      "latency_s": 0.01,
+      "json_valid": true,
+      "verdict": "PASS"
+    },
+    {
+      "name": "14. GET /trend/worker",
+      "status": "200",
+      "latency_s": 0.007,
+      "json_valid": true,
+      "verdict": "PASS"
+    },
+    {
+      "name": "15. GET /trend/sla",
+      "status": "200",
+      "latency_s": 0.005,
+      "json_valid": true,
+      "verdict": "PASS"
+    },
+    {
+      "name": "16. GET /governance/summary",
+      "status": "200",
+      "latency_s": 0.002,
+      "json_valid": true,
+      "verdict": "PASS"
+    },
+    {
+      "name": "17. GET /governance/evidence",
+      "status": "200",
+      "latency_s": 0.003,
+      "json_valid": true,
+      "verdict": "PASS"
+    },
+    {
+      "name": "18. GET /governance/observations",
+      "status": "200",
+      "latency_s": 0.002,
+      "json_valid": true,
+      "verdict": "PASS"
+    },
+    {
+      "name": "19. GET /governance/decisions",
+      "status": "200",
+      "latency_s": 0.005,
+      "json_valid": true,
+      "verdict": "PASS"
+    },
+    {
+      "name": "20. GET /governance/timeline",
+      "status": "200",
+      "latency_s": 0.002,
+      "json_valid": true,
+      "verdict": "PASS"
+    },
+    {
+      "name": "21. GET /stations/health",
+      "status": "200",
+      "latency_s": 0.006,
+      "json_valid": true,
+      "verdict": "PASS"
+    },
+    {
+      "name": "22. GET /stations/TNG",
+      "status": "200",
+      "latency_s": 0.007,
+      "json_valid": true,
+      "verdict": "PASS"
+    },
+    {
+      "name": "23. GET /resource",
+      "status": "200",
+      "latency_s": 0.237,
+      "json_valid": true,
+      "verdict": "PASS"
+    },
+    {
+      "name": "24. GET /export/evidence",
+      "status": "200",
+      "latency_s": 0.002,
+      "json_valid": false,
+      "verdict": "PASS"
+    },
+    {
+      "name": "25. GET /stations/NONEXIST",
+      "status": "200",
+      "latency_s": 0.007,
+      "json_valid": true,
+      "verdict": "PASS"
+    },
+    {
+      "name": "26. POST /pipeline (read-only)",
+      "status": "405",
+      "latency_s": 0.005,
+      "json_valid": true,
+      "verdict": "FAIL (HTTP 405)"
+    }
+  ]
+}

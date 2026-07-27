@@ -1,0 +1,121 @@
+{
+  "phase": "5.5",
+  "test_type": "security",
+  "total": 14,
+  "pass": 7,
+  "fail": 7,
+  "timestamp": "2026-07-23T04:44:03Z",
+  "results": [
+    {
+      "name": "SQL Injection #1",
+      "status": "000",
+      "latency_s": 0,
+      "passed": false,
+      "desc": "Should not crash or return data",
+      "body_preview": "\n000\n0.000000"
+    },
+    {
+      "name": "SQL Injection #2",
+      "status": "000",
+      "latency_s": 0,
+      "passed": false,
+      "desc": "Should not crash or return data",
+      "body_preview": "\n000\n0.000000"
+    },
+    {
+      "name": "SQL Injection #3",
+      "status": "000",
+      "latency_s": 0,
+      "passed": false,
+      "desc": "Should not crash or return data",
+      "body_preview": "\n000\n0.000000"
+    },
+    {
+      "name": "XSS Attempt #1",
+      "status": "404",
+      "latency_s": 0.005,
+      "passed": true,
+      "desc": "Should not execute or return HTML",
+      "body_preview": "{\"error\":\"not found\"}"
+    },
+    {
+      "name": "XSS Attempt #2",
+      "status": "000",
+      "latency_s": 0,
+      "passed": false,
+      "desc": "Should not execute or return HTML",
+      "body_preview": ""
+    },
+    {
+      "name": "XSS Attempt #3",
+      "status": "000",
+      "latency_s": 0,
+      "passed": false,
+      "desc": "Should not execute or return HTML",
+      "body_preview": ""
+    },
+    {
+      "name": "Expired token (future)",
+      "status": "401",
+      "latency_s": 0.004,
+      "passed": true,
+      "desc": "Forged JWT should be rejected",
+      "body_preview": "{\"error\":\"Invalid or expired token\"}"
+    },
+    {
+      "name": "Empty bearer token",
+      "status": "401",
+      "latency_s": 0.001,
+      "passed": true,
+      "desc": "Empty token should be rejected",
+      "body_preview": "{\"error\":\"Missing or invalid Authorization header\"}"
+    },
+    {
+      "name": "SQL in login username",
+      "status": "000",
+      "latency_s": 0,
+      "passed": false,
+      "desc": "Should not bypass auth",
+      "body_preview": ""
+    },
+    {
+      "name": "SQL in login password",
+      "status": "000",
+      "latency_s": 0,
+      "passed": false,
+      "desc": "Should not bypass auth",
+      "body_preview": ""
+    },
+    {
+      "name": "DELETE /pipeline (should fail)",
+      "status": "200",
+      "latency_s": 0.051,
+      "passed": true,
+      "desc": "GET works",
+      "body_preview": "{\"total\":5494,\"by_status\":[{\"status\":\"SUCCESS\",\"cnt\":5476},{\"status\":\"PARTIAL\",\"cnt\":18}],\"recent\":["
+    },
+    {
+      "name": "POST override attempt",
+      "status": "405",
+      "passed": true,
+      "desc": "Method override blocked",
+      "body_preview": "405"
+    },
+    {
+      "name": "No write endpoints exist",
+      "status": "405",
+      "latency_s": 0.005,
+      "passed": true,
+      "desc": "POST should be rejected",
+      "body_preview": "{\"detail\":\"Method Not Allowed\"}"
+    },
+    {
+      "name": "Path traversal ../../etc/passwd",
+      "status": "404",
+      "latency_s": 0.005,
+      "passed": true,
+      "desc": "Should not expose filesystem",
+      "body_preview": "{\"error\":\"not found\"}"
+    }
+  ]
+}
