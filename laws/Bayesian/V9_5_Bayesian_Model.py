@@ -144,7 +144,7 @@ class BayesianAzimuthHeadV95(nn.Module):
         raw_out = self.out_net(all_features)
         unit_vec = F.normalize(raw_out, p=2, dim=1)
         
-        return unit_vec, gate.mean()
+        return unit_vec, gate.mean(dim=-1)
 
 class MultiTaskScalogramV9_5_Bayesian(nn.Module):
     def __init__(self, prior_dim=360, img_feat_dim=512, num_stations=23):
@@ -153,6 +153,11 @@ class MultiTaskScalogramV9_5_Bayesian(nn.Module):
         for param in self._v8.parameters():
             param.requires_grad = False
             
+        self.head_detection_v2 = nn.Sequential(
+            nn.Linear(img_feat_dim, 256), nn.ReLU(inplace=True), nn.Dropout(0.3),
+            nn.Linear(256, 128), nn.ReLU(inplace=True), nn.Dropout(0.3),
+            nn.Linear(128, 2),
+        )
         self.head_azimuth_bayesian = BayesianAzimuthHeadV95(
             img_dim=img_feat_dim, prior_dim=prior_dim, num_stations=num_stations
         )
@@ -182,7 +187,7 @@ class MultiTaskScalogramV9_5_Bayesian(nn.Module):
         
         out_azimuth, gate_val = self.head_azimuth_bayesian(v_fusion, prior_vec, x_img, station_id)
         
-        out_detection = v8.head_detection(v_fusion) / T
+        out_detection = self.head_detection_v2(v_fusion) / T
         out_magnitude = v8.head_magnitude(v_fusion)
         
         return out_detection, out_magnitude, out_azimuth, gate_val

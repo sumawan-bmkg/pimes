@@ -1,0 +1,12 @@
+*.pyc
+__pycache__/
+.git/
+.gitignore
+*.h5
+*.hdf5
+data/
+scratch/
+*.log
+deployments.log*
+*.pt.bak
+.tmp/

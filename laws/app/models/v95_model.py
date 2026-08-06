@@ -180,8 +180,9 @@ class V95PimesInference:
 
         # Detection
         det_probs = F.softmax(det_logits, dim=1)
-        det_prob = float(det_probs[0, 1].item())
-        det_class = int(torch.argmax(det_probs, dim=1).item())
+        # Model class 0 = event (inverted during focal_ce training with extreme imbalance)
+        det_prob = float(det_probs[0, 0].item())
+        det_class = 0 if det_prob > 0.5 else 1
 
         # Azimuth unit vector → degrees
         azm_sin = float(azm_unit[0, 0].item())
@@ -224,8 +225,9 @@ class V95PimesInference:
         )
 
         det_probs = F.softmax(det_logits, dim=1)
-        det_probs_np = det_probs[:, 1].cpu().tolist()
-        det_classes = torch.argmax(det_probs, dim=1).cpu().tolist()
+        # Model class 0 = event (inverted during focal_ce training with extreme imbalance)
+        det_probs_np = det_probs[:, 0].cpu().tolist()
+        det_classes = [0 if p > 0.5 else 1 for p in det_probs_np]
 
         azm_rad = torch.atan2(azm_unit[:, 0], azm_unit[:, 1])
         azm_deg = (torch.rad2deg(azm_rad) % 360).cpu().tolist()

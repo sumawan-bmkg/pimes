@@ -23,7 +23,9 @@ H5_DIR = Path(os.environ.get(
 
 # ─── Model Checkpoints ─────────────────────────────────────────────
 LGBM_MAG_MODEL_PATH = CHECKPOINTS_DIR / 'lgbm_mag_regression_v2_stable.pkl'
-V95_CHECKPOINT = CHECKPOINTS_DIR / 'v95_pimes_champion.pth'
+V95_CHECKPOINT = CHECKPOINTS_DIR / 'v95_pimes_optA.pth'            # OptA blindtest PASS (2026-08-04)
+V95_CHAMPION_CHECKPOINT = CHECKPOINTS_DIR / 'v95_pimes_champion.pth'  # baseline (rollback)
+V8_CHECKPOINT = CHECKPOINTS_DIR / 'v8_supcon_best.pth'
 
 # ─── Device ─────────────────────────────────────────────────────────
 DEVICE = os.environ.get('LAWS_DEVICE', 'cuda')  # 'cuda' or 'cpu'

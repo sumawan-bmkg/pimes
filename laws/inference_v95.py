@@ -28,7 +28,7 @@ if str(BASE_DIR) not in sys.path:
 
 from app.config import (
     BASE_DIR, CHECKPOINTS_DIR, PRIORS_DIR, H5_DIR,
-    V95_CHECKPOINT, V8_CHECKPOINT,
+    V95_CHECKPOINT, V95_CHAMPION_CHECKPOINT, V8_CHECKPOINT,
     DEVICE, STATIONS, STATION_TO_ID,
 )
 from app.utils.hdf5_loader import build_h5_index, load_multi_station, load_per_station_tensors, validate_tensor
@@ -92,6 +92,8 @@ def main():
                         help='Run per-station instead of aggregated')
     parser.add_argument('--v8-only', action='store_true',
                         help='Run V8 magnitude only (no V9.5 gate)')
+    parser.add_argument('--model', type=str, default='opta', choices=['opta', 'champion'],
+                        help='V9.5 checkpoint: opta (blindtest PASS) or champion (baseline)')
     args = parser.parse_args()
 
     if args.list_dates:
@@ -131,7 +133,9 @@ def main():
     v95_model = None
     if not args.v8_only:
         logger.info('[3/4] Loading V9.5 model...')
-        v95_model = V95PimesInference(V95_CHECKPOINT, device)
+        ckpt = V95_CHECKPOINT if args.model == 'opta' else V95_CHAMPION_CHECKPOINT
+        logger.info('Checkpoint: %s', ckpt.name)
+        v95_model = V95PimesInference(ckpt, device)
 
     # ── Load V8 model ──
     logger.info('[4/4] Loading V8 model...')
@@ -203,14 +207,14 @@ def main():
             v95_res = run_station_inference(
                 v95_model, all_priors, stn_code, x_img, x_cosmic
             )
-            print(f'\n  ── V9.5 PIMES ──')
+            print(f'\n  == V9.5 PIMES ==')
             print(f'  Detection:      P={v95_res["detection_prob"]:.4f} class={v95_res["detection_class"]}')
-            print(f'  Azimuth:        {v95_res["azimuth_deg"]:.1f}°')
+            print(f'  Azimuth:        {v95_res["azimuth_deg"]:.1f} deg')
             print(f'  Gate value:     {v95_res["gate_value"]:.4f}')
 
         # V8
         v8_res = run_v8_magnitude(v8_model, x_img, x_cosmic)
-        print(f'\n  ── V8 SupCon ──')
+        print(f'\n  == V8 SupCon ==')
         print(f'  Magnitude:      M{v8_res["magnitude"]:.2f}')
         print(f'  Detection:      P={v8_res["detection_prob"]:.4f} class={v8_res["detection_class"]}')
         print(f'  Magnitude bins: {[f"{p:.3f}" for p in v8_res["magnitude_bin_probs"]]}')
@@ -218,9 +222,9 @@ def main():
         print(f'  Reg score:      {v8_res["reg_score"]:.4f}')
 
     elapsed = time.time() - t_start
-    print(f'\n{"─" * 50}')
+    print(f'\n{"-" * 50}')
     print(f'Inference completed in {elapsed:.2f}s')
-    print(f'{"═" * 50}')
+    print(f'{"=" * 50}')
 
 
 if __name__ == '__main__':
