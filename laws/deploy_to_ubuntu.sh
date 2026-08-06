@@ -21,11 +21,11 @@ set -euo pipefail
 # ═══════════════════════════════════════════════════════════════════════════
 # PHASE 1 — CONFIGURATION & ENVIRONMENT SETUP
 # ═══════════════════════════════════════════════════════════════════════════
-REMOTE_USER="${REMOTE_USER:-bmkg_admin}"
-REMOTE_HOST="${REMOTE_HOST:-192.168.x.x}"
+REMOTE_USER="${REMOTE_USER:-bmkg}"
+REMOTE_HOST="${REMOTE_HOST:-10.20.229.43}"
 REMOTE_PORT="${REMOTE_PORT:-22}"
-REMOTE_DIR="${REMOTE_DIR:-/opt/eews_v95}"
-SSH_KEY_PATH="${SSH_KEY_PATH:-$HOME/.ssh/id_rsa_eews}"
+REMOTE_DIR="${REMOTE_DIR:-/opt/pimes}"
+SSH_KEY_PATH="${SSH_KEY_PATH:-D:/opt/pimes/laws/.ssh/id_ed25519}"
 GIT_BRANCH="${GIT_BRANCH:-main}"
 PYTHON_BIN="${PYTHON_BIN:-python3}"
 LOG_FILE="${LOG_FILE:-deployments.log}"
@@ -185,7 +185,7 @@ else
       "${REMOTE_USER}@${REMOTE_HOST}" "true" || _fail "ssh-connect"
   rsync -avz --checksum --delete --exclude-from="$LAWS/.deployignore" \
         -e "ssh -p ${REMOTE_PORT} -i ${SSH_KEY_PATH}" \
-        "./laws/" "${REMOTE_USER}@${REMOTE_HOST}:${REMOTE_DIR}/"
+        "./laws/" "${REMOTE_USER}@${REMOTE_HOST}:${REMOTE_DIR}/laws/"
   _done "Rsync mirror complete (checksum, --delete)."
   RSYNC_STATUS="COMPLETED"
 fi
@@ -201,23 +201,24 @@ if [ "$DRY_RUN" -eq 1 ]; then
   echo "  [DRY-RUN] Remote config skipped."
   REMOTE_HEALTH="DRY-RUN"
 else
-  ssh -p "$REMOTE_PORT" -i "$SSH_KEY_PATH" "${REMOTE_USER}@${REMOTE_HOST}" bash <<'EOF'
+  ssh -p "$REMOTE_PORT" -i "$SSH_KEY_PATH" "${REMOTE_USER}@${REMOTE_HOST}" bash <<EOF
 set -e
+R="${REMOTE_DIR}/laws"
 echo "[REMOTE] Setting permissions..."
-chmod -R 755 "${REMOTE_DIR}/scripts"
+chmod -R 755 "\$R/scripts"
 echo "[REMOTE] Activating venv..."
 # shellcheck disable=SC1091
-source "${REMOTE_DIR}/venv/bin/activate"
+source "\${REMOTE_DIR}/venv/bin/activate"
 echo "[REMOTE] Verifying prod deps..."
-pip install -r "${REMOTE_DIR}/requirements_ubuntu.txt" -q || true
+pip install -r "\$R/requirements_ubuntu.txt" -q || true
 echo "[REMOTE] Post-deploy sanity: audit --help"
-python3 "${REMOTE_DIR}/scripts/audit_blindtest_2026_opta.py" --help >/dev/null 2>&1 \
+python3 "\$R/scripts/audit_blindtest_2026_opta.py" --help >/dev/null 2>&1 \
   && echo "[REMOTE] sanity OK"
 echo "[REMOTE] Restarting inference daemon..."
 if sudo systemctl restart eews-v95.service 2>/dev/null; then
   echo "[REMOTE] systemd eews-v95 restarted"
 else
-  echo "[REMOTE] systemd restricted — manual: cd ${REMOTE_DIR} && ./start.sh"
+  echo "[REMOTE] systemd restricted — manual: cd \$R && ./start.sh"
 fi
 EOF
   _done "Remote configuration + restart executed."
