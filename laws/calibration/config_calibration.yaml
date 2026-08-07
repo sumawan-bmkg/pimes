@@ -1,0 +1,51 @@
+# ============================================================
+# V9.5 Post-Processing Calibration Configuration
+# ============================================================
+# Pipeline: Raw Logits → Calibration → Threshold Gate → Alert
+# Literature: Guo et al. (2017), Platt (1999), Zadrozny & Elkan (2002)
+
+# Calibration method toggle:
+#   "temperature_scaling"  — single scalar T, NLL-optimized (Guo et al., 2017)
+#   "platt"                — 1D logistic regression (Platt, 1999)
+#   "isotonic"             — non-parametric piecewise linear (Zadrozny & Elkan, 2002)
+#   "hybrid"               — temperature scaling THEN platt/isotonic residual fit
+method: "hybrid"
+
+# ── Temperature Scaling ──────────────────────────────────────
+temperature:
+  initial: 0.25              # raw logits show extreme shrinkage (~0.003)
+  bounds: [0.05, 0.8]        # grid search bounds for T*
+  nll_minimizer: "lbfgs"     # or "grid"
+
+# ── Platt / Isotonic residual (applied after T-scaling) ─────
+platt:
+  C: 100000.0                # high C ≈ unregularized (Platt, 1999)
+  solver: "lbfgs"
+  max_iter: 10000
+
+isotonic:
+  out_of_bounds: "clip"      # Zadrozny & Elkan (2002)
+  min_samples: 1000          # isotonic requires >= 1000 val samples
+
+# ── Threshold optimization ───────────────────────────────────
+threshold:
+  target_metric: "f1_score"  # "f1_score" | "youdens_j"
+  fallback: 0.002            # default tau* when val set too small
+  search_min: 0.0001
+  search_max: 0.999
+
+# ── Paths ────────────────────────────────────────────────────
+paths:
+  logits_file: "d:/opt/pimes/laws/calibration/logits_validation.npz"
+  artifacts_dir: "d:/opt/pimes/laws/calibration/artifacts"
+  plots_dir: "d:/opt/pimes/laws/calibration/plots"
+  # Outputs:
+  calibrator_pkl: "d:/opt/pimes/laws/calibration/artifacts/calibrator_v95.pkl"
+  tau_json: "d:/opt/pimes/laws/calibration/artifacts/tau_opt.json"
+  report_json: "d:/opt/pimes/laws/calibration/artifacts/report_before_after.json"
+
+# ── Evaluation ───────────────────────────────────────────────
+eval:
+  reliability_bins: 10       # bins for reliability diagram
+  target_recall: 0.80        # operational target recall
+  target_f1: 0.75            # operational target F1

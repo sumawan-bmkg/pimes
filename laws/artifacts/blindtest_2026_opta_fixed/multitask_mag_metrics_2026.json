@@ -1,0 +1,141 @@
+{
+  "encoding": "training-clamped: gt = clamp(int(raw_mag), 0, 4)",
+  "n_total": 2904,
+  "n_event": 2856,
+  "gt_effective_class_distribution": {
+    "0": 48,
+    "1": 0,
+    "2": 0,
+    "3": 96,
+    "4": 2760
+  },
+  "pred_class_distribution": {
+    "0": 6,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 2898
+  },
+  "overall_accuracy": 0.9504,
+  "event_accuracy": 0.9653,
+  "macro_recall_event_classes": 0.3538,
+  "majority_class_baseline_accuracy": 0.9504,
+  "mae_midpoint": 0.0661,
+  "rmse_midpoint": 0.3491,
+  "confusion_matrix_all": [
+    [
+      3,
+      0,
+      0,
+      0,
+      45
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      96
+    ],
+    [
+      3,
+      0,
+      0,
+      0,
+      2757
+    ]
+  ],
+  "confusion_matrix_event": [
+    [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      96
+    ],
+    [
+      3,
+      0,
+      0,
+      0,
+      2757
+    ]
+  ],
+  "per_class_labels": [
+    "M<4.0",
+    "M 4.0-4.5",
+    "M 4.5-5.0",
+    "M 5.0-5.5",
+    "M>=5.5"
+  ],
+  "per_class_midpoints": [
+    3.5,
+    4.25,
+    4.75,
+    5.25,
+    6.0
+  ],
+  "per_class_recall": {
+    "0": {
+      "label": "M<4.0",
+      "n": 48,
+      "recall": 0.0625
+    },
+    "1": {
+      "label": "M 4.0-4.5",
+      "n": 0,
+      "recall": 0.0
+    },
+    "2": {
+      "label": "M 4.5-5.0",
+      "n": 0,
+      "recall": 0.0
+    },
+    "3": {
+      "label": "M 5.0-5.5",
+      "n": 96,
+      "recall": 0.0
+    },
+    "4": {
+      "label": "M>=5.5",
+      "n": 2760,
+      "recall": 0.9989
+    }
+  },
+  "finding": "Magnitude head collapses to majority class; no discriminative magnitude signal"
+}

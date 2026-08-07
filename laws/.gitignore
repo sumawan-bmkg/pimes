@@ -79,3 +79,15 @@ scratch_*.py
 test_*.py
 debug/
 experiments/
+
+# SSH keys (NEVER commit)
+.ssh/
+*.pem
+*.key
+
+# Backup artifacts
+backups/
+
+# Large temp data
+*.log.sha256
+

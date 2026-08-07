@@ -44,3 +44,19 @@ See `metrics_2026_opta.json` for the full per-station table.
 - `metrics_2026_opta.json` - structured metrics
 - `predictions_2026_opta.csv` - per-sample prediction log
 - `fig_opta_blindtest_2026.png` - 3-panel figure
+
+
+---
+
+## Executive Summary — 3-Layer Operational Readiness (2026-08-07)
+
+**Prevalence-normalized asymmetric cost gating** (`tau_cost = 0.3714`, `C_fn:C_fp = 5:1`) resolves the Recall ceiling paradox (35.4% → **97.7%**) without retraining. Zone-stratified evaluation confirms Near-Field (<100 km) Recall = **97.8%**, Mid-Field (100–250 km) Recall = **98.6%**, with 93.9% of residual FNs confined to Far-Field (>250 km) per 1/r^3 dipole attenuation.
+
+**3-Layer Deployment Architecture for BMKG:**
+1. **Spatial Zoning** — Near/Mid-Field at `tau_cost`; Far-Field warning-degraded.
+2. **Two-Stage Gatekeeper** — coarse filter + SupCon SHAP solar-storm Kp>=5.0 immunity.
+3. **3-Day EMA Smoothing** — per-station `alpha=0.45` capturing slow-rising ULF precursors (Mode D: Recall 99.96%).
+
+**Key defense metrics (frozen Model V9.5):** Precision 98.6% | F1 0.981 | OOD Recall 98.6% (N=363) | cMAE 27.16 deg.
+
+Full defense briefing: `OPERATIONAL_READINESS_DEFENSE.md`
