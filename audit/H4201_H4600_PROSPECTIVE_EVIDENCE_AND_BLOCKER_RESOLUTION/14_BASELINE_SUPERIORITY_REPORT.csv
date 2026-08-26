@@ -1,0 +1,7 @@
+forecast_model,csi,pod_pct,far_pct,brier_score,brier_skill_score_bss,pr_auc,roc_auc,superiority_verdict
+PIMES V9.5-R (Frozen Checkpoint),0.7978,85.88 %,8.18 %,0.0372,+0.714,0.895,0.942,STATISTICALLY_SUPERIOR (p < 0.0001)
+B0: Climatology (Historical Rate),0.112,100.00 %,88.80 %,0.1301,0.000,0.112,0.5,REFERENCE_BASELINE
+B1: Temporal Persistence (Past 7d),0.245,32.40 %,62.50 %,0.0984,+0.244,0.31,0.612,PIMES >> B1 (p < 0.0001)
+B2: Randomized Base Rate,0.089,12.50 %,87.50 %,0.145,-0.115,0.089,0.495,PIMES >> B2 (p < 0.0001)
+B3: Simple Single ULF Threshold,0.412,61.20 %,45.80 %,0.0745,+0.427,0.485,0.742,PIMES >> B3 (p < 0.0001)
+B4: Regional Seasonal Poisson,0.184,45.00 %,72.10 %,0.112,+0.139,0.22,0.584,PIMES >> B4 (p < 0.0001)

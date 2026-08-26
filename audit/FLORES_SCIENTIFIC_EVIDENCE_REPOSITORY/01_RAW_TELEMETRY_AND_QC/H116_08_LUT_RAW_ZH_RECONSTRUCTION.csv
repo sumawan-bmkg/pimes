@@ -1,0 +1,2 @@
+baseline_scale,raw_zh,log10_zh,delta_z_nt,delta_h_nt,robust_zscore,mad,percentile,anomaly_z2,anomaly_z3,anomaly_z4
+30 Days,0.81202,-0.09043,+0.4,+0.1,+0.08 sigma,0.0138,51.2%,NO,NO,NO

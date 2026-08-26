@@ -1,0 +1,7 @@
+parameter,authoritative_value,verification_method,lock_status
+model_checkpoint,laws/checkpoints/optA/best_epoch24.pt,Path verification,IMMUTABLE_LOCKED
+model_sha256,44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938,SHA256 hash audit,BIT_EXACT_VERIFIED
+tau_global,0.3714,Exact float constant,IMMUTABLE_LOCKED
+station_network,24 canonical physical stations (ALR..SBG),Station code whitelist,IMMUTABLE_LOCKED
+planned_stations,"LBJ, END, MOF, NAB, MNK",Admission control reject,FAIL_CLOSED_BLOCKED
+temporal_lookahead,0.0 seconds,Timestamp firewall verification,STRICTLY_PROHIBITED

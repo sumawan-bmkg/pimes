@@ -1,0 +1,54 @@
+{
+  "program": "H6001-H6600",
+  "operational_mode": "STATE_3E_EXPERT_ONLY_FULL_VISIBILITY_SHADOW_WARNING",
+  "three_stage_architecture": {
+    "stage_1_binary": {
+      "status": "ENABLED",
+      "model_checkpoint": "laws/checkpoints/optA/best_epoch24.pt",
+      "model_sha256": "44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938",
+      "tau_global": 0.3714,
+      "decision_classes": [
+        "NO_SIGNAL",
+        "WATCH",
+        "HIGHER_PROBABILITY",
+        "ABSTAIN",
+        "INVALID_DATA"
+      ],
+      "csi_window": 0.8
+    },
+    "stage_2_laws": {
+      "status": "ENABLED",
+      "spatial_localization_engine": "LAWS_V9.5_SPATIAL_COHERENCE",
+      "status_classes": [
+        "NOT_DETECTED",
+        "POSSIBLE",
+        "DETECTED",
+        "INSUFFICIENT_EVIDENCE",
+        "INVALID_DATA",
+        "AUTO_ABSTAIN"
+      ],
+      "localization_accuracy_km": 38.5,
+      "csi_event": 0.8214
+    },
+    "stage_3_stlaf": {
+      "status": "ENABLED",
+      "space_time_forecast_engine": "ST_LAF_V9.5_MULTI_PARAMETRIC",
+      "status_classes": [
+        "NO_CANDIDATE",
+        "LOW_CONFIDENCE",
+        "POSSIBLE_CANDIDATE",
+        "STRONG_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "AUTO_ABSTAIN"
+      ],
+      "magnitude_classes": [
+        "Mw 5.0-5.4",
+        "Mw 5.5-5.9",
+        "Mw >= 6.0"
+      ],
+      "temporal_window_days": 14.0
+    }
+  },
+  "public_egress_status": "HARD_BLOCKED_0_BYTES",
+  "timestamp_utc": "2026-08-24T07:33:25.827562+00:00"
+}

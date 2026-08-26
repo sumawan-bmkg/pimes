@@ -1,0 +1,3 @@
+alert_id,event_id,event_name,region_id,lead_time_hours,matching_rule,causality_status
+ALT_20260330_01,bmg2026btng,Bitung Mw 7.6,R5_MALUKU,72.0 h,ONE_TO_ONE_DETERMINISTIC,STRICT_PROSPECTIVE_CONFIRMED
+ALT_20260814_01,bmg2026pwtr,Flores Mw 7.68,R3_NUSA_TENGGARA,N/A,ABSTAIN_OUTSIDE_COVERAGE,FAIL_CLOSED_NO_ALERT

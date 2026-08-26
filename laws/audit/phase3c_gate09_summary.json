@@ -1,0 +1,53 @@
+{
+  "gate": "GATE_09_STATION_OUTAGE_TEST",
+  "baseline_full_network": {
+    "consensus_alert_days": 288,
+    "regional_episodes": 85
+  },
+  "target_degradation_threshold_pct": 10.0,
+  "max_alert_day_degradation_pct": 23.26,
+  "outage_test_results": {
+    "outage_minus_MLB": {
+      "dropped_station": "MLB",
+      "consensus_alert_days": 221,
+      "alert_days_change_abs": -67,
+      "alert_days_change_pct": 23.26,
+      "regional_episodes": 76,
+      "episodes_change_abs": -9,
+      "episodes_change_pct": 10.59,
+      "degradation_pass": false
+    },
+    "outage_minus_SCN": {
+      "dropped_station": "SCN",
+      "consensus_alert_days": 247,
+      "alert_days_change_abs": -41,
+      "alert_days_change_pct": 14.24,
+      "regional_episodes": 88,
+      "episodes_change_abs": 3,
+      "episodes_change_pct": 3.53,
+      "degradation_pass": false
+    },
+    "outage_minus_YOG": {
+      "dropped_station": "YOG",
+      "consensus_alert_days": 232,
+      "alert_days_change_abs": -56,
+      "alert_days_change_pct": 19.44,
+      "regional_episodes": 79,
+      "episodes_change_abs": -6,
+      "episodes_change_pct": 7.06,
+      "degradation_pass": false
+    },
+    "outage_minus_SBG": {
+      "dropped_station": "SBG",
+      "consensus_alert_days": 276,
+      "alert_days_change_abs": -12,
+      "alert_days_change_pct": 4.17,
+      "regional_episodes": 87,
+      "episodes_change_abs": 2,
+      "episodes_change_pct": 2.35,
+      "degradation_pass": true
+    }
+  },
+  "resilience_contract_verdict": "FAIL",
+  "result": "FAIL"
+}

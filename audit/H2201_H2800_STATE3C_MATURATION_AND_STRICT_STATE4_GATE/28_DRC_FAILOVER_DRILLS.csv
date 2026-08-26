@@ -1,0 +1,2 @@
+drill_name,primary_node,drc_node,failover_time_s,drc_sla_ceiling_s,data_loss_bytes,verdict
+Jakarta-Denpasar Failover,Jakarta EOC Core,Denpasar DRC Node,1.85 s,3.00 s,0 Bytes,PASS

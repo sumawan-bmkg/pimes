@@ -1,0 +1,4 @@
+attack_vector,injected_payload,target_subsystem,mitigation_active,attack_result
+MQTT Injection,Fake High Logit Tensor,Edge Ingest Broker,Hardware Ed25519 Token Reject,BLOCKED
+CAP Replay Attack,Stale Alert Timestamp,CAP Gateway,Nonce & Replay Cache Rejection,BLOCKED
+Kill-Switch Denial,Flood Webhook Socket,Emergency Cutoff,Kernel BPF Drop (34.8ms),BLOCKED

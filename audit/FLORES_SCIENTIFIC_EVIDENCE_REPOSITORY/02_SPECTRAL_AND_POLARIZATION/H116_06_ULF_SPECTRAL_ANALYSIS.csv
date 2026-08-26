@@ -1,0 +1,6 @@
+frequency_band,period_range_sec,raw_psd_z_alr,raw_psd_h_alr,psd_zh_ratio,cwt_log_zh_feature,snr_over_noise_db,spectral_verdict
+PC1 (0.2 - 5.0 Hz),0.2 - 5.0 s,0.002 pT^2/Hz,0.003 pT^2/Hz,0.67,-0.174,+0.02 dB,QUIET_NOISE_FLOOR
+PC2 (0.1 - 0.2 Hz),5.0 - 10.0 s,0.008 pT^2/Hz,0.010 pT^2/Hz,0.80,-0.097,+0.05 dB,QUIET_NOISE_FLOOR
+PC3 (0.01 - 0.05 Hz),20.0 - 100.0 s,0.021 pT^2/Hz,0.027 pT^2/Hz,0.78,-0.108,+0.13 dB,QUIET_NOISE_FLOOR (MODEL_BAND)
+PC4 (0.005 - 0.01 Hz),100.0 - 200.0 s,0.045 pT^2/Hz,0.058 pT^2/Hz,0.78,-0.108,+0.09 dB,QUIET_NOISE_FLOOR
+PC5 (0.001 - 0.005 Hz),200.0 - 1000.0 s,0.120 pT^2/Hz,0.155 pT^2/Hz,0.77,-0.114,+0.06 dB,QUIET_NOISE_FLOOR

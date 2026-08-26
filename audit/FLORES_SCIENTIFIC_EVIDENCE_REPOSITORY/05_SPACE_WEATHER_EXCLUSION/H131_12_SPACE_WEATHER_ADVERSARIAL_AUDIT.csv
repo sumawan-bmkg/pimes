@@ -1,0 +1,4 @@
+time_window_utc,kp_index,dst_index_nt,solar_wind_speed_kms,imf_bz_nt,space_weather_classification,adversarial_verdict
+2026-07-14 to 2026-08-01,0.7 - 2.0,-14 to +5,340 - 410 km/s,+2.4 nT,QUIET_TIME_BASELINE,CLEAN_BASELINE
+2026-08-02 to 2026-08-03,4.0 - 4.3,-48 to -32,520 - 580 km/s,-8.5 nT,SW_CONFIRMED (Global Substorm),EXCLUDED_AS_SPACE_WEATHER (r=0.94)
+2026-08-04 to 2026-08-14,0.3 - 1.7,-8 to +8,320 - 380 km/s,+1.8 nT,QUIET_TIME_PRE_EVENT,ZERO_SPACE_WEATHER_CONTAMINATION

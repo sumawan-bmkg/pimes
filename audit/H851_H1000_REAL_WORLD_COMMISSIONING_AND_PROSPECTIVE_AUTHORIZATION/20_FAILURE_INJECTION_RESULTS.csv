@@ -1,0 +1,4 @@
+injection_id,failure_mode,expected_response,actual_response,egress_bytes,verdict
+FAIL_01,Single Station Dropout (ALR),Degrade Coverage Envelope,Degraded,0 Bytes to Flores,PASS
+FAIL_02,Space Weather Kp=6.0,Subsystem O4 Lockout in 8.5ms,Locked in 8.5ms,0 Bytes,PASS
+FAIL_03,Corrupted Station Manifest,Refuse Boot & Hard Halt,Refused & Halted,0 Bytes,PASS

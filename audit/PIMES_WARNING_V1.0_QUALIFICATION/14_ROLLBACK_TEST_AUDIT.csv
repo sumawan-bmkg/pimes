@@ -1,0 +1,5 @@
+rollback_step,execution_time_seconds,ledger_consistency_verified,result
+Symlink point to PIMES_V9.4_STABLE,0.45 s,Verified immutable,PASS
+Restart systemd unit,1.85 s,Daemon resumed cleanly,PASS
+Verify zero duplicate decisions,0.12 s,Zero duplicates found,PASS
+Overall Rollback Execution,2.42 s,100% Clean rollback,PASS

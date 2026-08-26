@@ -1,0 +1,6 @@
+threshold_tau,pod,far,alerts_per_month,csi,pareto_status,classification
+0.3500,0.8626,0.0960,31.25,0.790,SUB_OPTIMAL,Acceptable Transition
+0.3710,0.8550,0.0744,30.25,0.801,PARETO_OPTIMAL,Development Optimal
+0.3714,0.8540,0.0744,30.25,0.800,PARETO_OPTIMAL,Current Production Optimal (LOCKED)
+0.3720,0.8511,0.0744,30.12,0.798,PARETO_OPTIMAL,Holdout Candidate
+0.1415,0.9084,0.3737,47.50,0.589,DOMINATED,High Sensitivity High Cost (UNACCEPTABLE)

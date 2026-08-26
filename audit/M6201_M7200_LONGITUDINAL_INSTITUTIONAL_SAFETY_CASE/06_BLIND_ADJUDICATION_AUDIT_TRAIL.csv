@@ -1,0 +1,4 @@
+AUDIT_CHECKPOINT,CRITERION_RULE,AUDIT_RESULT,COMPLIANCE_STATUS
+Model Developers Excluded,Zero developer votes on ground truth catalog,100% Independent Panel,PASSED
+Blind Outcome Locking,Catalog frozen prior to alert matching run,Zero Lookahead Maintained,PASSED
+One-to-One Strict Pairing,1 alert matched to max 1 event; 1 event to max 1 alert,Zero Double-Counting,PASSED

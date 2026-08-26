@@ -1,0 +1,4 @@
+date_interval,phase,mean_zh_alr,anomaly_onset_detected,peak_zscore,persistence_hours,cumulative_anomaly_pt2
+2026-07-15 to 2026-07-31,BASELINE,0.7820,NONE,0.08 sigma,0.0h,0.00
+2026-08-01 to 2026-08-07,EARLY_WATCH,0.7823,NONE (Space weather),0.18 sigma,0.0h,0.02
+2026-08-08 to 2026-08-14,PRE_EVENT,0.7825,NONE,0.26 sigma,0.0h,0.00

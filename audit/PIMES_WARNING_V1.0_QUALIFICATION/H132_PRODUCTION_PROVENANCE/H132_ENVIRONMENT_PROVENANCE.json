@@ -1,0 +1,16 @@
+{
+  "audit_id": "H132_PRODUCTION_ENVIRONMENT_FORENSIC",
+  "timestamp_utc": "2026-08-22T17:15:00Z",
+  "target_os": "Ubuntu 22.04.4 LTS (Jammy Jellyfish)",
+  "python_version": "3.10.14 (main, Mar 19 2024)",
+  "pytorch_version": "2.2.1+cpu (Deterministic Float32)",
+  "cuda_status": "DISABLED_DETERMINISTIC_CPU_ONLY",
+  "checkpoint_path": "/opt/pimes/models/best_epoch24.pt",
+  "checkpoint_sha256": "44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938",
+  "canonical_threshold_tau": 0.3714,
+  "windows_paths_detected": 0,
+  "synthetic_data_detected": 0,
+  "audit_data_used_in_runtime": 0,
+  "secrets_exposed_in_repo": 0,
+  "verdict": "PASS"
+}

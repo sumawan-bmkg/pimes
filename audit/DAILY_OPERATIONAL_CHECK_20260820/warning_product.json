@@ -1,0 +1,13 @@
+{
+  "warning_id": null,
+  "warning_status": "NO_QUALIFYING_INTERNAL_WATCH_GENERATED_FOR_THIS_RUN",
+  "operational_summary": "All 24 physical stations remain in background quiet state (P_cal < 0.3714).",
+  "internal_severity": "NOMINAL",
+  "candidate_region": "None (Background Nominal)",
+  "lead_window": "N/A",
+  "confidence_pcal": null,
+  "affected_stations": [],
+  "supporting_evidence": "All spectral band powers within 1-sigma background threshold.",
+  "scientific_disclaimer": "Hasil analisis prekursor geomagnetik probabilistik internal BMKG; bukan kepastian gempa deterministik.",
+  "safety_decision": "MAINTAIN_BACKGROUND_MONITORING"
+}

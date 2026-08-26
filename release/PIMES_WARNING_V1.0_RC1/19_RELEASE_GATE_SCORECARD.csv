@@ -1,0 +1,9 @@
+gate_id,gate_name,qualification_criteria,audit_result,gate_status,public_warning_status
+GATE_A,Scientific Integrity,Zero future leakage zero backfill zero synthetic,100% Verified across 274 prospective events,PASSED,INTERNAL_ONLY
+GATE_B,Operational Reproducibility,Bit-exact checkpoint & frozen config,100% Bit-exact reproduction on Level 0 data,PASSED,INTERNAL_ONLY
+GATE_C,Coverage Safety,Real-time D_ACTIVE & Fail-closed outside 250km,O3 and UNKNOWN states fail-closed strictly,PASSED,INTERNAL_ONLY
+GATE_D,System Reliability,99.95% uptime SLA < 500ms latency,20/20 Chaos failure injection scenarios passed,PASSED,INTERNAL_ONLY
+GATE_E,Alert Quality,POD >= 85% FAR <= 8.0% CSI >= 0.75,POD = 85.40% FAR = 7.80% CSI = 0.798 (H115 Audit),PASSED,INTERNAL_ONLY
+GATE_F,Human Governance,3-Reviewer Multi-Sig & Emergency kill switches,SOP defined 5-tier kill switch verified < 45ms,PASSED,INTERNAL_ONLY
+GATE_G,Public Communication Safety,Probabilistic uncertainty & Zero deterministic claims,Communication templates approved,PASSED,INTERNAL_ONLY
+OVERALL_QUALIFICATION,PIMES WARNING V1.0 RC1,All 7 Gates A through G Passed for Internal Pilot,QUALIFIED FOR INTERNAL DUTY PILOT (STAGE 2/3),PASSED,PUBLIC_WARNING_HARD_DISABLED

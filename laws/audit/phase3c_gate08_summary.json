@@ -1,0 +1,18 @@
+{
+  "gate": "GATE_08_STLAF",
+  "total_regional_days": 989,
+  "consensus_alert_days": 288,
+  "consensus_alert_rate": 0.2912,
+  "regional_state_distribution": {
+    "QUIET": 423,
+    "ISOLATED": 278,
+    "EXPANDING": 147,
+    "EMERGING": 88,
+    "COHERENT": 53
+  },
+  "total_regional_episodes": 85,
+  "mean_episode_duration_days": 3.388235294117647,
+  "output_stlaf_daily": "d:\\opt\\pimes\\laws\\audit\\phase3c_stlaf_daily.parquet",
+  "output_stlaf_episodes": "d:\\opt\\pimes\\laws\\audit\\phase3c_stlaf_regional_episodes.parquet",
+  "result": "PASS"
+}

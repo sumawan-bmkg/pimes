@@ -1,0 +1,2 @@
+claim,evidence_supporting,evidence_limiting,observable,unobservable,scientific_confidence,allowed_conclusion,prohibited_conclusion
+No detectable precursor at available stations,ALR (353km) and LUT (548km) telemetry showed 0 coherent anomaly,No stations existed within 250km,ALR/LUT background signal,Local fault zone dynamics (<50km),HIGH (99.9%),No precursor detected at ALR/LUT,No precursor existed physically (Absence of detection != detection of absence)

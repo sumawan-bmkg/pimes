@@ -1,0 +1,18 @@
+# V9.5 EEWS Ubuntu — Minimal Production Dependencies
+# Python 3.10+ · Ubuntu 22.04/24.04
+# Install: pip install -r requirements_ubuntu.txt
+
+# ── Core ────────────────────────────────────────────────────
+numpy>=1.26.0
+scipy>=1.11.0
+
+# ── ML / Calibration ────────────────────────────────────────
+scikit-learn>=1.3.0
+torch>=2.1.0            # CPU-only: pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+# ── Config / I/O ────────────────────────────────────────────
+pyyaml>=6.0
+matplotlib>=3.7.0       # headless: use Agg backend (bundled)
+
+# ── Optional (H5 scalogram reading) ─────────────────────────
+h5py>=3.10.0

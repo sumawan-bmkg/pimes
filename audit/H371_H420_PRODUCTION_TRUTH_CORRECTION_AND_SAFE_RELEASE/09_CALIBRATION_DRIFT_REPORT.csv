@@ -1,0 +1,3 @@
+monitoring_interval,sample_size,mean_predicted_prob,empirical_event_rate,ece,calibration_status
+Last 30 Days (Shadow Mode),720 Cycles,0.124,0.121,0.0298,PASS_CALIBRATION_STABLE
+Last 90 Days (Cumulative),2160 Cycles,0.128,0.125,0.0315,PASS_CALIBRATION_STABLE

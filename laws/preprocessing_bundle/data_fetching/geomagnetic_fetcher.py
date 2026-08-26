@@ -27,7 +27,7 @@ SSH_CONFIG = {
     'host': '202.90.198.224',
     'port': 4343,
     'username': 'precursor',
-    'password': 'otomatismon'
+    'password': 'REDACTED'
 }
 
 # Local fallback data roots (BMKG mdata dumps, 2018-2023 archives)

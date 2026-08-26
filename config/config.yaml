@@ -24,3 +24,23 @@ scheduler:
 
 stations:
   registry: /opt/pimes/config/stations.csv
+
+# BMKG Earthquake Data Acquisition (PVV Phase 4)
+# Confirmed endpoints: https://data.bmkg.go.id/gempabumi/ (inspected 2026-08-26)
+bmkg:
+  enabled: true
+  base_url: https://data.bmkg.go.id/DataMKG/TEWS
+  timeout_seconds: 30
+  max_retries: 3
+  retry_backoff_seconds: 5.0
+  acquisition_interval_minutes: 15
+  payload_archive_dir: shadow_v95/payloads/bmkg
+  # Official endpoints (do not modify field names — confirmed against live API)
+  endpoints:
+    autogempa: autogempa.json        # 1 most recent event (any magnitude)
+    gempaterkini: gempaterkini.json  # 15 most recent M5.0+ events
+    gempadirasakan: gempadirasakan.json  # 15 most recent felt events
+
+# PVV (Prospective Verification of Validity) Configuration
+pvv:
+  prediction_window_hours: 24

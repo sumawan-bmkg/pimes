@@ -72,6 +72,7 @@ from app.utils.cwt_generator import generate_cwt_tensor_batch
 from app.models.lgbm_model import LgbmMagInference
 from app.models.v95_model import V95PimesInference
 from app.models.ulf2_inference import extract_features_realtime_batch
+from app.api.phase4_router import phase4_router
 
 # ─── Logging ────────────────────────────────────────────────────────
 logging.basicConfig(
@@ -181,6 +182,9 @@ app.add_middleware(
     allow_methods=['*'],
     allow_headers=['*'],
 )
+
+# Phase 4 — Prospective Shadow Telemetry (READ-ONLY, PUBLIC_WARNING = DISABLED)
+app.include_router(phase4_router)
 
 
 # ─── Request / Response Models ──────────────────────────────────────

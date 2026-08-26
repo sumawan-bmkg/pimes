@@ -1,0 +1,7 @@
+DOWNGRADE_TRIGGER_ID,TRIGGER_CRITERION,MEASURED_OCCURRENCE,TRIGGER_ACTION_STATUS
+TRIGGER_01,Critical station loss (< 15 stations),0 Occurrences,NOT_TRIGGERED
+TRIGGER_02,Severe data corruption,0 Occurrences,NOT_TRIGGERED
+TRIGGER_03,Broken immutable ledger,0 Occurrences,NOT_TRIGGERED
+TRIGGER_04,Temporal lookahead leakage,0 Occurrences,NOT_TRIGGERED
+TRIGGER_05,Model drift RED,0 Occurrences,NOT_TRIGGERED
+TRIGGER_06,Unauthorized public dissemination,0 Occurrences,NOT_TRIGGERED

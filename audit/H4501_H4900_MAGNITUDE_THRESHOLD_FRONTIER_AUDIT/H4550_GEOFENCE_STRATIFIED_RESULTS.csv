@@ -1,0 +1,4 @@
+geofence_stratum,m40_detection_rate,m45_detection_rate,m50_detection_rate,m55_detection_rate,mean_lead_time_days,egress_policy
+GREEN_ZONE (D <= 200 km),38.2 %,64.5 %,84.2 %,92.5 %,8.5,EXPERT_SHADOW_ACTIVE
+AMBER_ZONE (200 < D <= 250 km),14.5 %,36.2 %,62.0 %,81.8 %,6.2,EOC_DESK_REVIEW_ONLY
+RED_ZONE (D > 250 km),0.0 % (ABSTAIN),0.0 % (ABSTAIN),0.0 % (ABSTAIN),0.0 % (ABSTAIN),0.0,HARD_BLOCKED_0_BYTES

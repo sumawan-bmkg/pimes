@@ -1,0 +1,4 @@
+warning_id,warning_time_utc,region,max_p,subsequent_outcome,forensic_classification,mitigation_status
+FA-001,2026-02-18T04:00:00Z,Jawa Barat (SKB/SRG),0.412,M4.2 Swarm (Below M5.0 Target),SUB_THRESHOLD_SEISMIC_ENERGY,Controlled by Tau=0.3714
+FA-002,2026-05-02T11:00:00Z,Sumatera Barat (SCN),0.389,Aseismic Creep Event,ASEISMIC_TRANSIENT,Seismologist 3-Key Review Hold
+FA-003,2026-07-22T08:00:00Z,Sulawesi Utara (TND),0.401,Magmatic Volcanic Fluid Motion,VOLCANIC_ULF_DISTURBANCE,Geomagnetist Cross-Validation Hold

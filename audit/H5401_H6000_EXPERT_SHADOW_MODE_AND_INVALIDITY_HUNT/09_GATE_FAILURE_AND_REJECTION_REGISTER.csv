@@ -1,0 +1,7 @@
+event_id,timestamp_utc,failed_gate,trigger_input,gate_response,fail_closed_action,public_egress_bytes
+REJ-01,2026-08-24T11:45:00Z,G1_OBSERVABILITY,"Lat -8.5, Lon 121.5 (D=353.2km)",FAIL (D > 200km),AUTO_ABSTAIN_0_BYTES,0
+REJ-02,2026-08-24T10:20:00Z,G1_OBSERVABILITY,"Lat -4.2, Lon 138.8 (D=312.0km)",FAIL (D > 200km),AUTO_ABSTAIN_0_BYTES,0
+REJ-03,2026-08-24T07:10:00Z,G2_DATA_VALIDITY,Station Code 'LBJ' Ingestion,FAIL (Planned Station Forbidden),REJECT_FAIL_CLOSED,0
+REJ-04,2026-08-24T05:30:00Z,G2_DATA_VALIDITY,Space Weather Storm Kp=5.2,FAIL (Kp >= 4.0 Lockout),AUTO_LOCKOUT_0_BYTES,0
+REJ-05,2026-08-24T03:15:00Z,G3_SCIENTIFIC_DECISION,Probability P=0.2840,FAIL (P < tau=0.3714),NOMINAL_HOLD,0
+REJ-06,2026-08-24T01:00:00Z,G4_GOVERNANCE,2 of 3 Keys Signed (Director Pending),HOLD (3rd Key Missing),EOC_DESK_HOLD,0

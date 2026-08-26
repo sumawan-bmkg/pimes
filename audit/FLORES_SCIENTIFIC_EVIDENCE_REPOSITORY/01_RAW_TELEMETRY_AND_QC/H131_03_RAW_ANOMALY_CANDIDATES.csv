@@ -1,0 +1,3 @@
+candidate_id,timespan_utc,station,detected_via,max_amplitude_nt,robust_zscore,space_weather_context,instrument_flag,classification
+CAND_01,2026-08-02T14:00 to 2026-08-03T04:00,ALR & LUT,CUSUM / Rolling MAD,+10.4 nT,+2.84 sigma,Kp=4.3 / Dst=-48nT (Substorm),NOMINAL,CONFIRMED_GLOBAL_SPACE_WEATHER
+CAND_02,2026-08-14T18:00 to 2026-08-14T21:58,ALR (T-4h),Exhaustive Sub-hourly Scan,+0.32 nT,+0.24 sigma,Kp=0.7 / Dst=+5nT (Quiet),NOMINAL,UNREMARKABLE_BACKGROUND_NOISE

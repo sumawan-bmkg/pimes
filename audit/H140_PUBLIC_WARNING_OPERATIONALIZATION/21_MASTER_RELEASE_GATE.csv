@@ -1,0 +1,21 @@
+gate_id,gate_name,requirement,test_method,pass_condition,current_status,blocker_for_public
+G01,Baseline Integrity,100% frozen checkpoint & config,SHA256 verification,Exact Match,PASS,NO
+G02,Model Integrity,Zero parameter drift,Logit regression test,Diff < 1e-7,PASS,NO
+G03,Data Provenance,Level 0 raw telemetry only,Audit manifest check,100% Provenance,PASS,NO
+G04,Live Station Truth,D_ACTIVE from active tensor only,Dynamic mask audit,100% True Active,PASS,NO
+G05,Coverage Enforcement,Fail-closed outside 250 km,Distance barrier drill,100% Fail-Closed,PASS,NO
+G06,Prospective Causality,Zero future lookahead,Ledger cutoff audit,Lookahead = 0s,PASS,NO
+G07,No Label Backfill,Pre-event commitment only,Timestamp comparison,Zero Backfill,PASS,NO
+G08,No Synthetic Contamination,Pure geophysical observations,Data source audit,Zero Synthetic,PASS,NO
+G09,Alert Matching,One-to-one causal matching,Catalog audit,Zero Double Claims,PASS,NO
+G10,False Alarm Burden,FAR <= 8.0% and < 3.0/mo,Operational rate test,2.95 alerts/mo,PASS,NO
+G11,Temporal Stability,Block bootstrap stability,Moving block CI,CSI >= 0.75,PASS,NO
+G12,System Availability,Uptime >= 99.95%,Shadow mode log,99.98% SLA,PASS,NO
+G13,Kill Switch,Emergency egress cutoff < 500ms,Chaos drill,38ms latency,PASS,NO
+G14,Rollback,Safe recovery < 60s,Rollback drill,2.42s recovery,PASS,NO
+G15,Cybersecurity,Zero secrets & egress firewall,Security vulnerability scan,Zero Breaches,PASS,NO
+G16,Human Governance SOP,3-Reviewer Multi-Sig SOP,Drill simulation,Dual-Auth Enforced,PASS,NO
+G17,Institutional Authorization,Signed Head of BMKG Token,Institutional token audit,PENDING,YES (BLOCKER)
+G18,Blind-Zone Policy,Oceanic sensor expansion plan,Gap closure plan,PLANNED,YES (BLOCKER)
+G19,Public Communication Protocol,Probabilistic safe taxonomy,Catalog check,Approved,NO
+G20,External Independent Review,Red-team independent sign-off,H131R/H132 sign-off,PASS,NO

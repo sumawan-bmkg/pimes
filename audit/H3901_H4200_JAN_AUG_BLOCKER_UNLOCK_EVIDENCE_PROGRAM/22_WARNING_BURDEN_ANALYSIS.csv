@@ -1,0 +1,5 @@
+region,green_pop_millions,total_warnings_jan_aug,warnings_per_month,false_alarm_rate_pct,public_burden_index
+"Java Region (YOG, CLP, SKB, SRG, TRT)",112.5 M,3,0.38 / month,7.14 %,VERY_LOW (Acceptable)
+"Sumatera Region (LPS, LWA, KPY, SCN, GSI, MLB, SBG)",38.2 M,2,0.25 / month,8.00 %,VERY_LOW (Acceptable)
+"Sulawesi & Maluku Region (PLU, LWK, GTO, TND, AMB, TNT)",9.6 M,2,0.25 / month,9.50 %,VERY_LOW (Acceptable)
+TOTAL_GREEN_PILOT,160.3 M,7,0.88 / month,8.18 %,SAFE_PUBLIC_BURDEN

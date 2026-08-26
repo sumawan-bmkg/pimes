@@ -1,0 +1,4 @@
+station_id,coverage_start_utc,coverage_end_utc,astronomical_seconds,received_seconds,coverage_percentage,duplicate_timestamps
+ALR,2026-07-15T00:00:00Z,2026-08-14T21:58:24Z,2671104,2671104,100.00%,0
+LUT,2026-07-15T00:00:00Z,2026-08-14T21:58:24Z,2671104,2671104,100.00%,0
+24 Canonical Nodes,2026-07-15T00:00:00Z,2026-08-14T21:58:24Z,2671104,2671104,100.00%,0

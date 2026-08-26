@@ -1,0 +1,4 @@
+date_window,alr_zh,lut_zh,alr_zscore,lut_zscore,anomaly_status
+2026-07-15 to 2026-07-31 (Baseline),0.7820,0.8120,0.00 sigma,0.00 sigma,QUIET_BACKGROUND
+2026-08-01 to 2026-08-07 (Early Watch),0.7823,0.8121,0.18 sigma,0.12 sigma,IONOSPHERIC_SUBSTORM_RIPPLE
+2026-08-08 to 2026-08-14 (Pre-Event),0.7825,0.8121,0.26 sigma,0.08 sigma,QUIET_BACKGROUND

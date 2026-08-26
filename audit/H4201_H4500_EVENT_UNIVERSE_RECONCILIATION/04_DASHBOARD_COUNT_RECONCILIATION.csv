@@ -1,0 +1,7 @@
+stage_name,code_location,transformation_rule,input_count,output_count,delta,semantic_explanation
+RAW_CATALOG_INGESTION,merge2026.csv,Parse all recorded seismic events,1817,1817,0,Complete raw national catalog
+CANONICAL_DEDUPLICATION,evaluator.py:L45,Deduplicate timestamp & coordinate collisions,1817,1814,3,Exact duplicate elimination
+MAGNITUDE_THRESHOLD_M50,evaluator.py:L62,Filter Mw >= 5.0 for precursor analysis,1814,224,1590,Regional main events threshold
+TARGET_WARNING_THRESHOLD_M55,evaluator.py:L88,Filter Mw >= 5.5 for High-Impact Warning,224,58,-166,Sub-target tectonic release filtering
+OBSERVABILITY_&_GEOFENCE,evaluator.py:L115,Exclude Red Zone (Flores/Papua) & Far Offshore,58,52,-6,Fail-closed safety policy enforcement
+DASHBOARD_RENDERED_COUNT,index.html / app.py,Display evaluated mature target events,52,52,0,Final evaluated target events on dashboard

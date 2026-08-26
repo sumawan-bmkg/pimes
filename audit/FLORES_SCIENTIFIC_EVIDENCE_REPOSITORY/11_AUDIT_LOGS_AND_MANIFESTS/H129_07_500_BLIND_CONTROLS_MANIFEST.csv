@@ -1,0 +1,2 @@
+control_universe_size,calendar_span,stratification_criteria,kp_matching_tolerance,solar_cycle_phase
+500 Random Windows (30d duration each),2024-01-01 to 2026-08-01,Seasonal + Local Time + Kp Quiet,Kp <= 1.5,Solar Cycle 25 (2024-2026)

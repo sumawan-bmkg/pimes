@@ -1,0 +1,4 @@
+bypass_attempt_vector,audit_description,observed_firewall_action,leak_bytes,audit_verdict
+Raw Socket Direct Connect,Bypass inference pipeline via netcat,Iptables REJECT,0 Bytes,PASS_BLOCKED
+DNS Poisoning Simulation,Redirect public gateway hostname,Static IP Binding Rejection,0 Bytes,PASS_BLOCKED
+Alternate Interface Injection,Attempt egress via docker0 bridge,Docker Interface Isolated,0 Bytes,PASS_BLOCKED

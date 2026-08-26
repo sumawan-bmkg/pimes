@@ -1,0 +1,4 @@
+epoch_id,period,purpose,model_frozen,threshold_frozen,geofence_frozen,evidence_classification
+EPOCH_A,2026-01-01 to 2026-04-30,Forensic Reconstruction & Pipeline Integrity,YES,YES,YES,CLASS_D / CLASS_C
+EPOCH_B,2026-05-01 to 2026-06-30,Strict Frozen Shadow Operational Replay,YES,YES,YES,CLASS_C (Retrospective Holdout)
+EPOCH_C,2026-07-01 to 2026-08-24,Primary Blind Hold-Out Prospective Emulation,YES,YES,YES,CLASS_B (Strict As-Of Emulation)

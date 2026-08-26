@@ -1,0 +1,9 @@
+{
+  "key_ceremony_title": "PIMES V9.5-R Three-Key Ed25519 Cryptographic Handover",
+  "timestamp_utc": "2026-08-24T15:15:00Z",
+  "algorithm": "Ed25519 / FIPS 140-3 Level 3 Hardware Security Module",
+  "quorum_rule": "EXACTLY_3_OF_3_SIGNATURES_REQUIRED_FOR_PUBLIC_EGRESS",
+  "dual_control_enforced": true,
+  "fail_closed_mode": "ZERO_BYTES_DISSEMINATION_ON_MISSING_KEY",
+  "master_governance_hash": "c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f708192a3b"
+}

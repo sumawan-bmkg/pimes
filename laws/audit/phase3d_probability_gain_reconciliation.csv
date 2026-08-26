@@ -1,0 +1,9 @@
+metric,numerator,denominator,value,formula,source_dataset,source_column
+P(E_catalog),193.0,989.0,0.195147,N_catalog_events / Total_Days,magnitu_s0_catalog_declustered.csv,Magnitude >= 5.0
+P(E_eligible),7.0,989.0,0.007078,N_network_eligible_events / Total_Days,phase3d_eligible_exposure.parquet,final_evaluable
+P(E | Warning),3.0,288.0,0.010417,TP_events / Warning_Days,phase3d_event_centric.parquet,tp_event_credit
+Catalog-Wide Probability Gain (Mixed - Inconsistent),0.010417,0.195147,0.0534,P(E|W) / P(E_catalog),DENOMINATOR_INCONSISTENT,Catalog vs Network Eligible
+Network-Eligible Probability Gain (Reconciled - Consistent),0.010417,0.007078,1.4717,P(E_eligible|W) / P(E_eligible),CONSISTENT,Network Eligible Class
+Event Incidence During Non-Warning,4.0,701.0,0.005706,FN_eligible_events / Non_Warning_Days,phase3c_stlaf_daily.parquet,consensus_alert == False
+Relative Risk (RR),0.010417,0.005706,1.8255,P(E|W) / P(E|Non-W),CONSISTENT,Network Eligible Class
+Risk Difference (RD),0.004711,1.0,0.004711,P(E|W) - P(E|Non-W),CONSISTENT,Network Eligible Class

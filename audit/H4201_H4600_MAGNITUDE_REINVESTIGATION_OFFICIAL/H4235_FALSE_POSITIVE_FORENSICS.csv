@@ -1,0 +1,5 @@
+fp_id,decision_time_utc,forensic_reason_code,physical_mechanism,confidence_level,mitigation_rule
+FP-M4-01,2026-01-14T08:00:00Z,AFTERSHOCK_CLUSTER_CONTAMINATION,Foreshock-aftershock cluster magnetic perturbation,HIGH,14-day episode deduplication window
+FP-M4-02,2026-02-22T14:00:00Z,VOLCANIC_HYDROTHERMAL_FLUID,Subsurface fluid migration beneath Mount Merapi,HIGH,Volcanic proximity spatial mask
+FP-M4-03,2026-04-04T10:00:00Z,GEOMAGNETIC_IONOSPHERIC_SUBSTORM,High latitude electrojet leakage during Kp=3.8,MEDIUM,Multi-station inter-quadrant coherence check
+FP-M4-04,2026-07-11T20:00:00Z,ANTHROPOGENIC_POWER_GRID_NOISE,50 Hz harmonic sub-band transient in West Java,MEDIUM,Station-level notch filtering and QC mask

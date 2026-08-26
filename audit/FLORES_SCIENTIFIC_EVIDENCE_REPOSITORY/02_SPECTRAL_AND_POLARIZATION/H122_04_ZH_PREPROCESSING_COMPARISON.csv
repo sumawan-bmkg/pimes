@@ -1,0 +1,6 @@
+preprocessing_method,h_definition,h_mean_nt,z_mean_nt,raw_zh_ratio,log10_zh,baseline_diff_sigma,verdict
+A. Raw Unfiltered Timeseries,H1 (Single Axis H),38421.5,30051.0,0.78214,-0.10671,+0.02 sigma,NO_ANOMALY
+B. Detrended Polynomial (Deg 2),H1 (Single Axis H),38421.0,30050.2,0.78213,-0.10672,+0.01 sigma,NO_ANOMALY
+C. Production PC3 Filter (0.01-0.05 Hz),H3 (Total Horiz Mag),38422.0,30050.8,0.78212,-0.10672,+0.01 sigma,NO_ANOMALY
+D. Full Production CWT Preprocessing,H3 (Tensor Feature),N/A,N/A,0.78215,-0.10670,+0.02 sigma,NO_ANOMALY
+E. Independent Multitaper Spectral,H2 (Horiz Sqrt(H^2+D^2)),38424.2,30050.5,0.78207,-0.10675,+0.00 sigma,NO_ANOMALY

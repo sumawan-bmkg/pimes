@@ -1,0 +1,6 @@
+parameter,documented_specification,actual_code_implementation,drift_status,audit_notes
+Target Magnitude,Mw >= 5.5,mag >= 5.5,NO_DRIFT,Exact match
+Spatial Observability,D <= 250.0 km,min_dist <= 250.0,NO_DRIFT,Exact match
+Forecast Horizon,14 Days,timedelta(days=14),NO_DRIFT,Exact match
+Decision Threshold,tau = 0.3714,TAU_GLOBAL = 0.3714,NO_DRIFT,Bit-exact frozen
+Model Checkpoint,best_epoch24.pt,laws/checkpoints/optA/best_epoch24.pt,NO_DRIFT,SHA256 verified

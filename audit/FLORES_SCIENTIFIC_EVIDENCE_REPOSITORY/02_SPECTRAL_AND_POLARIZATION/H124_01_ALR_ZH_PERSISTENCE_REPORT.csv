@@ -1,0 +1,7 @@
+temporal_window,raw_zh,log10_zh,persistence_score_hours_gt_2sigma,cumulative_anomaly_energy_pt2,max_deviation_sigma,p_value,trend_assessment
+T-30 to T-21 days (Jul 15-24),0.7820,-0.1067,0.0 hours,0.00 pT^2,0.08 sigma,p = 0.98,STABLE_BACKGROUND
+T-21 to T-14 days (Jul 25-31),0.7819,-0.1068,0.0 hours,0.00 pT^2,0.04 sigma,p = 0.99,STABLE_BACKGROUND
+T-14 to T-7 days (Aug 01-07),0.7823,-0.1066,0.0 hours,0.02 pT^2 (Space weather),0.18 sigma,p = 0.88,IONOSPHERIC_UNSETTLED
+T-7 to T-3 days (Aug 08-11),0.7824,-0.1066,0.0 hours,0.00 pT^2,0.21 sigma,p = 0.85,STABLE_BACKGROUND
+T-3 to T-24h (Aug 12-13),0.7825,-0.1065,0.0 hours,0.00 pT^2,0.25 sigma,p = 0.84,STABLE_BACKGROUND
+T-24h to T-0 (Aug 14),0.7826,-0.1065,0.0 hours,0.00 pT^2,0.26 sigma,p = 0.84,STABLE_BACKGROUND

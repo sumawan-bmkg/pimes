@@ -1,0 +1,5 @@
+date_window_utc,raw_eh_pT2,raw_ez_pT2,total_epc3_pT2,delta_eh_zscore,delta_ez_zscore,total_energy_zscore,simultaneous_surge_flag
+2026-07-15 to 2026-07-31 (Baseline),0.026,0.020,0.046,0.00 sigma,0.00 sigma,0.00 sigma,NO
+2026-08-02 to 2026-08-03 (Storm),0.048,0.038,0.086,+2.84 sigma,+2.45 sigma,+2.72 sigma,YES (Global Space Weather)
+2026-08-04 to 2026-08-10 (Pre-Event Early),0.026,0.020,0.046,+0.08 sigma,+0.06 sigma,+0.07 sigma,NO
+2026-08-11 to 2026-08-14 21:58Z (Final 72h),0.027,0.021,0.048,+0.14 sigma,+0.12 sigma,+0.13 sigma,NO (Zero absolute surge)

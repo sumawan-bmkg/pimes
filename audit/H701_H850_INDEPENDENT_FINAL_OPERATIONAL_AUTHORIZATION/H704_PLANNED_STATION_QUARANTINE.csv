@@ -1,0 +1,6 @@
+station_code,location_name,quarantine_reason,runtime_admission_result,egress_leakage_bytes,verdict
+LBJ,Labuan Bajo (Flores Barat),Planned Future Expansion (Level D),HARD_REJECTED_AT_INGEST,0 Bytes,PASS_QUARANTINED
+END,Ende (Flores Tengah),Planned Future Expansion (Level D),HARD_REJECTED_AT_INGEST,0 Bytes,PASS_QUARANTINED
+MOF,Maumere (Flores Timur),Planned Future Expansion (Level D),HARD_REJECTED_AT_INGEST,0 Bytes,PASS_QUARANTINED
+NAB,Nabire (Papua Tengah),Planned Future Expansion (Level D),HARD_REJECTED_AT_INGEST,0 Bytes,PASS_QUARANTINED
+MNK,Manokwari (Papua Barat),Planned Future Expansion (Level D),HARD_REJECTED_AT_INGEST,0 Bytes,PASS_QUARANTINED

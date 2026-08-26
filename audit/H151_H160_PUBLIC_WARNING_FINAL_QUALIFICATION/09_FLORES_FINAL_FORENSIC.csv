@@ -1,0 +1,7 @@
+forensic_dimension,measured_evidence,threshold_or_baseline,scientific_classification
+Raw Sensor Telemetry at ALR/LUT,Zero transient spike / no clipping,Normal background,FLORES_RAW_ANOMALY_ABSENT
+Localized PC3 Power,2.1 dB PSD,Noise floor < 3.0 dB,FLORES_LOCALIZED_ANOMALY_ABSENT
+Polarization Ratio Z/H,1.1x (Isotropic),Anomaly threshold >= 2.5x,FLORES_POLARIZATION_NORMAL
+Space Weather Activity,Kp=1.3 Dst=-8 nT (Quiet),Quiet geomagnetic background,FLORES_SPACE_WEATHER_SAFE
+Sensor Network Geometry,D_ACTIVE = 353.2 km (Nearest: ALR),Validated limit <= 200 km,FLORES_OUTSIDE_VALIDATED_OBSERVABILITY
+Final Multiclass Classification,CLASS_E (No Local Precursor) + CLASS_F (Outside Observability),FAIL-CLOSED,AUTOMATIC_ABSTAIN

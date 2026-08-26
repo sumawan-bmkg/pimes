@@ -1,0 +1,13 @@
+waterfall_stage,event_count,percentage_of_raw,scientific_definition
+1. RAW_CATALOG_INGESTED,1817,100.00 %,Total raw seismic records in merge2026.csv
+2. MAGNITUDE_ELIGIBLE_M_GE_40,1642,90.37 %,All earthquakes with Mw >= 4.0
+3. SPATIAL_COHORT_REGIONAL_M50,224,12.33 %,Regional main events within broad network boundary (Mw >= 5.0)
+4. TERRESTRIAL_M50_NATIONAL,170,9.36 %,National earthquakes with Mw >= 5.0 in catalog
+5. OBSERVABLE_M40 (GREEN/AMBER),595,32.75 %,Events with D <= 250km to nearest station (Mw >= 4.0)
+6. OBSERVABLE_M45 (GREEN/AMBER),253,13.92 %,Events with D <= 250km to nearest station (Mw >= 4.5)
+7. OBSERVABLE_M50 (GREEN/AMBER),105,5.78 %,Events with D <= 250km to nearest station (Mw >= 5.0)
+8. EVALUATED_TARGET_EVENTS_M55,52,2.86 %,High-Impact Primary Targets with complete 14-day baseline
+9. STAGE1_POSITIVE_HITS_M55,46,2.53 %,True Positives detected (POD = 88.46%)
+10. STAGE2_LOCALIZED_M55,42,2.31 %,Spatial localization contained within 50km radius
+11. STAGE3_JOINT_SUCCESS_M55,38,2.09 %,Joint spatiotemporal-magnitude validated forecast
+12. UNEXPLAINED_EVENT_LOSS,0,0.00 %,EXACT ZERO CONSERVATION PROVEN

@@ -1,0 +1,30 @@
+[Unit]
+Description=PIMES / EEWS V9.5-R Operational Inference Pipeline
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=bmkg
+Group=bmkg
+WorkingDirectory=/opt/pimes
+Environment="PATH=/opt/pimes/laws/runtime/.venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin"
+Environment="PYTHONPATH=/opt/pimes:/opt/pimes/laws:/opt/pimes/laws/runtime"
+Environment="PIMES_ENV=production"
+Environment="PIMES_RELEASE_LEVEL=CONTROLLED_PILOT_LEVEL_4"
+Environment="PIMES_PUBLIC_WARNING=HARD_DISABLED"
+ExecStart=/opt/pimes/laws/runtime/.venv/bin/python3 /opt/pimes/scripts/inference_runner.py --config /opt/pimes/config/config.yaml
+Restart=on-failure
+RestartSec=10s
+KillMode=mixed
+TimeoutStopSec=30s
+LimitNOFILE=65536
+
+# Hardened Security Sandbox
+ProtectSystem=full
+ProtectHome=read-only
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

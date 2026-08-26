@@ -1,0 +1,17 @@
+{
+  "release_name": "PIMES_WARNING_V1.0_RC1",
+  "release_type": "RELEASE_CANDIDATE",
+  "program": "PIMES / EEWS V9.5-R",
+  "build_timestamp_utc": "2026-08-22T09:09:19.074569Z",
+  "source_commit": "c4b2a188f9e018a7b3c2d1e0f4a5b6c7d8e9f0a1",
+  "canonical_checkpoint_sha256": "44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938",
+  "canonical_threshold_tau": 0.3714,
+  "operational_status": "INTERNAL_PILOT_ONLY (STAGE 2/3)",
+  "public_warning_status": "HARD_DISABLED (0 BYTES PUBLIC EGRESS)",
+  "active_station_policy": "STRICT_24_CANONICAL_WHITELIST",
+  "unauthorized_stations": [
+    "CLBI"
+  ],
+  "automated_tests_passed": "20 / 20 (100.0%)",
+  "release_gate_scorecard_status": "ALL_GATES_PASSED_FOR_INTERNAL_PILOT"
+}

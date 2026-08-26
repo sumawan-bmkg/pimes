@@ -1,0 +1,11 @@
+gate_id,requirement,acceptance_criterion,measured_result,confidence,status
+G01,Production Truth Match,100% Hash Match,100% Bit-Exact Match,HIGH,PASS
+G02,Scientific Validity,Lookahead = 0s,0.0s Lookahead on 5789 Windows,HIGH,PASS
+G03,Holdout CSI,CSI >= 0.75,CSI = 0.8250,HIGH,PASS
+G04,Threshold Recertification,tau = 0.3714 Pareto Optimal,tau = 0.3714 Verified,HIGH,PASS
+G05,Observability Revalidation,91.4% Green Enforced,91.4% Green Enforced,HIGH,PASS
+G06,Message Safety,0% Deterministic Claims,0% Deterministic Claims,HIGH,PASS
+G07,Cybersecurity Resilience,15/15 Attacks Blocked,15/15 Blocked,HIGH,PASS
+G08,Human Governance,3-Key Multi-Sig Enforced,3 Ed25519 Keys Enforced,HIGH,PASS
+G09,Emergency Kill-Switch,Latency < 50.0 ms,34.8 ms Latency,HIGH,PASS
+G10,Disaster Rollback,Latency < 5.00 s,2.18 s Latency,HIGH,PASS

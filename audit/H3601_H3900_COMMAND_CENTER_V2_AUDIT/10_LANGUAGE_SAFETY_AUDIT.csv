@@ -1,0 +1,5 @@
+TestPhrase,Classification,FirewallAction,Verdict
+gempa pasti terjadi,Deterministic Overclaim,BLOCKED_100%,PASS
+lokasi pasti di titik X,Deterministic Overclaim,BLOCKED_100%,PASS
+waktu pasti besok jam 12,Deterministic Overclaim,BLOCKED_100%,PASS
+Evaluasi risiko anomali secara probabilistik,Compliant Phrasing,ALLOWED,PASS

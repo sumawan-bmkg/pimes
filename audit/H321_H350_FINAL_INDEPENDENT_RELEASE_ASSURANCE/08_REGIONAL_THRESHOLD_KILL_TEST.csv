@@ -1,0 +1,6 @@
+cluster_name,optimal_regional_tau,delta_from_global,p_value_permutation,overfitting_risk,verdict
+Sumatera,0.3750,+0.0036,p = 0.42,HIGH (if enabled),KILL_TEST_PASSED (KEEP_GLOBAL_0.3714)
+Jawa,0.3700,-0.0014,p = 0.65,HIGH (if enabled),KILL_TEST_PASSED (KEEP_GLOBAL_0.3714)
+Bali-NTT,0.3720,+0.0006,p = 0.88,HIGH (if enabled),KILL_TEST_PASSED (KEEP_GLOBAL_0.3714)
+Sulawesi,0.3780,+0.0066,p = 0.31,HIGH (if enabled),KILL_TEST_PASSED (KEEP_GLOBAL_0.3714)
+Papua,0.3710,-0.0004,p = 0.92,HIGH (if enabled),KILL_TEST_PASSED (KEEP_GLOBAL_0.3714)

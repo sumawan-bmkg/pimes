@@ -1,0 +1,4 @@
+risk_id,risk_description,severity,probability,active_mitigation,residual_risk_level
+RSK_01,Warning Fatigue in High-Activity Corridors,MEDIUM,LOW,tau=0.3714 + ~1.9 alerts/mo rate,CONTROLLED_SAFE
+RSK_02,Sensor Hardware Outage in Single-Station Hub,MEDIUM,LOW,Auto Geofence Step-Down to Amber/Red,CONTROLLED_SAFE
+RSK_03,Space Weather Severe Geomagnetic Storm,HIGH,MEDIUM,Dual-Gated O4 Kp>=5.0 ∧ Dst<=-50nT Lockout,CONTROLLED_SAFE

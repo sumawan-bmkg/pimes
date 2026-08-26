@@ -1,0 +1,4 @@
+role_id,assigned_officer_title,key_algorithm,public_key_fingerprint,token_type,authorization_scope
+KEY_01,Duty Seismologist (BMKG EOC),Ed25519,eoc_seismo_2026_8f4a1c9e7b2d5f0a,Hardware FIDO2 Token,Tectonic & Hypocenter Validation
+KEY_02,Senior Geomagnetist (BMKG),Ed25519,eoc_geomag_2026_3c7b9e1a5f8d2c4b,Hardware FIDO2 Token,ULF & Space Weather Validation
+KEY_03,Director / Head of EOC (BMKG),Ed25519,eoc_director_2026_9d2f4a8c1e7b5a3f,Hardware FIDO2 Token,Master Release & Pilot Dispatch

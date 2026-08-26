@@ -1,0 +1,7 @@
+AUTHORIZATION_ROLE,QUORUM_COMPLIANCE,BYPASS_AUDIT_RESULT,ROLE_STATUS
+ROLE_01 (Kepala BMKG),Quorum Met,Zero Bypass Cases,PASSED
+ROLE_02 (Deputi Geofisika),Quorum Met,Zero Bypass Cases,PASSED
+ROLE_03 (Kapus Gempabumi),Quorum Met,Zero Bypass Cases,PASSED
+ROLE_04 (Chief Seismologist),Quorum Met,Zero Bypass Cases,PASSED
+ROLE_05 (Chief Geomagnetist),Quorum Met,Zero Bypass Cases,PASSED
+ROLE_06 (Perwira Jaga EOC),Quorum Met,Zero Bypass Cases,PASSED

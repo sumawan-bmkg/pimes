@@ -1,0 +1,6 @@
+PUBLIC_DISSEMINATION_CHANNEL,PHYSICAL_ISOLATION_STATUS,MEASURED_TRANSMISSION_VOLUME,LEAKAGE_AUDIT_CERTIFICATION
+1. WRS (Warning Receiver System),DVB-S2 satellite broadcast unmapped,0 BYTES,CERTIFIED_ZERO_LEAKAGE
+"2. GSM Cell Broadcast (Telkomsel, Indosat, XL)",SMS-C gateway disabled and blocked,0 BYTES,CERTIFIED_ZERO_LEAKAGE
+3. BMKG Public Web & Mobile Apps,API public router endpoints unrouted,0 BYTES,CERTIFIED_ZERO_LEAKAGE
+4. Social Media & Automated Telegram Bots,OAuth tokens revoked and disabled,0 BYTES,CERTIFIED_ZERO_LEAKAGE
+TOTAL PUBLIC TRANSMISSION PROVED,Hardware air-gap verified by independent audit,0 BYTES,100% HARD-BLOCKED

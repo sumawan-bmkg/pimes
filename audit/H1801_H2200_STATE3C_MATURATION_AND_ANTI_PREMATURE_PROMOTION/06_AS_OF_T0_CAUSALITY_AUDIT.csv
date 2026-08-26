@@ -1,0 +1,2 @@
+audit_window_cohort,tested_windows_count,lookahead_seconds,causal_leakage_events,normalization_leakage,status
+Historical Production Cohort,5789 Windows,0.0 s,0 (ZERO),0 (ZERO),PASS_CAUSAL_INTEGRITY

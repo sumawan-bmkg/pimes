@@ -1,0 +1,40 @@
+{
+  "step": "PHASE3B_STEP2A",
+  "verdict": "CONDITIONAL",
+  "contract": "PREPROCESSING_CONTRACT_CONDITIONAL",
+  "channel0": {
+    "identity": "H_det",
+    "detrend": "per-window nanmean subtraction",
+    "causal": true
+  },
+  "channel1": {
+    "identity": "Z_det",
+    "detrend": "per-window nanmean subtraction",
+    "causal": true
+  },
+  "channel2": {
+    "formula": "log10(clip(max(|Z_det|,1e-12)/max(|H_det|,1e-12),1e-10,1e10))",
+    "causal": true
+  },
+  "scaling": {
+    "type": "cross-channel robust (axis=1)",
+    "scope": "per-station batch (train+val+test)",
+    "leakage": true,
+    "causal": false
+  },
+  "detrending": {
+    "algorithm": "mean subtraction",
+    "causal": true,
+    "uses_future": false
+  },
+  "temporal_leakage": true,
+  "station_leakage": false,
+  "realtime_compatible": "CONDITIONAL",
+  "reproducible_ubuntu": true,
+  "safe_to_freeze": false,
+  "win_len": 3600,
+  "stride": 1800,
+  "min_coverage": 0.5,
+  "eps_logzh": 1e-12,
+  "eps_iqr": 1e-12
+}

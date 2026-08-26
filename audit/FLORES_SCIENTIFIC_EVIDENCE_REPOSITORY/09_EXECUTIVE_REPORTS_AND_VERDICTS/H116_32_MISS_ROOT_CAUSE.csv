@@ -1,0 +1,7 @@
+root_cause_candidate,evidence_evaluation,verdict
+Anomaly lost in preprocessing?,Raw and post-prep match bit-exact,REFUTED
+Anomaly suppressed by normalization?,Normalization preserved baseline,REFUTED
+Anomaly absent in tensor?,ALR active in tensor node 11,REFUTED
+SoftPhysicsGate suppressed real signal?,Counterfactual EXP_F (Gate Off) still yielded P=0.1580,REFUTED
+GNN diluted real signal?,Post-GNN retention is 96.3%,REFUTED
+No measurable physical signal at sensor?,SNR = +0.13 dB (< 5 pT noise floor, p = 0.842),SUPPORTED_PRIMARY_CAUSE

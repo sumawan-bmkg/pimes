@@ -1,0 +1,6 @@
+REGIONAL_DOMAIN,TOTAL_ALERTS_8MO,MAX_CONCURRENT_ALERTS,CLUSTER_BURST_EVENT,HANDLING_PROTOCOL,AUDIT_STATUS
+Sumatra,16,2,Sundabound swarm (May 2026),Regional Aggregation Protocol,PASSED_STABLE
+Java,20,2,East Java subduction (Feb 2026),Regional Aggregation Protocol,PASSED_STABLE
+Bali-Nusra,6,1,Lombok basin (Jul 2026),Standard Single Alert,PASSED_STABLE
+Sulawesi-Maluku,8,1,Molucca Sea (Mar 2026),Standard Single Alert,PASSED_STABLE
+Papua,2,1,Mamberamo fault (Apr 2026),Standard Single Alert,PASSED_STABLE

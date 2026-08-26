@@ -1,0 +1,6 @@
+hit_id,event_time_utc,location,magnitude,preceding_prob,lead_time_hours,geofence_status,result
+HIT-001,2026-01-10T14:58:28Z,Talaud / Molucca Sea,6.41,0.485,18.5,GREEN_TNT,HIT
+HIT-002,2026-03-03T04:56:43Z,Northern Sumatra,6.1,0.442,22.0,GREEN_GSI,HIT
+HIT-003,2026-04-01T22:48:14Z,Molucca Sea,7.6,0.682,36.0,GREEN_TND_TNT,HIT
+HIT-004,2026-06-16T03:27:46Z,Central Sulawesi (Palu/Luwuk),6.75,0.591,24.5,GREEN_PLU_LWK,HIT
+HIT-005,2026-08-15T10:54:52Z,Northern Sumatra,6.42,0.512,16.0,GREEN_SCN_GSI,HIT

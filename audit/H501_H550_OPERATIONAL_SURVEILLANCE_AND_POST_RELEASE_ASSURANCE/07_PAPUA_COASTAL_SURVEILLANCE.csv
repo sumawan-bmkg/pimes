@@ -1,0 +1,4 @@
+papua_subregion,supporting_station,mean_distance_km,zone_classification,public_automation_status
+Sorong Coastal Urban,SRO (Sorong),15.0 km,GREEN,ENABLED_PUBLIC
+Jayapura Coastal Urban,JYP (Jayapura),20.0 km,GREEN,ENABLED_PUBLIC
+Papua Interior Highlands,NONE (Uninstalled NAB/MNK),>300.0 km,RED_AUTO_ABSTAIN,DISABLED_FAIL_CLOSED

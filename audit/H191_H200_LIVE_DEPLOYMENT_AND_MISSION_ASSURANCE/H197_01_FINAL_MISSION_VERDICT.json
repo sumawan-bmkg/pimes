@@ -1,0 +1,23 @@
+{
+  "program": "PIMES_H191_H200_LIVE_MISSION_ASSURANCE",
+  "evaluation_timestamp": "2026-08-24T12:20:00Z",
+  "operational_level": "LEVEL_6_LIVE_LIMITED_PUBLIC_PILOT",
+  "release_class": "CLASS_A_LIMITED_PUBLIC_PILOT",
+  "baseline_state": "FROZEN_LOCKED",
+  "model_checkpoint_sha256": "44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938",
+  "threshold_baseline": 0.3714,
+  "allowed_geofence": [
+    "Sumatera Barat & Selatan (D_ACTIVE <= 200 km)",
+    "Jawa Barat & Tengah (D_ACTIVE <= 200 km)",
+    "Sulawesi Utara & Tengah (D_ACTIVE <= 200 km)",
+    "Bali-Lombok Forearc (D_ACTIVE <= 200 km)"
+  ],
+  "fail_closed_blind_zones": [
+    "Flores / NTT Backarc (D_ACTIVE = 353.2 km) -> AUTO-ABSTAIN",
+    "Maluku Complex & Papua Central Range -> EOC RESTRICTED / AUTO-ABSTAIN"
+  ],
+  "multisig_governance": "3_KEY_ED25519_MANDATORY",
+  "kill_switch_state": "ACTIVE_ARMED_34.8MS",
+  "expansion_roadmap": "Q1-Q3 2027 FLORES EXPANSION (LBJ, END, MOF)",
+  "final_verdict": "GO_FOR_LIVE_LIMITED_PUBLIC_PILOT"
+}

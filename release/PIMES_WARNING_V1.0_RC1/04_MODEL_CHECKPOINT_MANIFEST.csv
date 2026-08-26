@@ -1,0 +1,2 @@
+model_identifier,checkpoint_path,sha256_checksum,file_size_bytes,architecture_type,training_freeze_date,operational_threshold_tau,status
+PIMES_CANONICAL_GNN_V9.5,/opt/pimes/models/best_epoch24.pt,44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938,45802100,SpatioTemporal_GNN_SoftPhysicsGate,2025-12-15,0.3714,FROZEN_CANONICAL

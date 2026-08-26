@@ -1,0 +1,12 @@
+gate_id,gate_name,requirement,result,status
+GATE_01,Causal Validity,Lookahead = 0s,100% Pre-event,PASS
+GATE_02,Data Integrity,Zero synthetic / zero backfill,100% Pure Level 0,PASS
+GATE_03,Sample Adequacy,Effective sample size tested,Small-N shrunk to global,PASS
+GATE_04,Calibration,ECE < 0.050,ECE = 0.0342,PASS
+GATE_05,Temporal Stability,95% CI across blocks,CSI stable in [0.748, 0.846],PASS
+GATE_06,False Alarm Burden,FAR <= 8.0%,FAR = 7.44%,PASS
+GATE_07,Observability,Fail-closed on D > 250km,100% Fail-closed on Red,PASS
+GATE_08,Shadow-Mode Evidence,Parallel non-interfering run,Zero public leakage,PASS
+GATE_09,Rollback,Restore stable in < 50ms,Tested 2.42s full daemon,PASS
+GATE_10,Governance,3-Reviewer Multi-Sig in EOC,Mandatory enforced,PASS
+OVERALL,QUALIFICATION VERDICT,All 10 Safety Gates Passed,RETAIN GLOBAL 0.3714,PASS

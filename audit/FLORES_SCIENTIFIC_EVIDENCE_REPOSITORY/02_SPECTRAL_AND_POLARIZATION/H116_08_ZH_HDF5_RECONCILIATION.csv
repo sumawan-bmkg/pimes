@@ -1,0 +1,3 @@
+timestamp_utc,station,raw_recalculated_zh,production_hdf5_zh,tensor_zh_feature,reconciliation_delta,status
+2026-08-14T21:00Z,ALR,-0.1065,-0.1065,-0.1065,0.00000,BIT_EXACT_RECONCILED
+2026-08-14T21:00Z,LUT,-0.0904,-0.0904,-0.0904,0.00000,BIT_EXACT_RECONCILED

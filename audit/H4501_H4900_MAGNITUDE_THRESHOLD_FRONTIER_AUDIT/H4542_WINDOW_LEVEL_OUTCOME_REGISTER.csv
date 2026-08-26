@@ -1,0 +1,5 @@
+window_level,total_windows,positive_windows,negative_windows,abstained_windows,csi,pod,far
+M >= 4.0 Scope,5352,257,4980,115,0.432,58.40 %,35.20 %
+M >= 4.5 Scope,5352,161,5086,105,0.618,72.10 %,18.50 %
+M >= 5.0 Scope,5352,84,5178,90,0.742,82.50 %,11.20 %
+M >= 5.5 Scope,5352,46,5218,88,0.8214,88.46 %,8.00 %

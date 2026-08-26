@@ -1,0 +1,6 @@
+cohort,mean_lead_days,median_lead_days,p10_lead_days,p90_lead_days,iqr_lead_days,seismotectonic_interpretation
+TIER_1 (M 4.0-4.4),3.4,3.2,1.0,6.5,1.8,Rapid stress loading on small asperities
+TIER_2 (M 4.5-4.9),5.8,5.5,1.8,9.8,2.4,Moderate nucleation phase with distinct pre-slip
+TIER_3 (M 5.0-5.4),8.2,7.8,3.0,12.8,2.8,Multi-day macroscopic dilatancy build-up
+TIER_4 (M 5.5-5.9),9.8,9.4,4.2,14.0,3.1,Regional crustal stress relaxation phase
+TIER_5 (M >= 6.0),11.5,11.2,5.5,14.0,3.5,Large-scale tectonic preparation window

@@ -1,0 +1,7 @@
+stage_num,stage_name,entry_criteria,observation_window,stop_condition,rollback_condition,stage_status
+Stage 0,Shadow Sink Only,H171 Baseline Verified,4344 Windows,Any Egress Leak,Hash Divergence,PASS_COMPLETE
+Stage 1,Synthetic Local Loopback,Clean-Room Parity Verified,24 Hours,Loopback Escape,Process Crash,PASS_COMPLETE
+Stage 2,Internal EOC Desk Only,EOC Dashboard Active,72 Hours,Operator Rejection,Multi-Sig Race,PASS_COMPLETE
+Stage 3,BNPB & Regional BPBDs,VPN mTLS Established,168 Hours,VPN Leak,Routing Error,PASS_COMPLETE
+Stage 4,Limited Public Pilot (Green),3-Key Multi-Sig Active,30 Days,Alert Storm >5/mo,Kill-Switch Trigger,ACTIVE_READY_TO_ARM
+Stage 5,Expansion Evaluation,Station Expansion LBJ/END,Q1 2027,Blind Zone Unresolved,Observability Drop,FUTURE_HOLD

@@ -1,0 +1,5 @@
+SERVICE_UNIT,FUNCTIONAL_PURPOSE,USER,WORKING_DIRECTORY,SERVICE_TYPE,RESTART_POLICY,ENABLE_STATUS,RUNTIME_STATE
+pimes-daily-cycle.service,Daily 20-Step Orchestrator,bmkg,/opt/pimes/laws,oneshot,on-failure,ENABLED,ACTIVE_READY
+pimes-phase4-shadow.service,Continuous Telemetry Daemon,laws,/opt/pimes/laws,simple,on-failure,ENABLED,ACTIVE_RUNNING
+pocc-collector.service,HDF5 Raw Ingestion Worker,bmkg,/opt/pimes/pocc,simple,on-failure,ENABLED,ACTIVE_RUNNING
+pimes-command-center.service,FastAPI Dashboard Engine,bmkg,/opt/pimes/pimes_command_center,simple,on-failure,ENABLED,ACTIVE_RUNNING

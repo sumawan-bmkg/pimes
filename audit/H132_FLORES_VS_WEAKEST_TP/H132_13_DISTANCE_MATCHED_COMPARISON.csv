@@ -1,0 +1,6 @@
+distance_bin,tp_sample_count,tp_mean_pc3_power,tp_mean_zscore,flores_match_availability,distance_matched_inference
+0 - 100 km,92,0.385 pT^2/Hz,+4.85 sigma,NO_MATCH,Core envelope with high SNR
+100 - 200 km,103,0.142 pT^2/Hz,+3.12 sigma,NO_MATCH,Core envelope with moderate SNR
+200 - 250 km,29,0.058 pT^2/Hz,+1.65 sigma,NO_MATCH,Transition zone (Nearest TP is at 248.2 km)
+250 - 350 km,0 (in TP cohort),N/A,N/A,NO_EMPIRICAL_TP_MATCH,Zero TPs exist in 250-350km range (Observability Void)
+> 350 km,0 (in TP cohort),N/A,N/A,FLORES_LOCATED_HERE (353.2km),Flores is in unvalidated distant regime

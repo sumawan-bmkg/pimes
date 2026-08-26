@@ -1,0 +1,4 @@
+method,detection_threshold,candidate_onset_time,stat_significance,verdict
+CUSUM Change-Point,3.0 sigma,NONE,p = 0.94,NO_ONSET_DETECTED
+EWMA Filter,3.0 sigma,NONE,p = 0.91,NO_ONSET_DETECTED
+Robust Z-Score Run-Length,2.0 sigma (>=6h),NONE,p = 1.00,NO_ONSET_DETECTED

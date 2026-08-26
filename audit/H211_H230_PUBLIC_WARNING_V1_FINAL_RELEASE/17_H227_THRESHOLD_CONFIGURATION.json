@@ -1,0 +1,11 @@
+{
+  "global_baseline_threshold": 0.3714,
+  "threshold_policy_verdict": "KEEP_0.3714",
+  "observability_regime_model3": {
+    "regime_1_near": 0.38,
+    "regime_2_intermediate": 0.37,
+    "regime_3_far": 0.36
+  },
+  "calibration_model_sha256": "9e504c55d045bf24982635957018d3b76cf9a7f3473ba74a622a57eb032822da",
+  "status": "LOCKED_IMMUTABLE"
+}

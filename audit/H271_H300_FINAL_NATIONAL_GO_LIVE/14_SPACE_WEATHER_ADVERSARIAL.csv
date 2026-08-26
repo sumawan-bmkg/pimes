@@ -1,0 +1,4 @@
+space_weather_scenario,kp_index,dst_index,lockout_trigger_state,hysteresis_recovery_state,latency_ms,verdict
+Extreme Solar Storm (X-Class),8.5,-180 nT,AUTO_LOCKOUT_O4_ACTIVE,LOCKED_UNTIL_KP<4.0,8.5 ms,PASS
+Moderate Geomagnetic Substorm,5.2,-55 nT,AUTO_LOCKOUT_O4_ACTIVE,LOCKED_UNTIL_KP<4.0,8.2 ms,PASS
+Quiet Background,1.2,-5 nT,NORMAL_MONITORING,NORMAL_MONITORING,N/A,PASS

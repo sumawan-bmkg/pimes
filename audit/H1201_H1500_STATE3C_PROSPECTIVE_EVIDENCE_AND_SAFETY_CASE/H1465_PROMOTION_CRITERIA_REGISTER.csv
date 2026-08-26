@@ -1,0 +1,6 @@
+criterion_id,description,target_threshold,observed_state3c_value,status
+CRIT_01,Minimum Prospective Duration,>= 6 Months,1 Month Active Soak,INSUFFICIENT_DURATION
+CRIT_02,Mature Positive Events Count,>= 50 Events,35 Mature Events,INSUFFICIENT_EVENTS
+CRIT_03,Zero Critical Safety Regressions,0 Regressions,0 Regressions Recorded,PASS_COMPLIANT
+CRIT_04,Zero Unauthorized Public Egress,0 Bytes,0 Bytes Egress Recorded,PASS_COMPLIANT
+CRIT_05,Independent Scientific Review,Formal Board Approval,Pending 6-Month Completion,PENDING_REVIEW

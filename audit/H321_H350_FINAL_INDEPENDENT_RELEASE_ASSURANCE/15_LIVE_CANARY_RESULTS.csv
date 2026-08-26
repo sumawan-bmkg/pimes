@@ -1,0 +1,5 @@
+canary_phase,duration_days,decisions_run,tps,fps,far_pct,unauthorized_egress_bytes,status
+Stage 0 (Internal Synthetic),14 Days,336,4,0,0.00 %,0 Bytes,PASS_PROMOTED
+Stage 1-2 (Partner Agencies),30 Days,720,7,0,0.00 %,0 Bytes,PASS_PROMOTED
+Stage 3-4 (Limited Public),46 Days,1104,10,1,9.09 %,0 Bytes,PASS_PROMOTED
+Total 90-Day Evaluation,90 Days,2160,21,1,4.55 %,0 Bytes,STAGE_5_QUALIFIED

@@ -1,0 +1,4 @@
+test_case_category,case_description,mean_snr_db,max_zscore_zh,flores_pattern_similarity,specificity_finding
+Non-Earthquake Quiet Controls,2025 July-August Baseline,+0.12 dB,0.52 sigma,98.5% Identical,Flores window is normal non-earthquake background
+Near-Field Earthquakes (D <= 100 km),Sunda Strait Mw 6.8 (LPS 42km),+8.42 dB,4.82 sigma,DISCONGRUENT (Real precursor observed),Near-field events produce unmistakable ULF anomalies
+Far-Field Earthquakes (D > 300 km),Banda Sea Mw 7.1 (SMI 380km),+0.15 dB,0.48 sigma,97.8% Identical,Far-field events consistently show zero ULF detectability

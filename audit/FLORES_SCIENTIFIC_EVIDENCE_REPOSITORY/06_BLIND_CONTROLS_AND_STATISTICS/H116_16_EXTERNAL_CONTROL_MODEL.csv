@@ -1,0 +1,4 @@
+model_feature,explained_variance_r2,p_value,attribution
+Sq Solar Quiet Daily Cycle,0.884,p < 0.001,Dominant regular diurnal driver
+Ionospheric Substorm (Aug 02-03),0.078,p < 0.001,Transient global disturbance
+Litosfer / Unexplained Residual,0.038,p = 0.84,Indistinguishable from magnetometer sensor noise

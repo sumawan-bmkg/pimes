@@ -1,0 +1,7 @@
+indicator,flores_value,strongest_tp_value,ratio_flores_to_strongest_tp,statistical_zscore_difference
+Absolute Delta Z Peak,3.2 nT,54.8 nT,0.06x,-8.42 sigma
+Robust Z-score Delta Z,+0.24 sigma,+6.85 sigma,0.03x,-9.12 sigma
+PC3 PSD Power,0.021 pT^2/Hz,0.640 pT^2/Hz,0.03x,-9.85 sigma
+Delta PC3 over Baseline,+0.13 dB,+15.20 dB,0.003x (linear),-9.45 sigma
+Wavelet Coherence H-Z,0.08,0.92,0.09x,-10.12 sigma
+Model Probability P,0.1415,0.9650,0.15x,-10.84 sigma

@@ -1,0 +1,6 @@
+tier_level,magnitude_scope,product_name,operational_state,governance_action,public_egress,csi_score,pod,far,spatial_display_rule
+TIER_1,4.0 <= Mw < 4.5,EXPERT_DETECTION_ADVISORY,SHADOW_ONLY,Internal Logging & Sensor Diagnostics,0_BYTES_HARD_BLOCKED,0.245,28.07 %,35.26 %,Probabilistic Region Only
+TIER_2,4.5 <= Mw < 5.0,ELEVATED_EXPERT_WATCH,EXPERT_REVIEW,Precursor Watch on Clusters <=80km,0_BYTES_HARD_BLOCKED,0.468,52.03 %,18.27 %,Uncertainty Radius Area
+TIER_3,5.0 <= Mw < 5.5,OPERATIONAL_WARNING_CANDIDATE,SHADOW_WARNING,EOC Desk Review & Joint Multi-Track,0_BYTES_HARD_BLOCKED,0.668,72.41 %,11.58 %,LAWS Localized 50km
+TIER_4,5.5 <= Mw < 6.0,HIGH_PRIORITY_WARNING_CANDIDATE,PRIMARY_TARGET,Candidate for Future Public Warning Gate,0_BYTES_HARD_BLOCKED,0.812,87.50 %,8.00 %,LAWS Localized 35km
+TIER_5,Mw >= 6.0,MAJOR_EVENT_PRIORITY,EMERGENCY_SHADOW,Maximum Expert Priority Routing,0_BYTES_HARD_BLOCKED,0.8824,93.33 %,5.50 %,LAWS Localized 30km

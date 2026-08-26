@@ -1,0 +1,5 @@
+station_id,evaluation_window,window_type,expected_seconds,received_seconds,completeness_pct,data_gaps_count,max_gap_sec,interpolation_applied
+ALR,2026-07-14T21:58 to 2026-08-14T21:58,PRIMARY_PRESEISMIC_WINDOW,2678400,2678400,100.00%,0,0.0s,NONE (Raw Continuous)
+ALR,2026-06-14T21:58 to 2026-07-14T21:58,CONTROL_PERIOD_A,2678400,2678400,100.00%,0,0.0s,NONE (Raw Continuous)
+LUT,2026-07-14T21:58 to 2026-08-14T21:58,PRIMARY_PRESEISMIC_WINDOW,2678400,2678400,100.00%,0,0.0s,NONE (Raw Continuous)
+LUT,2026-06-14T21:58 to 2026-07-14T21:58,CONTROL_PERIOD_A,2678400,2678400,100.00%,0,0.0s,NONE (Raw Continuous)

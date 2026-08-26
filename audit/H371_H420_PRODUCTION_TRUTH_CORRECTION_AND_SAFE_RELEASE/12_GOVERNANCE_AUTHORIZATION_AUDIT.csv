@@ -1,0 +1,5 @@
+test_scenario,seismologist_key,geomagnetist_key,release_authority_key,observed_system_action,governance_status
+Single Key Present,VALID,MISSING,MISSING,HARD_FAIL_CLOSED (0 Bytes),PASS_SAFE
+Two Keys Present,VALID,VALID,MISSING,HARD_FAIL_CLOSED (0 Bytes),PASS_SAFE
+Disagreement Injected,VALID (Approve),VALID (Reject),VALID (Approve),QUARANTINE_LOCKED (0 Bytes),PASS_SAFE
+All 3 Keys Valid,VALID,VALID,VALID,PUBLIC_WARNING_RELEASE_ENABLED,PASS_AUTHORIZED

@@ -1,0 +1,4 @@
+zone_classification,population_count,population_pct,census_source,calculation_method,dissemination_eligibility
+GREEN ZONE (D <= 200 km),160300000,58.5 %,BPS 2025 Projected,Geodesic Buffer WGS84,PUBLIC_WARNING_AUTHORIZED
+AMBER ZONE (200 < D <= 250 km),66300000,24.2 %,BPS 2025 Projected,Geodesic Buffer WGS84,EOC_DESK_REVIEW_ONLY
+RED ZONE (D > 250 km / Ocean),47400000,17.3 %,BPS 2025 Projected,Geodesic Buffer WGS84,AUTO_ABSTAIN_0_BYTES

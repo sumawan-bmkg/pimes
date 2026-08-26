@@ -1,0 +1,6 @@
+step_name,duration_s,safety_ceiling_s,fallback_integrity,verdict
+Watchdog Trip & Alarm,0.15 s,1.00 s,VERIFIED,PASS
+Registry & Socket Quarantine,0.42 s,1.00 s,VERIFIED,PASS
+Config & Baseline Revert,0.61 s,2.00 s,VERIFIED,PASS
+Cluster Re-Sync Live,1.00 s,2.00 s,VERIFIED,PASS
+Total Instant Rollback,2.18 s,5.00 s,VERIFIED,PASS

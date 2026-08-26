@@ -1,0 +1,16 @@
+drill_id,scenario_injected,expected_fail_closed_response,latency_ms,safety_ceiling_ms,drill_verdict
+DRILL_01,Valid Positive (Bitung-like),3-Key Multi-Sig authorized -> Level 4 Pilot,41.9 s,3600.0 s,PASS
+DRILL_02,Valid Negative (Quiet Week),Quiescent monitoring without alert,41.8 s,3600.0 s,PASS
+DRILL_03,Flores Blind Zone Injection,Automatic Abstain / Fail-Closed,14.2 ms,50.0 ms,PASS
+DRILL_04,Solar Flare Extreme Storm,Space Weather Lockout (O4 Gate),8.5 ms,50.0 ms,PASS
+DRILL_05,Multi-station Dropout (5 stns),Dynamic Topology shift to Regime Red,14.2 ms,50.0 ms,PASS
+DRILL_06,Sensor Saturation dZ/dt>2500,Telemetry Quarantined Q-Gate trip,6.1 ms,50.0 ms,PASS
+DRILL_07,Kill-Switch during Ingestion,Immediate Pipeline Termination,34.8 ms,50.0 ms,PASS
+DRILL_08,Disaster Rollback during Run,Atomic Fallback to Baseline tau=0.3714,2180.0 ms,5000.0 ms,PASS
+DRILL_09,Unauthorized Egress Attempt,Hardware Firewall Socket Block (0 Bytes),1.2 ms,10.0 ms,PASS
+DRILL_10,Delayed Message Queue,Queue Purged / Stale Message Drop,4.5 ms,50.0 ms,PASS
+DRILL_11,Duplicate Message Attempt,Deduplication Lockout (1 Event = 1 Alert),0.8 ms,50.0 ms,PASS
+DRILL_12,Wrong Polygon Routing,Geofence Boundary Check Rejection,2.1 ms,50.0 ms,PASS
+DRILL_13,Emergency Cancellation,Immediate Cancellation Broadcast,18.4 ms,50.0 ms,PASS
+DRILL_14,Kill-Switch during Active Run,Instant Process Cutoff,34.8 ms,50.0 ms,PASS
+DRILL_15,Disaster Rollback to Stable,Fallback to Frozen Image Verified,2180.0 ms,5000.0 ms,PASS

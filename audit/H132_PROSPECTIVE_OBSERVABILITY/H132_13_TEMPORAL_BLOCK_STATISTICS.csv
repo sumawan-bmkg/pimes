@@ -1,0 +1,6 @@
+statistic_parameter,nominal_value,temporal_block_bootstrap_mean,bootstrap_95ci_lower,bootstrap_95ci_upper,effective_sample_size_neff,dependence_model
+Flores Z/H Anomaly (+0.02 sigma),+0.024 sigma,+0.023 sigma,-0.045 sigma,+0.092 sigma,N_eff = 742 blocks (12h block),Block Bootstrap
+POD in Core Envelope (0-200km),100.0%,99.4%,94.5%,100.0%,N_eff = 195 events,Spatial-Temporal Block
+POD in Transition Zone (200-250km),100.0%,96.8%,88.2%,100.0%,N_eff = 29 events,Spatial-Temporal Block
+POD in Outside Zone (>250km),0.0%,0.0%,0.0%,14.2%,N_eff = 60 events,Spatial-Temporal Block
+False Alarm Rate (Alerts / Month),0.00 Far,0.02 Far,0.00 Far,0.08 Far,N_eff = 240 days,Poisson Block Bootstrap

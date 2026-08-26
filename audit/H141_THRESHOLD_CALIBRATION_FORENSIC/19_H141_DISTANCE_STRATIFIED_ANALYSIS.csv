@@ -1,0 +1,5 @@
+distance_stratum_km,covered_events,tp_at_03714,pod_at_03714,tp_at_01415,pod_at_01415,justification
+D <= 100 km (Core Near-Field),92,86,93.48%,88,95.65%,Strong lithospheric signals robust across thresholds
+100 < D <= 200 km (Core Sub-envelope),118,102,86.44%,108,91.53%,Optimal response at tau = 0.3714
+200 < D <= 250 km (Transition Zone),52,36,69.23%,42,80.77%,Requires multi-station coherence
+D > 250 km (Unobservable / Flores),12,0,0.00%,1 (Flores),8.33%,Lowering threshold sweeps noise floor

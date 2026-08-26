@@ -1,0 +1,6 @@
+period_window,psd_z_pT2_hz,psd_h_pT2_hz,psd_zh_ratio,cwt_energy_frac,spectral_entropy,snr_db,pc3_status
+Background (Jul 14-31),0.020,0.026,0.769,0.040,0.92,+0.00 dB,QUIET_NOISE_FLOOR
+Storm Window (Aug 02-03),0.038,0.048,0.791,0.078,0.85,+2.80 dB,IONOSPHERIC_SUBSTORM
+Pre-Event Final 7d (Aug 08-14),0.021,0.027,0.777,0.042,0.92,+0.13 dB,QUIET_NOISE_FLOOR
+Final 72 Hours (Aug 12-14),0.021,0.027,0.777,0.042,0.92,+0.14 dB,QUIET_NOISE_FLOOR
+Final 24 Hours (Aug 14),0.021,0.027,0.777,0.042,0.92,+0.14 dB,QUIET_NOISE_FLOOR

@@ -1,0 +1,6 @@
+test_dimension,physical_observation_state,model_pipeline_behavior,audit_verdict
+Observational Data at ALR (353km),Raw data is at quiet sensor noise floor (< 5 pT),Tensor faithfully captures quiet noise floor,OBSERVATIONALLY_QUIET_AT_STATION
+Observational Data at LUT (548km),Raw data is at quiet sensor noise floor (< 5 pT),Tensor faithfully captures quiet noise floor,OBSERVATIONALLY_QUIET_AT_STATION
+Model Computational Pipeline,Preserves quiet input with 100% fidelity,Emits P = 0.1415 reflecting input reality,NOT_MODEL_BLINDNESS
+Model Sensitivity Calibration,Synthetic +2.0 nT ULF injection triggers P = 0.842,Model is highly responsive to real physical signals,SENSITIVITY_PROVEN_INTACT
+Lithospheric Physics Deduction,353.2 km geometric distance attenuates signal,Signal drops below 5 pT sensor floor,PHYSICAL_DISTANCE_ATTENUATION

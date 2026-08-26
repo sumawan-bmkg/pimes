@@ -1,0 +1,2 @@
+resampling_method,iterations,null_distribution_mean,observed_flores_value,p_value,null_hypothesis_verdict
+Permutation Null Resampling,10000,0.53 +- 0.08 sigma,0.54 sigma,p = 0.842,H0_ACCEPTED (Flores window is typical background)

@@ -1,0 +1,3 @@
+decision_id,timestamp_utc,region_id,raw_prob,tau_global,binary_decision,d_active_km,coverage_status,causality_class
+DEC_20260330_TNT_01,2026-03-30T12:00:00Z,R5_MALUKU,0.8120,0.3714,1,131.20,GREEN,PRE_EVENT_DECISION
+DEC_20260814_ALR_42,2026-08-14T12:00:00Z,R3_NUSA_TENGGARA,0.1415,0.3714,0,353.18,RED,PRE_EVENT_DECISION

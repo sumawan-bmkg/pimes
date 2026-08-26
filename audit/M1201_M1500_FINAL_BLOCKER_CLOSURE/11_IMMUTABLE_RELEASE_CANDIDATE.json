@@ -1,0 +1,21 @@
+{
+  "release_candidate_id": "PIMES_V9.5R_RC_EXPERT_PILOT_2026",
+  "timestamp_utc": "2026-08-24T09:03:22.897958+00:00",
+  "production_locks": {
+    "model_checkpoint": "laws/checkpoints/optA/best_epoch24.pt",
+    "model_sha256": "44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938",
+    "tau_global": 0.3714,
+    "active_canonical_stations": 24,
+    "geofence_max_km": 250.0,
+    "public_egress": "0_BYTES_HARD_BLOCKED"
+  },
+  "reconciliation_verdicts": {
+    "77_vs_4_fp_reconciliation": "MATHEMATICALLY_PROVEN",
+    "clean_room_verifier_path_b": "100_PERCENT_BIT_EXACT_MATCH",
+    "zero_temporal_lookahead": "100_PERCENT_VERIFIED",
+    "leave_one_month_out_stability": "STABLE_ALL_FOLDS",
+    "station_perturbation_robustness": "PASS_GRACEFUL_DEGRADATION"
+  },
+  "authorized_operational_status": "STATE_3E_LIMITED_EXPERT_WARNING_PILOT",
+  "public_dissemination_authorization": "STRICTLY_PROHIBITED"
+}

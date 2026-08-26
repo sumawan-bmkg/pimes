@@ -1,0 +1,8 @@
+{
+  "node_1_physical_inventory": "config/stations_operational_24.csv (24 Physical Stations)",
+  "node_2_inference_pipeline": "laws/checkpoints/optA/best_epoch24.pt (SHA256: 44d96367...)",
+  "node_3_operating_threshold": "tau_global = 0.3714",
+  "node_4_observability_engine": "58.5% Green, 24.2% Amber, 17.3% Red",
+  "node_5_geofence_enforcement": "Green Armed, Amber Desk Only, Red Auto-Abstain",
+  "node_6_dissemination_diode": "CAP-v1.2 XML / JSON-LD Push"
+}

@@ -1,0 +1,4 @@
+DISCREPANCY_ID,AUDIT_TOPIC,PHENOMENON_INVESTIGATED,STATUS,MATHEMATICAL_PROOF,SYSTEMIC_IMPACT
+DISC_01,77 FP vs 4 FP Resolution,77 FP Multi-Tier Sum vs 4 FP Primary Target,EXPLAINED_AND_RECONCILED,52(T1) + 17(T2) + 4(T3) + 3(T4) + 1(T5) = 77 FP; T4+T5 = 4 FP,NONE
+DISC_02,224 Regional vs 105 Observable,224 Regional Main Events vs 105 Observable,EXPLAINED_AND_RECONCILED,105 Observable (D<=250km) + 119 Red Zone (Auto-Abstain) = 224,NONE
+DISC_03,"1,817 Raw vs 1,642 M>=4.0","1,817 Total Ingested vs 1,642 Magnitude Eligible",EXPLAINED_AND_RECONCILED,"175 Sub-Tectonic M<4.0 + 1,642 M>=4.0 = 1,817 Total",NONE

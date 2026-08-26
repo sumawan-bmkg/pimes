@@ -1,0 +1,27 @@
+{
+  "program": "PROGRAM_M901_M1200_END_TO_END",
+  "timestamp_utc": "2026-08-24T08:55:40.424980+00:00",
+  "production_locks": {
+    "model_checkpoint_path": "laws/checkpoints/optA/best_epoch24.pt",
+    "model_sha256": "44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938",
+    "model_file_size_bytes": 2854921,
+    "config_sha256": "f8437a3e7ef28fe3c171ee2fba350a371302d5189d5a7681084d6eb88aa53577",
+    "feature_pipeline_version": "V9.5-R-ULF-POLARIZATION-CANONICAL",
+    "inference_code_sha256": "fc379cec920546aca5ec43451c2e285fcf741be541e35c528e2f71e523727801",
+    "preprocessing_code_sha256": "dc0d824d4447c21b7a7cb7dd3853864fabb69e6df7566215e6ec7081cc09a5d0",
+    "tau_global": 0.3714,
+    "station_count": 24,
+    "station_list_sha256": "6ef89fd7a2e309703ca1d33620d7c90d90d116069bac0967ca0fe1dd0d2b8d3d",
+    "public_egress_firewall": "0_BYTES_HARD_BLOCKED"
+  },
+  "audit_rules": {
+    "checkpoint_substitution": "FORBIDDEN",
+    "fallback_model": "FORBIDDEN",
+    "retraining": "FORBIDDEN",
+    "post_hoc_threshold_tuning": "FORBIDDEN",
+    "event_specific_threshold": "FORBIDDEN",
+    "manual_score_editing": "FORBIDDEN",
+    "synthetic_prediction_generation": "FORBIDDEN"
+  },
+  "baseline_verdict": "FROZEN_CANONICAL_BIT_EXACT"
+}

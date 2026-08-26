@@ -1,0 +1,2 @@
+governance_layer,required_signers,observed_behavior_on_missing_sig,fail_closed_status,certification_status
+Duty Seismologist + Senior Geomagnetist + Director,3 of 3 Ed25519 Tokens,Instant Auto-Abstain / No Dispatch,FAIL-CLOSED (100%),CERTIFIED_GOVERNED

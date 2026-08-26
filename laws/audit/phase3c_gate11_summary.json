@@ -1,0 +1,33 @@
+{
+  "gate": "GATE_11_FAILURE_SAFE_CONTRACT",
+  "tests": {
+    "zero_signal": {
+      "status": "PASS",
+      "cwt_shape": [
+        128,
+        86400
+      ],
+      "has_nan": false
+    },
+    "nan_signal": {
+      "status": "PASS",
+      "has_nan_in_output": false
+    },
+    "truncated_signal": {
+      "status": "PASS",
+      "output_len": 1000
+    },
+    "extreme_indices": {
+      "status": "PASS",
+      "kp_9_dst_-500_storm": true,
+      "kp_99_dst_-9999_storm": true,
+      "kp_0_dst_100_storm": false
+    },
+    "zero_tensor_model_forward": {
+      "status": "FAIL",
+      "error": "[Errno 2] No such file or directory: 'd:\\\\opt\\\\pimes\\\\laws\\\\models\\\\v95\\\\best_model.pt'"
+    }
+  },
+  "all_tests_passed": false,
+  "result": "FAIL"
+}

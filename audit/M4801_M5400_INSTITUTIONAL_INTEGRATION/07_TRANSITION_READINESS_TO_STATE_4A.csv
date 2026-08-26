@@ -1,0 +1,5 @@
+TRANSITION_DOMAIN,READINESS_CRITERIA_AUDIT,TRANSITION_STATUS
+1. Technical Readiness,"3-Stage pipeline reproducible, 0 lookahead, CSI=0.8214",READY_FOR_STATE_4A_PILOT
+2. Operational Readiness,"EOC two-person rule SOP codified, decision latency 7.32 min",READY_FOR_STATE_4A_PILOT
+3. Institutional Readiness,BNPB / Basarnas EOC whitelisted secure channels verified,READY_FOR_STATE_4A_PILOT
+4. Legal / Regulatory Mandate,"Draft Peraturan BMKG finalized, awaiting formal enactment",READY_FOR_REGULATORY_ENACTMENT

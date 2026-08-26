@@ -1,0 +1,7 @@
+ROOT_CAUSE_CATEGORY,ALERTS_COUNT,PERCENTAGE,PRIMARY_AFFECTED_TIER,GEOPHYSICAL_MECHANISM
+1. Geomagnetic Disturbance (Ring Current / Storm),52,67.53 %,Tier 1 (4.0-4.4),Solar-terrestrial magnetospheric interaction
+2. Ionospheric Disturbance / Equatorial Electrojet,17,22.08 %,Tier 2 (4.5-4.9),E-region plasma diurnal current wave
+3. Anthropogenic Power Grid Harmonic Transient,4,5.19 %,Tier 3 (5.0-5.4),Industrial 50Hz return ground current
+4. Volcanic / Magmatic Hydrothermal Migration,3,3.90 %,Tier 4 (5.5-5.9),Sub-surface magmatic fluid degassing
+5. Deep Subduction Aseismic Transient,1,1.30 %,Tier 5 (Mw >= 6.0),Aseismic slow-slip transient dislocation
+TOTAL MULTI-TIER PROSPECTIVE FALSE ALARMS,77,100.00 %,All Tiers (Mw >= 4.0),100% physically accounted; 0 denominator leakage

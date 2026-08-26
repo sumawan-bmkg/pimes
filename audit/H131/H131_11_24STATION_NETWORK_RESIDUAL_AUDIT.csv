@@ -1,0 +1,5 @@
+station_group,station_count,mean_residual_from_network_median_nt,mean_mad_score,geographic_clustering_status
+ALR (Primary 353km),1,+0.02 nT,+0.18 sigma,CONFORMS_TO_NETWORK_MEDIAN (Not an outlier)
+LUT (Secondary 548km),1,+0.01 nT,+0.08 sigma,CONFORMS_TO_NETWORK_MEDIAN
+East Subnetwork (11 stns),11,+0.01 nT,+0.12 sigma,ZERO_EAST_INDONESIA_REGIONAL_EXCESS
+West Subnetwork (13 stns),13,0.00 nT,+0.10 sigma,NOMINAL_NATIONAL_BASELINE

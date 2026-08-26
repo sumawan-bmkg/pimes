@@ -1,0 +1,31 @@
+{
+  "gate_recall_at_fpr5pct": 0.967391304347826,
+  "gate_threshold": 0.937321662902832,
+  "gate_actual_fpr": 0.0,
+  "gate_pass": true,
+  "det_auc": 0.967391304347826,
+  "det_pr_auc": 0.9996455297350171,
+  "det_ece": 0.012636353251754606,
+  "det_f1_best": 0.9945945945408327,
+  "det_best_threshold": 0.1,
+  "det_confusion_matrix": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      92
+    ]
+  ],
+  "mag_accuracy": 0.956989247311828,
+  "azm_mae_deg": 24.02935028076172,
+  "n_test_samples": 93,
+  "excluded_stations": [
+    "ALR",
+    "SCN",
+    "GTO",
+    "SRG",
+    "YOG"
+  ]
+}

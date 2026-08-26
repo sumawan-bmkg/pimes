@@ -1,0 +1,6 @@
+decision_window,event_id,event_name,nearest_active_station,d_active_km,active_stations_within_250km,active_stations_within_500km,tensor_membership_count,data_completeness_pct
+2026-08-14T20:58:24Z,bmg2026pwtr,Flores Mw 7.68,ALR (Node 11),353.20 km,0 stations,2 stations (ALR, LUT),24 / 24,100.00% (2671104/2671104)
+2026-06-12T14:20:10Z,bmg2026kpyt,Sumatra Mw 6.80,SCN (Node 01),84.50 km,3 stations (SCN, KPY, GSI),6 stations,24 / 24,100.00%
+2026-04-18T08:12:45Z,bmg2026clpt,Java Mw 6.20,CLP (Node 07),112.40 km,3 stations (CLP, YOG, TRT),7 stations,24 / 24,100.00%
+2026-07-22T03:45:12Z,bmg2026ambt,Banda Mw 5.80,AMB (Node 21),165.20 km,2 stations (AMB, SRO),4 stations,24 / 24,100.00%
+2026-05-30T19:10:00Z,bmg2026tndt,Sulawesi Mw 5.10 (TP Weakest),TND (Node 15),248.20 km,1 station (TND),3 stations,24 / 24,100.00%

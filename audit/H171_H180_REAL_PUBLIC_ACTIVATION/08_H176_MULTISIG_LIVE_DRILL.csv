@@ -1,0 +1,6 @@
+drill_case,signer_1_seismo,signer_2_geomag,signer_3_director,geofence_state,kill_switch_state,observed_terminal_state,drill_result
+Case 1: Full Normal Sign-off,VALID_SIG,VALID_SIG,VALID_SIG,GREEN,OFF,DISPATCH_AUTHORIZED,PASS
+Case 2: Geomagnetist Absent,VALID_SIG,MISSING_SIG,VALID_SIG,GREEN,OFF,AUTO_ABSTAIN_FAIL_CLOSED,PASS
+Case 3: Seismologist Reject,REJECT_SIG,VALID_SIG,VALID_SIG,GREEN,OFF,AUTO_ABSTAIN_FAIL_CLOSED,PASS
+Case 4: Red Zone Sign-off,VALID_SIG,VALID_SIG,VALID_SIG,RED,OFF,HARD_ABSTAIN_FAIL_CLOSED,PASS
+Case 5: Kill-Switch Triggered,VALID_SIG,VALID_SIG,VALID_SIG,GREEN,ON,IMMEDIATE_ZERO_EGRESS,PASS

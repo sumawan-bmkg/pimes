@@ -1,0 +1,5 @@
+DEPLOYMENT_PHASE,SYSTEM_STATE_NAME,PUBLIC_EGRESS_STATUS,OPERATIONAL_SCOPE_AND_MILESTONE,GOVERNANCE_STATUS
+FASE 1: SHADOW PILOT (KINI),STATE_3E (Controlled Expert Shadow Pilot),0 Bytes (Hard Blocked),"Validasi model beku, 24 stasiun, replikasi 3-jalur",SELESAI_TERVERIFIKASI
+FASE 2: REGULATORY REVIEW,STATE_3R (Formal Regulatory Assessment),0 Bytes (Hard Blocked),Sidang pleno Dewan Pertimbangan & Pengesahan Peraturan BMKG,SIAP_DILAKSANAKAN
+FASE 3: INSTITUTIONAL PILOT,STATE_4A (Controlled Institutional Pilot),Whitelisted VIP/EOC Only (0 Public),Diseminasi terbatas ke BNPB/BPBD pilot via enkripsi tertutup,TERJADWAL_PASCA_REGULASI
+FASE 4: FULL PUBLIC WARNING,STATE_5 (Public Operational Warning V1.0),Open Public Egress (CAP / WRS),Peringatan dini multi-kanal dengan otorisasi two-person rule,MENUNGGU_SK_KEPALA_BMKG

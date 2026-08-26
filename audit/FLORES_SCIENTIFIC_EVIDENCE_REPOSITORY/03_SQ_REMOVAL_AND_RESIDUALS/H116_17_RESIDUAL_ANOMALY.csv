@@ -1,0 +1,2 @@
+date_window,observed_zh_alr,expected_zh_external,residual_anomaly_nt,residual_zscore,residual_significance
+Aug 08 to Aug 14 (Pre-Event),0.7825,0.7823,+0.0002,+0.08 sigma,NON_SIGNIFICANT (p = 0.94)

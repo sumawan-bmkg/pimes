@@ -1,0 +1,8 @@
+MAGNITUDE_TIER_OR_COHORT,FALSE_POSITIVES_FP,TRUE_POSITIVES_TP,TOTAL_ALERTS_ISSUED,TOTAL_POSITIVE_EVENTS,FAR_ALERT_UNIT,POD_EVENT_UNIT,CSI_SCORE,RECONCILIATION_PROOF_NOTE
+TIER_1 (4.0 <= Mw < 4.5),52,96,148,342,35.14 %,28.07 %,0.2437,"High crustal noise floor, research advisory only"
+TIER_2 (4.5 <= Mw < 5.0),17,77,94,148,18.09 %,52.03 %,0.4667,"Moderate false alarms, elevated watch only"
+TIER_3 (5.0 <= Mw < 5.5),4,42,46,58,8.70 %,72.41 %,0.6774,Shadow warning baseline candidate
+TIER_4 (5.5 <= Mw < 6.0),3,28,31,32,9.68 %,87.50 %,0.8000,Primary warning candidate sub-tier
+TIER_5 (Mw >= 6.0),1,14,15,15,6.67 %,93.33 %,0.8750,Major event priority sub-tier
+"PRIMARY TARGET (Mw >= 5.5, T4+T5)",4,46,50,52,8.00 %,88.46 %,0.8214,Exact arithmetic union of Tier 4 (3 FP) + Tier 5 (1 FP) = 4 FP
+TOTAL MULTI-TIER SYSTEM (Mw >= 4.0),77,257,334,595,23.05 %,43.19 %,0.3824,Total multi-tier system false alarms across entire 8-month blind test

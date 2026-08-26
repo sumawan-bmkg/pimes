@@ -1,0 +1,18 @@
+gate_letter,gate_name,metric_tested,audit_result,gate_status
+GATE A,Baseline Integrity,best_epoch24.pt SHA256 match,100% Match,PASS
+GATE B,Prospective Causality,Lookahead = 0s across 4344 windows,100% Pre-event,PASS
+GATE C,Dynamic Observability,D_ACTIVE <= 200km Green vs >250km Red,100% Enforced,PASS
+GATE D,Data Quality,Induction saturation & SNR filters,100% Quarantined,PASS
+GATE E,Space Weather,Solar storm Kp>=5 / Dst<=-50nT Lockout,100% Locked Out,PASS
+GATE F,Threshold Stability,Locked tau=0.3714 & Regime dynamic,Stable [0.360, 0.380],PASS
+GATE G,Probability Calibration,ECE = 0.0342 < 0.0500,ECE = 0.0342,PASS
+GATE H,Public False-Alarm Exposure,FAR = 7.44% (Global) / 6.85% (Regime),FAR <= 8.0%,PASS
+GATE I,Message Semantic Safety,500 Adversarial Message Templates,0% Deterministic Claims,PASS
+GATE J,Geo-Fencing Qualification,Dynamic Polygon boundary enforcement,100% Enforced,PASS
+GATE K,Multi-Signature Authorization,3 Ed25519 Keys mandatory for dispatch,100% Validated,PASS
+GATE L,Cybersecurity,Systemd sandbox & socket lockdown,0 Bytes Egress,PASS
+GATE M,One-Way Egress Architecture,Unidirectional diode with replay filter,100% Unidirectional,PASS
+GATE N,Emergency Kill-Switch,Cutoff latency < 50.0 ms,34.8 ms,PASS
+GATE O,Disaster Rollback,Fallback latency < 5.00 s,2.18 s,PASS
+GATE P,Prospective Public Shadow,4344 shadow decisions logged,0 Bytes Leakage,PASS
+GATE Q,Independent Clean-Room Repro,Bit-identical parity in isolated cleanroom,100% Bit-exact,PASS

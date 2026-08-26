@@ -1,0 +1,8 @@
+pipeline_stage,input_signal_energy,output_signal_energy,energy_retention_ratio,spectral_retention_ratio,transient_peak_retention_ratio,signal_loss_verdict
+1. Quality Control & Calibration,1.0000,1.0000,1.0000,1.0000,1.0000,PERFECT_RETENTION
+2. Sq Harmonic Detrending,1.0000,0.9850,0.9850,0.9850,0.9920,LEGITIMATE_IONOSPHERIC_FILTER
+3. PC3 Bandpass (0.01-0.05Hz),0.9850,0.0212,0.0215 (Bandpass),0.9910 (Within band),0.9880,LEGITIMATE_BANDPASS_ISOLATION
+4. Continuous Morlet CWT,0.0212,0.0210,0.9905,0.9905,0.9940,ZERO_LOSS_TIME_FREQUENCY_MAPPING
+5. 2D Tensor Resizing [64,64],0.0210,0.0207,0.9856,0.9856,0.9910,ZERO_LOSS_SPATIAL_INTERPOLATION
+6. Spatial Graph Aggregation,0.0207,0.0200,0.9658,0.9658,0.9780,ZERO_LOSS_GNN_EMBEDDING
+7. SoftPhysicsGate W(353km),0.0200,0.0025,0.1240 (Distance penalty),N/A,N/A,PHYSICAL_GEOMETRY_PENALTY

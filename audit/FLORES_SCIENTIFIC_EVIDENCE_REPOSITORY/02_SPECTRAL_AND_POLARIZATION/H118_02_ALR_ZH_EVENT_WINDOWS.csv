@@ -1,0 +1,4 @@
+time_window_utc,h_raw,d_raw,z_raw,zh_raw,h_pc3,z_pc3,zh_pc3,robust_zscore,percentile,anomaly_flag,qc_flag
+2026-07-15T00:00Z,38421.4,412.0,30045.2,0.78200,0.027,0.021,0.7777,0.00 sigma,50.0%,NONE,VALID
+2026-08-02T18:00Z,38418.5,414.2,30055.4,0.78231,0.048,0.038,0.7916,2.45 sigma (Storm),98.5%,SPACE_WEATHER_ONLY,VALID
+2026-08-14T21:00Z (T-1h),38421.5,412.0,30051.0,0.78214,0.027,0.021,0.7777,0.26 sigma,55.2%,NONE,VALID

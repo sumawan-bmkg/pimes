@@ -1,0 +1,5 @@
+firewall_rule,condition_evaluated,total_windows_tested,violations_detected,temporal_lookahead_seconds,firewall_verdict
+INPUT_CUTOFF_RULE,input_end_time <= issue_time,5832,0,0.0 s,PASS_STRICT_CAUSAL
+OUTCOME_ISOLATION_RULE,issue_time < outcome_origin_time,5832,0,0.0 s,PASS_STRICT_CAUSAL
+FEATURE_SCALER_ISOLATION,Scaler fitted only on prior historical,5832,0,0.0 s,PASS_ZERO_LEAKAGE
+OVERALL_PROSPECTIVE_FIREWALL,All 3 Firewall Rules Satisfied,5832,0,0.0 s,PASS_100_PCT

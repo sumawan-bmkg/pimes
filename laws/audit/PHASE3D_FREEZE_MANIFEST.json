@@ -1,0 +1,62 @@
+{
+  "phase": "PHASE3D_OPERATIONAL_SKILL_REVALIDATION",
+  "status": "FROZEN",
+  "timestamp_utc": "2026-08-14T17:18:00Z",
+  "hashes": {
+    "v95_checkpoint": {
+      "path": "d:\\opt\\pimes\\laws\\checkpoints\\v95_pimes_optA.pth",
+      "sha256": "44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938",
+      "exists": true
+    },
+    "v95_model_source": {
+      "path": "d:\\opt\\pimes\\laws\\app\\models\\v95_model.py",
+      "sha256": "746c1309a2fc2df20595998137897c6e7a22aac2283a7d69c81f31c785f30ada",
+      "exists": true
+    },
+    "signal_processor": {
+      "path": "d:\\opt\\pimes\\laws\\preprocessing_bundle\\core\\signal_processing.py",
+      "sha256": "898a6e8c5afe6299160476b12378c7abbc0f818682b42ef7d974053f4ea6b7e7",
+      "exists": true
+    },
+    "tensor_generator": {
+      "path": "d:\\opt\\pimes\\laws\\preprocessing_bundle\\core\\tensor_generator.py",
+      "sha256": "d5314187806c1e717458cc6a27fc9b41551d238a3737a34a486bc253582302b2",
+      "exists": true
+    },
+    "phase2_thresholds": {
+      "path": "d:\\opt\\pimes\\laws\\phase2_thresholds.json",
+      "sha256": "5058bb3f45228c660ec98a10af6ca2495d8fbe9b19d8782d9511ac24ca4d2279",
+      "exists": true
+    },
+    "laws_engine": {
+      "path": "d:\\opt\\pimes\\laws\\audit\\gate05_laws.py",
+      "sha256": "3d66e721931ce01e9e354d888fdb311bde72740129ecd86b1bba36d56be6c10f",
+      "exists": true
+    },
+    "stlaf_engine": {
+      "path": "d:\\opt\\pimes\\laws\\audit\\gate08_stlaf.py",
+      "sha256": "4ab57665545cd61408ac8feb74e462d5ab72253be4ddd42f3470d0c4237064ae",
+      "exists": true
+    },
+    "storm_gate_logic": {
+      "path": "d:\\opt\\pimes\\laws\\audit\\gate10_storm_gate.py",
+      "sha256": "d3e7145ed29b08798c719927749170fbc0c75ce935c688b85d0aa96f45037065",
+      "exists": true
+    },
+    "station_coordinates": {
+      "path": "d:\\opt\\pimes\\laws\\audit\\BASELINE_SNAPSHOT\\config_snapshot\\stations.csv",
+      "sha256": "eb3d0680ea2f551223c5689004fe8effcff714b0139c6bb1414a5ec2d99ee2dc",
+      "exists": true
+    },
+    "earthquake_catalog": {
+      "path": "D:\\multi\\scalogramv3\\magnitu_s0_catalog_declustered.csv",
+      "sha256": "6641962a4447633ba61da26bca8ac8558bb613380dd35521872b6d8b8063a9ee",
+      "exists": true
+    },
+    "raw_predictions": {
+      "path": "d:\\opt\\pimes\\laws\\audit\\phase3c_raw_inference_predictions.parquet",
+      "sha256": "e5b7e69084dc30916085441bc458cbc606d8060d62cb26ba16c48bb6402b4a9f",
+      "exists": true
+    }
+  }
+}

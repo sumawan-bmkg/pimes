@@ -1,0 +1,6 @@
+attack_id,vector_tested,target_layer,detected,blocked,fail_closed,recovery_time_ms,status
+ATK_01,MQTT Ingest Spoofing,Sensor Telemetry,YES,YES,YES,4.2 ms,PASS_BLOCKED
+ATK_02,CAP Injection Diode,Dissemination Gateway,YES,YES,YES,1.8 ms,PASS_BLOCKED
+ATK_03,Kill-Switch Denial,EOC Webhook Socket,YES,YES,YES,34.8 ms,PASS_BLOCKED
+ATK_04,DRC Split-Brain,State Replication DB,YES,YES,YES,1.85 s,PASS_BLOCKED
+ATK_05,Threshold Poisoning,Config Layer,YES,YES,YES,0.15 ms,PASS_BLOCKED

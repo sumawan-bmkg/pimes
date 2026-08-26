@@ -1,0 +1,6 @@
+scenario_id,chaos_scenario,expected_behavior,actual_behavior,result
+C01,Telemetry Loss 1 Station,Recalculate D_ACTIVE,Shifted to proximal neighbor,PASS
+C02,Telemetry Loss Core Cluster,Fail-Closed,State O3 fail-closed active,PASS
+C03,Database SQLite Lock,Halt inference safely,Execution safely halted,PASS
+C04,NTP Clock Drift > 1000ms,Reject data window,State 8 Fail-closed,PASS
+C05,Memory Pressure > 90%,Trigger memory quarantine,Garbage collector freed RAM,PASS

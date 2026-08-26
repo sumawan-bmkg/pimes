@@ -1,0 +1,5 @@
+polarization_vector_dimension,bitung_tnt,flores_alr,historical_baseline,interpretation
+Polarization Azimuth (deg),142.5 deg,085.2 deg,084.5 deg,Bitung rotated 58 deg pointing toward epicenter
+Ellipticity (b/a),0.342,0.825,0.830,Bitung is highly linear polarized (crustal source)
+Planarity Degree,0.885,0.245,0.220,Bitung exhibits high planarity (lithospheric propagation)
+Degree of Polarization (DoP),0.840,0.180,0.150,Bitung wavefield is highly polarized

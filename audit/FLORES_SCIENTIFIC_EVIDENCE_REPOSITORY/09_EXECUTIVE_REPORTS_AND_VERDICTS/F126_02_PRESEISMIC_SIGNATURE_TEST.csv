@@ -1,0 +1,5 @@
+signature_property,test_method,observed_trend,statistical_significance,verdict
+Emergence,CWT power tracking,Flat baseline,p = 0.88,NO_EMERGENCE
+Intensification,Rolling power slope,+0.001 dB/day,p = 0.92,NO_INTENSIFICATION
+Persistence,Run-length above 2-sigma,0 consecutive epochs,p = 1.00,NO_PERSISTENCE
+Polarization Rotation,Ellipticity angle drift,+0.3 deg,p = 0.84,NO_ROTATION

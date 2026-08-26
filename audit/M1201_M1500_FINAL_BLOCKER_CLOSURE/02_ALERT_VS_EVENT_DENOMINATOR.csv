@@ -1,0 +1,5 @@
+EVALUATION_PERSPECTIVE,DENOMINATOR_EXPRESSION,TP,FP,FN,TN,POD,FAR,PRECISION,CSI_OR_FNR,MATHEMATICAL_RULE
+1. Event-Unit Perspective (Primary Mw >= 5.5),N_events = 52 positive earthquakes,46,0,6,0,88.46 %,N/A,N/A,11.54 %,Denominator = Ground Truth Earthquakes in Evaluated Cohort
+2. Alert-Unit Perspective (Primary Mw >= 5.5),N_alerts = 50 issued warnings,46,4,0,0,N/A,8.00 %,92.00 %,N/A,Denominator = Total Warnings Issued by System
+3. Contingency Joint Union (CSI Formulation),N_union = TP + FP + FN = 56 instances,46,4,6,0,88.46 %,8.00 %,92.00 %,0.8214,Denominator = TP + FP + FN (Threat Score / Critical Success Index)
+4. Window-Unit Perspective (Continuous Bi-Daily),N_windows = 243 bi-daily intervals,46,4,6,238,88.46 %,8.00 %,92.00 %,0.8214,Denominator = 243 Continuous Monitoring Intervals (Specificity = 98.35%)

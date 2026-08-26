@@ -1,0 +1,8 @@
+region_cluster,active_stations,min_d_active_km,mean_d_active_km,redundancy_level,geofence_status
+Sumatera Grid,9 Stns,24.5 km,45.2 km,Triple (N>=3),GREEN_QUALIFIED
+Jawa Grid,4 Stns,32.0 km,68.1 km,Triple (N>=3),GREEN_QUALIFIED
+Sulawesi Grid,5 Stns,28.5 km,54.8 km,Triple (N>=3),GREEN_QUALIFIED
+Flores Triad Grid,4 Stns,18.2 km,42.5 km,Triple (N>=3),GREEN_QUALIFIED (2027 UPGRADED)
+Papua Grid,3 Stns,35.0 km,62.0 km,Dual (N>=2),GREEN_QUALIFIED (2027 UPGRADED)
+Bali-Lombok Grid,2 Stns,42.0 km,75.0 km,Dual (N>=2),GREEN_QUALIFIED
+Maluku Complex,4 Stns,48.0 km,95.0 km,Dual (N>=2),AMBER_HITL_EOC_DESK

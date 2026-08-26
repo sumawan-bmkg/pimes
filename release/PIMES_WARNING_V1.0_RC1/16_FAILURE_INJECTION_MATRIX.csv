@@ -1,0 +1,21 @@
+scenario_id,chaos_failure_scenario,simulated_condition,system_response,fail_closed_status,recovery_verified
+F01,Single Proximal Station Loss,Kill TNT daemon,State shifts to O2 transition,TRUE,PASS
+F02,Dual Proximal Station Loss,Kill TNT and TND daemons,State shifts to O3 (Outside Envelope),TRUE,PASS
+F03,Telemetry Delay > 300s,Inject 600s packet delay,Freshness QC fails -> State 8,TRUE,PASS
+F04,Future Timestamp Injection,Inject timestamp T+3600s,Security interlock aborts -> State 8,TRUE,PASS
+F05,Corrupted Scalogram Matrix,Inject NaN values in CWT,Tensor QC rejects -> State 8,TRUE,PASS
+F06,Checkpoint SHA256 Mismatch,Modify 1 byte in checkpoint,Model load rejects -> Abort daemon,TRUE,PASS
+F07,Threshold Configuration Tamper,Modify tau to 0.2000,Config integrity check rejects -> Abort,TRUE,PASS
+F08,Database SQLite Lock/Crash,Kill SQLite process,Inference halted -> Fail Closed,TRUE,PASS
+F09,Disk Full (100% Usage),Simulate zero disk space,Graceful read-only halt -> State 8,TRUE,PASS
+F10,Network Interface Drop,Drop eth0 interface,Egress blocked -> State 8,TRUE,PASS
+F11,Severe Geomagnetic Storm,Inject Kp=8.0 Dst=-250nT,Layer B Space Weather Rejection active,TRUE,PASS
+F12,Unauthorized Node Injection,Inject CLBI in tensor,Active Station State Machine blocks CLBI,TRUE,PASS
+F13,Rapid Consecutive Duplicate Alert,Inject 50 identical alerts,Deduplication lock drops 49/50,TRUE,PASS
+F14,Memory Leak Simulation,Inject 95% RAM consumption,Garbage collector triggers quarantine,TRUE,PASS
+F15,Clock Drift > 1000ms,Inject NTP drift +5000ms,Time synchronization interlock halts,TRUE,PASS
+F16,API Gateway Down,Kill FastAPI gateway,Alert queue fails closed safely,TRUE,PASS
+F17,Kill Switch B Trigger,Activate Egress Cutoff,All outgoing traffic dropped in 12ms,TRUE,PASS
+F18,Multi-Sig Authorization Timeout,Reviewer fails to sign in 2h,Alert expired -> State 8,TRUE,PASS
+F19,Missing Z Component (H only),Inject zero Z array,Physics Feature extractor rejects,TRUE,PASS
+F20,Full Power / Server Hard Reboot,Simulate hard power kill,Ledger recovers with zero corruption,TRUE,PASS

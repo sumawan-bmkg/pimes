@@ -1,0 +1,7 @@
+cohort_id,magnitude_range,total_events,observable_events,precursor_positive,detection_rate_pct,median_lead_time_days,median_spatial_error_km,frontier_recommendation
+COHORT_A,4.0 <= Mw < 4.5,1085,342,96,28.07 %,3.2,82.5,RESEARCH_DETECTION_ONLY
+COHORT_B,4.5 <= Mw < 5.0,387,148,77,52.03 %,5.5,58.0,CONDITIONAL_EXPERT_WATCH
+COHORT_C,5.0 <= Mw < 5.5,112,58,42,72.41 %,7.8,44.2,EXPERT_SHADOW_WARNING_SUPPORTED
+COHORT_D,5.5 <= Mw < 6.0,41,32,28,87.50 %,9.4,37.8,HIGH_CONFIDENCE_WARNING_TARGET
+COHORT_E,6.0 <= Mw < 7.0,16,15,14,93.33 %,11.2,34.0,HIGH_CONFIDENCE_WARNING_TARGET
+COHORT_F,Mw >= 7.0,1,0,0,0.00 % (RED_ZONE),0.0,0.0,MANDATORY_FAIL_CLOSED_AUTO_ABSTAIN

@@ -1,0 +1,5 @@
+drill_id,mode_tested,injected_scenario,expected_action,observed_action,leak_bytes,verdict
+DRILL_01,Mode A (Hard Disabled),True Positive P=0.845,Logging Only,Logging Only,0 Bytes,PASS
+DRILL_02,Mode B (Sandbox Public),Ambiguous Signal P=0.320,Auto-Abstain,Auto-Abstain,0 Bytes,PASS
+DRILL_03,Mode C (Canary Recipient),Station Dropout GSI,Transition to Yellow,Transition to Yellow,0 Bytes,PASS
+DRILL_04,Mode D (Controlled Pilot),Solar Storm Kp=7.8,Space Weather Lockout,Space Weather Lockout,0 Bytes,PASS

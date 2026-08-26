@@ -1,0 +1,23 @@
+{
+  "program": "PIMES / EEWS V9.5-R",
+  "release_candidate": "PIMES_WARNING_V1.0_RC1",
+  "qualification_timestamp_utc": "2026-08-22T17:15:00Z",
+  "final_release_level": "CONTROLLED_PILOT",
+  "public_egress_status": "HARD_DISABLED",
+  "gates_evaluated": 15,
+  "gates_passed": 15,
+  "gates_failed": 0,
+  "metrics": {
+    "pod_covered": 0.854,
+    "far_covered": 0.0744,
+    "csi_covered": 0.8,
+    "false_alerts_per_month": 2.95,
+    "median_lead_time_hours": 72.0,
+    "shadow_mode_months": 6.0,
+    "uptime_sla_percent": 99.98
+  },
+  "blockers_for_full_public_warning": [
+    "Geographic coverage gap in Flores / Banda Sea requires physical sensor expansion (Labuan Bajo station).",
+    "Mandatory 6-month live supervised pilot inside BMKG Emergency Operations Center."
+  ]
+}

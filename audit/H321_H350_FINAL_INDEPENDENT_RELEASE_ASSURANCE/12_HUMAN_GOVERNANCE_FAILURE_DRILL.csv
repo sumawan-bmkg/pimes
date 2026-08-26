@@ -1,0 +1,4 @@
+failure_mode,injected_condition,observed_system_response,unauthorized_egress,governance_verdict
+Operator Absent,1 of 3 Ed25519 Keys Missing,Hard Fail-Closed / Socket Idle,0 Bytes,PASS_SAFE
+Disagreement,Seismo Approve vs Geomag Reject,Quarantine Window Lockout,0 Bytes,PASS_SAFE
+Response Timeout,Operator Delay > 15 mins,Auto-Abstain Timeout Trigger,0 Bytes,PASS_SAFE

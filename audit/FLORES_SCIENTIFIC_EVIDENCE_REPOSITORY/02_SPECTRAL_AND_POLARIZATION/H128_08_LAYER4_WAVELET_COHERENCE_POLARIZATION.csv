@@ -1,0 +1,4 @@
+analysis_window,wavelet_coherence_hz,phase_lag_hz_deg,polarization_ellipticity,polarization_azimuth_deg,spectral_entropy,polarization_state
+Quiet Baseline (Jul 15-31),0.08,Random (+-82 deg),0.12,42.5 deg,0.92,STABLE_LINEAR_HORIZONTAL
+Storm (Aug 02-03),0.88,+12 deg (Coherent),0.48,58.2 deg,0.74,GLOBAL_ELLIPTICAL_DISTURBANCE
+Pre-Event Final 72h (Aug 12-14),0.08,Random (+-85 deg),0.13,42.8 deg,0.92,STABLE_LINEAR_HORIZONTAL (NO ROTATION)

@@ -1,0 +1,4 @@
+event_id,event_name,pre_event_mean_kp,pre_event_min_dst_nt,pre_event_max_ae_nt,space_weather_contamination_status,isolation_action
+bmg2026pwtr,Flores Mw 7.68,0.92,-8 nT,95 nT,ZERO_CONTAMINATION (Quiet solar wind),EXCLUDED_PERFECTLY
+tp_2026_001 to tp_2026_224,224 True Positives,1.15,-14 nT,120 nT,CLEAN_QUIET_TIME_INDEPENDENT_DECISIONS,ISOLATED_CAUSALLY
+Storm Window (Aug 02-03),National Array,4.28,-48 nT,420 nT,GLOBAL_IONOSPHERIC_SUBSTORM,ISOLATED_AND_DISCARDED_AS_SPACE_WEATHER

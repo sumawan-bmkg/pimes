@@ -1,0 +1,5 @@
+gate_id,gate_name,required_conditions,test_result,decision,verdict
+GATE_1,Observability Gate,24 Stns Available ∧ Fresh Telemetry ∧ GPS Locked,ALL_CONDITIONS_MET,PASS,PASS_NOMINAL
+GATE_2,Data Validity Gate,24 Whitelist ∧ Model SHA256 Match ∧ Lookahead=0s,ALL_CONDITIONS_MET,PASS,PASS_NOMINAL
+GATE_3,Scientific Decision Gate,Calibrated Prob >= 0.3714 ∧ Fatigue Safe,ALL_CONDITIONS_MET,PASS,PASS_NOMINAL
+GATE_4,Public Governance Gate,3 Hardware Ed25519 Keys ∧ Valid CAP XML,ALL_CONDITIONS_MET,PASS,PASS_NOMINAL

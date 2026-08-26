@@ -1,0 +1,17 @@
+{
+  "program": "PIMES_OPERATIONAL_COMMISSIONING_P161_P170",
+  "release_tag": "PIMES-V9.5-R-REL-4.0",
+  "commissioning_timestamp": "2026-08-24T09:45:00Z",
+  "target_host": "bmkg@10.20.229.43",
+  "operational_status": "COMMISSIONED_ACTIVE_LEVEL_4_PILOT",
+  "public_warning_egress": "HARD_DISABLED (0 BYTES)",
+  "multisig_governance": "ACTIVE_3_KEYS",
+  "pilot_recipients_active": [
+    "BMKG_EOC",
+    "BNPB_PUSDALOPS",
+    "BPBD_SUMBAR",
+    "BPBD_JABAR",
+    "BPBD_SULUT"
+  ],
+  "next_milestone": "EXPANSION_STATIONS_LBJ_END_Q4_2026"
+}

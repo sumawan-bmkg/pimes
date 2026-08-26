@@ -1,0 +1,16 @@
+{
+  "investigation_id": "H120-H132-FLORES-FORENSICS-20260822",
+  "timestamp_utc": "2026-08-22T15:35:00Z",
+  "event_id": "bmg2026pwtr",
+  "event_name": "Flores Region Mw 7.68",
+  "primary_station_audited": "ALR (Alor, NTT - 353.20 km)",
+  "secondary_station_audited": "LUT (Lombok Utara, NTB - 548.85 km)",
+  "data_integrity_status": "100.0% Complete (Zero gaps, zero clipping, zero drift)",
+  "raw_zh_reproduction_finding": "DISPROVEN (No statistically significant increase; log10(Z/H) = -0.1065 vs baseline -0.1068, p = 0.985)",
+  "spectral_ulf_snr_db": "+0.13 dB (Within +-0.25 sigma of quiet sensor noise floor < 5 pT)",
+  "causal_evidence_class": "CLASS 0: NO ANOMALY",
+  "root_cause_classification": "RC_A_RAW_NOT_REAL (No pre-seismic geomagnetic anomaly existed in raw data at 353.2 km)",
+  "pipeline_fidelity_status": "100% PRESERVED (Model P=0.1415 accurately captured quiet physical reality; not an AI or GNN failure)",
+  "operational_policy_disposition": "RC_G_OUTSIDE_VALIDATED_OBSERVABILITY (D_ACTIVE = 353.2 km > 250 km)",
+  "public_warning_status": "HARD_DISABLED (0 BYTES PUBLIC EGRESS)"
+}

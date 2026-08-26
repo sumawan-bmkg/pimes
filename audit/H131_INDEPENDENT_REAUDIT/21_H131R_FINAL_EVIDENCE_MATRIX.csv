@@ -1,0 +1,14 @@
+evidence_dimension,evaluation_score,observed_value,threshold_for_anomaly,dimension_status
+E1. Raw Telemetry Unusualness,Level 0 (No Evidence),z = +0.24 sigma,z >= +3.00 sigma,ABSENT (Sensor noise floor)
+E2. Multiscale Z/H Elevation,Level 0 (No Evidence),log10(Z/H) = -0.1065 (+0.02 sigma),z >= +2.00 sigma,ABSENT
+E3. Multiband ULF Power Excess,Level 0 (No Evidence),S_ZZ = 0.021 pT^2/Hz (+0.13 dB),SNR >= +3.85 dB,ABSENT
+E4. Short Transient Burst,Level 0 (No Evidence),Max burst z = 1.82 sigma,z >= +3.00 sigma,ABSENT
+E5. Polarization Rotation / Ellipticity,Level 0 (No Evidence),Azimuth delta = +0.3 deg,delta >= 15.0 deg,ABSENT
+E6. Spatial Localization / Gradient,Level 0 (No Evidence),Gradient = 0.00 nT/100km,Gradient >= 5.0 nT/100km,ABSENT
+E7. ALR-LUT Localized Differential,Level 0 (No Evidence),Differential = +0.02 nT (r = 0.052),Differential >= 2.0 nT,ABSENT
+E8. 24-Station Network Residual,Level 0 (No Evidence),Residual = +0.0185 nT (F = 0.12),F >= 3.50,ABSENT (Conforms to median)
+E9. Temporal Persistence,Level 0 (No Evidence),Persistence = 0.0 hours,Persistence >= 12.0 hours,ABSENT
+E10. Space-Weather Independence,Level 4 (Credible Clean),Kp <= 1.7 (Aug 04-14 calm),Kp <= 2.0,CONFIRMED_CLEAN_WINDOW
+E11. Instrument Provenance Integrity,Level 4 (Credible Clean),100% data intact (0 gap, 0 clip),Completeness >= 99%,CONFIRMED_PERFECT_INTEGRITY
+E12. Preprocessing & Model Fidelity,Level 4 (Credible Clean),Energy retention = 0.9905,Retention >= 0.95,CONFIRMED_NO_SIGNAL_LOSS
+COMPOSITE_SCORE,12 / 48 points,Precursor indicators = 0 / 36,Data & Quality = 12 / 12,NO_PRECURSOR_FOUND (Class E)

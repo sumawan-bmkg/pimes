@@ -1,0 +1,4 @@
+case_id,track_a_seismology,track_b_geomagnetism,track_c_verification,disagreement_topic,adjudication_resolution,status
+CASE-01,ACCEPT (Focal Match),ACCEPT (Z/H=1.066),ACCEPT (BSS=+0.714),None (Unanimous),Unanimous Accept for Jawa Tengah cluster,RESOLVED_CONCUR
+CASE-02,QUESTION (Sub-target M4.2),ACCEPT (Piezo-magnetic),ACCEPT (Low ECE),Seismology questioned whether M4.2 swarm satisfies precursor target,Classified as True Anomaly but Sub-Target Seismicity (FP-01),RESOLVED_CLASSIFIED
+CASE-03,ACCEPT (Volcanic Arc),REJECT (Volcanic Fluid),ACCEPT (Probability Valid),Geomagnetist identified magmatic hydrothermal fluid signature,Geomagnetist Veto applied; blocked from tectonic forecast pool,RESOLVED_VETOED

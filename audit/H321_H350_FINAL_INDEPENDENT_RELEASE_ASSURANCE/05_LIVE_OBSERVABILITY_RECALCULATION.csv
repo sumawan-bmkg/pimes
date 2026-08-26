@@ -1,0 +1,9 @@
+territory_zone,mean_d_active_km,redundancy,population_share_pct,dissemination_policy
+Sumatera Coastal Arc,48.5 km,Triple (N>=3),22.5 %,PUBLIC_WARNING_AUTHORIZED (GREEN)
+Jawa West & Central,65.2 km,Triple (N>=3),26.0 %,PUBLIC_WARNING_AUTHORIZED (GREEN)
+Bali & Lombok Arc,72.0 km,Dual (N>=2),3.5 %,PUBLIC_WARNING_AUTHORIZED (GREEN)
+North & Central Sulawesi,58.4 km,Triple (N>=3),4.0 %,PUBLIC_WARNING_AUTHORIZED (GREEN)
+Sorong & Jayapura Urban,45.0 km,Single (N=1),2.5 %,PUBLIC_WARNING_AUTHORIZED (GREEN)
+Sumatera/Jawa Inland,220.0 km,Dual (N=2),24.2 %,EOC_DESK_REVIEW_ONLY (AMBER)
+Flores / Banda Sea Blind Zone,353.2 km,Zero (N=0),8.5 %,AUTO_ABSTAIN_FAIL_CLOSED (RED)
+Deep Ocean Trenches,>400 km,Zero (N=0),8.8 %,AUTO_ABSTAIN_FAIL_CLOSED (RED)

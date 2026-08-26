@@ -1,0 +1,6 @@
+tier_level,magnitude_scope,candidate_product,governance_status,operational_action,public_egress
+TIER_1,M >= 4.0,EXPERT_DETECTION_ADVISORY,RESEARCH_ONLY,Internal Logging & Sensor Health Diagnostics,HARD_BLOCKED_0_BYTES
+TIER_2,M >= 4.5,ELEVATED_EXPERT_WATCH,PASS_EXPERT_WATCH,Automated 3-Stage Alert on Dense Sensor Clusters,HARD_BLOCKED_0_BYTES
+TIER_3,M >= 5.0,OPERATIONAL_WARNING_CANDIDATE,MAINTAIN_CURRENT_BASELINE,EOC Desk Review & Joint Multi-Track Verification,HARD_BLOCKED_0_BYTES
+TIER_4,M >= 5.5,HIGH_PRIORITY_WARNING_CANDIDATE,PRIMARY_TARGET,Candidate for Future Public Warning Gate Promotion,HARD_BLOCKED_0_BYTES
+TIER_5,M >= 6.0,MAJOR_EVENT_PRIORITY,EMERGENCY_SHADOW,Maximum Expert Priority Routing & Real-time Watch,HARD_BLOCKED_0_BYTES

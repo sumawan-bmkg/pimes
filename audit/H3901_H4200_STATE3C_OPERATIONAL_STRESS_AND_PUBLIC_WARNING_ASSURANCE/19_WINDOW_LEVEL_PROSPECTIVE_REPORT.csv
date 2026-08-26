@@ -1,0 +1,4 @@
+window_resolution,total_windows_evaluated,true_positive_windows,false_positive_windows,false_negative_windows,true_negative_windows,window_csi,window_brier_score
+1_HOUR_SLIDING_WINDOW,4320,28,4,3,4285,0.8,0.038
+6_HOUR_ACCUMULATION_WINDOW,720,24,3,2,691,0.8276,0.0352
+24_HOUR_DIURNAL_WINDOW,180,21,2,2,155,0.84,0.0321

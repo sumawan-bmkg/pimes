@@ -1,0 +1,11 @@
+STAGE_ID,STAGE_NAME,STARTED_WIB,FINISHED_WIB,DURATION,STATUS,EMPIRICAL_EVIDENCE
+STAGE_01,Raw 3-Component Fluxgate Telemetry & Sampling,00:02:14 WIB,00:02:35 WIB,21s,PASSED,24/24 Stn 100Hz->1Hz Completeness >= 99.94%
+STAGE_02,GPS/PPS Hardware Time Synchronization Audit,00:02:35 WIB,00:02:48 WIB,13s,PASSED,Max offset 0.28ms (JYP) < 5.0ms limit
+STAGE_03,Diurnal Sq Solar Regular Variation Decomposition,00:02:48 WIB,00:03:05 WIB,17s,PASSED,Wavelet packet multiresolution baseline extracted
+STAGE_04,Exogenous Space Weather Gating Lockout,00:03:05 WIB,00:03:15 WIB,10s,PASSED,"Kp=1.7 < 5.0, Dst=-14nT > -100nT (Nominal Quiet)"
+STAGE_05,ULF (0.01 Hz) Polarization Z/H Ratio Extraction,00:03:15 WIB,00:03:32 WIB,17s,PASSED,Z/H polarization extracted across 24 stations
+STAGE_06,Frozen CNN Anomaly Scoring (Stage 1 Binary),00:03:32 WIB,00:03:50 WIB,18s,PASSED,best_epoch24.pt inference (SHA256 verified)
+STAGE_07,Isotonic Calibration & Global Thresholding,00:03:50 WIB,00:04:02 WIB,12s,PASSED,tau_global = 0.3714 applied unconditionally
+STAGE_08,LAWS Spatial Voronoi Weighting (Stage 2),00:04:02 WIB,00:04:15 WIB,13s,PASSED,Network Voronoi cell uncertainty <= 50km solved
+STAGE_09,ST-LAF Spatio-Temporal Lead Time Inference,00:04:15 WIB,00:04:26 WIB,11s,PASSED,"Lead time horizons evaluated (11.8d, 12.4d, etc.)"
+STAGE_10,"Safety Gate, Decision Ledger & CAP v1.2 Dispatch",00:04:26 WIB,00:04:37 WIB,11s,PASSED,"Decision recorded, CAP dispatched, 0 Bytes Public"

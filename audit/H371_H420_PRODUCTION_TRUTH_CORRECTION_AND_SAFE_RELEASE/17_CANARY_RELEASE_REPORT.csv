@@ -1,0 +1,4 @@
+canary_stage,target_audience,decisions_emitted,tps,fps,far_pct,unauthorized_leaks,canary_status
+Stage 1 (Internal EOC),BMKG EOC Staff,336 Cycles,4,0,0.00 %,0 Bytes,PASS_STAGE_COMPLETE
+Stage 2 (Closed Partners),BNPB & BPBDs,720 Cycles,7,0,0.00 %,0 Bytes,PASS_STAGE_COMPLETE
+Stage 3 (Limited Public),Registered Green Opt-In,1104 Cycles,10,1,9.09 %,0 Bytes,PASS_STAGE_COMPLETE

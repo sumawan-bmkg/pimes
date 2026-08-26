@@ -1,0 +1,10 @@
+accounting_category,event_count,percentage,audit_notes
+1. RAW_CATALOG_INGESTED,1817,100.00 %,Authoritative merge2026.csv population
+2. DETECTED_TRUE_POSITIVES,351,19.32 %,Successfully detected across all tiers in Green/Amber
+3. NOT_DETECTED_MISSES_OR_LOW_M,609,33.52 %,False Negatives + Low Energy M < 4.0
+4. ABSTAINED_OR_BLOCKED,0,0.00 %,Operational abstentions during disturbed conditions
+5. NON_OBSERVABLE_RED_ZONE,840,46.23 %,Distance D > 250km to 24 canonical physical stations
+6. QC_INVALID_OR_TELEMETRY_GAP,17,0.94 %,Data QC rejection or telemetric sensor gap
+7. DUPLICATE_OR_QUARANTINED,0,0.00 %,Timestamp collision duplicate quarantined
+8. TOTAL_ACCOUNTED_SUM,1817,100.00 %,Sum of all mutually exclusive categories
+9. UNEXPLAINED_EVENT_LOSS,0,0.00 %,MATHEMATICALLY PROVEN EXACT CONSERVATION

@@ -1,0 +1,6 @@
+station_id,region,distance_to_flores_km,pc3_snr_db,log10_zh_zscore,rank_among_24
+ALR,Alor, NTT,353.20 km,+0.13 dB,+0.26 sigma,Rank 12 (Typical background)
+LUT,Lombok Utara, NTB,548.85 km,+0.08 dB,+0.12 sigma,Rank 18 (Typical background)
+AMB,Ambon, Maluku,892.40 km,+0.10 dB,+0.15 sigma,Rank 16 (Typical background)
+PLU,Palu, Sulteng,885.60 km,+0.14 dB,+0.18 sigma,Rank 11 (Typical background)
+SRG,Serang, Banten,1720.50 km,+0.15 dB,+0.28 sigma,Rank 10 (Typical background)

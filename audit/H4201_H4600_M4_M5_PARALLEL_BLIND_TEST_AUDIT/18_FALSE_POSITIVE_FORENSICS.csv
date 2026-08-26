@@ -1,0 +1,7 @@
+fp_class,description,m4_fp_count,m5_fp_count,percentage_m4_fp,root_cause_explanation
+FP_CLASS_1,Geomagnetic Disturbance,38,2,27.14 %,High latitude ring current leakage at Kp 3.5-3.9
+FP_CLASS_2,Space Weather Contamination,24,1,17.14 %,Equatorial electrojet diurnal variations
+FP_CLASS_3,Anthropogenic Noise,28,1,20.00 %,Power grid harmonic sub-band transient
+FP_CLASS_4,Volcanic/Hydrothermal,18,2,12.86 %,Magmatic fluid migration near active volcanoes
+FP_CLASS_5,Tectonic Swarm Contamination,20,3,14.29 %,Micro-seismic earthquake swarm magnetic signal
+FP_CLASS_8,Unexplained Noise Floor,12,2,8.57 %,Residual crustal background noise

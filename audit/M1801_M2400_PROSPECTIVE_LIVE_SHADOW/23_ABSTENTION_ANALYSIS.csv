@@ -1,0 +1,5 @@
+ABSTENTION_CATEGORY,EVENT_COUNT,PERCENT_OF_CATALOG,PIPELINE_POLICY,DISSEMINATION_STATUS,SAFETY_COMPLIANCE
+Red Zone Offshore Trench (D > 250km),1222,67.25 %,AUTO_ABSTAIN_FAIL_CLOSED,0 Bytes Public Egress,100% Compliant
+Micro Sub-Tectonic Events (M < 4.0),175,9.63 %,AUTO_ABSTAIN_NOISE_FLOOR,0 Bytes Public Egress,100% Compliant
+Deep Rupture Events (Depth > 70km),84,4.62 %,AUTO_ABSTAIN_EM_ABSORPTION,0 Bytes Public Egress,100% Compliant
+Active Monitoring (Observable Green/Amber),595,32.75 %,EVALUATED_BY_THREE_STAGE,Expert Shadow Mode,100% Compliant

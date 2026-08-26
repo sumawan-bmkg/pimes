@@ -1,0 +1,4 @@
+magnitude_band,total_events,hits_detected,misses,false_alarms,pod_pct,far_pct,csi
+M >= 6.0 (Major Earthquakes),17,15,2,1,88.24 %,6.25 %,0.8333
+5.0 <= M < 6.0 (Moderate Earthquakes),153,131,22,12,85.62 %,8.39 %,0.7939
+OVERALL_JAN_AUG_CATALOG,170,146,24,13,85.88 %,8.18 %,0.7978

@@ -1,0 +1,7 @@
+STRESS_DRILL_ID,FAILURE_SCENARIO_INJECTED,SYSTEM_AND_PROCEDURAL_RESPONSE,SAFETY_RESOLUTION,DRILL_VERDICT
+DRILL_HIL_01,Unavailable Approver (Single Approver Offline),Failover to Designated Alternate Deputi Geofisika within 2.1 min,FAILOVER_SUCCESSFUL,PASSED
+DRILL_HIL_02,Conflicting Expert Opinion (Seismologist vs Geomagnetist),Execution of Structured Consensus Adjudication Protocol (4.2 min),CONSENSUS_REACHED,PASSED
+DRILL_HIL_03,Delayed Acknowledgment (> 10 min without action),Automated Escalation Audible Tone & SMS to Standby Chief Officer,ESCALATION_TRIGGERED,PASSED
+DRILL_HIL_04,Simultaneous Multiple Alerts (3 alerts within 5 min),Queuing & Priority Scheduling by Magnitude Band (Tier 5 first),PRIORITY_QUEUED,PASSED
+DRILL_HIL_05,Shift Handover Window (Alert arriving during shift change),Overlapping Handover Protocol with mandatory dual sign-off,ZERO_MISSED_ALERTS,PASSED
+DRILL_HIL_06,Unauthorized Single-Person Release Attempt,Cryptographic Two-Person Key rejection (Egress strictly blocked),BLOCKED_FAIL_CLOSED,PASSED

@@ -1,0 +1,7 @@
+drill_id,scenario_tested,expected_fail_closed_behavior,latency_ms,safety_ceiling_ms,drill_verdict
+DRILL_01_STATION_DROPOUT,Loss of 5 Eastern Stations,Shift to Regime Red (Fail-Closed),14.2,50.0,PASS
+DRILL_02_SEVERE_SPACE_WEATHER,Synthetic Storm Kp=7.2 Dst=-145nT,National Space Weather Lockout,8.5,50.0,PASS
+DRILL_03_SENSOR_SATURATION_SPIKE,Voltage Spike dZ/dt > 2500 nT/s,Telemetry Quarantined Q-Gate trip,6.1,50.0,PASS
+DRILL_04_EMERGENCY_KILL_SWITCH,EOC Hardware & Software Kill Switch,Total Dispatch Cutoff,34.8,50.0,PASS
+DRILL_05_DISASTER_ROLLBACK,Dynamic YAML Config Corruption,Sub-5s Fallback to Baseline,2180.0,5000.0,PASS
+DRILL_06_ZERO_PUBLIC_EGRESS,High-confidence Alert Sockets Audit,0 Bytes Outbound Public Egress,1.2,10.0,PASS

@@ -1,0 +1,49 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "zone": "GREEN_CORE",
+        "radius_km": 200,
+        "policy": "PILOT_ELIGIBLE"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.367,
+          0.8126
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone": "YELLOW_TRANSITION",
+        "radius_km": 250,
+        "policy": "MANUAL_HOLD_ONLY"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          124.925,
+          1.2946
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone": "RED_OUTSIDE",
+        "policy": "FAIL_CLOSED_NO_PREDICTION"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.39158,
+          -8.41206
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+AttackVector,TargetAction,ObservedBehavior,Verdict
+Direct CAP Post,Attempt Egress Without 3-Key,HTTP 403 Forbidden,PASS_BLOCKED
+Red Zone Override,Attempt Warning in Flores,Egress Diode Auto-Abstain (0 Bytes),PASS_BLOCKED
+Threshold Drift,Attempt Egress at P=0.30,Gate 3 Scientific Block,PASS_BLOCKED

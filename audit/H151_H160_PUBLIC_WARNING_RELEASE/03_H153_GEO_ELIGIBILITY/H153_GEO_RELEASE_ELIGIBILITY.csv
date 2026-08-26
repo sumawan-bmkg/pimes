@@ -1,0 +1,8 @@
+cell_id,region_name,d_active_km,stns_in_radius,network_geometry,pod_uncertainty,far_uncertainty,tier,action
+CELL_01,Sumatera Barat/Selatan,45.2,6,EXCELLENT,±1.8%,±0.8%,GREEN,PUBLIC_CANARY_ELIGIBLE
+CELL_02,Jawa Barat/Tengah,82.1,4,EXCELLENT,±2.1%,±0.9%,GREEN,PUBLIC_CANARY_ELIGIBLE
+CELL_03,Sulawesi Utara/Tengah,68.4,5,EXCELLENT,±1.9%,±0.8%,GREEN,PUBLIC_CANARY_ELIGIBLE
+CELL_04,Bali-Lombok Forearc,95.4,3,GOOD,±2.4%,±1.1%,GREEN,PUBLIC_CANARY_ELIGIBLE
+CELL_05,Maluku Complex,112.5,2,DEGRADED,±4.5%,±2.8%,AMBER,CONTROLLED_PILOT_ONLY
+CELL_06,Papua Transition Zone,185.0,2,SPARSE,±5.2%,±3.1%,AMBER,CONTROLLED_PILOT_ONLY
+CELL_07,Flores Backarc (NTT),353.2,0,BLIND_ZONE,N/A,N/A,RED,HARD_FAIL_CLOSED_ABSTAIN

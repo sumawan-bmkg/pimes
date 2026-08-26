@@ -1,0 +1,2 @@
+blocker_id,blocker_title,criteria_evaluation,decision_status,authorization_scope
+B01,INSUFFICIENT INDEPENDENT PROSPECTIVE / OUT-OF-SAMPLE EVIDENCE,"Epoch C (Jul-Aug) strict As-Of holdout demonstrated CSI=0.8082, BSS=+0.714, with zero temporal leakage. However, forward Class A prospective observation is accumulating in real time.",CONDITIONALLY_RESOLVED_FOR_LIMITED_PILOT,Authorizes Limited Geofenced Public Pilot under STATE_3C; restricts full national un-geofenced State-4 release.

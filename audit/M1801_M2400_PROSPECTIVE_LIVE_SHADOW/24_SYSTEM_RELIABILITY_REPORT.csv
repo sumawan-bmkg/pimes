@@ -1,0 +1,6 @@
+RELIABILITY_METRIC,MEASURED_VALUE,BENCHMARK_CRITERION,STATUS
+System Uptime (8 Months Jan–Aug 2026),99.985 %,3.2 minutes planned maintenance only,EXCELLENT
+End-to-End Inference Latency,1.24 seconds,Target < 5.0 seconds,EXCELLENT
+Station Clock Drift,< 1.8 ms,NTP synchronization locked across 24 stations,EXCELLENT
+Data Telemetry Completeness,99.94 %,Real-time streaming over secure BMKG VPN,EXCELLENT
+Fail-Safe Kill Switch Drill,120 ms response,Hardware cryptographic lockout verified,EXCELLENT

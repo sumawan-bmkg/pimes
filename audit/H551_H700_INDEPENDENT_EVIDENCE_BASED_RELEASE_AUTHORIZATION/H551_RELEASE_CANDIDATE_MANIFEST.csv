@@ -1,0 +1,7 @@
+object_name,object_type,frozen_version,file_path,expected_sha256,freeze_status
+Model Checkpoint Binary,PyTorch Model Weight,v9.5-R (Epoch 24),laws/checkpoints/optA/best_epoch24.pt,44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938,FROZEN_LOCKED
+Probability Calibrator,Isotonic Calibrator,v9.5,laws/calibration/artifacts/calibrator_v95.pkl,9e504c55d045bf24982635957018d3b76cf9a7f3473ba74a622a57eb032822da,FROZEN_LOCKED
+Decision Threshold Config,JSON Configuration,tau=0.3714,laws/phase2_thresholds.json,862024b3a4a15998a13cb2ff11a76ec8c75ce538965826f7a6372f5ef7491cf0,FROZEN_LOCKED
+Canonical Station Inventory,CSV Registry,24 Physical Stations,config/stations_operational_24.csv,AUTHORITATIVE_24_LOCKED,FROZEN_LOCKED
+Geofence Definition,GeoJSON FeatureCollection,24 Stn Recalculated,H427_AUTHORITATIVE_GEOFENCE.geojson,GEOFENCE_24_RECALCULATED,FROZEN_LOCKED
+Egress Diode Gateway,Python Dissemination Core,v1.2 CAP Diode,laws/egress/cap_gateway.py,CAP_GATEWAY_VERIFIED,FROZEN_LOCKED

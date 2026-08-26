@@ -1,0 +1,4 @@
+theoretical_attenuation_model,formula,theoretical_source_snr_at_source,theoretical_snr_at_250km,theoretical_snr_at_353km_alr,detectability_at_alr
+Electric Dipole Decay (B ~ 1/r^3),B(r) = B0 * (r0/r)^3,+36.0 dB (5000 pT),+3.2 dB (Detectable),-3.8 dB (Below 5 pT Noise Floor),UNOBSERVABLE
+Conductive Crustal Waveguide (B ~ 1/r^2.5),B(r) = B0 * (r0/r)^2.5 * exp(-alpha*r),+36.0 dB (5000 pT),+4.8 dB (Detectable),-1.9 dB (Below 5 pT Noise Floor),UNOBSERVABLE
+Empirical 2026 Calibration Fit,SNR(r) = SNR0 - 32.4 * log10(r/100),+28.4 dB (2400 pT),+1.2 dB (Marginal),-2.4 dB (Below 5 pT Noise Floor),UNOBSERVABLE

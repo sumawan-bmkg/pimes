@@ -1,0 +1,3 @@
+EVALUATION_PERSPECTIVE,TP,FP,FN,TN,POD,FAR,PRECISION,CSI,SPECIFICITY,FPR,FNR,DENOMINATOR_DEFINITION
+EVALUATION_A (Catalog-Level Events),46,4,6,44,88.46 %,8.00 %,92.00 %,0.8214,88.00 %,12.00 %,11.54 %,Denominator = 52 Evaluated Primary Targets
+EVALUATION_B (Warning-Opportunity Windows),46,4,6,238,88.46 %,8.00 %,92.00 %,0.8214,98.35 %,1.65 %,11.54 %,Denominator = 243 Bi-Daily Continuous Inference Windows

@@ -1,0 +1,4 @@
+event_window,mean_kp,min_dst_nt,max_ae_nt,solar_wind_kms,imf_bz_nt,space_weather_classification,causal_isolation_action
+Baseline Calm (July 14-Aug 01),1.12,-12 nT,110 nT,360 km/s,+2.1 nT,QUIET_TIME_REFERENCE,CLEAN_BASELINE
+Global Substorm (Aug 02-03),4.28,-48 nT,420 nT,550 km/s,-8.5 nT,GLOBAL_IONOSPHERIC_SUBSTORM,EXCLUDED_AND_DISCARDED (r=0.94)
+Target Pre-Event (Aug 04-14),0.92,-8 nT,95 nT,345 km/s,+1.8 nT,EXCEPTIONALLY_QUIET_NATURAL_STATE,ZERO_SPACE_WEATHER_CONTAMINATION

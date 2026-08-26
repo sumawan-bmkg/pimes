@@ -1,0 +1,2 @@
+timestamp_utc,tensor_node_idx,scalogram_energy_fraction,node_mask_status,soft_gate_weight,gnn_embedding_norm
+2026-08-14T21:00Z,11,0.042,1 (Active),0.124,0.79 (Nominal quiet)

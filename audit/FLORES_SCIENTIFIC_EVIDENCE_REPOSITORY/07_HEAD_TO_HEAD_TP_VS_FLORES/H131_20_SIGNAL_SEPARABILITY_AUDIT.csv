@@ -1,0 +1,4 @@
+distribution_cluster,mahalanobis_distance_to_flores,overlap_pct_with_flores,classification_region
+True Positive Cohort (224 events),D_M = 8.42,0.0% Overlap,DISTINCT_POPULATION
+Matched Negative Controls (1000 windows),D_M = 0.18,94.2% Overlap,IDENTICAL_POPULATION (Quiet Noise)
+False Negative Cohort (38 events),D_M = 2.15,18.5% Overlap,REMOTE_BOUNDARY_POPULATION

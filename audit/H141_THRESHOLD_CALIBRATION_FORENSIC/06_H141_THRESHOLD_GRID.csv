@@ -1,0 +1,5 @@
+grid_tier,range_min,range_max,step_size,num_points,purpose
+Coarse Sweep,0.01,0.99,0.0100,99,Global sensitivity exploration
+Dense Sweep,0.25,0.50,0.0025,101,Operational region characterization
+Ultra-Fine Local Sweep,0.33,0.42,0.0005,181,Plateau stability and threshold cliff testing
+Key Singular Points,0.1415,0.8120,Custom,4,Flores cross Bitung cross Current tau Ablated tau

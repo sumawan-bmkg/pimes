@@ -1,0 +1,5 @@
+candidate_policy,pod,far,csi,alert_burden_mo,pareto_status
+Global Baseline (tau = 0.3714),0.8540,0.0744,0.800,30.25,PARETO_OPTIMAL_PRIMARY
+Hierarchical Candidate,0.8588,0.0779,0.802,30.50,PARETO_OPTIMAL_SECONDARY
+Unconstrained Regional,0.8740,0.1240,0.772,34.20,DOMINATED_OVERFITTING
+Flores Forced (tau = 0.1415),0.9084,0.3737,0.589,47.50,DOMINATED_NOISE_FLOOR

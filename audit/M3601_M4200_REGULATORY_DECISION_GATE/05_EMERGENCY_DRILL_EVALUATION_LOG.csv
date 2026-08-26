@@ -1,0 +1,5 @@
+DRILL_ID,SIMULATED_EMERGENCY_EVENT,AUTOMATED_SAFETY_ACTION,EXECUTION_TIME,OPERATIONAL_RESULT,DRILL_VERDICT
+DRILL_01,Simulated Space Weather Storm (Dst = -150 nT),Automatic Space Weather Lockout Gate triggered,0.05s,Auto-abstention enforced; no false alert issued,PASSED_DRILL
+DRILL_02,Simulated Unscheduled Model Checkpoint Tamper,Model SHA256 integrity mismatch detected,0.08s,Inference engine self-terminated; kill switch engaged,PASSED_DRILL
+DRILL_03,Simulated Jakarta EOC Network Severance,Node entered local isolated shadow mode,0.12s,Zero public packets sent; logs mirrored locally,PASSED_DRILL
+DRILL_04,Simulated Operator Rapid Rollback Command,Two-Person Rollback token injected,0.10s,System reverted to passive quiet state within 100ms,PASSED_DRILL

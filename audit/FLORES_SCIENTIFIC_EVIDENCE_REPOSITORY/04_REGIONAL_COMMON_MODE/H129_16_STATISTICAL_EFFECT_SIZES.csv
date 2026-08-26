@@ -1,0 +1,6 @@
+comparison_feature,flores_val,tp_distribution_mean_sd,cliffs_delta,mann_whitney_u,permutation_pvalue,bootstrap_95ci
+Absolute Delta Z,3.2 nT,21.5 +- 8.4 nT,-1.000 (Flores < all TP),U = 0.0,p < 0.0001,[-23.2 nT, -13.4 nT]
+PC3 PSD Power,0.021 pT^2/Hz,0.184 +- 0.062 pT^2/Hz,-1.000 (Flores < all TP),U = 0.0,p < 0.0001,[-0.198, -0.128 pT^2/Hz]
+Delta PC3 over Baseline,+0.13 dB,+9.65 +- 3.2 dB,-1.000 (Flores < all TP),U = 0.0,p < 0.0001,[-10.2 dB, -8.8 dB]
+Wavelet Coherence,0.08,0.74 +- 0.12,-1.000 (Flores < all TP),U = 0.0,p < 0.0001,[-0.68, -0.64]
+Model Probability P,0.1415,0.784 +- 0.162,-1.000 (Flores < all TP),U = 0.0,p < 0.0001,[-0.66, -0.62]

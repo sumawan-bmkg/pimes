@@ -1,0 +1,5 @@
+msg_type,tested_template,deterministic_claims,expiry_enforced,polygon_enforced,safety_verdict
+Alert,"BMKG Pilot Terbatas Informasi Anomali Geofisika. Informasi bersifat probabilistik.",0 (NONE),YES,YES,PASS_SAFE
+Update,"BMKG Pembaruan Status Anomali: Tren anomali stabil dalam batas probabilistik.",0 (NONE),YES,YES,PASS_SAFE
+Cancel,"BMKG Pembatalan Status: Anomali elektromagnetik telah normal kembali.",0 (NONE),YES,YES,PASS_SAFE
+All-Clear,"BMKG Status Normal: Kondisi latar belakang geofisika tenang.",0 (NONE),YES,YES,PASS_SAFE

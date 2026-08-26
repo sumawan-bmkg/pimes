@@ -1,0 +1,12 @@
+[Unit]
+Description=Run MAGNITU Phase 4.2.3 Qualification Clock evaluation every 15 minutes
+Documentation=file:///opt/pimes/laws/docs/PHASE4_2_3_QUALIFICATION_GOVERNANCE.md
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=15min
+AccuracySec=1min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

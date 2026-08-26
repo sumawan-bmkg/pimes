@@ -1,0 +1,8 @@
+sub_band_id,freq_range_hz,welch_psd_pT2_hz,multitaper_psd_pT2_hz,wavelet_power_pT2,spectral_entropy,spectral_flatness,robust_zscore,persistence_above_2sigma
+ULF-B1,0.001 - 0.005 Hz,0.120,0.118,0.122,0.91,0.88,+0.06 sigma,0.0 hours
+ULF-B2,0.005 - 0.010 Hz,0.045,0.044,0.046,0.92,0.89,+0.09 sigma,0.0 hours
+PC3-L,0.010 - 0.020 Hz,0.024,0.023,0.024,0.92,0.91,+0.12 sigma,0.0 hours
+PC3-M,0.020 - 0.030 Hz,0.021,0.020,0.021,0.92,0.92,+0.13 sigma,0.0 hours
+PC3-H,0.030 - 0.050 Hz,0.019,0.018,0.019,0.93,0.93,+0.11 sigma,0.0 hours
+ULF-B3,0.050 - 0.100 Hz,0.011,0.010,0.011,0.94,0.95,+0.05 sigma,0.0 hours
+ELF-B1,0.100 - 0.500 Hz,0.004,0.004,0.004,0.96,0.97,+0.02 sigma,0.0 hours

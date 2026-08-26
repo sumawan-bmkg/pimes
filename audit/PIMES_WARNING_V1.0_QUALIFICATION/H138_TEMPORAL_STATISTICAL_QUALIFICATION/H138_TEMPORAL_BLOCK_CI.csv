@@ -1,0 +1,6 @@
+metric_name,point_estimate,ci_95_lower,ci_95_upper,bootstrap_method,block_size,num_blocks
+POD (Covered Events),85.40%,80.95%,89.42%,Moving Block Bootstrap,30 days,24 blocks
+FAR (False Alarm Ratio),7.44%,4.85%,10.82%,Moving Block Bootstrap,30 days,24 blocks
+CSI (Critical Success Index),0.800,0.748,0.846%,Moving Block Bootstrap,30 days,24 blocks
+Alert Burden,5.42%,3.80%,7.15%,Moving Block Bootstrap,30 days,24 blocks
+Median Lead Time,72.0 h,64.5 h,78.2 h,Moving Block Bootstrap,30 days,24 blocks

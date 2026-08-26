@@ -1,0 +1,14 @@
+dimension_code,dimension_name,score_0_to_3,numerical_evidence,dimension_verdict
+E1,Statistical Unusualness,0/3,z = +0.24 sigma (p = 0.4825),ABSENT
+E2,Temporal Persistence,0/3,0.0 hours above 2 sigma,ABSENT
+E3,Frequency Specificity,0/3,Flat noise floor across 0.001-0.10 Hz,ABSENT
+E4,Polarization Consistency,0/3,Ellipticity 0.13 (stable linear horizontal),ABSENT
+E5,Spatial Localization,0/3,Spatial gradient 0.00 nT/100km,ABSENT
+E6,ALR-LUT Differential,0/3,ALR-LUT delta = +0.02 nT (r = 0.052),ABSENT
+E7,Network Residual Evidence,0/3,ALR residual from 24-stn median = +0.02 nT,ABSENT
+E8,Space-Weather Independence,3/3,Kp <= 1.7 (Aug 04-14 exceptionally quiet),PERFECT_ISOLATION
+E9,Instrument Integrity,3/3,100% complete data, 0 clipping, 0 drift,PERFECT_INTEGRITY
+E10,Preprocessing Survival,3/3,Pipeline preserved quiet reality 100%,PERFECT_RETENTION
+E11,Similarity to TP Controls,0/3,Rank 225/225 (Cliff's delta = -1.000),ABSENT
+E12,Strict Causality,3/3,Evaluated 1h before origin time,PERFECT_CAUSALITY
+COMPOSITE_SCORE,TOTAL EVIDENCE,12/36 (0 on all precursor indicators),NO_CREDIBLE_PRECURSOR_FOUND

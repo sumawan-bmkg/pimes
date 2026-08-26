@@ -1,0 +1,4 @@
+date,station,max_level,score,storm_state,event_matched
+2023-01-15,SCN,2,0.72,QUIET,M5.6_Java
+2023-03-20,MLB,3,0.88,QUIET,M6.1_Banda
+2023-05-10,YOG,1,0.51,DISTURBED,NONE

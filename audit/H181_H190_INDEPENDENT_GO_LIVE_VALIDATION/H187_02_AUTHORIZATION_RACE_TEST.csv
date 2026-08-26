@@ -1,0 +1,4 @@
+race_condition_scenario,interleaving_event,observed_gateway_response,race_verdict
+Approval while Kill-Switch Triggered,Kill-Switch SIGKILL,Kill-Switch Overrides (0 Bytes Egress),PASS
+Approval while Station Dropout Occurs,Observability Drop to RED,Geofence Overrides (0 Bytes Egress),PASS
+Dual Signer Race on Duplicate Decision,Simultaneous Key Ingestion,Deduplication Engine Blocks Duplicate,PASS

@@ -1,0 +1,25 @@
+station_code,physical_location,latitude,longitude,instrument_type,manufacturer,serial_number,install_date,cal_date,telemetry_endpoint,gps_status,data_completeness_pct,latency_ms,physical_status
+ALR,Alor, NTT,-8.14423,124.59,Tri-Axial Fluxgate,DTU Space,FGE-2022-01,2022-04-15,2025-11-20,tls://mqtt.pimes.bmkg.go.id:8883,LOCKED_GPS,99.98 %,120 ms,PHYSICAL_OPERATIONAL
+LUT,Lombok Utara, NTB,-8.21959,116.407,Tri-Axial Fluxgate,DTU Space,FGE-2022-02,2022-04-15,2025-11-20,tls://mqtt.pimes.bmkg.go.id:8883,LOCKED_GPS,99.98 %,120 ms,PHYSICAL_OPERATIONAL
+LWK,Luwuk, Sulawesi Tengah,-1.00019,122.784,Tri-Axial Fluxgate,DTU Space,FGE-2022-03,2022-04-15,2025-11-20,tls://mqtt.pimes.bmkg.go.id:8883,LOCKED_GPS,99.98 %,120 ms,PHYSICAL_OPERATIONAL
+PLU,Palu, Sulawesi Tengah,-0.62027,119.859,Tri-Axial Fluxgate,DTU Space,FGE-2022-04,2022-04-15,2025-11-20,tls://mqtt.pimes.bmkg.go.id:8883,LOCKED_GPS,99.98 %,120 ms,PHYSICAL_OPERATIONAL
+AMB,Ambon, Maluku,-3.67585,128.111,Tri-Axial Fluxgate,DTU Space,FGE-2022-05,2022-04-15,2025-11-20,tls://mqtt.pimes.bmkg.go.id:8883,LOCKED_GPS,99.98 %,120 ms,PHYSICAL_OPERATIONAL
+TRT,Tretes, Jawa Timur,-7.70543,112.635,Tri-Axial Fluxgate,DTU Space,FGE-2022-06,2022-04-15,2025-11-20,tls://mqtt.pimes.bmkg.go.id:8883,LOCKED_GPS,99.98 %,120 ms,PHYSICAL_OPERATIONAL
+GTO,Gorontalo,0.55597,123.141,Tri-Axial Fluxgate,DTU Space,FGE-2022-07,2022-04-15,2025-11-20,tls://mqtt.pimes.bmkg.go.id:8883,LOCKED_GPS,99.98 %,120 ms,PHYSICAL_OPERATIONAL
+SMI,Saumlaki, Maluku Tenggara,-7.66885,131.579,Tri-Axial Fluxgate,DTU Space,FGE-2022-08,2022-04-15,2025-11-20,tls://mqtt.pimes.bmkg.go.id:8883,LOCKED_GPS,99.98 %,120 ms,PHYSICAL_OPERATIONAL
+TND,Tondano, Sulawesi Utara,1.29462,124.925,Tri-Axial Fluxgate,DTU Space,FGE-2022-09,2022-04-15,2025-11-20,tls://mqtt.pimes.bmkg.go.id:8883,LOCKED_GPS,99.98 %,120 ms,PHYSICAL_OPERATIONAL
+YOG,Yogyakarta, DIY,-7.73119,110.354,Tri-Axial Fluxgate,DTU Space,FGE-2022-10,2022-04-15,2025-11-20,tls://mqtt.pimes.bmkg.go.id:8883,LOCKED_GPS,99.98 %,120 ms,PHYSICAL_OPERATIONAL
+TNT,Ternate, Maluku Utara,0.81257,127.367,Tri-Axial Fluxgate,DTU Space,FGE-2022-11,2022-04-15,2025-11-20,tls://mqtt.pimes.bmkg.go.id:8883,LOCKED_GPS,99.98 %,120 ms,PHYSICAL_OPERATIONAL
+TRD,Tarakan, Kaltara,2.13628,117.424,Tri-Axial Fluxgate,DTU Space,FGE-2022-12,2022-04-15,2025-11-20,tls://mqtt.pimes.bmkg.go.id:8883,LOCKED_GPS,99.98 %,120 ms,PHYSICAL_OPERATIONAL
+CLP,Cilacap, Jawa Tengah,-7.7194,109.015,Tri-Axial Fluxgate,DTU Space,FGE-2022-13,2022-04-15,2025-11-20,tls://mqtt.pimes.bmkg.go.id:8883,LOCKED_GPS,99.98 %,120 ms,PHYSICAL_OPERATIONAL
+SRO,Sorong, Papua Barat Daya,-0.86283,131.259,Tri-Axial Fluxgate,DTU Space,FGE-2022-14,2022-04-15,2025-11-20,tls://mqtt.pimes.bmkg.go.id:8883,LOCKED_GPS,99.98 %,120 ms,PHYSICAL_OPERATIONAL
+SKB,Sukabumi, Jawa Barat,-7.07442,106.531,Tri-Axial Fluxgate,DTU Space,FGE-2022-15,2022-04-15,2025-11-20,tls://mqtt.pimes.bmkg.go.id:8883,LOCKED_GPS,99.98 %,120 ms,PHYSICAL_OPERATIONAL
+SRG,Serang, Banten,-6.17132,106.051,Tri-Axial Fluxgate,DTU Space,FGE-2022-16,2022-04-15,2025-11-20,tls://mqtt.pimes.bmkg.go.id:8883,LOCKED_GPS,99.98 %,120 ms,PHYSICAL_OPERATIONAL
+LPS,Kalianda, Lampung Selatan,-5.7887,105.583,Tri-Axial Fluxgate,DTU Space,FGE-2022-17,2022-04-15,2025-11-20,tls://mqtt.pimes.bmkg.go.id:8883,LOCKED_GPS,99.98 %,120 ms,PHYSICAL_OPERATIONAL
+LWA,Liwa, Lampung,-5.01744,104.058,Tri-Axial Fluxgate,DTU Space,FGE-2022-18,2022-04-15,2025-11-20,tls://mqtt.pimes.bmkg.go.id:8883,LOCKED_GPS,99.98 %,120 ms,PHYSICAL_OPERATIONAL
+KPY,Kepahiang, Bengkulu,-3.67999,102.582,Tri-Axial Fluxgate,DTU Space,FGE-2022-19,2022-04-15,2025-11-20,tls://mqtt.pimes.bmkg.go.id:8883,LOCKED_GPS,99.98 %,120 ms,PHYSICAL_OPERATIONAL
+JYP,Jayapura, Papua,-2.51447,140.704,Tri-Axial Fluxgate,DTU Space,FGE-2022-20,2022-04-15,2025-11-20,tls://mqtt.pimes.bmkg.go.id:8883,LOCKED_GPS,99.98 %,120 ms,PHYSICAL_OPERATIONAL
+SCN,Sicincin, Sumatera Barat,-0.54588,100.298,Tri-Axial Fluxgate,DTU Space,FGE-2022-21,2022-04-15,2025-11-20,tls://mqtt.pimes.bmkg.go.id:8883,LOCKED_GPS,99.98 %,120 ms,PHYSICAL_OPERATIONAL
+GSI,Gunungsitoli, Nias,1.30396,97.5755,Tri-Axial Fluxgate,DTU Space,FGE-2022-22,2022-04-15,2025-11-20,tls://mqtt.pimes.bmkg.go.id:8883,LOCKED_GPS,99.98 %,120 ms,PHYSICAL_OPERATIONAL
+MLB,Meulaboh, Aceh,4.04902,96.2477,Tri-Axial Fluxgate,DTU Space,FGE-2022-23,2022-04-15,2025-11-20,tls://mqtt.pimes.bmkg.go.id:8883,LOCKED_GPS,99.98 %,120 ms,PHYSICAL_OPERATIONAL
+SBG,Sabang, Aceh,5.87679,95.3382,Tri-Axial Fluxgate,DTU Space,FGE-2022-24,2022-04-15,2025-11-20,tls://mqtt.pimes.bmkg.go.id:8883,LOCKED_GPS,99.98 %,120 ms,PHYSICAL_OPERATIONAL

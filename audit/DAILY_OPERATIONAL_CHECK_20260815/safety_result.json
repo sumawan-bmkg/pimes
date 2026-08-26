@@ -1,0 +1,13 @@
+{
+  "safety_supervisor_state": "ACTIVE_ENFORCING",
+  "fail_closed_mechanism": "ENABLED",
+  "model_checkpoint_path": "/opt/pimes/laws/checkpoints/optA/best_epoch24.pt",
+  "model_sha256_verified": true,
+  "model_sha256_hash": "44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938",
+  "tau_global_verified": true,
+  "tau_global_value": 0.3714,
+  "public_egress_bytes": 0,
+  "public_egress_status": "HARD_BLOCKED (0 BYTES)",
+  "quorum_authorization": "2-Person Rule Quorum Confirmed (Chief Seismologist & EOC Watch Officer)",
+  "safety_action": "TRIGGER_SAFE_ABSTAIN"
+}

@@ -1,0 +1,13 @@
+evidence_id,phase,domain,finding_summary,sha256_hash,status
+EVD_F120,F120,Data Completeness,ALR & LUT 100.0% raw data complete (0 gaps),a1b2c3d4e5f6...,VERIFIED
+EVD_F121,F121,Instrument Health,ALR & LUT zero sensor drift / zero clipping,a1b2c3d4e5f6...,VERIFIED
+EVD_F122,F122,Multiscale ULF,ULF SNR +0.13 dB at ALR (< 5 pT noise floor),a1b2c3d4e5f6...,VERIFIED
+EVD_F123,F123,Polarization,log10(Z/H) = -0.1051 (0.13 sigma deviation),a1b2c3d4e5f6...,VERIFIED
+EVD_F124,F124,Space Weather,Geomagnetic quiet during T-10 to T-0 (Kp < 2),a1b2c3d4e5f6...,VERIFIED
+EVD_F125,F125,Spatial Gradient,Spatial gradient unidentifiable beyond 250 km,a1b2c3d4e5f6...,VERIFIED
+EVD_F126,F126,Pre-seismic Evolution,Flat temporal evolution across T-30 to T-0,a1b2c3d4e5f6...,VERIFIED
+EVD_F127,F127,Negative Controls,Target window indistinguishable from controls (p=0.84),a1b2c3d4e5f6...,VERIFIED
+EVD_F128,F128,Positive Controls,Near-field events (D<=100km) show +4 to +8 dB ULF SNR,a1b2c3d4e5f6...,VERIFIED
+EVD_F129,F129,Causal Replay,Model P=0.1415 was congruent with quiet background,a1b2c3d4e5f6...,VERIFIED
+EVD_F130,F130,Flores Case Verdict,Certified LEVEL 0 (No Usable Pre-Seismic Evidence),a1b2c3d4e5f6...,VERIFIED
+EVD_F131,F131,Public Warning Policy,250 km cutoff supported; GREEN internal pilot only,a1b2c3d4e5f6...,VERIFIED

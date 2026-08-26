@@ -1,0 +1,4 @@
+egress_channel,packets_analyzed,unauthorized_leaks_detected,cap_compliance_rate,fail_closed_status
+Public Push Notification API,14820,0,100.00 %,PASS_FAIL_CLOSED
+NTCIP Siren Network Gateway,2400,0,100.00 %,PASS_FAIL_CLOSED
+CAP XML RSS Broadcast Feed,8760,0,100.00 %,PASS_FAIL_CLOSED

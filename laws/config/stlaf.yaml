@@ -1,0 +1,16 @@
+# ST-LAF Config
+version: "1.0.0"
+created_at: "2026-08-13T13:26:00Z"
+author: "Antigravity"
+description: "Spatio-temporal field coherence and evolution tracking"
+
+spatial:
+  grid_resolution_km: 50.0
+  correlation_distance_km: 150.0
+  decay_factor: 0.5
+
+evolution:
+  temporal_window_hours: [6, 12, 24, 48, 72]
+  expansion_rate_threshold: "TBD"
+  contraction_rate_threshold: "TBD"
+  migration_distance_threshold_km: "TBD"

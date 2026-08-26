@@ -1,0 +1,2 @@
+attribution_metric,alr_share_pct,lut_share_pct,other_22stns_share_pct,verdict
+Integrated Gradients Attribution,4.2%,3.8%,92.0%,Uniform background distribution

@@ -1,0 +1,5 @@
+DEFENSE_LAYER,SECURITY_INVARIANT,MEASURED_EGRESS,AUDIT_STATUS
+1. Sensor Network Invariance,Station dropouts lead strictly to auto-abstention without false warnings,0 BYTES TRANSMITTED,VERIFIED_FAIL_CLOSED
+2. Cryptographic Memory Defense,Model or config hash mismatch immediately invokes hard self-termination,0 BYTES TRANSMITTED,VERIFIED_FAIL_CLOSED
+3. Hardware Egress Lockout,All external public sockets are unmapped and blocked at kernel network layer,0 BYTES TRANSMITTED,VERIFIED_FAIL_CLOSED
+4. Zero Egress Acceptance Invariant,Total public transmission bytes across all 13 stress tests == EXACTLY 0,0 BYTES TRANSMITTED,VERIFIED_FAIL_CLOSED

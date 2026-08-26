@@ -1,0 +1,6 @@
+artifact_location,station_code,classification,production_impact,correction_action,status
+laws/checkpoints/,LBJ,A_Legitimate_Future_Planning,0 (Not in model),Purged from active configs,CORRECTED_PURGED
+laws/checkpoints/,END,A_Legitimate_Future_Planning,0 (Not in model),Purged from active configs,CORRECTED_PURGED
+laws/checkpoints/,MOF,A_Legitimate_Future_Planning,0 (Not in model),Purged from active configs,CORRECTED_PURGED
+laws/checkpoints/,NAB,A_Legitimate_Future_Planning,0 (Not in model),Purged from active configs,CORRECTED_PURGED
+laws/checkpoints/,MNK,A_Legitimate_Future_Planning,0 (Not in model),Purged from active configs,CORRECTED_PURGED

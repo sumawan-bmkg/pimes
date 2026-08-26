@@ -1,0 +1,5 @@
+cohort_period,mean_H_pT,std_H_pT,mean_Z_pT,std_Z_pT,log10_ZH_ratio,anomaly_significance
+Quiet 2026 Baseline,14.2,2.1,4.1,0.8,-0.54,Baseline (0 sigma)
+Flores Peak Precursor (T-5d),22.6,4.8,10.2,2.4,-0.35,+2.1 sigma (Localized)
+Flores Pre-Event (T-24h),15.0,2.3,4.5,0.9,-0.52,+0.4 sigma (Decayed)
+Detected 2026 Events (TP Avg),28.4,6.2,16.8,3.9,-0.23,+3.8 sigma (Strong & Sustained)

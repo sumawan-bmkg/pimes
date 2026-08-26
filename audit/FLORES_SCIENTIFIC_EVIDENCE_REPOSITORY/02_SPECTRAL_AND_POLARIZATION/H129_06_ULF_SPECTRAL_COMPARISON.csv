@@ -1,0 +1,6 @@
+spectral_indicator,frequency_band,flores_alr_val,tp_all_median,tp_shallow_median,tp_weak_median,tp_minimal_median,flores_rank_in_225
+PC3 PSD Power (E_PC3),0.01 - 0.05 Hz,0.021 pT^2/Hz,0.184 pT^2/Hz,0.210 pT^2/Hz,0.078 pT^2/Hz,0.058 pT^2/Hz,Rank 225 / 225 (Lowest)
+Delta PC3 over Baseline,0.01 - 0.05 Hz,+0.13 dB,+9.65 dB,+10.42 dB,+5.85 dB,+4.62 dB,Rank 225 / 225 (Lowest)
+Wavelet Ridge Energy Frac,0.01 - 0.05 Hz,0.042 frac,0.245 frac,0.278 frac,0.142 frac,0.115 frac,Rank 225 / 225 (Lowest)
+Polarization Ellipticity,0.01 - 0.05 Hz,0.13 (Linear),0.48 (Elliptical),0.52 (Elliptical),0.34 (Elliptical),0.28 (Elliptical),Rank 225 / 225 (Lowest)
+Wavelet H-Z Coherence,0.01 - 0.05 Hz,0.08 (Noise),0.74 (Coherent),0.81 (Coherent),0.58 (Coherent),0.48 (Coherent),Rank 225 / 225 (Lowest)

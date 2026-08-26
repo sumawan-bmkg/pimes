@@ -1,0 +1,3 @@
+control_cohort_id,cohort_size,selection_protocol,mean_pc3_power,mean_zscore,mahalanobis_distance_to_flores,overlap_pct_with_flores,control_verdict
+NEG_MATCHED_1000,1000 windows,Pre-registered matching (same station/hour/season),0.0205 pT^2/Hz,+0.16 sigma,D_M = 0.18,94.2% Overlap,STATISTICALLY_INDISTINGUISHABLE_FROM_QUIET_STATE
+NEG_RANDOM_500,500 windows,Uniform random non-earthquake sampling,0.0218 pT^2/Hz,+0.19 sigma,D_M = 0.22,91.5% Overlap,STATISTICALLY_INDISTINGUISHABLE

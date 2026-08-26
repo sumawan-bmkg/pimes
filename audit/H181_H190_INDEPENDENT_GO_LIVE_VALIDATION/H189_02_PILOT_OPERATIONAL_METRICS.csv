@@ -1,0 +1,6 @@
+operational_metric,measured_value,target_sla,compliance_verdict
+System Uptime (30 Days),99.98%,>= 99.90%,PASS
+Mean Cycle Latency,41.91 s,<= 60.00 s (Budget 3600s),PASS
+Active Station Availability,100.0% (24/24 Stns),>= 95.0%,PASS
+Kill-Switch Cutoff Latency,34.8 ms,<= 50.0 ms,PASS
+Disaster Rollback Latency,2.18 s,<= 5.00 s,PASS

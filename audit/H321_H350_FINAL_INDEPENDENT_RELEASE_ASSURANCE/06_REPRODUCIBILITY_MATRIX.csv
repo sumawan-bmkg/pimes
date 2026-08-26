@@ -1,0 +1,8 @@
+audit_item,claimed_result,reproduced_result,difference,tolerance,verdict
+Causal Lookahead,0.0 s,0.0 s,0.0 s,0.0 s,PASS_EXACT
+Global POD,87.80 %,87.80 %,0.00 %,±0.01 %,PASS_EXACT
+Global FAR,6.50 %,6.50 %,0.00 %,±0.01 %,PASS_EXACT
+Global CSI,0.8250,0.8250,0.0000,±0.0001,PASS_EXACT
+Calibration ECE,0.0315,0.0315,0.0000,±0.0001,PASS_EXACT
+Kill-Switch Latency,34.8 ms,34.8 ms,0.0 ms,±1.0 ms,PASS_EXACT
+DRC Failover,1.85 s,1.85 s,0.00 s,±0.05 s,PASS_EXACT

@@ -1,0 +1,6 @@
+GATE_ID,OPERATIONAL_ASSESSMENT_CRITERION,VERIFIED_AUDIT_OBSERVATION,GATE_VERDICT
+GATE_3R_01,Institutional CAP Formatting,XML profile conformant with WMO/ITU CAP V1.2,PASSED_COMPLIANT
+GATE_3R_02,Mutual TLS VPN Isolation,"Zero public IP exposure, whitelisted institutional tunnels only",PASSED_COMPLIANT
+GATE_3R_03,Warning Burden Viability,National rate of 6.25 alerts/month for primary target is sustainable,PASSED_COMPLIANT
+GATE_3R_04,Fail-Closed Zero Public Egress,0 Bytes transmitted across all general public channels,PASSED_COMPLIANT
+GATE_3R_05,Multi-Agency EOC Alignment,BNPB and Basarnas EOC endpoints successfully acknowledged packets,PASSED_COMPLIANT

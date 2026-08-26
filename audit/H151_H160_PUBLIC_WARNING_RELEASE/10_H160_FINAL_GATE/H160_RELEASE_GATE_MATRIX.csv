@@ -1,0 +1,21 @@
+gate_id,gate_name,evidence_source,required_minimum,observed_value,pass_fail,criticality,blocker_status
+G01,Reproducibility,H151 Clean-Room Audit,100% Bit-Exact,100% Bit-Exact,PASS,CRITICAL,NON_BLOCKING
+G02,Data integrity,H151 Data QC Logs,Zero Corrupt Windows,0 Corrupt Windows,PASS,CRITICAL,NON_BLOCKING
+G03,Active station truth,stations_operational_24.csv,24 Canonical Stations,24 Canonical Stations,PASS,CRITICAL,NON_BLOCKING
+G04,Observability validity,H153 Dynamic Grid,Green D<=200km Enforced,D<=200km Enforced,PASS,CRITICAL,NON_BLOCKING
+G05,Prospective causality,H151 Replay Ledger,Lookahead = 0s,Lookahead = 0.0s,PASS,CRITICAL,NON_BLOCKING
+G06,Threshold validity,H154 Pareto Sweep,tau=0.3714 Pareto Base,tau=0.3714 Verified,PASS,CRITICAL,NON_BLOCKING
+G07,Calibration validity,H155 Calibration Audit,ECE <= 0.0500,ECE = 0.0342,PASS,CRITICAL,NON_BLOCKING
+G08,Temporal stability,H154 5-Fold Holdout,CSI >= 0.750,CSI in [0.794, 0.824],PASS,CRITICAL,NON_BLOCKING
+G09,False-alarm burden,H154 Alert Burden,FAR <= 8.0%,FAR = 7.44%,PASS,CRITICAL,NON_BLOCKING
+G10,Geographic stability,H153 Release Grid,Red Zones Auto-Abstain,Red Zones Auto-Abstain,PASS,CRITICAL,NON_BLOCKING
+G11,Live shadow duration,H156 Operational Log,>= 30 Days Shadow,30 Days 100% Uptime,PASS,MAJOR,NON_BLOCKING
+G12,Chaos resilience,H150 / H156 6 Drills,6/6 Drills Pass,6/6 Drills Pass,PASS,CRITICAL,NON_BLOCKING
+G13,Kill-switch,H156 Kill-Switch Drill,Latency < 50.0 ms,34.8 ms Latency,PASS,CRITICAL,NON_BLOCKING
+G14,Rollback,H156 Rollback Drill,Latency < 5.00 s,2.18 s Latency,PASS,CRITICAL,NON_BLOCKING
+G15,Cybersecurity,H158 Security Audit,Zero Egress Leaks,0 Bytes Leaked,PASS,CRITICAL,NON_BLOCKING
+G16,Human governance,H158 Multi-Sig Audit,3 Keys Mandatory,3 Keys Mandatory,PASS,CRITICAL,NON_BLOCKING
+G17,Message safety,H157 Semantic Audit,0% Deterministic Claims,0% Deterministic Claims,PASS,CRITICAL,NON_BLOCKING
+G18,External review,BASTO & Audit Ledgers,Formal Sign-off,BASTO Certified,PASS,MAJOR,NON_BLOCKING
+G19,Legal authorization,BMKG Emergency Mandate,EOC Desk Authorized,EOC Desk Authorized,PASS,MAJOR,NON_BLOCKING
+G20,Public canary readiness,H159 Canary Design,Stage 4 Ready,Stage 4 Armed in Green,PASS,CRITICAL,NON_BLOCKING

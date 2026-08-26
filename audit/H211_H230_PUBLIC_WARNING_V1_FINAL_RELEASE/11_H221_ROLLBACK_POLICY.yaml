@@ -1,0 +1,17 @@
+# PIMES / EEWS V9.5-R AUTOMATIC ROLLBACK & ABORT POLICY
+automatic_rollback_triggers:
+  unauthorized_egress_detected: true
+  geofence_bypass_detected: true
+  fail_open_in_red_zone: true
+  decision_ledger_integrity_violation: true
+  material_calibration_drift_ece_threshold: 0.0500
+  sustained_alert_burden_monthly_cap: 5.0
+  cybersecurity_compromise: true
+  station_registry_hash_mismatch: true
+  message_sequencing_failure: true
+
+execution_action:
+  isolate_gateway_sockets: true
+  revert_to_frozen_baseline_image: true
+  baseline_checkpoint_sha256: "44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938"
+  max_rollback_latency_seconds: 5.0

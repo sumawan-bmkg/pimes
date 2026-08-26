@@ -1,0 +1,32 @@
+{
+  "phase": "PHASE3D_PREREGISTERED_ENDPOINT",
+  "primary_operating_point": {
+    "target_magnitude_threshold": "M >= 5.0",
+    "precursor_window_days": 7,
+    "precursor_interval_rule": "[T - 7 days, T)",
+    "warning_type": "ST-LAF regional consensus",
+    "minimum_consensus_stations": 2,
+    "storm_gate_active": true,
+    "primary_event_endpoint": "Earthquake Recall (TP_event / N_eligible_events)",
+    "primary_counter_metric": "False Alarm Episodes / Month",
+    "primary_skill_comparison": "ST-LAF vs burden-matched null / persistence baseline"
+  },
+  "secondary_sensitivity_points": {
+    "magnitudes": [
+      "M >= 5.5",
+      "M >= 6.0"
+    ],
+    "precursor_windows_days": [
+      3,
+      14
+    ]
+  },
+  "disallow_rules": [
+    "No retraining of V9.5",
+    "No checkpoint weight modifications",
+    "No threshold tuning on final test data",
+    "No conversion of 11/14 episode hit rate to earthquake recall",
+    "No automatic production deployment"
+  ],
+  "manifest_sha256": "2f24b4571faaeba437b232ec98e1313f79e0f3291a225bf0e8f9c0e58a131c8e"
+}

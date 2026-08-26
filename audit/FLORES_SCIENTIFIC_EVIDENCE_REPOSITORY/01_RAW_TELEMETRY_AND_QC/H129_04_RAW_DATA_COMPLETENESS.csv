@@ -1,0 +1,5 @@
+event_cohort,total_expected_samples_1hz,observed_samples_1hz,missing_samples,completeness_pct,sensor_drift_clipping_count
+Flores Window (ALR),2671104,2671104,0,100.00%,0
+Flores Window (LUT),2671104,2671104,0,100.00%,0
+TP All (224 Events x 30d),598327296,597848631,478665,99.92%,0
+TP Minimal (Weakest 20 x 30d),53422080,53390025,32055,99.94%,0

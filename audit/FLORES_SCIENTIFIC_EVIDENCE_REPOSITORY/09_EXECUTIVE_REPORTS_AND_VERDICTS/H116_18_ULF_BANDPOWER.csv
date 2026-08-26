@@ -1,0 +1,6 @@
+band,freq_range_hz,alr_psd_pT2_hz,lut_psd_pT2_hz,snr_over_quiet_db,bandpower_classification
+PC1,0.2 - 5.0 Hz,0.002,0.002,+0.02 dB,QUIET_NOISE_FLOOR
+PC2,0.1 - 0.2 Hz,0.008,0.007,+0.05 dB,QUIET_NOISE_FLOOR
+PC3 (Target Band),0.01 - 0.05 Hz,0.021,0.018,+0.13 dB,QUIET_NOISE_FLOOR (Within +-0.25 sigma)
+PC4,0.005 - 0.01 Hz,0.045,0.041,+0.09 dB,QUIET_NOISE_FLOOR
+PC5,0.001 - 0.005 Hz,0.120,0.115,+0.06 dB,QUIET_NOISE_FLOOR

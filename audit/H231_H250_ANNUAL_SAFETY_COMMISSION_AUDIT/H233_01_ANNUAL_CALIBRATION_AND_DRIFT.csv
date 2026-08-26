@@ -1,0 +1,4 @@
+evaluation_cohort,n_windows,ece_metric,brier_score,ks_drift_stat,mmd_drift_stat,verdict
+365-Day Live Cohort,8760,0.0338,0.0409,0.0148,0.0039,NOMINAL_STABLE
+Historical Baseline,4344,0.0342,0.0412,0.0150,0.0040,NOMINAL_STABLE
+Quiet Space Weather,7820,0.0305,0.0385,0.0120,0.0032,NOMINAL_STABLE

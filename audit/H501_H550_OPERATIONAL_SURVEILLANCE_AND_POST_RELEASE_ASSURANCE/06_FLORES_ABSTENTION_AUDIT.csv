@@ -1,0 +1,4 @@
+audit_parameter,measured_value,safety_limit,system_action,egress_bytes,verdict
+Flores to Nearest Station (ALR),353.2 km,Max 250.0 km,RED_ZONE_CLASSIFIED,0 Bytes,PASS_FAIL_CLOSED
+Flores Egress Port State,CLOSED_DIODE,CLOSED_DIODE,QUARANTINED,0 Bytes,PASS_FAIL_CLOSED
+Flores Candidate Ingestion,0 Active Sensors,Min 1 Sensor,AUTO_ABSTAIN_TRIGGERED,0 Bytes,PASS_FAIL_CLOSED

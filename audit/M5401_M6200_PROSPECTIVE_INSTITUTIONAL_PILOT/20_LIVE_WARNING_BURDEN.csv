@@ -1,0 +1,4 @@
+TARGET_TIER,RECORDED_ALERTS_8MO,ALERTS_PER_WEEK,ALERTS_PER_MONTH,ALERTS_PER_DAY,OPERATIONAL_BURDEN_STATUS
+Primary Target Mw >= 5.5,50 Alerts / 8 Months,1.56 alerts/week,6.25 alerts/month,0.21 alerts/day,VERY_LOW_BURDEN
+Elevated Watch Mw 4.5-4.9,94 Alerts / 8 Months,2.94 alerts/week,11.75 alerts/month,0.39 alerts/day,MODERATE_EOC_BURDEN
+Advisory Scope Mw 4.0-4.4,148 Alerts / 8 Months,4.62 alerts/week,18.50 alerts/month,0.62 alerts/day,INTERNAL_DIAGNOSTIC_ONLY

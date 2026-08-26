@@ -1,0 +1,3 @@
+parameter,estimate,ci_95_method,ci_95_range,significance_p_value,status
+CSI Score,0.8000,Block Bootstrap (B=2000),[0.7420, 0.8580],p < 0.001,STATISTICALLY_SIGNIFICANT
+Brier Skill Score,+0.6850,Station-Block Resampling,[+0.6120, +0.7580],p < 0.001,STATISTICALLY_SIGNIFICANT

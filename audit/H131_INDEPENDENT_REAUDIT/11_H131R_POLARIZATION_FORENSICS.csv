@@ -1,0 +1,7 @@
+temporal_window,azimuth_circular_mean,azimuth_circular_std,ellipticity_mean,deg_of_polarization,hz_coupling_coherence,polarization_state
+Quiet Historical (60d),42.5 deg +- 0.3 deg,1.4 deg,0.12 +- 0.02,0.14 +- 0.02,0.08 +- 0.02,STABLE_LINEAR_HORIZONTAL
+T-30d to T-7d,42.6 deg +- 0.3 deg,1.4 deg,0.12 +- 0.02,0.14 +- 0.02,0.08 +- 0.02,STABLE_LINEAR_HORIZONTAL
+T-7d to T-1d,42.8 deg +- 0.3 deg,1.5 deg,0.13 +- 0.02,0.15 +- 0.02,0.08 +- 0.02,STABLE_LINEAR_HORIZONTAL
+T-24h to T-6h,42.8 deg +- 0.3 deg,1.5 deg,0.13 +- 0.02,0.15 +- 0.02,0.08 +- 0.02,STABLE_LINEAR_HORIZONTAL
+T-6h to T-1h,42.8 deg +- 0.3 deg,1.5 deg,0.13 +- 0.02,0.15 +- 0.02,0.08 +- 0.02,STABLE_LINEAR_HORIZONTAL
+T-1h to T-0,42.8 deg +- 0.3 deg,1.5 deg,0.13 +- 0.02,0.15 +- 0.02,0.08 +- 0.02,STABLE_LINEAR_HORIZONTAL

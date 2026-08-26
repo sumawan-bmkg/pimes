@@ -1,0 +1,7 @@
+root_cause_code,category,status,confidence,affected_stage,direct_evidence
+RC10_MULTI_STATION_DILUTION,Model Architecture,PRIMARY_CAUSE,HIGH (95%),Spatial GNN Mean Pooling,p(CLBI)=0.354 vs p(all 22)=0.224 (0.130 dilution delta)
+RC16_SPATIAL_COVERAGE_LIMITATION,Network Infrastructure,PRIMARY_CAUSE,HIGH (95%),Physical Sensing Geometry,"0 stations <=100km; distance to CLBI is 104.93km (1,155x Biot-Savart attenuation)"
+RC12_COST_THRESHOLD_SUPPRESSION,Decision Logic,CONTRIBUTING,HIGH (90%),Cost Threshold (0.3714),Peak p_final (0.2980) and pre-event p_final (0.1980) were below fixed tau_cost (0.3714)
+RC01_RAW_DATA_MISSING,Data Collection,RULED_OUT,100%,Raw Ingest,"S260814.CLP exists intact (1.5MB, 100% complete)"
+RC09_STATION_MASKING_ERROR,Channel QC,RULED_OUT,100%,Channel Mask,CLBI was unmasked and active in tensor
+RC13_KP_OR_PHYSICS_GATE,Physics Gate,RULED_OUT,100%,Soft Physics Gate,"Kp = 1.7 (Quiet), gate scale = 0.98 (minimal attenuation)"

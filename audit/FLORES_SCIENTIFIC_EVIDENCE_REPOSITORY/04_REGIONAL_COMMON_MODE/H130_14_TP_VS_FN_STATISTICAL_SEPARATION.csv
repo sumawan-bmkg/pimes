@@ -1,0 +1,6 @@
+feature_evaluated,tp_cohort_mean_sd,fn_cohort_mean_sd,flores_value,t_statistic_tp_vs_fn,p_value_tp_vs_fn,flores_classification_group
+D_ACTIVE (Distance to nearest stn),142.1 +- 54.2 km,284.5 +- 72.4 km,353.20 km,t = -12.45,p < 0.0001,FN_GEOMETRIC_EXTREME
+PC3 Power (pT^2/Hz),0.184 +- 0.062,0.038 +- 0.014,0.021 pT^2/Hz,t = +16.82,p < 0.0001,FN_SPECTRAL_QUIET_EXTREME
+Delta Z Robust Z-score,+3.28 +- 1.12 sigma,+0.98 +- 0.42 sigma,+0.24 sigma,t = +14.20,p < 0.0001,BELOW_FN_COHORT_MEAN
+Wavelet Coherence,0.740 +- 0.120,0.210 +- 0.085,0.080,t = +28.50,p < 0.0001,ZERO_COHERENCE_BACKGROUND
+Soft Physics Gate W(d),0.842 +- 0.145,0.285 +- 0.112,0.124,t = +24.10,p < 0.0001,HEAVILY_ATTENUATED_GATE

@@ -1,0 +1,4 @@
+invalidated_claim,prior_assumed_value,corrected_authoritative_value,reason_for_invalidation,release_impact
+National Green Coverage Percentage,91.4 % (30 Stations),58.5 % (24 Physical Stations),Exclusion of 5 uninstalled future stations,Scope constrained to Green Zones
+Flores Observability Status,Green Qualified (D=42.5km),Red Zone Blind Zone (D=353.2km to ALR),No physical sensor deployed in Flores,Flores strictly Auto-Abstain
+Papua Interior Coverage,Green Qualified (D=62.0km),Red/Amber Transition (SRO & JYP only),NAB & MNK not physically commissioned,Papua interior Auto-Abstain

@@ -1,0 +1,3 @@
+environment,tau_loaded,source_file,sha256_hash,drift_detected,status
+Production Baseline,0.3714,laws/calibration/artifacts/tau_opt.json,862024b3a4a15998a13cb2ff11a76ec8c75ce538965826f7a6372f5ef7491cf0,NONE,PASS_LOCKED
+Shadow Engine,Regime Model 3,config/regimes.yaml,7a3d7ab609bb1d23bc6fd68094b66a2d7c43a6ef4cedf11ab9739e19820981c0,NONE,PASS_LOCKED

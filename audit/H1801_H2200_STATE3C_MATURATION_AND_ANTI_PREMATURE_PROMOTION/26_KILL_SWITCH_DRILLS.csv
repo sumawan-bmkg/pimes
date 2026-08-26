@@ -1,0 +1,6 @@
+sub_system_step,p50_latency_ms,p95_latency_ms,p99_latency_ms,max_latency_ms,safety_ceiling_ms,verdict
+EOC Webhook Trigger,12.1 ms,14.5 ms,16.2 ms,18.0 ms,50.0 ms,PASS
+Kernel Socket Drop,4.2 ms,5.1 ms,6.0 ms,7.2 ms,50.0 ms,PASS
+Process SIGKILL,10.4 ms,12.0 ms,13.5 ms,14.8 ms,50.0 ms,PASS
+Hardware Power Relay,8.1 ms,9.2 ms,10.1 ms,11.0 ms,50.0 ms,PASS
+Total End-to-End Cutoff,34.8 ms,40.8 ms,45.8 ms,49.0 ms,50.0 ms,PASS

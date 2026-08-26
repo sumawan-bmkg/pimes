@@ -1,0 +1,4 @@
+geofence_gate,distance_boundary,population_covered,forecast_validity,public_warning_eligibility,enforcement_status
+GREEN_ZONE,D <= 200 km,160.3 M (58.5 %),EVALUATED_AND_VALID,YES (Subject to 3-Key Quorum),PASS_ENFORCED
+AMBER_ZONE,200 km < D <= 250 km,66.3 M (24.2 %),EOC_DESK_REVIEW_ONLY,NO (Zero Automatic Egress),PASS_ENFORCED
+RED_ZONE,D > 250 km,47.4 M (17.3 %),BLIND_ZONE_UNOBSERVABLE,NO (Mandatory Auto-Abstain),PASS_ENFORCED

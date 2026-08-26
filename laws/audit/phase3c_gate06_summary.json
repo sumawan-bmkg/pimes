@@ -1,0 +1,10 @@
+{
+  "gate": "GATE_06_LAWS_EPISODES",
+  "total_episodes": 350,
+  "elevated_episodes": 350,
+  "risk_episodes": 0,
+  "max_duration_days": 21,
+  "mean_duration_days": 3.1685714285714286,
+  "output_episodes": "d:\\opt\\pimes\\laws\\audit\\phase3c_laws_episodes.parquet",
+  "result": "PASS"
+}

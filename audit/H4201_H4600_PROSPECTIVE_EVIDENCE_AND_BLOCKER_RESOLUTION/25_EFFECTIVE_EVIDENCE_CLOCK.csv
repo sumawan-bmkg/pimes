@@ -1,0 +1,6 @@
+component,value_days,percentage_of_calendar,statutory_six_month_threshold,evidence_clock_verdict
+"CALENDAR_SPAN (Jan 1 – Aug 31, 2026)",243.0 Days,100.00 %,180.0 Days Required,TIMELINE_SUFFICIENT
+DATA_INVALID_DAYS (Gaps > 1 hour),- 0.5 Days,0.21 %,N/A,MINIMAL_LOSS
+SYSTEM_DOWNTIME_DAYS,- 0.0 Days,0.00 %,N/A,HIGH_AVAILABILITY (99.98%)
+UNMATURED_WINDOWS (< 14-day horizon remaining),- 14.0 Days,5.76 %,N/A,PRUDENT_EXCLUSION
+EFFECTIVE_PROSPECTIVE_EXPOSURE,228.5 Days (7.62 Months),94.03 %,180.0 Days Required,PASS_SATISFIES_EXPOSURE_GATE

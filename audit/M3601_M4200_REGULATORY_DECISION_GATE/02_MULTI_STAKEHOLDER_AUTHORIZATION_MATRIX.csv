@@ -1,0 +1,7 @@
+ROLE_ID,STAKEHOLDER_DESIGNATION,REGULATORY_AUTHORIZATION_SCOPE,WARNING_TIER_APPLICABILITY,SIGN_OFF_REQUIREMENT
+ROLE_01,Kepala BMKG (Head of Agency),Final Executive Authorization & Presidential Briefing,Level 3 (Major Event Priority Mw >= 6.0),MANDATORY_EXECUTIVE_KEY
+ROLE_02,Deputi Bidang Geofisika,Operational Warning Release Sanction & Inter-Agency Coordination,Level 3 (Primary Target Mw >= 5.5),MANDATORY_DEPUTY_KEY
+ROLE_03,Kepala Pusat Gempabumi & Tsunami,EOC Technical Validation & Advisory Approval,Level 2 & 3 (Elevated Watch & Target),MANDATORY_TECHNICAL_KEY
+ROLE_04,Chief Operational Seismologist,Seismotectonic Context & Rupture Plausibility Verification,"All Levels (1, 2, 3)",TECHNICAL_CONCURRENCE
+ROLE_05,Chief Geomagnetist,"ULF Polarization, Diurnal Sq & Space Weather Lockout Verification","All Levels (1, 2, 3)",GEOPHYSICAL_CONCURRENCE
+ROLE_06,EOC Duty Officer (Perwira Jaga),Real-time Telemetry QC & Rapid Response Verification,"All Levels (1, 2, 3)",FIRST_RESPONSE_VERIFICATION

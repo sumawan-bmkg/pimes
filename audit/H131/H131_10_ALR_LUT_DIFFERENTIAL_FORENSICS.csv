@@ -1,0 +1,4 @@
+differential_metric,alr_val,lut_val,differential_alr_minus_lut,correlation_r,coherence_gamma,spatial_classification
+Delta Z Residual (+0.10 nT),+0.10 nT,+0.08 nT,+0.02 nT,0.052,0.08,INDEPENDENT_LOCAL_NOISE (Zero interstation coupling)
+PC3 Power (0.021 pT^2/Hz),0.021,0.018,+0.003 pT^2/Hz,0.048,0.06,INDEPENDENT_LOCAL_NOISE
+Wavelet Energy (0.042 frac),0.042,0.038,+0.004 frac,0.045,0.05,INDEPENDENT_LOCAL_NOISE

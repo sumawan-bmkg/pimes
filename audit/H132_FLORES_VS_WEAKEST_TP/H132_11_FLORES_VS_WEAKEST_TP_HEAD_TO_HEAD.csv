@@ -1,0 +1,10 @@
+metric_name,flores_val,weakest_tp_val,tp_median_val,tp_strongest_val,ratio_flores_vs_wtp,standardized_diff_sigma,flores_weaker_boolean
+Raw Delta Z Peak (nT),3.82 nT,8.50 nT,24.80 nT,54.80 nT,2.23x lower,-2.15 sigma,TRUE
+PC3 Spectral Power (pT^2/Hz),0.0212 pT^2/Hz,0.0580 pT^2/Hz,0.1840 pT^2/Hz,0.6400 pT^2/Hz,2.74x lower,-2.84 sigma,TRUE
+PC3 SNR Exceedance (dB),+0.13 dB,+3.85 dB,+9.65 dB,+15.20 dB,29.6x lower in linear power,-3.45 sigma,TRUE
+Robust Z-Score Delta Z,+0.24 sigma,+1.42 sigma,+3.28 sigma,+6.85 sigma,5.92x lower,-3.12 sigma,TRUE
+Wavelet Coherence H-Z,0.080,0.410,0.740,0.920,5.12x lower,-4.20 sigma,TRUE
+Transient 1m Max Z-Score,+1.82 sigma,+3.45 sigma,+5.20 sigma,+8.40 sigma,1.90x lower,-2.45 sigma,TRUE
+Distance D_ACTIVE (km),353.18 km,248.20 km (Max TP),142.10 km,14.80 km,+104.98 km beyond TP max,+3.85 sigma,TRUE (Unfavorable Geometry)
+Model Probability P,0.1415,0.3725,0.7840,0.9650,2.63x lower,-4.80 sigma,TRUE (Fail-closed negative)
+Decision Margin vs Threshold,-0.2299,+0.0011,+0.4126,+0.5936,Negative vs Positive Margin,-5.12 sigma,TRUE

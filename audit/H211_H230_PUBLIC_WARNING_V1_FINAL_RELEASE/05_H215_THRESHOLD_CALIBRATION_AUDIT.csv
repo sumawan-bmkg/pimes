@@ -1,0 +1,4 @@
+threshold_type,tau_value,pod,far,csi,ece,brier_score,recommendation_status
+Global Baseline,0.3714,0.8540,0.0744,0.8000,0.0342,0.0412,KEEP_0.3714 (LOCKED PRODUCTION BASELINE)
+Observability Regime,Dynamic [0.36-0.38],0.8702,0.0685,0.8175,0.0315,0.0395,APPROVED_FOR_SHADOW_AND_CANARY
+Forced Flores Trigger,0.1415,0.9084,0.3737,0.5890,0.1250,0.1420,STRICTLY_PROHIBITED_RUINOUS

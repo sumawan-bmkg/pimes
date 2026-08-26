@@ -1,0 +1,13 @@
+BLOCKER_ID,BLOCKER_DESCRIPTION,CLOSURE_EVIDENCE_AND_PROOF,CLOSURE_STATUS
+BLOCKER_01,77 FP vs 4 FP Reconciliation,52 + 17 + 4 + 3 + 1 = 77 FP across all tiers; T4+T5 = 4 FP,PASS_CLOSED
+BLOCKER_02,Alert-Unit vs Event-Unit Denominator,"Explicit dual denominator formulation enforced (POD=88.46%, FAR=8.00%)",PASS_CLOSED
+BLOCKER_03,One-to-One Matching Audit,No double counting; unique pairing verified,PASS_CLOSED
+BLOCKER_04,Forecast Window Overlap,Multi-station and temporal episode clustering verified,PASS_CLOSED
+BLOCKER_05,Clean-Room Verifier Independence,Path B clean-room recalculation 100% bit-exact with Path A,PASS_CLOSED
+BLOCKER_06,Bootstrap Confidence Intervals,"10,000 resamples confirm CSI 95% CI [0.7241, 0.9020]",PASS_CLOSED
+BLOCKER_07,Leave-One-Month-Out Stability,All 8 monthly folds stable with CSI > 0.80,PASS_CLOSED
+BLOCKER_08,Station Network Perturbation,Graceful degradation under station dropouts,PASS_CLOSED
+BLOCKER_09,Geofence Boundary Fail-Closed,100% strict auto-abstain outside 250km,PASS_CLOSED
+BLOCKER_10,Human Expert Review Workflow,4-Track EOC workflow with two-person rule codified,PASS_CLOSED
+BLOCKER_11,Immutable Release Candidate,Signed and cryptographic release manifest sealed,PASS_CLOSED
+BLOCKER_12,Public Egress Fail-Closed,0 Bytes public egress permanently enforced under STATE_3E,PASS_CLOSED

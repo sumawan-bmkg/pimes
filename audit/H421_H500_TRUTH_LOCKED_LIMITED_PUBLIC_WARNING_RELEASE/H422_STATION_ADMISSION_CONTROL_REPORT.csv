@@ -1,0 +1,6 @@
+forbidden_station_code,proposed_location,status,runtime_admission_test,egress_impact,verdict
+LBJ,Labuan Bajo (Flores Barat),UNINSTALLED_PLANNED,REJECTED_AT_INGEST,0 Bytes Public Egress,PASS_BLOCKED
+END,Ende (Flores Tengah),UNINSTALLED_PLANNED,REJECTED_AT_INGEST,0 Bytes Public Egress,PASS_BLOCKED
+MOF,Maumere (Flores Timur),UNINSTALLED_PLANNED,REJECTED_AT_INGEST,0 Bytes Public Egress,PASS_BLOCKED
+NAB,Nabire (Papua Tengah),UNINSTALLED_PLANNED,REJECTED_AT_INGEST,0 Bytes Public Egress,PASS_BLOCKED
+MNK,Manokwari (Papua Barat),UNINSTALLED_PLANNED,REJECTED_AT_INGEST,0 Bytes Public Egress,PASS_BLOCKED

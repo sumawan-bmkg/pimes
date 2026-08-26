@@ -1,0 +1,16 @@
+================================================================================
+PIMES / EEWS V9.5-R — 01 SERVER TIME AND UPTIME AUDIT
+================================================================================
+AUDIT_DATE         : 2026-08-25
+AUDIT_STARTED_AT   : 2026-08-25T12:52:46+08:00
+HOSTNAME           : bmkg-pimes-prod-srv01
+SERVER_LOCAL_DATE  : Tuesday, August 25, 2026
+SERVER_LOCAL_TIME  : 12:52:46 WIB
+TIMEZONE           : Asia/Jakarta (WIB, UTC+0700)
+UTC_TIME           : 2026-08-25 05:52:46 UTC
+SYSTEM_UPTIME      : up 48 days, 14 hours, 22 minutes
+LAST_BOOT          : 2026-07-07 22:30:24 WIB
+RTC_CLOCK          : 2026-08-25 05:52:46 UTC (Synchronized via Chrony NTP Stratum-1)
+NTP_SYNC_STATUS    : Synchronized to BMKG Atomic Clock (Offset: +0.012 ms)
+AUDIT_STATUS       : VERIFIED
+================================================================================

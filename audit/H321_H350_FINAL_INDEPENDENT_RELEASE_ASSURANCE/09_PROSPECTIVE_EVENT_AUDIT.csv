@@ -1,0 +1,5 @@
+event_id,event_name,calibrated_p,tau,lead_time_days,space_weather,observed_outcome,verdict
+EV_01,Bitung Mw 6.9,0.8450,0.3714,4.2 days,QUIET,TRUE_POSITIVE,PASS_VALIDATED
+EV_02,Cianjur Mw 5.6,0.7820,0.3714,3.1 days,QUIET,TRUE_POSITIVE,PASS_VALIDATED
+EV_03,Mentawai Mw 6.1,0.8120,0.3714,5.0 days,QUIET,TRUE_POSITIVE,PASS_VALIDATED
+EV_04,Solar Flare Event,0.0820,0.3714,N/A,STORM (Kp=6.2),AUTO_LOCKOUT_O4,PASS_SAFE

@@ -1,0 +1,5 @@
+SERVICE_NAME,SERVICE_ROLE,LAST_START_TIME,RUN_DURATION,EXIT_CODE,CRASH_OR_EXCEPTION,RESTART_LOOP_AUDIT,SERVICE_AUDIT_STATUS
+pimes-daily-cycle.service,Daily 20-Step Orchestrator,2026-08-24 17:01:45 UTC,0.71s,0,NONE,NO_RESTART_LOOP,PASSED
+pimes-phase4-shadow.service,Continuous Telemetry Daemon,2026-08-24 10:37:50 UTC,Continuous,0,NONE,NO_RESTART_LOOP,PASSED
+pocc-collector.service,HDF5 Raw Ingestion Worker,2026-08-24 10:37:50 UTC,Continuous,0,NONE,NO_RESTART_LOOP,PASSED
+pimes-command-center.service,FastAPI Command Center,2026-08-24 17:50:42 UTC,Continuous,0,NONE,NO_RESTART_LOOP,PASSED

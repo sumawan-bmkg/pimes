@@ -1,0 +1,7 @@
+station_code,station_name,lat,lon,operational_status,health_score_pct,freshness_seconds,canonical_verified
+GSI,Gunungsitoli,1.30,97.58,ACTIVE_HEALTHY,100.0%,1.0s,TRUE
+TRT,Tarutung,2.02,98.98,ACTIVE_HEALTHY,100.0%,1.0s,TRUE
+LEM,Lembang,-6.82,107.62,ACTIVE_HEALTHY,100.0%,1.0s,TRUE
+TND,Tondano,1.30,124.91,ACTIVE_HEALTHY,100.0%,1.0s,TRUE
+ALR,Alor,-8.30,124.52,ACTIVE_HEALTHY,100.0%,1.0s,TRUE
+CLBI,Cilacap-B,N/A,N/A,HARD_BLOCKED,0.0%,N/A,NON_CANONICAL_ISOLATED

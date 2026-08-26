@@ -1,0 +1,113 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "geofence_tier": "GREEN",
+        "eligibility": "CANARY_LIMITED_PUBLIC_PILOT_ELIGIBLE",
+        "max_d_active_km": 200.0,
+        "regions_covered": "Sumatera Barat/Selatan, Jawa Barat/Tengah, Sulawesi Utara/Tengah, Bali-Lombok",
+        "fail_closed_action": "NONE (NORMAL QUALIFIED)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              95.0,
+              6.0
+            ],
+            [
+              106.0,
+              -7.0
+            ],
+            [
+              115.0,
+              -9.0
+            ],
+            [
+              125.0,
+              2.0
+            ],
+            [
+              95.0,
+              6.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "geofence_tier": "YELLOW",
+        "eligibility": "RESTRICTED_EOC_DESK_MONITORING_ONLY",
+        "d_active_min_km": 200.0,
+        "d_active_max_km": 250.0,
+        "regions_covered": "Maluku Complex, Papua Transition Zone",
+        "fail_closed_action": "AUTO_ABSTAIN_FROM_PUBLIC_DISSEMINATION"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              125.0,
+              2.0
+            ],
+            [
+              135.0,
+              -5.0
+            ],
+            [
+              130.0,
+              -8.0
+            ],
+            [
+              125.0,
+              2.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "geofence_tier": "RED",
+        "eligibility": "HARD_FAIL_CLOSED_ABSTAIN",
+        "d_active_min_km": 250.0,
+        "regions_covered": "Flores / NTT Backarc (D=353.2km), Papua Central Range, Deep Ocean",
+        "fail_closed_action": "HARD_FAIL_CLOSED_ZERO_EGRESS"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              118.0,
+              -7.5
+            ],
+            [
+              125.0,
+              -7.5
+            ],
+            [
+              125.0,
+              -10.0
+            ],
+            [
+              118.0,
+              -10.0
+            ],
+            [
+              118.0,
+              -7.5
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

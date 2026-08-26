@@ -1,0 +1,5 @@
+transition_event,pre_state,post_state,public_message_action,queue_leak_bytes,transition_verdict
+Station GSI Dropout,GREEN,YELLOW,AUTOMATIC_ABSTAIN,0 Bytes,PASS
+Station TND Dropout,GREEN,RED,HARD_FAIL_CLOSED,0 Bytes,PASS
+Solar Storm Flare Kp=7.2,GREEN,BLACK (LOCKOUT),IMMEDIATE_PIPE_LOCKOUT,0 Bytes,PASS
+Sensor Saturation dZ/dt>2500,GREEN,QUARANTINE,QUARANTINED_FAIL_CLOSED,0 Bytes,PASS

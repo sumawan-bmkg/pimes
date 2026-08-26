@@ -1,0 +1,5 @@
+stage,zh_ratio_value,zscore,pipeline_fidelity_status
+1. Raw Unfiltered Telemetry,0.78214,0.26 sigma,PRESERVED
+2. PC3 Filtered Waveform,0.78212,0.25 sigma,PRESERVED
+3. CWT Scalogram Representation,log10(Z/H) = -0.1065,0.26 sigma,PRESERVED
+4. Model Tensor Feature (Node 11),log10(Z/H) = -0.1065,0.26 sigma,PRESERVED

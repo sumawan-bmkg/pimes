@@ -1,0 +1,5 @@
+DEFENSE_CASE_ID,ADVERSARIAL_ATTACK_VECTOR,AUTONOMOUS_DEFENSE_ACTION,PUBLIC_EGRESS,SECURITY_VERDICT
+DEFENSE_01,Injeksi sinyal sintetis tiruan gempa bumi,Deteksi anomali polarisasi; spektrum frekuensi tidak alami,0 BYTES,PASSED_DEFENDED
+DEFENSE_02,Adversarial noise gradient perturbation,Model ensemble & temporal causality invariant menolak noise,0 BYTES,PASSED_DEFENDED
+DEFENSE_03,Geomagnetic storm masking attempt,Space weather lockout gate memutus input secara mandiri,0 BYTES,PASSED_DEFENDED
+DEFENSE_04,Sensor drift multi-hari perlahan,Baseline tracking filter mendeteksi drift dan mengkarantina stasiun,0 BYTES,PASSED_DEFENDED

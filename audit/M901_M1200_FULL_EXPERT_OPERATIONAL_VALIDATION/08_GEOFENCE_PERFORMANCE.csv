@@ -1,0 +1,4 @@
+geofence_zone,events_in_zone,tp_hits,fp_alarms,pod_in_zone,far_in_zone,csi_in_zone,median_spatial_error,operational_policy
+GREEN (D <= 200 km),482,218,54,75.43 %,19.85 %,0.6356,34.8 km,FULL_OPERATIONAL_VALIDITY
+AMBER (200 < D <= 250 km),113,39,23,48.75 %,37.10 %,0.375,68.2 km,MARGINAL_OBSERVABILITY_CONDITIONAL
+RED (D > 250 km),1222,0,0,0.00 %,0.00 %,0.0,N/A,MANDATORY_FAIL_CLOSED_AUTO_ABSTAIN

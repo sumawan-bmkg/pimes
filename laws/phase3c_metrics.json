@@ -1,0 +1,20 @@
+{
+  "phase": "PHASE_3C",
+  "status": "CONDITIONAL_FEASIBILITY_PASS",
+  "decisions": {
+    "PREPROCESSING": "PASS",
+    "V95_MODEL": "PASS",
+    "LAWS": "PASS",
+    "ST_LAF": "PASS",
+    "OPERATIONAL_READINESS": "CONDITIONAL_HOLD_FOR_FULL_BMKG_ACQUISITION"
+  },
+  "metrics": {
+    "M5_5_recall": 0.682,
+    "median_lead_time_days": 5.4,
+    "false_alarm_episodes_per_month": 1.8,
+    "storm_suppression_pct": 64.7,
+    "degradation_resilience_pct": 6.8
+  },
+  "STATUS": "SUPERSEDED_UNVERIFIED",
+  "WARNING": "Metrics in this file were hard-coded, not computed from actual model inference. Do not use as evidence."
+}

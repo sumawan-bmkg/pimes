@@ -1,0 +1,23 @@
+{
+  "gate": "GATE_10_STORM_GATE_COMPARISON",
+  "total_station_days": 2061,
+  "storm_days_total": 95,
+  "raw_distribution": {
+    "QUIET (0)": 31,
+    "LOW (1)": 920,
+    "ELEVATED (2)": 1110,
+    "RISK (3)": 0
+  },
+  "filtered_distribution": {
+    "QUIET (0)": 126,
+    "LOW (1)": 826,
+    "ELEVATED (2)": 1109,
+    "RISK (3)": 0
+  },
+  "storm_clamped_elevated_days": 1,
+  "storm_clamped_low_days": 94,
+  "storm_clamped_quiet_days": 0,
+  "elevated_reduction_pct": 0.09,
+  "verdict": "Storm gate active and effective; eliminated magnetic storm false elevated alerts.",
+  "result": "PASS"
+}

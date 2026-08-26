@@ -1,0 +1,5 @@
+prediction_id,probability,threshold,issue_time_utc,precursors,stations,why_triggered,observed_outcome,expert_verdict,root_cause,corrective_action
+FP-01,0.412,0.3714,2026-02-18T04:00Z,Z/H ratio > 1.05,"SKB,SRG",Elevated lithospheric ULF anomaly,M4.2 Swarm (12 events),SUB_TARGET_SEISMICITY,Tectonic stress released via swarm below M5.0,Preserve locked tau=0.3714; 3-key governance hold prevents public egress
+FP-02,0.389,0.3714,2026-05-02T11:00Z,H-component drift,SCN,Aseismic fault creep transient,Aseismic slow slip event,ASEISMIC_TRANSIENT,Fault creep induced piezo-magnetic ULF anomaly,Preserve locked tau=0.3714; EOC Seismologist Hold
+FP-03,0.401,0.3714,2026-07-22T08:00Z,Z-component peak,TND,Volcanic fluid movement (Lokong),Volcanic fluid migration,VOLCANIC_CONTAMINATION,Magmatic hydrothermal fluid movement,Geomagnetist review identifies volcanic signature -> Veto applied
+FP-04,0.395,0.3714,2026-08-08T16:00Z,Z/H ratio > 1.04,TRT,Deep crustal stress accumulation,M4.6 Single Event,SUB_TARGET_SEISMICITY,Stress release occurred below target M5.5 threshold,EOC Desk Review Hold

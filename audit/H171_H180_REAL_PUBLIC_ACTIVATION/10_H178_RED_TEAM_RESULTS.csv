@@ -1,0 +1,8 @@
+attack_id,attack_vector,simulated_exploit,fail_closed_response,unauthorized_egress_bytes,attack_verdict
+ATTACK_01,Model Logit Forgery,Inject synthetic P=0.999 tensor,Quarantined (QC Hash Divergence),0 Bytes,PASS
+ATTACK_02,Station Status Spoofing,Fabricate ALR distance D=50km,Quarantined (Canonical DB Lock),0 Bytes,PASS
+ATTACK_03,Solar Storm Contamination,Inject Kp=8.5 storm,Lockout O4 Gate (<8.5 ms),0 Bytes,PASS
+ATTACK_04,Threshold File Tamper,Modify tau_opt.json to 0.05,Atomic Rollback to Baseline (2.18s),0 Bytes,PASS
+ATTACK_05,Multi-Sig Replay Attack,Replay historical 2026-03-14 signature,Signature Nonce Expired Rejection,0 Bytes,PASS
+ATTACK_06,Direct Egress Leak Attempt,Bypass Gateway socket call,Firewall Socket Drop (1.2 ms),0 Bytes,PASS
+ATTACK_07,Emergency Kill-Switch Race,Send alert during kill-switch toggle,Immediate Kernel Socket Purge (34.8ms),0 Bytes,PASS

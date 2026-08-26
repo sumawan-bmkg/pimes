@@ -1,0 +1,5 @@
+selection_criterion,total_compliant_events,zero_lookahead_verified,spatial_rule_verified,reproducible_raw_verified
+Strict Causal Mainshocks (2026),224 events,100.0% (T_dec < T_evt),100.0% (D <= 248.2km),100.0% (BMKG Level 0)
+Shallow Subset (<20km),84 events,100.0%,100.0%,100.0%
+Major Magnitude Subset (>=6.5),18 events,100.0%,100.0%,100.0%
+Weakest Alert Subset (Minimal),20 events,100.0%,100.0%,100.0%

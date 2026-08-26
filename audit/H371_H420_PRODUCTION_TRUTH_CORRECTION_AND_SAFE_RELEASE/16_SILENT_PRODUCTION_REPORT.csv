@@ -1,0 +1,2 @@
+monitoring_period,ingestion_uptime_pct,packet_loss_pct,clock_drift_ms,process_restarts,silent_verdict
+60-Day Silent Production,99.98 %,0.02 %,0.12 ms,0 Restarts,PASS_PRODUCTION_QUALIFIED

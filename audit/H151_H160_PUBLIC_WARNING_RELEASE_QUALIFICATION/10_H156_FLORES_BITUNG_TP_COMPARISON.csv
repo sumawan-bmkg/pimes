@@ -1,0 +1,9 @@
+feature_name,bitung_mw69_tp,weakest_tp_event,flores_mw768_case,forensic_differentiation
+Hypocenter Distance D_ACTIVE,68.4 km,185.0 km,353.2 km,Flores is 5.16x further than Bitung
+Active Stations Count <=250km,5 stations,2 stations,0 stations,Flores has zero local network coverage
+PC3 ULF Power Spectral Density,18.5 dB,8.4 dB,2.1 dB (Noise Floor),No detectable ULF emission at ALR/LUT
+Z/H Polarization Anomaly Ratio,4.8x,2.3x,1.1x (Isotropic),Zero polarization signature for Flores
+Spatial Wavelet Coherence,0.78,0.48,0.08 (Random),No inter-station coherence for Flores
+Raw Model Logit,+1.65,+0.12,-1.80,Model strongly suppresses Flores
+Calibrated Probability P,0.8450,0.3850,0.1415,P_Flores is within normal noise floor
+Operational Decision,TRUE_POSITIVE_ALERT,TRUE_POSITIVE_ALERT,ABSTAIN_FAIL_CLOSED,Flores correctly gated by Observability

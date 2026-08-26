@@ -1,0 +1,4 @@
+event_cohort,total_events,zero_lookahead_compliance_pct,mean_lead_time_hours,min_lead_time_hours,max_lead_time_hours,causality_status
+True Positive Mainshocks (N=224),224,100.0%,78.4h (3.26 days),1.0h,336.0h (14.0 days),STRICTLY_PROSPECTIVE
+False Negative Events (N=38),38,100.0%,Evaluated at T-1h,1.0h,1.0h,STRICTLY_PROSPECTIVE
+Flores Target Event (bmg2026pwtr),1,100.0%,Evaluated at T-1h (20:58Z),1.0h,1.0h,STRICTLY_PROSPECTIVE (Zero lookahead)

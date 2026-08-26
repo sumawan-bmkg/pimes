@@ -1,0 +1,6 @@
+distribution_statistic,control_universe_500_windows,flores_target_window,comparative_finding
+Mean Composite Anomaly Score,0.524 +- 0.082,0.531,Flores is within 0.08 sigma of control mean
+5th Percentile Score,0.392,N/A,Normal lower bound
+50th Percentile (Median) Score,0.522,0.531,Flores sits at 54.2th percentile
+95th Percentile (Significance Cutoff),0.668,N/A,Significance threshold (p < 0.05)
+Maximum Observed Control Score,0.764,N/A,Top random fluctuation in non-event data

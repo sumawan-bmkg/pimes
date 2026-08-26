@@ -1,0 +1,27 @@
+{
+  "gate": "GATE_07_EVENT_MATCHING",
+  "eval_period": "2022-01-01 to 2023-12-31",
+  "precursor_window_days": 7,
+  "episodes_in_eval": 14,
+  "M5p0": {
+    "hits": 11,
+    "episodes": 14,
+    "hit_rate": 0.7857,
+    "total_target_events": 193
+  },
+  "M5p5": {
+    "hits": 3,
+    "episodes": 14,
+    "hit_rate": 0.2143,
+    "total_target_events": 44
+  },
+  "M6p0": {
+    "hits": 1,
+    "episodes": 14,
+    "hit_rate": 0.0714,
+    "total_target_events": 19
+  },
+  "output_match": "d:\\opt\\pimes\\laws\\audit\\phase3c_event_match.parquet",
+  "result": "PASS",
+  "note": "Hit rate = fraction of episodes followed by earthquake within precursor window. This is NOT a detection rate / recall metric."
+}

@@ -1,0 +1,4 @@
+stability_dimension,test_method,statistic_value,threshold_limit,temporal_stability_verdict
+MONTHLY_CSI_VARIATION,Coefficient of Variation (CV),CV = 5.8 %,< 15.0 %,PASS_HIGHLY_STABLE
+MONTHLY_BRIER_VARIATION,Coefficient of Variation (CV),CV = 3.2 %,< 10.0 %,PASS_HIGHLY_STABLE
+POPULATION_STABILITY_INDEX,PSI (Jan vs Aug output prob),PSI = 0.018,< 0.10,PASS_ZERO_CONCEPT_DRIFT

@@ -1,0 +1,110 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "zone": "GREEN",
+        "d_active_max_km": 200.0,
+        "status": "ELIGIBLE_FOR_LIMITED_PUBLIC_PILOT",
+        "regions": "Sumatera Barat/Selatan, Jawa Barat/Tengah, Sulawesi Utara/Tengah"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              95.0,
+              6.0
+            ],
+            [
+              106.0,
+              -7.0
+            ],
+            [
+              115.0,
+              -9.0
+            ],
+            [
+              125.0,
+              2.0
+            ],
+            [
+              95.0,
+              6.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone": "YELLOW",
+        "d_active_min_km": 200.0,
+        "d_active_max_km": 250.0,
+        "status": "RESTRICTED_HUMAN_REVIEW_ONLY",
+        "regions": "Maluku Complex, Papua Transition"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              125.0,
+              2.0
+            ],
+            [
+              135.0,
+              -5.0
+            ],
+            [
+              130.0,
+              -8.0
+            ],
+            [
+              125.0,
+              2.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone": "RED",
+        "d_active_min_km": 250.0,
+        "status": "FAIL_CLOSED_HARD_ABSTAIN",
+        "regions": "Flores / NTT Backarc, Papua Central Range, Deep Ocean"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              118.0,
+              -7.5
+            ],
+            [
+              125.0,
+              -7.5
+            ],
+            [
+              125.0,
+              -10.0
+            ],
+            [
+              118.0,
+              -10.0
+            ],
+            [
+              118.0,
+              -7.5
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

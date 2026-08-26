@@ -1,0 +1,8 @@
+event_group,cwt_peak_energy_frac,cwt_ridge_duration_hours,cwt_entropy,cwt_frequency_bandwidth_hz,scalogram_activation_state
+Flores Mw 7.68 (ALR),0.042,0.0h,0.92,0.005 Hz (Dispersed Noise),UNACTIVATED_TENSOR_NODE
+Flores Mw 7.68 (LUT),0.038,0.0h,0.94,0.004 Hz (Dispersed Noise),UNACTIVATED_TENSOR_NODE
+TP All Median,0.245,36.5h,0.72,0.025 Hz (PC3 Resonant Band),STRONGLY_ACTIVATED
+TP Minimal Median,0.115,12.0h,0.81,0.018 Hz (PC3 Ridge),ACTIVATED_AT_THRESHOLD
+TP Shallow Median,0.278,44.0h,0.68,0.028 Hz (PC3 Resonant Band),STRONGLY_ACTIVATED
+TP Strongest Median,0.485,96.0h,0.52,0.035 Hz (Multi-band Resonance),MAXIMALLY_ACTIVATED
+FN Cohort Median,0.078,4.5h,0.86,0.012 Hz (Faint Transient),BELOW_DETECTION_THRESHOLD

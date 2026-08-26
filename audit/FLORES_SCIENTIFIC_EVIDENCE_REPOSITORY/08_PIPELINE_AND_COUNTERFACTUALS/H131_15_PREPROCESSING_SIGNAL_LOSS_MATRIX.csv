@@ -1,0 +1,6 @@
+processing_module,intended_function,signal_lost_status,loss_mechanism,audit_conclusion
+Sq Detrending,Remove diurnal solar quiet,NO,Removes 24h ionospheric wave,LEGITIMATE_AND_PRESERVED
+PC3 Filtering,Isolate 0.01-0.05 Hz,NO,Filters non-ULF frequencies,LEGITIMATE_AND_PRESERVED
+CWT Scalogram,Time-frequency mapping,NO,Continuous Morlet wavelet,NO_COMPUTATIONAL_LOSS
+Tensor Normalization,Z-score scaling,NO,Preserves relative amplitudes,NO_COMPUTATIONAL_LOSS
+SoftPhysicsGate,Downweight distant stations,YES (Geometric),Distance-dependent weighting W(d),PHYSICAL_GEOMETRY_CONFORMANT

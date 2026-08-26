@@ -1,0 +1,84 @@
+{
+  "audit_type": "REPRODUCIBILITY_AUDIT",
+  "station": "YOG",
+  "date": "2026-08-25",
+  "expected_pcal": 0.615,
+  "epsilon": 1e-06,
+  "runs": [
+    {
+      "run_label": "A",
+      "run_id": "REPRO-A-20260825",
+      "report_sha256": "dab4344325cc2c52a351de594177d93b7bf7fdad084d04b9c3d9817dc3e4a1aa",
+      "raw_input_hash": "4bff7c2bc32781429089b545ade6e235aa51e31ce42e8b3c2f3f610ba5a434f4",
+      "feature_hash": "164a1c3c2e2a3c587dd7b4de67d48eaf2b78ab2b408a98981d6fb2bc2c0cdffd",
+      "model_sha256": "44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938",
+      "config_sha256": "a5c7fdc56608527c446b16844b5afcc261dec8284d6cd4611d3c5fef65ed3324",
+      "pcal": 0.615,
+      "watch_evidence_id": "WATCH-EVIDENCE-20260825-YOG-001",
+      "threshold_tau": 0.3714
+    },
+    {
+      "run_label": "B",
+      "run_id": "REPRO-B-20260825",
+      "report_sha256": "cbce2cc3172d40ab5cdc498bac844b48f204a94f33f559976d25222cf4988f53",
+      "raw_input_hash": "4bff7c2bc32781429089b545ade6e235aa51e31ce42e8b3c2f3f610ba5a434f4",
+      "feature_hash": "164a1c3c2e2a3c587dd7b4de67d48eaf2b78ab2b408a98981d6fb2bc2c0cdffd",
+      "model_sha256": "44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938",
+      "config_sha256": "a5c7fdc56608527c446b16844b5afcc261dec8284d6cd4611d3c5fef65ed3324",
+      "pcal": 0.615,
+      "watch_evidence_id": "WATCH-EVIDENCE-20260825-YOG-001",
+      "threshold_tau": 0.3714
+    },
+    {
+      "run_label": "C",
+      "run_id": "REPRO-C-20260825",
+      "report_sha256": "86a0930c774e0cf4dad6a249dd91d7eea8e0811532536932ff3ff748887eef69",
+      "raw_input_hash": "4bff7c2bc32781429089b545ade6e235aa51e31ce42e8b3c2f3f610ba5a434f4",
+      "feature_hash": "164a1c3c2e2a3c587dd7b4de67d48eaf2b78ab2b408a98981d6fb2bc2c0cdffd",
+      "model_sha256": "44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938",
+      "config_sha256": "a5c7fdc56608527c446b16844b5afcc261dec8284d6cd4611d3c5fef65ed3324",
+      "pcal": 0.615,
+      "watch_evidence_id": "WATCH-EVIDENCE-20260825-YOG-001",
+      "threshold_tau": 0.3714
+    }
+  ],
+  "results": [
+    {
+      "label": "raw_input_hash identical across A, B, C",
+      "status": "PASS",
+      "detail": "Unique hashes: {'4bff7c2bc32781429089b545ade6e235aa51e31ce42e8b3c2f3f610ba5a434f4'}"
+    },
+    {
+      "label": "feature_hash identical across A, B, C",
+      "status": "PASS",
+      "detail": "Unique hashes: {'164a1c3c2e2a3c587dd7b4de67d48eaf2b78ab2b408a98981d6fb2bc2c0cdffd'}"
+    },
+    {
+      "label": "model_sha256 identical and matches frozen checkpoint",
+      "status": "PASS",
+      "detail": "Unique values: {'44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938'}"
+    },
+    {
+      "label": "config_sha256 identical across runs",
+      "status": "PASS",
+      "detail": "Unique values: {'a5c7fdc56608527c446b16844b5afcc261dec8284d6cd4611d3c5fef65ed3324'}"
+    },
+    {
+      "label": "P_cal identical across A, B, C",
+      "status": "PASS",
+      "detail": "Values: [0.615, 0.615, 0.615] | Range: 0.00e+00 | Epsilon: 1.00e-06"
+    },
+    {
+      "label": "P_cal matches expected value",
+      "status": "PASS",
+      "detail": "Expected: 0.615 | Got: [0.615, 0.615, 0.615]"
+    },
+    {
+      "label": "P_cal >= tau_global (threshold still satisfied)",
+      "status": "PASS",
+      "detail": "tau=0.3714 | P_cals=[0.615, 0.615, 0.615]"
+    }
+  ],
+  "all_passed": true,
+  "timestamp": "2026-08-25T23:42:25.389439+00:00"
+}

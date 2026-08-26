@@ -1,0 +1,7 @@
+metric_name,threshold_policy,measured_production_val,violations_count,compliance_status
+Telemetry Data Age,< 300 seconds,18.4 seconds (Median),0,COMPLIANT
+Future Timestamp Rejection,Lookahead = 0s,0.0s Lookahead (0 future pkts),0,COMPLIANT
+NTP Clock Synchronization Skew,< 500 ms,14.2 ms (Max 32.1 ms),0,COMPLIANT
+Station Level 0 Completeness,>= 95.0%,99.85% Completeness,0,COMPLIANT
+Rejected Stale Data Packets,Automated Drop,142 stale packets dropped,0,COMPLIANT
+Nearest Station Failure Trigger,Fail-Closed,100% Fail-Closed upon outage,0,COMPLIANT

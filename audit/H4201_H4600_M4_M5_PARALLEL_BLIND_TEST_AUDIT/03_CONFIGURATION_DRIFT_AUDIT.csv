@@ -1,0 +1,4 @@
+subsystem,config_parameter,locked_value,audit_timestamp_utc,verdict
+INFERENCE_ENGINE,tau_global,0.3714,2026-08-24T08:13:05.136133+00:00,NO_DRIFT
+GEOFENCE,red_zone_abstain,TRUE,2026-08-24T08:13:05.136147+00:00,NO_DRIFT
+EGRESS_FIREWALL,public_egress,0_BYTES_BLOCKED,2026-08-24T08:13:05.136152+00:00,NO_DRIFT

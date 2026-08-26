@@ -1,0 +1,5 @@
+model_type,formula,r_squared,p_value,model_validity
+Constant / Flat,A(r) = C,0.002,0.85,DISTANCE_ATTENUATION_MODEL_NOT_IDENTIFIABLE
+Inverse Distance,A(r) = A0 / r,0.008,0.72,UNSUPPORTED (Signal buried in noise)
+Inverse Square,A(r) = A0 / r^2,0.012,0.65,UNSUPPORTED (Signal buried in noise)
+Inverse Cube,A(r) = A0 / r^3,0.015,0.61,UNSUPPORTED (Signal buried in noise)

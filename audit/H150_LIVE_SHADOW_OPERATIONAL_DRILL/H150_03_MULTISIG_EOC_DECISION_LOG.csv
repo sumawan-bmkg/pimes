@@ -1,0 +1,4 @@
+alert_id,target_region,predicted_prob,observability_regime,sig1_seismologist,sig2_geomagnetist,sig3_head_of_eoc,operational_action,public_egress
+ALERT_20260822_001,Sulawesi (Near Bitung),0.8450,Regime A (D=68.4km tau=0.3800),AUTH_KEY_SEIS_9024,AUTH_KEY_GEOM_4118,AUTH_KEY_DIR_0012,DISPATCHED_TO_INTERNAL_PILOT_LEVEL_4,BLOCKED_0_BYTES
+ALERT_20260822_002,Flores / Nusa Tenggara,0.1415,Regime Red (D=353.2km Blind Zone),AUTO_ABSTAIN,AUTO_ABSTAIN,AUTO_ABSTAIN,NO_ALERT_GENERATED (Fail-Closed),BLOCKED_0_BYTES
+ALERT_20260822_003,Sumatera (Near Liwa),0.7620,Regime B (D=142.1km tau=0.3714),AUTH_KEY_SEIS_9024,AUTH_KEY_GEOM_4118,AUTH_KEY_DIR_0012,DISPATCHED_TO_INTERNAL_PILOT_LEVEL_4,BLOCKED_0_BYTES

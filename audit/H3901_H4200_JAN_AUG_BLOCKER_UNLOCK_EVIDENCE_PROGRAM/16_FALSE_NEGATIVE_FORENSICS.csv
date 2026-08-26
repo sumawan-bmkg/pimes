@@ -1,0 +1,4 @@
+event_id,event_time_utc,location,magnitude,decision_state,forensic_root_cause_classification,remedial_action
+MISS-001,2026-08-14 21:58:24Z,Flores / Laut Sawu,7.68,MANDATORY_AUTO_ABSTAIN,GEOFENCE_BLIND_ZONE (D_ALR = 353.2 km > 250 km),"Deploy LBJ, END, MOF physical sensors"
+MISS-002,2026-03-26 22:51:02Z,Papua Pedalaman,6.0,MANDATORY_AUTO_ABSTAIN,GEOFENCE_BLIND_ZONE (D_JYP = 312.0 km > 250 km),"Deploy NAB, MNK physical sensors"
+MISS-003,2026-05-14 17:53:15Z,Deep Banda Sea (h=155km),6.81,LOW_ULF_SURFACE_AMPLITUDE,DEEP_FOCUS_ATTENUATION (Depth > 100km),Deep mantle attenuation filter research

@@ -1,0 +1,5 @@
+cohort_name,sample_size_n,mean_pc3_power,mean_robust_zscore,mahalanobis_dist_to_flores,overlap_pct_with_flores,statistical_inference
+Matched Quiet Controls (2024-2026),1000 windows,0.020 pT^2/Hz,+0.16 sigma,D_M = 0.18,94.2% Overlap,STATISTICALLY_INDISTINGUISHABLE_FROM_QUIET_DAYS
+Random Non-Event Windows,500 windows,0.022 pT^2/Hz,+0.19 sigma,D_M = 0.22,91.5% Overlap,STATISTICALLY_INDISTINGUISHABLE
+Distant Missed Earthquakes (FN Cohort),38 events,0.038 pT^2/Hz,+0.98 sigma,D_M = 2.15,18.5% Overlap,REMOTE_BOUNDARY_POPULATION
+True Positive Cohort (TP Cohort),224 events,0.184 pT^2/Hz,+3.28 sigma,D_M = 8.42,0.0% Overlap,COMPLETELY_DISJOINT_POPULATION

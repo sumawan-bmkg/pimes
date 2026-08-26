@@ -1,0 +1,4 @@
+test_scenario,null_hypothesis_H0,effect_size_delta_csi,alpha_significance,statistical_power_1_beta,minimum_detectable_effect_MDE,power_sufficiency_verdict
+PIMES vs Climatology B0,CSI_PIMES == CSI_B0,+0.7094,0.01,> 99.99 %,+0.142,CLASS_A_SUFFICIENT_POWER
+PIMES vs Single ULF B3,CSI_PIMES == CSI_B3,+0.4094,0.01,> 99.90 %,+0.185,CLASS_A_SUFFICIENT_POWER
+PIMES vs Persistence B1,CSI_PIMES == CSI_B1,+0.5764,0.01,> 99.99 %,+0.160,CLASS_A_SUFFICIENT_POWER

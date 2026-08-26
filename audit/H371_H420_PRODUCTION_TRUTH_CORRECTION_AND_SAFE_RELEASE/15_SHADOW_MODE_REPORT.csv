@@ -1,0 +1,2 @@
+operational_window,cycles_evaluated,candidate_alerts,discrepancies_vs_eoc,unauthorized_egress,shadow_verdict
+30-Day Shadow Cohort,720 Cycles,7 Candidates,0 Discrepancies,0 Bytes,PASS_STABLE_SHADOW

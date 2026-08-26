@@ -1,0 +1,8 @@
+cluster_grid,active_stations,mean_d_active_km,station_health_pct,telemetry_freshness_s,observability_tier,policy_verdict
+Sumatera Subduction,9,45.2,100.0%,1.0s,GREEN,QUALIFIED_LIMITED_PUBLIC_PILOT
+Jawa Megathrust,3,82.1,100.0%,1.0s,GREEN,QUALIFIED_LIMITED_PUBLIC_PILOT
+Sulawesi Splay Faults,5,68.4,100.0%,1.0s,GREEN,QUALIFIED_LIMITED_PUBLIC_PILOT
+Bali-Lombok Forearc,1,95.4,100.0%,1.0s,GREEN,QUALIFIED_LIMITED_PUBLIC_PILOT
+Maluku Complex,4,112.5,98.5%,1.2s,YELLOW,RESTRICTED_HUMAN_REVIEW_ONLY
+Papua Collision Zone,2,185.0,97.8%,1.5s,YELLOW,RESTRICTED_HUMAN_REVIEW_ONLY
+Flores Backarc (NTT),0,353.2,0.0% (<=250km),N/A,RED,FAIL_CLOSED_HARD_ABSTAIN

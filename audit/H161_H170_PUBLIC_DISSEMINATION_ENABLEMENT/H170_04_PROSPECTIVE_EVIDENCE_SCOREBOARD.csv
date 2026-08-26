@@ -1,0 +1,10 @@
+evaluation_domain,measured_value,safety_benchmark,compliance_verdict
+Probability of Detection (POD),85.40% (Global) / 87.02% (Regime),>= 80.0%,PASS
+False Alarm Ratio (FAR),7.44% (Global) / 6.85% (Regime),<= 8.0%,PASS
+Critical Success Index (CSI),0.8000 (Global) / 0.8175 (Regime),>= 0.750,PASS
+Expected Calibration Error (ECE),0.0342,<= 0.0500,PASS
+Brier Reliability Score,0.0412,<= 0.0600,PASS
+Public Warning Fatigue Exposure,24.5 / 100k pop / year,<= 50.0 / 100k,PASS
+Kill-Switch Emergency Cutoff,34.8 ms,<= 50.0 ms,PASS
+Disaster Rollback to Frozen,2.18 s,<= 5.00 s,PASS
+Public Network Egress,0 Bytes,0 Bytes Outbound,PASS

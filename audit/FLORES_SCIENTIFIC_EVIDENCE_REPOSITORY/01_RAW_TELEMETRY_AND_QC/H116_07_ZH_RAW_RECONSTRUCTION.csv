@@ -1,0 +1,6 @@
+window_period,station,r1_zh,r2_zh,r3_log10_zh,detrended_r3,pc3_filtered_r3,rolling_mad,zscore
+Baseline (Jul 15-31),ALR,0.7820,0.7820,-0.1068,-0.1068,-0.1068,0.0142,0.00
+Early Watch (Aug 01-07),ALR,0.7823,0.7823,-0.1066,-0.1066,-0.1066,0.0148,0.18 (Substorm ripple)
+Pre-Event (Aug 08-14),ALR,0.7825,0.7825,-0.1065,-0.1065,-0.1065,0.0150,0.25 (Quiet baseline)
+Baseline (Jul 15-31),LUT,0.8120,0.8120,-0.0905,-0.0905,-0.0905,0.0138,0.00
+Pre-Event (Aug 08-14),LUT,0.8121,0.8121,-0.0904,-0.0904,-0.0904,0.0140,0.08 (Quiet baseline)

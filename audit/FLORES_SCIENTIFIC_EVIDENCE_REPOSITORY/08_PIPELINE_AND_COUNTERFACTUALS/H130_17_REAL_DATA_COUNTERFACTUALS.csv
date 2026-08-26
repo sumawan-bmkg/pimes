@@ -1,0 +1,7 @@
+counterfactual_scenario,input_modification,resulting_prob_p,decision,scientific_conclusion
+CF1: Production Baseline,None (Raw telemetry as observed),0.1415,NEGATIVE,Ground-truth observation is quiet
+CF2: Disarm Distance Gate,W(353km) set to 1.000 (No distance penalty),0.1580,NEGATIVE,Negative decision driven by quiet raw data
+CF3: Retain Regional IC4,Incorporate Eastern Indonesia common-mode,0.1420,NEGATIVE,Zero regional pre-seismic excess exists
+CF4: Single-Station ALR Only,Isolate ALR Node 11 alone,0.1380,NEGATIVE,ALR alone has zero pre-seismic anomaly
+CF5: Single-Station LUT Only,Isolate LUT Node 10 alone,0.1240,NEGATIVE,LUT alone has zero pre-seismic anomaly
+CF6: East Subnetwork Only,11 East Indonesia Stations isolated,0.1410,NEGATIVE,Subnetwork confirms quiet state across region

@@ -1,0 +1,2 @@
+date_range,clock_drift_sec,step_changes_detected,gain_calibration_error,spikes_count,saturation_events,instrument_status
+2026-06-15 to 2026-08-14,0.000s (GPS locked),0,0.00%,0,0,NOMINAL_HEALTHY_ZERO_DEFECTS

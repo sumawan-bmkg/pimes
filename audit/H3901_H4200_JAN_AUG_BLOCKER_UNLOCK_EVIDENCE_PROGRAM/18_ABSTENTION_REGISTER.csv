@@ -1,0 +1,4 @@
+region_name,geofence_classification,total_episodes_abstained,egress_bytes_sent,public_safety_rationale
+Flores & Laut Sawu,RED_ZONE_BLIND_ZONE (D=353.2km),18,0 BYTES,Avoid ungrounded false warning in unobserved zone
+Papua Interior,RED_ZONE_BLIND_ZONE (D=312.0km),14,0 BYTES,Avoid ungrounded false warning in unobserved zone
+Space Weather Storms (Kp>=4.0),GLOBAL_O4_LOCKOUT,6,0 BYTES,Prevent ionospheric/solar contamination misattribution

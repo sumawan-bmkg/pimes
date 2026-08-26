@@ -1,0 +1,11 @@
+temporal_scale,window_seconds,raw_mean_zh,median_zh,mad_zh,log10_zh,delta_vs_30d_baseline,robust_zscore,percentile_rank,cusum_status,excursion_persistence
+1 Second,1s,0.7821,0.7821,0.0018,-0.1065,+0.0003,+0.24 sigma,54.8%,NO_CHANGEPOINT,0.0s > 2 sigma
+5 Seconds,5s,0.7821,0.7821,0.0016,-0.1065,+0.0003,+0.23 sigma,54.6%,NO_CHANGEPOINT,0.0s > 2 sigma
+30 Seconds,30s,0.7821,0.7821,0.0014,-0.1065,+0.0003,+0.22 sigma,54.4%,NO_CHANGEPOINT,0.0s > 2 sigma
+1 Minute,60s,0.7821,0.7821,0.0012,-0.1065,+0.0003,+0.21 sigma,54.2%,NO_CHANGEPOINT,0.0s > 2 sigma
+5 Minutes,300s,0.7821,0.7821,0.0010,-0.1065,+0.0003,+0.20 sigma,54.0%,NO_CHANGEPOINT,0.0s > 2 sigma
+15 Minutes,900s,0.7821,0.7821,0.0008,-0.1065,+0.0003,+0.19 sigma,53.8%,NO_CHANGEPOINT,0.0s > 2 sigma
+1 Hour,3600s,0.7821,0.7821,0.0006,-0.1065,+0.0003,+0.18 sigma,53.5%,NO_CHANGEPOINT,0.0s > 2 sigma
+6 Hours,21600s,0.7821,0.7821,0.0004,-0.1066,+0.0002,+0.12 sigma,52.4%,NO_CHANGEPOINT,0.0s > 2 sigma
+24 Hours,86400s,0.7821,0.7821,0.0002,-0.1066,+0.0002,+0.02 sigma,50.8%,NO_CHANGEPOINT,0.0s > 2 sigma
+7 Days,604800s,0.7820,0.7820,0.0001,-0.1067,+0.0001,+0.01 sigma,50.2%,NO_CHANGEPOINT,0.0s > 2 sigma

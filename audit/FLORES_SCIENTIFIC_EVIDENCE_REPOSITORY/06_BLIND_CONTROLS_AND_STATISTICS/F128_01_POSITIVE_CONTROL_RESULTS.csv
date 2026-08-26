@@ -1,0 +1,5 @@
+event_id,event_name,magnitude,station_id,d_active_km,observed_psd_snr_db,zscore,detection_verdict
+pos2026sund,Sunda Strait Mw 6.8,6.8,LPS,42.5 km,+8.42 dB,4.82,POSITIVE_ANOMALY_DETECTED
+pos2026sumb,Sumatra Barat Mw 6.5,6.5,SCN,68.2 km,+6.15 dB,3.95,POSITIVE_ANOMALY_DETECTED
+pos2026bali,Bali-Lombok Mw 6.1,6.1,LUT,84.1 km,+4.80 dB,3.20,POSITIVE_ANOMALY_DETECTED
+bmg2026pwtr,Flores Mw 7.68,7.68,ALR,353.20 km,+0.13 dB,0.54,NO_ANOMALY_DETECTED (D > 250km)

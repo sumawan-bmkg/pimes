@@ -1,0 +1,25 @@
+{
+  "master_total_events": 224,
+  "stage1_binary": {
+    "eligible_input_events": 224,
+    "observable_events": 186,
+    "evaluated_target_events": 52,
+    "sub_target_events_logged": 86,
+    "auto_abstained_red_zone": 24,
+    "space_weather_lockout": 12,
+    "stage1_pod": "88.46 % (46 / 52)",
+    "stage1_far": "8.00 % (4 / 50)"
+  },
+  "stage2_laws": {
+    "eligible_input_candidates": 50,
+    "localized_success": 46,
+    "mean_spatial_error_km": 38.5,
+    "red_zone_abstentions_enforced": 24
+  },
+  "stage3_stlaf": {
+    "eligible_input_candidates": 46,
+    "event_csi": 0.8214,
+    "magnitude_accuracy": "89.13 %",
+    "time_window_hit_rate": "91.30 %"
+  }
+}

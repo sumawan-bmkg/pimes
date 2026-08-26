@@ -1,0 +1,9 @@
+stage_level,stage_name,authorized_recipients,allowed_geofence,max_far,max_burden,status
+Level 0,Offline Forensic,None (Offline),N/A,N/A,N/A,COMPLETED
+Level 1,Internal Shadow,Shadow Engine,All Indonesia (Shadow),8.0%,35/mo,COMPLETED
+Level 2,BMKG Internal Pilot,BMKG EOC Staff,All Indonesia (Internal),8.0%,35/mo,COMPLETED
+Level 3,Institutional Pilot,BNPB Pusdalops,Green + Amber Zones,8.0%,35/mo,COMPLETED
+Level 4,Controlled Pilot,Regional BPBDs,Green Zones Only,7.5%,30/mo,COMPLETED
+Level 5,Geographically Limited Public Canary,Public Canary Group,Green Zones Only,7.0%,25/mo,QUALIFIED_READY
+Level 6,Expanded Public Release,General Public,Expanded Green Grid,6.5%,20/mo,FUTURE_ROADMAP
+Level 7,National Service,Nationwide Public,Dense National Grid,5.0%,15/mo,FUTURE_ROADMAP

@@ -1,0 +1,64 @@
+release_ladder:
+  level_0:
+    name: OFFLINE_RESEARCH
+    target_recipients: Research Scientists
+    public_egress: HARD_DISABLED
+    human_approval: NOT_REQUIRED
+    geographic_coverage: Ad-hoc Datasets
+    max_false_alarm_burden: Unlimited
+    rollback_authority: Lead Researcher
+    min_duration: Complete
+  level_1:
+    name: REPRODUCIBLE_REPLAY
+    target_recipients: Verification Engineers
+    public_egress: HARD_DISABLED
+    human_approval: Automated Gate
+    geographic_coverage: 24 Canonical Stations
+    max_false_alarm_burden: FAR <= 10.0%
+    rollback_authority: MLOps Lead
+    min_duration: Complete
+  level_2:
+    name: SHADOW_MODE
+    target_recipients: Internal Daemon / Ledger
+    public_egress: HARD_DISABLED
+    human_approval: Automated Hash Chain
+    geographic_coverage: National 24 Stations
+    max_false_alarm_burden: FAR <= 8.0%
+    rollback_authority: Release Manager
+    min_duration: 6 Months (Completed)
+  level_3:
+    name: INTERNAL_EOC_PILOT
+    target_recipients: BMKG Duty Seismologists & EOC Operators
+    public_egress: HARD_DISABLED
+    human_approval: Mandatory 3-Reviewer Multi-Sig
+    geographic_coverage: Validated Envelope (D <= 250 km)
+    max_false_alarm_burden: < 3.0 alerts / month
+    rollback_authority: Head of Earthquake Division
+    min_duration: 6 Months (Active Candidate)
+  level_4:
+    name: CONTROLLED_RECIPIENT_PILOT
+    target_recipients: BNPB, Regional BPBD, Selected Critical Infrastructure
+    public_egress: ENCRYPTED_PRIVATE_WEBHOOK
+    human_approval: Dual Institutional Multi-Sig
+    geographic_coverage: Validated Envelope Only
+    max_false_alarm_burden: < 2.0 alerts / month
+    rollback_authority: Deputy of Geophysics BMKG
+    min_duration: 12 Months
+  level_5:
+    name: LIMITED_PUBLIC_EXPERIMENTAL_WARNING
+    target_recipients: Registered Public Pilot Users (Mobile App Sandbox)
+    public_egress: RATE_LIMITED_PUBLIC_API
+    human_approval: Institutional Review Board + Duty Officer
+    geographic_coverage: Validated Core Only (D <= 200 km)
+    max_false_alarm_burden: < 1.0 alert / month
+    rollback_authority: Head of BMKG
+    min_duration: 12 Months
+  level_6:
+    name: EXPANDED_PUBLIC_SERVICE
+    target_recipients: General Public (National Dissemination)
+    public_egress: PUBLIC_BROADCAST_ENABLED
+    human_approval: High-Level Automated + Human Escalation
+    geographic_coverage: Complete National Dense Network
+    max_false_alarm_burden: < 0.5 alerts / month
+    rollback_authority: Presidential / Ministerial Level
+    min_duration: Permanent Service

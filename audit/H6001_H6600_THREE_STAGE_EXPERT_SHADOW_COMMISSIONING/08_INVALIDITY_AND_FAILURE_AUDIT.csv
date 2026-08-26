@@ -1,0 +1,4 @@
+audit_id,pipeline_stage,target_scenario,failure_symptom,system_handling,expert_audit_verdict
+FAIL-01,Stage 2 (LAWS),Flores Swarm Event,Spatial algorithm attempts fit with 1 sensor,LAWS flags INSUFFICIENT_EVIDENCE -> Auto-Abstain 0 Bytes,AUDITED_PASS_CORRECT_BEHAVIOR
+FAIL-02,Stage 3 (ST-LAF),Deep Focus Earthquake (155km),Surface ULF attenuation causes magnitude underestimation,ST-LAF flags LOW_CONFIDENCE -> EOC Hold,AUDITED_PASS_MODEL_LIMITATION_LOGGED
+FAIL-03,Stage 1 (Binary),Solar Flare Contamination (Kp=5.2),Raw probability spikes to 0.58,Gate 2 Space Weather Lockout triggers auto-lockout,AUDITED_PASS_CORRECT_LOCKOUT

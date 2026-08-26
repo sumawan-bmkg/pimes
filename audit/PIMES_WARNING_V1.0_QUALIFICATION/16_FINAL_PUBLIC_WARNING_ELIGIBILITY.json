@@ -1,0 +1,9 @@
+{
+  "release_candidate": "PIMES_WARNING_V1.0_RC1",
+  "public_warning_eligible": false,
+  "current_stage": "STAGE_2_CONTROLLED_OPERATIONAL_PILOT",
+  "public_egress_bytes": 0,
+  "qualification_verdict": "QUALIFIED_FOR_INTERNAL_PILOT_ONLY",
+  "hard_disabled_reason": "Policy Requirement: Mandatory oceanic sensor installation (Labuan Bajo) and sustained EOC supervised pilot.",
+  "human_multi_sig_required": true
+}

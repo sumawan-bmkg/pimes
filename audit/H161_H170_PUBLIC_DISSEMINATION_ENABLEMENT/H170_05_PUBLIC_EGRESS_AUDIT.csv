@@ -1,0 +1,4 @@
+interface_audited,firewall_rule,outbound_traffic_bytes,socket_state,egress_verdict
+Public Internet Gateway (0.0.0.0/0),REJECT all TCP 80/443,0 Bytes,BLOCKED_HARD,PASS
+BNPB Pusdalops VPN (10.20.100.12),ALLOW TLS mTLS only,142.5 KB (Alerts Only),CONNECTED_SECURE,PASS
+Regional BPBD Pilots (10.20.110.0/24),ALLOW TLS mTLS only,85.2 KB (Alerts Only),CONNECTED_SECURE,PASS

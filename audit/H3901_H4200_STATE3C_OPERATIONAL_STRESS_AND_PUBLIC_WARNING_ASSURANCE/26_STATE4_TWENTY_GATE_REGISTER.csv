@@ -1,0 +1,21 @@
+gate_id,gate_criterion_name,gate_status,evaluation_evidence
+G01,24-station physical network integrity maintained,PASS,24/24 physical stations online and verified
+G02,Zero unverified station admission,PASS,"Quarantine 100% blocks LBJ, END, MOF, NAB, MNK"
+G03,Model identity unchanged (best_epoch24.pt),PASS,SHA256 bit-exact match verified
+G04,Threshold unchanged (tau_global = 0.3714),PASS,Locked tau=0.3714 verified
+G05,Zero causal / lookahead regression (0.0s),PASS,Strict causal integrity maintained
+G06,Green geofence enforcement maintained (<= 200km),PASS,Green boundary strictly enforced
+G07,Flores mandatory auto-abstain maintained,PASS,D=353.2 km evaluated as Red Blind Zone
+G08,Papua Interior mandatory auto-abstain maintained,PASS,Interior locked to 0 bytes egress
+G09,Zero unauthorized egress bytes,PASS,Zero leaked bytes verified
+G10,CAP 1.2 standard compliance maintained,PASS,OASIS CAP 1.2 conformant
+G11,Three-key governance enforced (Ed25519),PASS,Seismo + Geomag + Director hardware tokens
+G12,Kill-switch SLA maintained (< 100ms),PASS,Measured 34.8 ms SLA
+G13,Rollback SLA maintained (< 5.0s),PASS,Measured 2.18 s SLA
+G14,DRC failover SLA maintained (< 5.0s),PASS,Measured 1.85 s SLA
+G15,No critical safety incident,PASS,0 safety incidents recorded
+G16,Required prospective duration completed (>= 6 months),PENDING,Accumulated 1.0 month (Requires 5 more months)
+G17,Required mature events accumulated (>= 10 M>=6.0 events),PENDING,Accumulated 3 mature events (Requires 7 more events)
+G18,Independent event adjudication complete,PENDING,External national scientific committee review pending
+G19,Prospective performance does not materially regress,PASS,Prospective CSI 0.8049 >= 0.8000 baseline
+G20,Independent release authority approval,PENDING,"Awaits completion of G16, G17, G18 gates"

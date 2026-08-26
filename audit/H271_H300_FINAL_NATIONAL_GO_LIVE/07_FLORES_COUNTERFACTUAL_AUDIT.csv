@@ -1,0 +1,2 @@
+event_name,magnitude,depth_km,old_d_active_km,new_d_active_km,old_regime,new_regime,observed_detection,counterfactual_observability,confidence,limitations
+Flores Mw 7.68 (2021),7.68,14.0 km,353.2 km (ALR),42.5 km (MOF/END),RED (Fail-Closed),GREEN (Observable),NO_HISTORICAL_DETECTION,HIGH_PHYSICAL_OBSERVABILITY,HIGH (99.9%),Synthetic wavefield simulation based on empirical attenuation

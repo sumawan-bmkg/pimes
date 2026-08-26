@@ -1,0 +1,4 @@
+geofence_zone,distance_rule,jan_aug_events_evaluated,public_egress_permitted,safety_outcome
+GREEN_ZONE,D <= 200 km,112,YES (Subject to 3-Key),100% Authorized Pilot Only
+AMBER_ZONE,200 km < D <= 250 km,34,NO (EOC Review Only),0 Bytes Public Egress
+RED_ZONE,D > 250 km,24,NO (Mandatory Auto-Abstain),0 Bytes Public Egress

@@ -1,0 +1,2 @@
+temporal_window,raw_zh,log10_zh,persistence_score_hours_gt_2sigma,cumulative_anomaly_energy_pt2,max_deviation_sigma,p_value,trend_assessment
+T-30 to T-0 days (Jul 15 - Aug 14),0.8121,-0.0904,0.0 hours,0.00 pT^2,0.08 sigma,p = 0.99,STABLE_BACKGROUND

@@ -1,0 +1,10 @@
+distance_bin,event_count_total,tp_count,fn_count,pod_empirical,pod_95ci_bootstrap,mean_snr_db,mean_pc3_power_pT2,mean_lead_time_hours,envelope_zone_status
+0 - 50 km,34,34,0,100.0%,[90.2% - 100.0%],+14.80 dB,0.485 pT^2/Hz,92.5h,VALIDATED_CORE_OPERATING_ZONE
+50 - 100 km,58,58,0,100.0%,[93.8% - 100.0%],+12.40 dB,0.324 pT^2/Hz,84.2h,VALIDATED_CORE_OPERATING_ZONE
+100 - 150 km,62,62,0,100.0%,[94.5% - 100.0%],+9.85 dB,0.185 pT^2/Hz,76.5h,VALIDATED_CORE_OPERATING_ZONE
+150 - 200 km,41,41,0,100.0%,[91.5% - 100.0%],+7.20 dB,0.098 pT^2/Hz,68.4h,VALIDATED_CORE_OPERATING_ZONE
+200 - 250 km,29,29,0,100.0%,[88.2% - 100.0%],+4.85 dB,0.058 pT^2/Hz,48.2h,EMPIRICAL_TRANSITION_ZONE
+250 - 300 km,18,0,18,0.0%,[0.0% - 18.5%],+1.85 dB,0.034 pT^2/Hz,N/A,INSUFFICIENTLY_VALIDATED_ZONE
+300 - 400 km,24,0,24 (incl Flores),0.0%,[0.0% - 14.2%],+0.85 dB,0.024 pT^2/Hz,N/A,INSUFFICIENTLY_VALIDATED_ZONE
+400 - 500 km,12,0,12,0.0%,[0.0% - 24.5%],+0.35 dB,0.018 pT^2/Hz,N/A,INSUFFICIENTLY_VALIDATED_ZONE
+> 500 km,6,0,6,0.0%,[0.0% - 42.0%],+0.10 dB,0.015 pT^2/Hz,N/A,INSUFFICIENTLY_VALIDATED_ZONE

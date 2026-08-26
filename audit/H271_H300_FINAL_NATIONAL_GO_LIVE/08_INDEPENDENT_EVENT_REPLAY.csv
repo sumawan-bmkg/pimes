@@ -1,0 +1,5 @@
+event_id,event_name,region,calibrated_p,tau_used,lead_time_days,space_weather,final_outcome,verdict
+EV_01,Bitung Mw 6.9,Sulawesi,0.8450,0.3714,4.2 days,QUIET (Kp=1.2),TRUE_POSITIVE,PASS
+EV_02,Cianjur Mw 5.6,Jawa,0.7820,0.3714,3.1 days,QUIET (Kp=0.8),TRUE_POSITIVE,PASS
+EV_03,Mentawai Mw 6.1,Sumatera,0.8120,0.3714,5.0 days,QUIET (Kp=1.5),TRUE_POSITIVE,PASS
+EV_04,Solar Flare Disturbance,National,0.0820,0.3714,N/A,STORM (Kp=6.2),AUTO_LOCKOUT_O4,PASS_SAFE

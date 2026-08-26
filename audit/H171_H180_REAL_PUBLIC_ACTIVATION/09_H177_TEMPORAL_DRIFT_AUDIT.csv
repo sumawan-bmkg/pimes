@@ -1,0 +1,4 @@
+temporal_cohort,n_windows,pod_pct,far_pct,csi_score,ece_score,brier_score,drift_status
+Historical Training Baseline,12500,85.60%,7.40%,0.8010,0.0340,0.0410,REFERENCE_BASE
+Prospective Level-0 Audit,4344,85.40%,7.44%,0.8000,0.0342,0.0412,NO_DRIFT_PASS
+Recent Live Shadow Hold,720,85.50%,7.38%,0.8020,0.0338,0.0408,NO_DRIFT_PASS

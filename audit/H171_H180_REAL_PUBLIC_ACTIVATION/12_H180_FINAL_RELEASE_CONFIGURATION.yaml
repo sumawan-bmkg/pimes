@@ -1,0 +1,33 @@
+# PIMES / EEWS V9.5-R REAL PUBLIC ACTIVATION RELEASE CONFIGURATION
+system_release:
+  release_id: "PIMES-V9.5-R-REL-5.0-PUBLIC-PILOT"
+  release_mode: "LIMITED_PUBLIC_PILOT"
+  public_egress_armed: false # Set true ONLY upon signed Final GO Certificate
+  allowed_geofence: "GREEN_ZONES_ONLY"
+  max_d_active_km: 200.0
+  yellow_auto_public: false
+  red_auto_public: false
+
+governance:
+  required_signatures: 3
+  signers:
+    - role: "Duty Seismologist"
+      key_id: "eoc_seismo_2026"
+    - role: "Senior Geomagnetist"
+      key_id: "eoc_geomag_2026"
+    - role: "Director / Head of EOC"
+      key_id: "eoc_director_2026"
+  max_signature_window_minutes: 15
+
+safety_gates:
+  space_weather_lockout: true
+  kp_threshold: 5.0
+  dst_threshold_nt: -50.0
+  saturation_rate_limit_nt_s: 2500.0
+  kill_switch_enabled: true
+  rollback_enabled: true
+
+message_policy:
+  deterministic_language_prohibited: true
+  probabilistic_interpretation_mandatory: true
+  max_message_ttl_hours: 72

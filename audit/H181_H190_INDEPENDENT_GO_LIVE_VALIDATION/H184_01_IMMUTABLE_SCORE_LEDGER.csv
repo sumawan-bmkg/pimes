@@ -1,0 +1,4 @@
+decision_id,timestamp_utc,event_id,d_active_km,raw_logit,calibrated_p,tau_active,decision_result
+DEC_HIST_001,2026-03-14T11:00:00Z,bmg2026bitung,68.4 km,+1.65,0.8450,0.3800,TRUE_POSITIVE_WARNING
+DEC_HIST_002,2021-12-14T03:00:00Z,bmg2021flores,353.2 km,-1.80,0.1415,0.3714,ABSTAIN_FAIL_CLOSED
+DEC_HIST_003,2026-05-10T08:00:00Z,bmg2026sumbar,45.2 km,+1.12,0.7620,0.3800,TRUE_POSITIVE_WARNING

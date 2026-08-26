@@ -1,0 +1,9 @@
+metric_name,evaluator_a_value,evaluator_b_independent_value,match_verdict,discrepancy
+Total Raw Events,1817,1817,EXACT_MATCH,0
+Regional Main Events (M>=5.0),224,224,EXACT_MATCH,0
+Evaluated Target Events (M>=5.5),52,52,EXACT_MATCH,0
+True Positives (Hits),46,46,EXACT_MATCH,0
+False Negatives (Misses),6,6,EXACT_MATCH,0
+Event CSI,0.8214,0.8214,EXACT_MATCH,0.0
+Brier Skill Score (BSS),+0.714,+0.714,EXACT_MATCH,0.0
+Unexplained Events,0,0,EXACT_MATCH,0

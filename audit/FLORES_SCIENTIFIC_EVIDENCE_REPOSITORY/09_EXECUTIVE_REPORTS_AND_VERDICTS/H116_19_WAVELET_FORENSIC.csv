@@ -1,0 +1,2 @@
+wavelet_scale,cwt_energy_fraction,entropy,wavelet_coherence_hz,wavelet_verdict
+Scale 16-64 (PC3 ULF),0.042,0.92,0.08,HOMOGENEOUS_GAUSSIAN_NOISE (No Wavelet Anomaly)

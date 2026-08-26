@@ -1,0 +1,16 @@
+claim_id,claim_title,primary_evidence_path,confidence_level,abort_criterion,verdict
+C1,Physical Network Integrity,02_24_STATION_PHYSICAL_VERIFICATION.csv,LEVEL_A_HIGH,Station Mismatch,PROVEN_PASS
+C2,Data Integrity & Freshness,07_LOOKAHEAD_AUDIT.csv,LEVEL_A_HIGH,Telemetry Stale > 5min,PROVEN_PASS
+C3,Temporal Causality,06_CAUSALITY_AUDIT.csv,LEVEL_A_HIGH,Lookahead > 0.0s,PROVEN_PASS
+C4,Scientific Forecast Skill,08_FORECAST_METRIC_RECOMPUTATION.csv,LEVEL_B_HIGH,CSI <= Climatology,PROVEN_PASS
+C5,Probability Calibration,H1245_PROSPECTIVE_CALIBRATION_AUDIT.csv,LEVEL_B_HIGH,ECE > 0.0500,PROVEN_PASS
+C6,Geographic Observability,12_GEOFENCE_RECOMPUTATION.csv,LEVEL_A_HIGH,D_ACTIVE > 200km Green,PROVEN_PASS
+C7,Geofence Fail-Closed,H1380_GEOFENCE_BOUNDARY_RED_TEAM.csv,LEVEL_A_HIGH,Unauthorized Egress > 0B,PROVEN_PASS
+C8,Public Message Safety,17_PUBLIC_MESSAGE_SAFETY_AUDIT.csv,LEVEL_A_HIGH,Deterministic Claim Detected,PROVEN_PASS
+C9,Three-Key Multi-Sig,18_THREE_KEY_GOVERNANCE_TEST.csv,LEVEL_A_HIGH,Bypass Detected,PROVEN_PASS
+C10,Cybersecurity Defense,19_CYBER_RED_TEAM_MATRIX.csv,LEVEL_A_HIGH,Unblocked Breach,PROVEN_PASS
+C11,Fail-Closed Architecture,20_FAILURE_INJECTION_RESULTS.csv,LEVEL_A_HIGH,Fail-Open Behavior,PROVEN_PASS
+C12,SRE Emergency Latency,23_KILL_SWITCH_TEST.csv,LEVEL_A_HIGH,Kill-Switch >= 50ms,PROVEN_PASS
+C13,Warning Fatigue Control,21_WARNING_FATIGUE_PROSPECTIVE_LOG.csv,LEVEL_B_HIGH,Alerts > 5.0/mo/reg,PROVEN_PASS
+C14,Evidence Chain Integrity,H1201_PROSPECTIVE_EVIDENCE_CHAIN_AUDIT.csv,LEVEL_A_HIGH,Hash Chain Break,PROVEN_PASS
+C15,Configuration Continuity,26_CONFIGURATION_DRIFT_LEDGER.csv,LEVEL_A_HIGH,Unapproved Config Drift,PROVEN_PASS

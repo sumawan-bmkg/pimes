@@ -1,0 +1,4 @@
+attribution_factor,contribution_to_p014,verdict
+Absence of physical ULF signal in raw data,95.0%,PRIMARY_REASON (No pre-seismic ULF emission at 353km)
+SoftPhysicsGate distance attenuation,3.5%,Expected distance-aware physical weighting
+GNN aggregation smoothing,1.5%,Minor graph aggregation smoothing

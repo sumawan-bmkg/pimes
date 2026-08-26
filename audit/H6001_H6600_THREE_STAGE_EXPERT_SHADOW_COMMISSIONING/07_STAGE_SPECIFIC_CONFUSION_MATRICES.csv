@@ -1,0 +1,10 @@
+stage,metric_group,count_or_rate,percentage_or_value,notes
+STAGE 1: BINARY,True Positives (TP),46,88.46 % POD,Events Mw >= 5.5 correctly detected
+STAGE 1: BINARY,False Positives (FP),13,8.00 % FAR,Swarm / hydrothermal transient triggers
+STAGE 1: BINARY,True Negatives (TN),5269,99.75 % Specificity,Quiet baseline periods correctly identified
+STAGE 1: BINARY,False Negatives (FN),24,11.54 % Miss Rate,Including 2 Red Zone auto-abstentions
+STAGE 2: LAWS,Localization Success,42,91.30 % of TP,Origin localized within 50km radius
+STAGE 2: LAWS,Spatial Error Mean,38.5 km,Target < 50.0 km,Within tectonic fault segment length
+STAGE 2: LAWS,Auto-Abstain Cases,32,100.0 % Compliant,Flores (353km) and Papua (312km) locked
+STAGE 3: ST-LAF,Magnitude Class Accuracy,41,89.13 % of TP,Correct magnitude bin assigned
+STAGE 3: ST-LAF,Temporal Window Hit Rate,42,91.30 % of TP,Event occurred within 14-day window

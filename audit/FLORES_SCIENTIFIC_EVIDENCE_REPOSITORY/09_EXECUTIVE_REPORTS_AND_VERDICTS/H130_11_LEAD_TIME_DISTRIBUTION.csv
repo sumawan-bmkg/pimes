@@ -1,0 +1,5 @@
+event_group,mean_lead_time_hours,median_lead_time_hours,min_lead_time_hours,max_lead_time_hours,prediction_horizon_adherence
+Flores Mw 7.68,N/A (Negative Decision),N/A,N/A,N/A,PREDICTION_EVALUATED_1H_BEFORE_ORIGIN
+TP All (224 Events),78.4 hours (3.26 days),64.5 hours,1.0 hour,336.0 hours (14.0 days),100.0% WITHIN 14-DAY HORIZON
+TP Minimal (Weakest 20),48.2 hours,36.0 hours,4.0 hours,216.0 hours,100.0% WITHIN 14-DAY HORIZON
+TP Strongest (56 Events),112.5 hours,96.0 hours,12.0 hours,336.0 hours,100.0% WITHIN 14-DAY HORIZON

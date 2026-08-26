@@ -1,0 +1,5 @@
+slo_metric,target_slo,measured_value,error_budget_consumed,action_threshold,status
+System Ingest Availability,>= 99.90 %,99.98 %,20.0 %,Immediate Alarm if < 99.90%,COMPLIANT
+Unauthorized Public Egress,0 Bytes,0 Bytes,0.0 %,IMMEDIATE HARD STOP,COMPLIANT
+Kill-Switch Cutoff Latency,< 50.0 ms,34.8 ms,69.6 %,Immediate Alarm if > 50.0ms,COMPLIANT
+DRC Failover Latency,<= 3.00 s,1.85 s,61.7 %,Immediate Alarm if > 3.00s,COMPLIANT

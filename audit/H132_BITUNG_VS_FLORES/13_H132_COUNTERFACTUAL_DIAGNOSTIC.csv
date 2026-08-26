@@ -1,0 +1,5 @@
+counterfactual_scenario,tested_event,simulated_probability,operational_decision,inference
+1. Bitung without TNT (D=150km TND only),Bitung,P = 0.7420,ALERT_STILL_TRIGGERED,TND alone was sufficient for detection
+2. Bitung without TNT & TND (D=354km GTO),Bitung,P = 0.2150,FAIL_CLOSED_QUIET,D > 250km causes signal attenuation below threshold
+3. Flores with Bitung Geometry (D=131km),Flores,P = 0.7850 (Hypothetical),WOULD_HAVE_TRIGGERED,Confirms geometric origin of Flores negative
+4. Flores with SoftPhysicsGate Clamp Disabled,Flores,P = 0.1580,STILL_FAIL_CLOSED,Model fails closed even without physics gate

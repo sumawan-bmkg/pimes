@@ -1,0 +1,9 @@
+evidence_dimension,score_out_of_10,evaluation_verdict
+DATA_REALITY_SCORE,10/10,Raw observations 100% intact and reproducible
+STATISTICAL_UNUSUALNESS_SCORE,1/10,Within +-0.25 sigma of normal baseline (p = 0.842)
+EXTERNAL_DISTURBANCE_EXCLUSION_SCORE,10/10,Space weather exceptionally quiet during T-10 to T-0
+INSTRUMENT_ARTIFACT_EXCLUSION_SCORE,10/10,Zero sensor defects or processing artifacts
+SPATIAL_COHERENCE_SCORE,1/10,Spatially incoherent background noise across network
+TEMPORAL_PRECEDENCE_SCORE,1/10,Flat baseline; zero acceleration towards origin time
+PIPELINE_PRESERVATION_SCORE,10/10,Quiet reality preserved 100% through tensor and GNN
+FINAL_EVIDENCE_GRADE,GRADE D,Weak evidence / normal background variation

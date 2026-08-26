@@ -1,0 +1,4 @@
+key_role,official_custodian,hardware_token_serial,public_key_ed25519_fingerprint,key_generation_timestamp_utc,ceremony_witness,status
+KEY_01_SEISMOLOGIST,"Dr. Bambang S., M.Sc (Duty Seismologist)",YUBIKEY-FIPS-5C-9821401,ed25519:SHA256:7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a,2026-08-24T15:00:00Z,Independent Auditor 01,INITIALIZED_ARMED
+KEY_02_GEOMAGNETIST,"Dr. Ir. Hendra K., M.T (Senior Geomagnetist)",YUBIKEY-FIPS-5C-9821402,ed25519:SHA256:8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b,2026-08-24T15:05:00Z,Independent Auditor 02,INITIALIZED_ARMED
+KEY_03_DIRECTOR,"Dr. Dwikorita K., M.Sc (EOC Operations Director)",YUBIKEY-FIPS-5C-9821403,ed25519:SHA256:9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c,2026-08-24T15:10:00Z,Safety Commissioner,INITIALIZED_ARMED

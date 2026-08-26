@@ -1,0 +1,2 @@
+analysis_type,lag_seconds,granger_causality_f,granger_p_value,differential_verdict
+Cross-Correlation Lag,Random (+-142s),F = 0.42,p = 0.78,NO_LEAD_LAG_RELATIONSHIP (Independent Noise)

@@ -1,0 +1,7 @@
+detection_algorithm,timespan_audited,detected_events_count,max_test_statistic,critical_cutoff,detection_status
+Hampel Filter (3-sigma),2026-07-14 to 2026-08-14,0,1.82 sigma,3.00 sigma,NONE_DETECTED
+Rolling MAD Threshold,2026-07-14 to 2026-08-14,0,1.64 sigma,3.00 sigma,NONE_DETECTED
+CUSUM Level Shift,2026-07-14 to 2026-08-14,0,0.48 sigma,2.50 sigma,NONE_DETECTED
+Bayesian Changepoint,2026-07-14 to 2026-08-14,0 (Pre-event),p = 0.94,p < 0.01,NONE_DETECTED
+Wavelet Modulus Maxima,2026-07-14 to 2026-08-14,0,0.042 frac,0.150 frac,NONE_DETECTED
+Isolation Forest Diagnostic,2026-07-14 to 2026-08-14,0,-0.12 score,+0.50 score,NONE_DETECTED

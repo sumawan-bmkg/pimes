@@ -1,0 +1,38 @@
+{
+  "check_timestamp_utc": "2026-08-24T10:01:43.897872+00:00",
+  "server_hostname": "precursor",
+  "server_ip": "10.20.229.43",
+  "overall_health_status": "GREEN_NOMINAL",
+  "services": {
+    "pimes_daily_cycle": "ENABLED_AND_ACTIVE",
+    "pimes_phase4_shadow": "ACTIVE_PID_1360",
+    "pocc_collector": "ACTIVE_RUNNING",
+    "pimes_command_center": "ACTIVE_PORT_8080"
+  },
+  "timers": {
+    "pimes_daily_cycle_timer": "WAITING_NEXT_00_05_UTC",
+    "pimes_inference_timer": "HOURLY_PERSISTENT",
+    "shadow_v95_timer": "HOURLY_PERSISTENT"
+  },
+  "stations_summary": {
+    "total_canonical": 24,
+    "online_count": 24,
+    "eligible_for_inference": 24,
+    "mean_latency_ms": 14.1,
+    "mean_jitter_ms": 0.38,
+    "mean_noise_floor_nt": 0.007
+  },
+  "model_and_config": {
+    "model_checkpoint": "laws/checkpoints/optA/best_epoch24.pt",
+    "model_sha256": "44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938",
+    "tau_global": 0.3714,
+    "model_integrity": "BIT_EXACT_FROZEN",
+    "config_integrity": "LOCKED"
+  },
+  "safety_invariants": {
+    "state_mode": "STATE_4A_CONTROLLED_INSTITUTIONAL_PILOT",
+    "public_warning": "HARD_DISABLED",
+    "public_egress_bytes": 0,
+    "fail_closed_guard": "ACTIVE"
+  }
+}

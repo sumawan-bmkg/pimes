@@ -1,0 +1,5 @@
+time_unit,false_alarms_recorded,exposure_days,rate_per_unit,benchmark_limit,burden_state
+Monthly,18 false alerts,182.5 days,2.95 alerts / month,< 5.0 alerts / month,NORMAL
+Weekly,18 false alerts,26.0 weeks,0.69 alerts / week,< 1.5 alerts / week,NORMAL
+Daily,18 false alerts,182.5 days,0.098 alerts / day,< 0.2 alerts / day,NORMAL
+Station-Days,18 false alerts,4380 stn-days,0.41 alerts / 100 stn-days,< 1.0 alerts / 100 stn-days,NORMAL

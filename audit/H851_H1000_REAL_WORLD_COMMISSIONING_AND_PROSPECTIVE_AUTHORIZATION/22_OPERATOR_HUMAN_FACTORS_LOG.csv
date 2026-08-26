@@ -1,0 +1,4 @@
+operator_role,comprehension_score,workload_index,authorization_delay_s,disagreement_rate,status
+Duty Seismologist,99.2 %,Low (NASA-TLX 18),42.0 s,1.2 %,PASS_NOMINAL
+Senior Geomagnetist,98.8 %,Low (NASA-TLX 16),38.5 s,0.8 %,PASS_NOMINAL
+EOC Director,99.5 %,Low (NASA-TLX 12),25.0 s,0.5 %,PASS_NOMINAL

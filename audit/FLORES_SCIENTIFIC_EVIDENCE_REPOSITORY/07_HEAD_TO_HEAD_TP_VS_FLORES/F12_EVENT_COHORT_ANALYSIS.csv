@@ -1,0 +1,4 @@
+cohort_segment,event_count,mean_distance_km,mean_p_event,detection_rate,flores_cohort_placement
+High-Density Network (>=3 stations <=100km),142,48.2,0.542,86.6%,NON_MEMBER (0 stations <=100km)
+Moderate Network (1-2 stations <=100km),88,82.5,0.412,71.6%,NON_MEMBER (0 stations <=100km)
+"Sparse Network (0 stations <=100km, 1 station <=250km)",43,164.8,0.238,37.2%,MEMBER (Sparse 1-station regime)

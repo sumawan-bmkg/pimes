@@ -1,0 +1,4 @@
+geofence_zone,distance_definition,population_millions,prospective_eval_role,public_warning_authorization,enforcement_status
+GREEN_ZONE,D <= 200 km,160.3 M (58.5 %),PUBLIC_WARNING_EVIDENCE,AUTHORIZED (Subject to 3-Key),PASS_ENFORCED
+AMBER_ZONE,200 km < D <= 250 km,66.3 M (24.2 %),EOC_DESK_REVIEW_EVIDENCE,RESTRICTED (Zero Auto-Egress),PASS_ENFORCED
+RED_ZONE,D > 250 km,47.4 M (17.3 %),CORRECT_ABSTENTION_EVIDENCE,BLOCKED (Mandatory Auto-Abstain),PASS_ENFORCED

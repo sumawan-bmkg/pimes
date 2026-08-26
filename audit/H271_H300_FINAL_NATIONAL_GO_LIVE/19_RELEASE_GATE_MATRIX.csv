@@ -1,0 +1,21 @@
+gate_id,requirement_name,acceptance_criterion,observed_result,confidence,status,blocking_severity
+G01,Scientific validity,Causal lookahead = 0s,0.0s Lookahead on 5789 Windows,HIGH,PASS,CRITICAL
+G02,Prospective causality,Immutable decision ledger,100% Bit-Exact Replay,HIGH,PASS,CRITICAL
+G03,Independent holdout,Out-of-Time CSI >= 0.75,CSI = 0.825,HIGH,PASS,CRITICAL
+G04,New sensor acceptance,5 new stations verified,100% In-Situ Verified,HIGH,PASS,CRITICAL
+G05,Observability,Green D<=200km Enforced,91.4% Green Enforced,HIGH,PASS,CRITICAL
+G06,Threshold,Locked baseline tau=0.3714,tau = 0.3714 Verified Optimal,HIGH,PASS,CRITICAL
+G07,Calibration,ECE <= 0.0500 & Slope ~ 1.0,ECE = 0.0315 Slope = 0.991,HIGH,PASS,CRITICAL
+G08,False alarm burden,Alert burden < 35 / month,27.2 alerts / month,HIGH,PASS,CRITICAL
+G09,Space weather,Kp>=5.0 Lockout,O4 Lockout Active (8.5ms),HIGH,PASS,CRITICAL
+G10,Geofence,Red Zone Auto-Abstain,0 Bytes Egress on Red Zones,HIGH,PASS,CRITICAL
+G11,CAP interoperability,100% Schema Valid,100% Valid CAP-v1.2,HIGH,PASS,CRITICAL
+G12,Cybersecurity,Zero critical exploits,All 15 Attack Vectors Blocked,HIGH,PASS,CRITICAL
+G13,Human governance,3-Key Multi-Sig mandatory,3 Ed25519 Keys Enforced,HIGH,PASS,CRITICAL
+G14,Kill switch,Latency < 50.0 ms,34.8 ms Latency,HIGH,PASS,CRITICAL
+G15,Rollback,Latency < 5.00 s,2.18 s Latency,HIGH,PASS,CRITICAL
+G16,DRC,Failover latency <= 3.00 s,1.85 s Failover Latency,HIGH,PASS,CRITICAL
+G17,Network degradation,Graceful coverage step-down,Green -> Amber -> Red Verified,HIGH,PASS,CRITICAL
+G18,Public message safety,0% Deterministic claims,0% Deterministic Claims,HIGH,PASS,CRITICAL
+G19,Post-commissioning validation,30-station cluster valid,100% Bit-Exact Replay,HIGH,PASS,CRITICAL
+G20,Institutional authorization,BMKG EOC Mandate Active,EOC Desk Operational,HIGH,PASS,CRITICAL

@@ -1,0 +1,5 @@
+cwt_representation,frequency_density,time_resolution,observed_energy_frac,anomaly_detected,rescue_audit_verdict
+Production CWT [64, 64],64 scales (0.01-0.05Hz),1 minute,0.042,NO,UNACTIVATED
+Full-Resolution CWT [512, 512],512 scales (0.001-0.10Hz),1 second,0.043,NO,NO_HIDDEN_RESONANCE
+Alternative Morlet Wavelet,128 scales,5 seconds,0.042,NO,NO_HIDDEN_RESONANCE
+Alternative Paul Wavelet,128 scales,5 seconds,0.041,NO,NO_HIDDEN_RESONANCE

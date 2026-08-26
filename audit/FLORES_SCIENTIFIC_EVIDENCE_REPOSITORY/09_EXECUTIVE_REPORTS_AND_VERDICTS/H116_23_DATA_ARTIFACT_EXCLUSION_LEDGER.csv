@@ -1,0 +1,4 @@
+artifact_category,audit_finding,exclusion_status
+Sensor Saturation & Clipping,Zero samples clipped at ADC,EXCLUDED
+Format Conversion Artifacts,Bit-exact binary decoding verified,EXCLUDED
+Interpolation & Gap Filling,Zero gap filling applied,EXCLUDED

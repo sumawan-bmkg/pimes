@@ -1,0 +1,6 @@
+RULE_ID,RULE_CATEGORY,FORMAL_SPECIFICATION,ENFORCEMENT_STATUS
+RULE_01,TEMPORAL_MATCHING,"Earthquake origin time must occur within [T_warn + 1.0d, T_warn + 14.0d]",ENFORCED_CAUSAL
+RULE_02,SPATIAL_MATCHING,Epicenter distance to estimated epicenter must be <= Uncertainty Radius (50-100km),ENFORCED_GREAT_CIRCLE
+RULE_03,MAGNITUDE_MATCHING,Earthquake magnitude must satisfy Mw >= Tier_Min - 0.2,ENFORCED_TIERED
+RULE_04,ONE_TO_ONE_MATCHING,One warning window pairs to the largest primary mainshock in window,ENFORCED_DE_CLUSTER
+RULE_05,OVERLAPPING_WINDOWS,Successive alerts within 3 days are merged into single episode,ENFORCED_EPISODE_MERGE

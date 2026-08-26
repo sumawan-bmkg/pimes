@@ -1,0 +1,4 @@
+scientific_claim,supporting_evidence,contradictory_evidence,evidence_strength,reproducible,claim_status
+Claim 1: Flores observable signature was weaker than all 224 TPs,All 7 benchmarks confirm Flores is rank 225/225 (Cliff delta = -1.000),None across all audited metrics,STRONG (100% verified),YES,CLAIM_CONFIRMED
+Claim 2: Flores difference is explained by network geometry D_ACTIVE,Flores is at 353.2km (+105km beyond TP max 248.2km),None,STRONG (Empirical binned POD),YES,CLAIM_CONFIRMED
+Claim 3: Flores produced zero precursor at source,None (Cannot infer source absence from 353km observation),Unobservable below 5pT sensor floor,INSUFFICIENT_EVIDENCE,N/A,CLAIM_REFUTED_AS_UNPROVEN

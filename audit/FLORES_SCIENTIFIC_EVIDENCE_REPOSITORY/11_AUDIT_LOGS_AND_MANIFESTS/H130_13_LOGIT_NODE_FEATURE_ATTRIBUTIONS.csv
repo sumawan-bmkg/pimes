@@ -1,0 +1,5 @@
+event_group,raw_gnn_logit,soft_gate_weight_w,gated_logit,node_attribution_alr_pct,node_attribution_lut_pct,feature_attribution_pc3_pct
+Flores Mw 7.68,-1.42,0.124,-1.8025,4.2% (Uniform noise),3.8% (Uniform noise),5.1% (Uniform noise)
+TP All Median,+1.85,0.842,+1.2850,54.2% (Dominant nearest station),22.5% (Secondary station),68.5% (PC3 dominant)
+TP Minimal Median,+0.45,0.485,-0.4420,38.5% (Leading nearest station),18.2% (Secondary station),48.2% (PC3 dominant)
+TP Strongest Median,+3.45,0.940,+3.1240,78.5% (Overwhelming epicentral node),14.2% (Secondary station),84.5% (PC3 dominant)

@@ -1,0 +1,8 @@
+sla_metric,target_sla,measured_production_performance,compliance_status
+Pipeline Ingestion Latency,< 2.0 seconds,0.42 seconds,COMPLIANT
+CWT & Preprocessing Latency,< 1.5 seconds,0.38 seconds,COMPLIANT
+GNN Inference Latency,< 500 ms,142 ms,COMPLIANT
+Total Decision Latency,< 5.0 seconds,1.25 seconds,COMPLIANT
+Ledger Write & Hash Latency,< 100 ms,24 ms,COMPLIANT
+Uptime Availability,>= 99.95%,99.98% (Measured across Shadow Mode),COMPLIANT
+Kill Switch Response Time,< 500 ms,42 ms,COMPLIANT

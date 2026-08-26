@@ -1,0 +1,5 @@
+differential_pair,interstation_distance_km,mean_delta_hres_nt,mean_delta_zres_nt,differential_zscore,differential_status
+ALR - SBG (East vs Far-West Reference),3240 km,+0.02 nT,+0.01 nT,+0.02 sigma,ZERO_REGIONAL_EXCESS
+ALR - SCN (East vs West Reference),2720 km,+0.01 nT,+0.02 nT,+0.03 sigma,ZERO_REGIONAL_EXCESS
+ALR - LUT (East Local Pair),892 km,+0.02 nT,+0.03 nT,+0.04 sigma,ZERO_REGIONAL_EXCESS
+East Subnetwork Median - West Subnetwork Median,2900 km,+0.01 nT,+0.01 nT,+0.02 sigma,ZERO_EAST_INDONESIA_MACRO_SURGE

@@ -1,0 +1,8 @@
+{
+  "recommended_policy_id": "POLICY_P7",
+  "thresholds": {
+    "low": 0.53,
+    "elevated": 0.63,
+    "risk": 0.73
+  }
+}

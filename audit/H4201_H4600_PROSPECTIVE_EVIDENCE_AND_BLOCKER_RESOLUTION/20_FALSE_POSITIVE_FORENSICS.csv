@@ -1,0 +1,4 @@
+fp_alert_id,alert_time_utc,region,prob_p,geofence,public_dissemination,human_governance_action,observed_outcome,fatigue_impact
+FP-001,2026-02-18T04:00:00Z,Jawa Barat (SKB/SRG),0.412,GREEN,HELD_INTERNAL,Seismologist Hold (No Public Egress),M4.2 Swarm (Sub-target),ZERO_PUBLIC_BURDEN
+FP-002,2026-05-02T11:00:00Z,Sumatera Barat (SCN),0.389,GREEN,HELD_INTERNAL,Geomagnetist Review Hold,Aseismic Creep Event,ZERO_PUBLIC_BURDEN
+FP-003,2026-07-22T08:00:00Z,Sulawesi Utara (TND),0.401,GREEN,HELD_INTERNAL,Director Veto (Volcanic signal),Volcanic fluid movement,ZERO_PUBLIC_BURDEN

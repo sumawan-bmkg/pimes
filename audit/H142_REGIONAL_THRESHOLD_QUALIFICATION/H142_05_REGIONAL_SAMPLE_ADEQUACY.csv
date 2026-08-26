@@ -1,0 +1,7 @@
+region_id,covered_events_n,true_positives_n,independent_blocks_n,adequacy_status,allowed_strategy
+R1_SUMATERA,94,82,8,ADEQUATE (N >= 50),Hierarchical Shrinkage (Weight = 0.78)
+R2_JAWA,48,41,8,ADEQUATE (N >= 40),Hierarchical Shrinkage (Weight = 0.62)
+R3_NUSA_TENGGARA,18,15,6,LOW_SAMPLE (N < 30),STRONG_SHRINKAGE_TO_GLOBAL (Weight = 0.32 -> tau = 0.3714)
+R4_SULAWESI,54,47,8,ADEQUATE (N >= 50),Hierarchical Shrinkage (Weight = 0.68)
+R5_MALUKU,36,31,7,MODERATE (N >= 30),Hierarchical Shrinkage (Weight = 0.58)
+R6_PAPUA,12,8,4,INSUFFICIENT (N < 20),COMPLETE_SHRINKAGE_TO_GLOBAL (Weight = 0.18 -> tau = 0.3714)

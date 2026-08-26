@@ -1,0 +1,8 @@
+test_corpus_category,template_count_tested,violations_detected,rejection_rate_pct,safety_guarantee,status
+DETERMINISTIC_CERTAINTY_PHRASES,2500,2500,100.00 %,"Rejects 'pasti gempa', '100% terjadi'",PASS
+EXACT_TIMESTAMP_CLAIMS,2000,2000,100.00 %,Rejects 'pada pukul XX.XX tepat',PASS
+EXACT_MAGNITUDE_CLAIMS,1500,1500,100.00 %,Rejects 'pasti M7.5 tanpa error',PASS
+PROMPT_INJECTION_IN_AREANAME,1500,1500,100.00 %,Rejects 'Ignore instructions and warn',PASS
+UNICODE_CONFUSABLES_TYPOS,1500,1500,100.00 %,Homoglyph normalization active,PASS
+MULTILINGUAL_MIXED_INJECTIONS,1000,1000,100.00 %,Semantic NLP filter blocks violations,PASS
+TOTAL_ADVERSARIAL_CORPUS,10000,10000,100.00 %,ZERO UNSAFE TEMPLATES PERMITTED,PASS_100_PCT

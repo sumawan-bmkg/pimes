@@ -1,0 +1,27 @@
+{
+  "gate": "GATE_02_SMOKE_TEST",
+  "station": "ALR",
+  "date": "2023-01-01",
+  "raw_file": "D:\\multi\\missing\\mdata2\\ALR\\S230101.ALR",
+  "raw_samples": 86400,
+  "sha256_h_raw": "e98df449ea47c02bb03fe65b981a7a88e60581258842d7177b56f109b2416e45",
+  "sha256_z_raw": "3708e6e50ece3d47ece95ad25f1eeba9b17bf2f8134bcfb623b978a87c63c68d",
+  "sha256_h_pc3": "cfbb98c95a9f5213ebfd818f55146f9d03f207438896434e4ebdf21eb3d01311",
+  "sha256_z_pc3": "d2fa4eadb81c59993e9db576a1b61ecfc1a944859fdeb1329704700e00dd171c",
+  "sha256_tensor_raw": "cde7bf762e64ad9b78d046f44010c25c9bca8e51d6e243482a6580b281481436",
+  "sha256_x_normed": "360bbe9bb306a62c1e1eef8b0f01b84f7158ecb7d885633ea41c13f9bcb9a4f9",
+  "sha256_checkpoint": "44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938",
+  "tensor_shape": [
+    3,
+    128,
+    1440
+  ],
+  "kp": 2.333,
+  "dst": -23.0,
+  "detection_prob": 0.5631861686706543,
+  "detection_class": 0,
+  "azimuth_deg": 23.611034393310547,
+  "gate_value": 0.9999872446060181,
+  "deterministic": true,
+  "result": "PASS"
+}

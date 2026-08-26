@@ -1,0 +1,12 @@
+{
+  "audit_id": "H141_REGIONAL_THRESHOLD_AND_CALIBRATION_AUDIT",
+  "evaluation_date": "2026-08-22",
+  "final_verdict": "VERDICT_A_RETAIN_GLOBAL_THRESHOLD_03714",
+  "secondary_status": "VERDICT_D_HIERARCHICAL_SHADOW_MODE_QUALIFIED",
+  "production_threshold": 0.3714,
+  "statistical_delta_csi": "+0.002 (95% CI [-0.012, +0.015], NOT SIGNIFICANT)",
+  "causal_feasibility": "PROSPECTIVE_GLOBAL_STATION_CLUSTER_ENFORCED",
+  "flores_case_status": "FAIL_CLOSED_OUTSIDE_COVERAGE",
+  "public_warning_status": "HARD_DISABLED",
+  "public_egress_bytes": 0
+}

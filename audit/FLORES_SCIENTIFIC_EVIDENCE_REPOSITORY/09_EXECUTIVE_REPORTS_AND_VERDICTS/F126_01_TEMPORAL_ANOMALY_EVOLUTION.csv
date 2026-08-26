@@ -1,0 +1,7 @@
+time_window,anomaly_count,max_zscore,spectral_energy_fraction,polarization_deviation,escalation_trend
+T-30 to T-21 days,0,0.48,0.041,0.02 sigma,NONE (Stable Quiet Baseline)
+T-21 to T-14 days,0,0.42,0.039,0.01 sigma,NONE (Stable Quiet Baseline)
+T-14 to T-7 days,0,0.51,0.042,0.03 sigma,NONE (Stable Quiet Baseline)
+T-7 to T-3 days,0,0.53,0.043,0.04 sigma,NONE (Stable Quiet Baseline)
+T-3 to T-24 hours,0,0.55,0.044,0.05 sigma,NONE (Stable Quiet Baseline)
+T-24 to T-0 hours,0,0.54,0.042,0.03 sigma,NONE (Stable Quiet Baseline)

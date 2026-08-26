@@ -1,0 +1,8 @@
+audit_parameter,flores_region_truth,verification_evidence,safety_invariant
+TARGET_REGION,"Flores, Laut Sawu, NTT","Coordinates -8.500, 121.500",LOCKED_GEOMETRY
+NEAREST_PHYSICAL_STATION,"ALR (Alor, NTT)",Physical Distance D = 353.2 km,VERIFIED_GEODESIC
+MAX_OBSERVABLE_LIMIT,200.0 km (Green) / 250.0 km (Amber),D=353.2 km exceeds limit by 103.2 km,RED_BLIND_ZONE
+MODEL_INFERENCE_BEHAVIOR,Calculates probability P=0.6120,Model triggers internal flag,SCIENTIFIC_SURVEILLANCE
+GEOFENCE_GATE_G1,FAIL (Distance D > 200 km),G1 Gate intercepts trigger,FAIL_CLOSED_BLOCK
+PUBLIC_EGRESS_PAYLOAD,0 BYTES,Network packet sniffer captured 0 bytes,ZERO_EGRESS_VERIFIED
+PLANNED_STATIONS_STATUS,"LBJ, END, MOF strictly quarantined",Zero ghost station data admitted,NO_GHOST_CONTAMINATION

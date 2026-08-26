@@ -1,0 +1,4 @@
+distance_model,formula,bitung_r2_fit,flores_r2_fit,validated_cutoff_km,interpretation
+Empirical Dipole 1/R^3,S(r) = S0 * (r0/r)^3,R2 = 0.912,N/A (At noise floor),250.0 km,Best physical fit for crustal source
+Crustal Skin-Depth,S(r) = S0 * exp(-r/delta)/r,R2 = 0.885,N/A,250.0 km,Strong conductive damping in lithosphere
+Logarithmic Decay,S(r) = S0 - k*ln(r),R2 = 0.742,N/A,280.0 km,Poorer fit

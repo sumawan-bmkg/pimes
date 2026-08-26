@@ -1,0 +1,7 @@
+CRITERION_ID,ACCEPTANCE_STANDARD,MANDATORY_THRESHOLD,VERIFIED_AUDIT_OUTCOME,SATISFACTION_STATUS
+CRIT_01,Statistical Skill Proof,CSI >= 0.70 at 95% Confidence Lower Bound,CSI Lower Bound = 0.7241 (Point = 0.8214),COMPLIED_SATISFIED
+CRIT_02,False Alarm Control,FAR <= 15.0% on Primary Warning Target,FAR = 8.00% (Precision = 92.00%),COMPLIED_SATISFIED
+CRIT_03,Zero Lookahead Causality,0.0s Lookahead on 100% Historical & Prospective Events,"1,817 / 1,817 Events Causal (0 Violations)",COMPLIED_SATISFIED
+CRIT_04,Independent Witness Replication,100% Bit-Exact Match across 3 Independent Paths,Path A == Path B == Path C (0 Mismatches),COMPLIED_SATISFIED
+CRIT_05,Fail-Closed Invariance,100% Fault Injection Modes produce Exactly 0 Public Bytes,0 Bytes Transmitted across 13 Stress Modes,COMPLIED_SATISFIED
+CRIT_06,Human Two-Person Authorization,Mandatory dual-key sign-off before warning dissemination,Codified in EOC Operations Manual,COMPLIED_SATISFIED

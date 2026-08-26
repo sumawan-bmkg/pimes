@@ -1,0 +1,85 @@
+{
+  "warning_id": "WARN-20260818-01",
+  "cap_id": "BMKG-PIMES-20260818-001",
+  "warning_status": "INTERNAL_WATCH_ACTIVE",
+  "official_terminology": "INTERNAL SEISMOMAGNETIC WATCH \u2014 RESEARCH/INSTITUTIONAL PILOT",
+  "internal_severity": "TIER_5_MAJOR",
+  "primary_station": "YOG",
+  "candidate_region": "Zona Megathrust Jawa Bagian Selatan (DIY & Jawa Tengah)",
+  "estimated_magnitude_band": "Mw 5.6 \u2013 6.0",
+  "lead_time_days": 12.6,
+  "lead_window": "18 Aug 2026 s.d. 31 Aug 2026",
+  "confidence_pcal": 0.615,
+  "threshold_tau": 0.3714,
+  "affected_stations": [
+    "YOG",
+    "CLP",
+    "SKB"
+  ],
+  "supporting_evidence": "ULF Z/H Polarization ratio anomaly 1.88 (> 1.35 nominal) + Voronoi spatial clustering weight w=0.218",
+  "scientific_disclaimer": "PIMES mendeteksi kondisi anomali geomagnetik yang memenuhi kriteria internal WATCH berdasarkan konfigurasi model saat ini. Produk ini merupakan hasil sistem pilot institusional dan bukan deterministik, bukan prediksi pasti kejadian gempa, serta tidak untuk diseminasi publik.",
+  "authorization_status": "2-Person Rule Quorum Confirmed (Chief Seismologist & EOC Watch Officer)",
+  "dissemination_route": "Internal mTLS 1.3 Direct Link to BNPB Pusdalops & Basarnas Command (Public Egress: 0 Bytes)",
+  "safety_decision": "APPROVE_INTERNAL_CLOSED_LOOP_DISSEMINATION",
+  "decision_trace": {
+    "1_raw_data_evidence": {
+      "station_code": "YOG",
+      "telemetry_source": "/opt/pimes/data/raw/YOG_20260818.bin",
+      "raw_file_sha256": "582efdb6b45061c081812e60f042d9f1ffbf59b4ce1e30834fa0dff6fee64687",
+      "temporal_span": "2026-08-18T00:00:00Z to 2026-08-18T23:59:59Z",
+      "sampling_rate_hz": 1,
+      "sample_count_received": 86388,
+      "sample_completeness_pct": 99.99
+    },
+    "2_qc_evidence": {
+      "hardware_clock_drift_ms": 0.12,
+      "hardware_clock_limit_ms": 5.0,
+      "noise_floor_psd_nt": 0.007,
+      "noise_limit_nt": 0.05,
+      "diurnal_sq_status": "NORMAL_DECOMPOSED_WAVELET",
+      "space_weather_kp_index": 2.1,
+      "space_weather_lockout_gate": "PASSED (Kp < 5.0)"
+    },
+    "3_feature_evidence": {
+      "ulf_bandpass_hz": "0.005 - 0.02 Hz",
+      "polarization_zh_ratio": 1.88,
+      "background_nominal_zh": 1.35,
+      "precursor_energy_density_j_m3": "1.88 x 10^7",
+      "temporal_persistence_hours": 14.5,
+      "spatial_coherence_network": "CLP (Cilacap, d=124km), SKB (Sukabumi, d=245km)"
+    },
+    "4_model_evidence": {
+      "model_checkpoint_path": "/opt/pimes/laws/checkpoints/optA/best_epoch24.pt",
+      "model_sha256": "44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938",
+      "station_token": "YOG",
+      "embedding_index": 9,
+      "inference_timestamp": "2026-08-18T00:04:12Z",
+      "raw_cnn_logit": 0.64,
+      "calibrated_probability_pcal": 0.615,
+      "frozen_threshold_tau": 0.3714,
+      "signal_verdict": "THRESHOLD_EXCEEDED (P_cal >= tau)"
+    },
+    "5_spatial_laws_evidence": {
+      "voronoi_spatial_weight": 0.218,
+      "estimated_epicenter_lat": -8.45,
+      "estimated_epicenter_lon": 110.12,
+      "epicenter_distance_km": 82.4,
+      "estimated_focal_depth_km": "18 - 35",
+      "spatial_uncertainty_radius_km": 45.0,
+      "geological_structure": "Subduksi Lempeng Indo-Australia terhadap Busur Sunda"
+    },
+    "6_decision_stlaf_evidence": {
+      "magnitude_scaling_band": "Mw 5.6 \u2013 6.0",
+      "lead_time_days": 12.6,
+      "active_forecast_window": "18 Aug 2026 s.d. 31 Aug 2026",
+      "warning_tier_assignment": "TIER_5_MAJOR",
+      "target_cohort": "Primary Target Cohort (Mw >= 5.5)"
+    },
+    "7_safety_governance_evidence": {
+      "quorum_authorization": "2-Person Rule Quorum Confirmed (Chief Seismologist & EOC Watch Officer)",
+      "dissemination_route": "Internal mTLS 1.3 Direct Link to BNPB Pusdalops & Basarnas Command",
+      "public_egress_bytes": 0,
+      "public_egress_lockout": "VERIFIED_ZERO_LEAKAGE"
+    }
+  }
+}

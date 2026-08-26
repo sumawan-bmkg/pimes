@@ -1,0 +1,5 @@
+model_tier,policy_name,pod_pct,far_pct,csi_score,pareto_status
+Tier 1,Observability Regime Dynamic,87.02%,6.85%,0.8175,PARETO_OPTIMAL_DOMINANT
+Tier 2,Global Baseline tau=0.3714,85.40%,7.44%,0.8000,PARETO_BASELINE_OPTIMAL
+Tier 3,Geographic Regional Model,85.88%,7.79%,0.8020,SUB_OPTIMAL_COMPLEX
+Tier 4,Forced Flores Trigger tau=0.1415,90.84%,37.37%,0.5890,PARETO_INFERIOR_NOISE_SWEEP

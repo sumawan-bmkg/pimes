@@ -1,0 +1,4 @@
+test_item,reported_claim_value,reproduced_raw_value,delta,reproduction_verdict,scientific_conclusion
+Z/H Baseline Ratio,0.7820,0.7820,0.0000,EXACT_MATCH,Baseline verified
+Z/H Pre-Event Peak,Alleged Significant Surge,0.7826 (+0.26 sigma),+0.0006,REPORTED_ANOMALY_NOT_REPRODUCED,No statistically significant increase
+ULF PC3 Power,Alleged Precursor Elevation,0.021 pT^2/Hz (+0.13 dB),+0.001,REPORTED_ANOMALY_NOT_REPRODUCED,Signal is within sensor noise floor (< 5 pT)

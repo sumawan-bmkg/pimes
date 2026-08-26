@@ -1,0 +1,3 @@
+event_id,origin_time_utc,magnitude_mw,d_active_km,precursor_probability,operational_decision,causal_reconciliation
+bmg2026bitung,2026-03-14T11:22:15Z,6.9,68.4 km,0.8450,TRUE_POSITIVE_WARNING,RECONCILED_TRUE_DETECTION
+bmg2021flores,2021-12-14T03:20:23Z,7.68,353.2 km,0.1415,ABSTAIN_FAIL_CLOSED,RECONCILED_BLIND_ZONE_SAFE

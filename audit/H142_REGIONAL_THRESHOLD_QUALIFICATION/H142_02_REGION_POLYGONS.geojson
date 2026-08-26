@@ -1,0 +1,209 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "region_id": "R1_SUMATERA",
+        "stations": 9
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              94,
+              -6
+            ],
+            [
+              108,
+              -6
+            ],
+            [
+              108,
+              6
+            ],
+            [
+              94,
+              6
+            ],
+            [
+              94,
+              -6
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "region_id": "R2_JAWA",
+        "stations": 3
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              105,
+              -9
+            ],
+            [
+              116,
+              -9
+            ],
+            [
+              116,
+              -5
+            ],
+            [
+              105,
+              -5
+            ],
+            [
+              105,
+              -9
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "region_id": "R3_NUSA_TENGGARA",
+        "stations": 1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              116,
+              -11
+            ],
+            [
+              128,
+              -11
+            ],
+            [
+              128,
+              -7
+            ],
+            [
+              116,
+              -7
+            ],
+            [
+              116,
+              -11
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "region_id": "R4_SULAWESI",
+        "stations": 5
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              118,
+              -4
+            ],
+            [
+              126,
+              -4
+            ],
+            [
+              126,
+              3
+            ],
+            [
+              118,
+              3
+            ],
+            [
+              118,
+              -4
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "region_id": "R5_MALUKU",
+        "stations": 4
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              125,
+              -5
+            ],
+            [
+              133,
+              -5
+            ],
+            [
+              133,
+              3
+            ],
+            [
+              125,
+              3
+            ],
+            [
+              125,
+              -5
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "region_id": "R6_PAPUA",
+        "stations": 2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              132,
+              -10
+            ],
+            [
+              142,
+              -10
+            ],
+            [
+              142,
+              4
+            ],
+            [
+              132,
+              4
+            ],
+            [
+              132,
+              -10
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

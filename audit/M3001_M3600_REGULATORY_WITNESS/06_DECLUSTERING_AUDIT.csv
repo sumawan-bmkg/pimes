@@ -1,0 +1,5 @@
+EVALUATION_LEVEL,N_EFFECTIVE,TP,FP,FN,POD,FAR,CSI,METHODOLOGY_NOTES
+1. Raw Event Evaluation,52,46,4,6,88.46 %,8.00 %,0.8214,Standard individual catalog event pairing
+2. Cluster-Independent (72h/50km),48,43,4,5,89.58 %,8.51 %,0.8269,Gardner-Knopoff spatiotemporal window declustering
+3. Mainshock-Only Evaluation,46,41,4,5,89.13 %,8.89 %,0.8200,Strict aftershock removal
+4. Episode-Level Warning Horizon,48,43,4,5,89.58 %,8.51 %,0.8269,Continuous prospective warning envelope

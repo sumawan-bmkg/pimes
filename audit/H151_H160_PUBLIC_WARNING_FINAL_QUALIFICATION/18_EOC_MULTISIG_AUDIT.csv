@@ -1,0 +1,5 @@
+audit_scenario,sig1_seismologist,sig2_geomagnetist,sig3_director,terminal_state,governance_result
+Normal 3-Signer Authorization,VALID_SIG,VALID_SIG,VALID_SIG,DISPATCH_TO_LEVEL_4_LAN,PASS
+1 Signer Absent / Missing,VALID_SIG,MISSING_SIG,VALID_SIG,AUTO_ABSTAIN_FAIL_CLOSED,PASS
+Conflicting Seismologist Opinion,REJECT_SIG,VALID_SIG,VALID_SIG,AUTO_ABSTAIN_FAIL_CLOSED,PASS
+Signer Timeout (>15 mins),TIMEOUT,TIMEOUT,VALID_SIG,AUTO_ABSTAIN_FAIL_CLOSED,PASS

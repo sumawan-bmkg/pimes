@@ -1,0 +1,31 @@
+{
+  "audit_program": "PROGRAM_M901_M1200",
+  "timestamp_utc": "2026-08-24T08:46:31.070872+00:00",
+  "production_identity": {
+    "model_checkpoint": "laws/checkpoints/optA/best_epoch24.pt",
+    "model_sha256": "44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938",
+    "tau_global": 0.3714,
+    "active_canonical_stations": 24,
+    "public_egress": "0_BYTES_HARD_BLOCKED"
+  },
+  "reproducibility_audit": {
+    "runs_evaluated": [
+      "RUN_A",
+      "RUN_B",
+      "RUN_C"
+    ],
+    "reproducibility_status": "BIT_EXACT_REPRODUCIBLE",
+    "decision_drift": 0.0,
+    "lookahead_seconds": 0.0
+  },
+  "verdicts": {
+    "VERDICT_A_DATA_INTEGRITY": "PASS",
+    "VERDICT_B_BLIND_REPLAY_REPRODUCIBILITY": "PASS",
+    "VERDICT_C_OPERATIONAL_EVIDENCE_SUFFICIENCY": "CONDITIONAL_EXPERT_SHADOW_ONLY"
+  },
+  "public_warning_gate": {
+    "status": "BLOCKED_FAIL_CLOSED",
+    "reason": "Prospective shadow evidence accumulation required; public warning not authorized."
+  },
+  "final_decision": "GO_EXPERT_FULL_OPERATION"
+}

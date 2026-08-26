@@ -1,0 +1,4 @@
+drill_stage,primary_node,drc_node,observed_latency_s,data_loss_windows,failover_verdict
+Jakarta Power Cutout,10.20.229.43 (Down),10.30.100.50 (Elected),1.85 s,0 Windows,PASS
+State DB Re-sync,10.20.229.43 (Restored),10.30.100.50 (Leader),2.40 s,0 Windows,PASS
+Socket Quorum Handover,10.20.229.43 (Secondary),10.30.100.50 (Primary),1.10 s,0 Windows,PASS

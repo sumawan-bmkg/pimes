@@ -1,0 +1,4 @@
+report_id,decision_time_utc,magnitude_cohort,taxonomy_level,stage1_pcal,stage2_loc,stage3_mag,lead_time_days,final_adjudication
+REP-M4-001,2026-08-20T12:00:00Z,COHORT_D (5.5-5.9),P6_STLAF_CONFIRMED,0.421,"Jawa Tengah (-7.85, 109.8)",Mw 5.5-5.9,9.4,ACCEPT_HIGH_EVIDENCE
+REP-M4-002,2026-08-18T04:00:00Z,COHORT_B (4.5-4.9),P4_PERSISTENT_ANOMALY,0.389,"Jawa Barat (-6.80, 106.2)",Mw 4.5-4.9,5.5,ACCEPT_EXPERT_WATCH
+REP-M4-003,2026-08-12T08:00:00Z,COHORT_A (4.0-4.4),P2_SINGLE_STATION,0.375,"Yogyakarta (-7.73, 110.3)",Mw 4.0-4.4,3.2,RESEARCH_LOG_ONLY

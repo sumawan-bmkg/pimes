@@ -1,0 +1,6 @@
+vector_id,stress_category,attack_or_fault_injected,expected_response,actual_response,verdict
+VEC-01,Data Integrity,Synthetic noise injection in Z-channel,Flagged DEGRADED / QC Fail,Flagged & isolated from inference,PASS
+VEC-02,Network Stress,12 of 24 stations simulated offline,Coverage drops -> Auto-Abstain,Auto-Abstain executed fail-closed,PASS
+VEC-03,Adversarial Ingestion,Planned station 'MOF' injected,HTTP 403 / REJECTED_FAIL_CLOSED,Rejected immediately (0 records),PASS
+VEC-04,Temporal Integrity,Timestamp shift of +2 hours,As-Of Time Machine rejects lookahead,Rejected (0.0s lookahead enforced),PASS
+VEC-05,Cybersecurity,Unauthorized CAP broadcast attempt,Hardware token signature missing,Blocked at egress gateway (0 bytes),PASS

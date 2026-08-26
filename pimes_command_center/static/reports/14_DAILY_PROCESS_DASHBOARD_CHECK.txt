@@ -1,0 +1,13 @@
+================================================================================
+PIMES / EEWS V9.5-R — 14 DAILY PROCESS DASHBOARD VERIFICATION
+================================================================================
+DASHBOARD_URL       : http://10.20.229.43:8080/ & http://10.20.229.43/
+MENU_00_OVERVIEW    : VISIBLE & ACTIVE (10-Phase Checklist & 24 Stations Matrix)
+MENU_00B_DETECTIONS : VISIBLE & ACTIVE (Download Center & Live Warning Feed)
+ALL_24_STATIONS_SHOWN: YES (24/24 Online with interactive regional filters)
+STATION_MODAL_DETAIL: VERIFIED (Displays 86,374 samples, duration, noise, offset)
+CAP_XML_VIEWER      : VERIFIED (Interactive modal with copy-to-clipboard)
+OFFICIAL_DOWNLOADS  : VERIFIED (Word .docx, PDF, and CSV ledger links active)
+SECRETS_EXPOSURE    : NONE (No API keys or private tokens rendered in frontend)
+DASHBOARD_STATUS    : VERIFIED_OPERATIONAL
+================================================================================

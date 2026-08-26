@@ -1,0 +1,4 @@
+item,baseline_value,observed_value,hash_match,verdict
+Model Checkpoint Hash,44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938,44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938,True,PASS_BIT_EXACT
+Threshold Parameter,0.3714,0.3714,True,PASS_EXACT
+Station Count,24,24,True,PASS_EXACT

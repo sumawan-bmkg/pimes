@@ -1,0 +1,5 @@
+counterfactual_parameter,tau_global_03714,tau_regional_shrunk,tau_forced_flores,impact_assessment
+Flores Decision,NEGATIVE,NEGATIVE,POSITIVE (Forced),Flores only triggered if tau <= 0.1415
+Regional FP in Nusa Tenggara,1,1,24,+2300% FP surge in Nusa Tenggara
+National FP,18,18,142,+688.9% FP surge nationally
+CSI,0.800,0.802,0.589,Severe degradation in predictive skill

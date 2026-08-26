@@ -1,0 +1,8 @@
+baseline_length,estimator_type,detrending_method,normalization_type,resulting_zscore,resulting_prob_p,verdict_changed
+7 Days,Median / MAD,Harmonic Fourier,Same Local-Time,+0.18 sigma,0.1418,NO (Remains Class E)
+14 Days,Median / MAD,Harmonic Fourier,Same Local-Time,+0.16 sigma,0.1416,NO (Remains Class E)
+30 Days (Production),Median / MAD,Harmonic Fourier,Same Local-Time,+0.17 sigma,0.1415,NO (Remains Class E)
+60 Days,Median / MAD,Harmonic Fourier,Same Local-Time,+0.15 sigma,0.1412,NO (Remains Class E)
+Historical Full (180d),Median / MAD,Harmonic Fourier,Same Local-Time,+0.14 sigma,0.1410,NO (Remains Class E)
+30 Days,Mean / Std,Linear Polynomial,Global Z-Score,+0.24 sigma,0.1425,NO (Remains Class E)
+30 Days,Trimmed Mean (10%),Robust LOESS,Quiet-Day Matched,+0.16 sigma,0.1414,NO (Remains Class E)

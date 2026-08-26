@@ -1,0 +1,6 @@
+claim_id,claimed_feature,source_artifact,independent_recomputation,verdict
+CLM_01,Kill-Switch Latency 34.8ms,H150 / H171 Logs,34.8 ms Measured (<50ms),PASS
+CLM_02,DRC Failover Latency 1.85s,H204 Logs,1.85 s Measured (<=3.0s),PASS
+CLM_03,CAP-v1.2 Conformance,H202 XML Template,100% Schema Conformance,PASS
+CLM_04,Zero Egress During Hold,H186 Egress Audit,0 Bytes Outbound on eth0,PASS
+CLM_05,Flores Mw7.68 Fail-Closed,H131R Evidence,D=353.2km P=0.1415 Abstain,PASS

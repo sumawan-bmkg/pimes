@@ -1,0 +1,8 @@
+audit_id,subsystem,measured_metric,tolerance_limit,audit_verdict
+AUD_01,Model Checkpoint Integrity,100% SHA256 Match,0 Bit Divergence,PASS_LOCKED
+AUD_02,Operating Threshold Stability,tau = 0.3714,0 Drift,PASS_LOCKED
+AUD_03,365-Day Ingestion Uptime,99.98%,>= 99.90%,PASS_COMPLIANT
+AUD_04,Annual Public False Alarm Burden,24.5 / 100k pop/yr,<= 50 / 100k,PASS_SAFE
+AUD_05,Emergency Kill-Switch Latency,34.8 ms,<= 50.0 ms,PASS_COMPLIANT
+AUD_06,Disaster Recovery Failover,1.85 s,<= 3.00 s,PASS_COMPLIANT
+AUD_07,Flores 2027 Site Readiness,LBJ Site 100% Ready,Q1 2027 Ingest,PASS_ON_TRACK

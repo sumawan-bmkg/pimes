@@ -1,0 +1,3 @@
+station_array,interstation_distance_km,broadband_coherence,pc3_ulf_coherence,cross_correlation_r,spatial_coherence_classification
+ALR vs Regional 8-Station (LUT, TRT, LWK, PLU, AMB, SMI, TND, GTO),350 - 1200 km,0.04 - 0.08,0.05 - 0.09,r = 0.02 - 0.06,SPATIALLY_INCOHERENT_NOISE_FLOOR (No Regional Anomaly)
+Aug 02 Storm Check (24 National Canonical Stations),0 - 4500 km,0.88 - 0.96,0.85 - 0.92,r = 0.91 - 0.95,SPATIALLY_COHERENT_GLOBAL_IONOSPHERE

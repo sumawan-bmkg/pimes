@@ -1,0 +1,5 @@
+runtime_layer,claimed_state,reconstructed_state,mismatch_count,reconstruction_verdict
+OS Kernel,Ubuntu 24.04.4 LTS (Kernel 6.17),Ubuntu 24.04.4 LTS (Kernel 6.17),0,PERFECT_MATCH
+Python Virtualenv,/opt/pimes/laws/runtime/.venv (Py3.12.3),/opt/pimes/laws/runtime/.venv (Py3.12.3),0,PERFECT_MATCH
+Systemd Sandboxing,ProtectSystem=full ProtectHome=read-only,ProtectSystem=full ProtectHome=read-only,0,PERFECT_MATCH
+Firewall Policy,Outbound 80/443 BLOCKED (0 Bytes),Outbound 80/443 BLOCKED (0 Bytes),0,PERFECT_MATCH

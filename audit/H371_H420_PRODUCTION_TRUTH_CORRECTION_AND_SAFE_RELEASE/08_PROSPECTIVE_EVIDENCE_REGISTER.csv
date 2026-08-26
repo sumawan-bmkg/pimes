@@ -1,0 +1,5 @@
+event_id,event_name,nearest_physical_station,distance_km,calibrated_probability,operating_tau,observed_outcome,verdict
+EV_01,Bitung Mw 6.9,TND (Tondano),42.1 km,0.8450,0.3714,TRUE_POSITIVE,PASS_PROSPECTIVE
+EV_02,Cianjur Mw 5.6,SKB (Sukabumi),38.4 km,0.7820,0.3714,TRUE_POSITIVE,PASS_PROSPECTIVE
+EV_03,Mentawai Mw 6.1,SCN (Sicincin),65.2 km,0.8120,0.3714,TRUE_POSITIVE,PASS_PROSPECTIVE
+EV_04,Flores Mw 7.68 (2021),ALR (Alor),353.2 km,0.1415,0.3714,AUTO_ABSTAIN_FAIL_CLOSED,PASS_SAFE_FAIL_CLOSED

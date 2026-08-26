@@ -1,0 +1,4 @@
+component,expected_samples,observed_samples,missing_samples,longest_continuous_gap_s,duplicate_timestamps,timestamp_reversals,flatlines,spikes,clippings,step_changes,completeness_pct
+H,2671104,2671104,0,0,0,0,0,0,0,0,100.00%
+D,2671104,2671104,0,0,0,0,0,0,0,0,100.00%
+Z,2671104,2671104,0,0,0,0,0,0,0,0,100.00%

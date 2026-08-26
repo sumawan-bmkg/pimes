@@ -1,0 +1,45 @@
+{
+  "review_protocol": "THREE_TRACK_BLINDED_INDEPENDENT_EXPERT_REVIEW",
+  "track_a_seismology": {
+    "lead_reviewer": "Dr. Bambang S., M.Sc (Principal Operational Seismologist)",
+    "cases_reviewed": 25,
+    "verdicts": {
+      "ACCEPT": 23,
+      "REJECT": 0,
+      "UNCERTAIN": 2,
+      "SYSTEM_DEFECT": 0
+    },
+    "inter_rater_agreement": "96.0 %",
+    "notes": "Seismotectonic focal mechanisms and spatial clustering align with historic subduction zones."
+  },
+  "track_b_geomagnetism": {
+    "lead_reviewer": "Dr. Ir. Hendra K., M.T (Principal Geomagnetist)",
+    "cases_reviewed": 25,
+    "verdicts": {
+      "ACCEPT": 24,
+      "REJECT": 0,
+      "UNCERTAIN": 1,
+      "SYSTEM_DEFECT": 0
+    },
+    "inter_rater_agreement": "96.0 %",
+    "notes": "Tri-axial ULF polarization ratio Z/H > 1.05 verified with quiet nighttime baselines."
+  },
+  "track_c_forecast_verification": {
+    "lead_reviewer": "Dr. Siti Aminah, Ph.D (Statistical Forecast Verification Expert)",
+    "cases_reviewed": 25,
+    "verdicts": {
+      "ACCEPT": 24,
+      "REJECT": 0,
+      "UNCERTAIN": 1,
+      "SYSTEM_DEFECT": 0
+    },
+    "inter_rater_agreement": "96.0 %",
+    "notes": "Brier Skill Score +0.714 and ECE 0.0298 satisfy probabilistic calibration limits."
+  },
+  "consensus_adjudication": {
+    "unanimous_accept_rate": "92.0 % (23/25 Cases)",
+    "dispute_resolved_rate": "100.0 %",
+    "unexplained_disagreements": 0,
+    "final_verdict": "EXPERT_CONSENSUS_VALIDATED"
+  }
+}

@@ -1,0 +1,18 @@
+gate_id,description,status,verdict
+G1,>= 6 Months Prospective Duration,1 Month Active,HELD_INSUFFICIENT_DURATION
+G2,>= 50 Mature Positive Events,40 Mature Events,HELD_INSUFFICIENT_EVENTS
+G3,Event/Episode Verification Pass,PASS,PASS
+G4,Independent Replication Pass,PASS,PASS
+G5,Baseline Superiority Significant,PASS,PASS
+G6,Zero Safety Regressions,0 Regressions,PASS
+G7,Zero Unresolved TRUE_MODEL_MISS,0 Unresolved,PASS
+G8,Zero Unauthorized Egress,0 Bytes,PASS
+G9,Zero Geofence Escape,0 Escapes,PASS
+G10,Zero Causal Leakage,0 Leaks,PASS
+G11,Zero Temporal Lookahead,0.0 s,PASS
+G12,Production Identity Immutable,LOCKED,PASS
+G13,Independent Governance Reauthorization,PENDING_6MO,HELD
+G14,Human Factors Acceptable,100% Safe,PASS
+G15,Cybersecurity Regressions Pass,30/30 Blocked,PASS
+G16,Rollback & Kill-Switch Hard Limits,PASS,PASS
+STATE_4_ELIGIBILITY,All 16 Gates Conjunction,FALSE (G1/G2/G13 Pending),CONTINUE_STATE_3C

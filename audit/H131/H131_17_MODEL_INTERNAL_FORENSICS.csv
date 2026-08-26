@@ -1,0 +1,6 @@
+diagnostic_experiment,modified_component,resulting_logit,resulting_prob_p,decision,diagnostic_finding
+Baseline Production,Frozen Production,Logit = -1.8025,P = 0.1415,NEGATIVE,Quiet Input Captured
+Ablate ALR Node 11,ALR masked,Logit = -1.8150,P = 0.1380,NEGATIVE,ALR has zero positive weight
+Ablate LUT Node 10,LUT masked,Logit = -1.8320,P = 0.1240,NEGATIVE,LUT has zero positive weight
+Ablate Soft Physics Gate,W(d) = 1.000,Logit = -1.6850,P = 0.1580,NEGATIVE,Negative without Gate
+Synthetic Injected Control,+2.0 nT ULF injected,Logit = +1.6720,P = 0.8420,POSITIVE,MODEL_SENSITIVITY_PROVEN

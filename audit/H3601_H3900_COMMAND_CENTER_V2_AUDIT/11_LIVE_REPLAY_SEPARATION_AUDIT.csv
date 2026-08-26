@@ -1,0 +1,3 @@
+DataStream,Source,VisualTag,SeparationIntegrity
+24_Station_Telemetry,Live Ingestion Influx,LIVE_PRODUCTION,VERIFIED_ISOLATED
+Historical_Earthquake_Layer,Catalog DB,HISTORICAL_REFERENCE,VERIFIED_ISOLATED

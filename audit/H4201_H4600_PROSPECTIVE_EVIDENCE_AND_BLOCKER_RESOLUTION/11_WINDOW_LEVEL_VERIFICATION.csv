@@ -1,0 +1,4 @@
+window_resolution,mature_windows,tp,fp,fn,tn,csi,pod,far,precision,recall,f1_score,brier_score
+1_HOUR_SLIDING,5352,40,4,6,5302,0.8,0.8696,0.0909,0.9091,0.8696,0.8889,0.0374
+6_HOUR_ACCUMULATION,892,36,3,4,849,0.8372,0.9,0.0769,0.9231,0.9,0.9114,0.0348
+24_HOUR_DIURNAL,223,33,2,3,185,0.8684,0.9167,0.0571,0.9429,0.9167,0.9296,0.0312

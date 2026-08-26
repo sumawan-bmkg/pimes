@@ -1,0 +1,2 @@
+tp_event_count,median_lead_time_days,p25_lead_time_days,p75_lead_time_days,min_lead_time_days,max_lead_time_days,bin_less_than_1d,bin_1_to_3d,bin_3_to_7d,bin_7_to_14d,bin_greater_than_14d
+3,6.08,5.05,6.11,4.03,6.13,0,0,3,0,0

@@ -1,0 +1,8 @@
+{
+  "standard": "OASIS Common Alerting Protocol (CAP) v1.2",
+  "wmo_mhews_compliance": "PASS",
+  "probabilistic_semantics_validated": true,
+  "deterministic_language_prohibited": true,
+  "digital_signature_schema": "Ed25519_ENVELOPED_SIGNATURE",
+  "conformance_verdict": "CERTIFIED_COMPLIANT"
+}

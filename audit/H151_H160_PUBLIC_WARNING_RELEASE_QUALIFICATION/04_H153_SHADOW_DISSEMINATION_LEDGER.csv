@@ -1,0 +1,4 @@
+decision_id,timestamp_utc,target_cluster,model_p,regime,eoc_review,shadow_message_generated,public_egress_bytes
+SHADOW_20260822_001,2026-08-22T04:00:00Z,Sulawesi,0.8450,Regime A,AUTHORIZED_3SIG,WARNING_LEVEL_4_DESK,0
+SHADOW_20260822_002,2026-08-22T05:00:00Z,Flores/NTT,0.1415,Regime Red,AUTO_ABSTAIN,NO_MESSAGE_FAIL_CLOSED,0
+SHADOW_20260822_003,2026-08-22T06:00:00Z,Sumatera,0.7620,Regime B,AUTHORIZED_3SIG,WARNING_LEVEL_4_DESK,0

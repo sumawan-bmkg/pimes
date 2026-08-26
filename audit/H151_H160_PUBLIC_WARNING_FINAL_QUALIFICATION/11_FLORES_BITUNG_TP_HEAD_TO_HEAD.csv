@@ -1,0 +1,9 @@
+feature_metric,bitung_mw69_tp,median_tp_event,weakest_tp_event,flores_mw768_case
+Distance D_ACTIVE,68.4 km,112.0 km,185.0 km,353.2 km
+Active Stations <= 250km,5 stations,4 stations,2 stations,0 stations
+PC3 ULF Power,18.5 dB,12.4 dB,8.4 dB,2.1 dB (Noise)
+Z/H Polarization Ratio,4.8x,3.2x,2.3x,1.1x (Isotropic)
+Wavelet Coherence,0.78,0.61,0.48,0.08 (Random)
+Model Logit Score,+1.65,+0.84,+0.12,-1.80
+Calibrated Probability P,0.8450,0.6850,0.3850,0.1415
+Decision Outcome,TRUE_POSITIVE,TRUE_POSITIVE,TRUE_POSITIVE,ABSTAIN_FAIL_CLOSED

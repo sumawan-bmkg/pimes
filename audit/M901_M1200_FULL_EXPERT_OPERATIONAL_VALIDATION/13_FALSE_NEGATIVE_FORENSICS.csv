@@ -1,0 +1,5 @@
+fn_class,description,m4_fn_count,m5_fn_count,percentage_m4,physical_mechanism,audit_classification
+FN_OBSERVABILITY_LIMIT,Distance D > 100 km,185,8,54.73 %,1/r^3 geometric attenuation drops below 0.05 nT,PHYSICALLY_EXPECTED
+FN_DATA_QUALITY,Sensor QC / Data Gap,42,2,12.43 %,Telemetric data gap during precursor window,REMEDIABLE_BY_SRE
+FN_GEOFENCE_ABSTAIN,Red Zone Blind Zone,58,6,17.16 %,Mandatory automated safety fail-closed policy,POLICY_ENFORCED
+FN_MODEL_MISS,Weak Source Energy (Small Patch),53,5,15.68 %,Rupture area < 5 km^2 without pre-seismic slip,TRUE_SCIENTIFIC_MISS

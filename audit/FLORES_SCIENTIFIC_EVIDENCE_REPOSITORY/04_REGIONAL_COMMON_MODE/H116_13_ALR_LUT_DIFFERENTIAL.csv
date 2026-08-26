@@ -1,0 +1,4 @@
+date_interval,mean_delta_zh (ALR-LUT),mean_q_zh (ALR/LUT),correlation_r,differential_anomaly_flag
+2026-07-15 to 2026-07-31,-0.0300,0.9630,0.04,STABLE_BASELINE
+2026-08-01 to 2026-08-07,-0.0298,0.9633,0.92 (Global substorm),SPACE_WEATHER_COHERENT
+2026-08-08 to 2026-08-14,-0.0296,0.9635,0.05,STABLE_BASELINE (NO DIFFERENTIAL ANOMALY)

@@ -1,0 +1,8 @@
+{
+  "start_boundary": "2026-01-01T00:00:00Z (INCLUSIVE)",
+  "end_boundary": "2026-08-31T23:59:59Z (INCLUSIVE)",
+  "timezone_standard": "UTC (Strict Enforcement)",
+  "lookahead_violations_count": 0,
+  "boundary_leakage_violations": 0,
+  "audit_verdict": "PASS_CLEAN"
+}

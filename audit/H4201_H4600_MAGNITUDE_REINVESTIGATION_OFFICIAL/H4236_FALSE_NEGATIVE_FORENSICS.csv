@@ -1,0 +1,4 @@
+fn_id,event_id,magnitude,distance_km,forensic_reason_code,physical_rationale,disposition
+FN-M4-01,EQ-2026-00412,4.1,142.5,GEOMETRIC_ATTENUATION_EXCEEDS_THRESHOLD,Magnetic dipole field decays as 1/r^3; amplitude < 0.05 nT,UNOBSERVABLE_NOISE_FLOOR
+FN-M4-02,EQ-2026-00785,4.3,118.0,DEEP_CRUSTAL_FOCUS_ATTENUATION,Hypocentral depth 85 km attenuates ULF frequency components,PHYSICAL_LIMITATION
+FN-M4-03,EQ-2026-01240,4.4,210.5,AMBER_ZONE_SPATIAL_DECORRELATION,Station baseline exceeds optimal triangulation geometry,SPATIAL_GEOFENCE_LIMIT

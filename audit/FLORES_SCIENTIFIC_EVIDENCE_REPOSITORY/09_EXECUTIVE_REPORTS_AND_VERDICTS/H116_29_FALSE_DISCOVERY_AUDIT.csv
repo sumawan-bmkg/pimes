@@ -1,0 +1,2 @@
+test_family,hypotheses_count,fdr_benjamini_hochberg,discoveries_found,verdict
+Flores Multi-Scale Scan,64 Tests,q = 0.05,0,ZERO_FALSE_DISCOVERIES

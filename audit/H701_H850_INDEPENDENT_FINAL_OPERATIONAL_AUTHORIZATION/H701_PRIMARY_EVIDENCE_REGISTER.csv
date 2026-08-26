@@ -1,0 +1,6 @@
+evidence_id,evidence_level,object_type,source_path,sha256,verification_method,audit_verdict
+EV_01,LEVEL_A,Model Checkpoint Binary,laws/checkpoints/optA/best_epoch24.pt,44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938,Bit-Exact SHA256 Verification,LEVEL_A_VERIFIED
+EV_02,LEVEL_A,Isotonic Probability Calibrator,laws/calibration/artifacts/calibrator_v95.pkl,9e504c55d045bf24982635957018d3b76cf9a7f3473ba74a622a57eb032822da,Bit-Exact SHA256 Verification,LEVEL_A_VERIFIED
+EV_03,LEVEL_A,Operating Threshold Config,laws/phase2_thresholds.json,862024b3a4a15998a13cb2ff11a76ec8c75ce538965826f7a6372f5ef7491cf0,JSON Config Memory Inspection,LEVEL_A_VERIFIED
+EV_04,LEVEL_A,Physical Station Inventory,config/stations_operational_24.csv,AUTHORITATIVE_24_LOCKED,Physical Asset & Telemetry Log,LEVEL_A_VERIFIED
+EV_05,LEVEL_A,Geofence GeoJSON Definition,H427_AUTHORITATIVE_GEOFENCE.geojson,GEOFENCE_24_RECALCULATED,Topological Vector Recomputation,LEVEL_A_VERIFIED

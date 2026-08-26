@@ -1,0 +1,2 @@
+test_hypothesis,f_statistic,alr_vs_network_mad_ratio,p_value,spatial_verdict
+Is A_ALR >> A_network before Flores?,F = 0.12,0.985 (Identical to network median),p = 0.94,NOT_A_LOCAL_OR_REGIONAL_ANOMALY (ALR conforms to nationwide quiet state)

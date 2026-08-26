@@ -1,0 +1,4 @@
+audit_aspect,historical_reality,current_operational_state,scientific_basis,verdict
+Active Station Distance,353.2 km to ALR,353.2 km to ALR (No sensor in Flores),Physical Invariant,RED_ZONE_BLIND_ZONE
+Signal Attenuation Limit,Outside 250km limit,Outside 250km limit (44,062x attenuation),Inverse Cube Field Falloff,RED_ZONE_BLIND_ZONE
+Operational Policy,Fail-Closed / No Alert,MANDATORY_AUTO_ABSTAIN (0 Bytes Egress),Hard Safety Constitution,FAIL_CLOSED_CONFIRMED

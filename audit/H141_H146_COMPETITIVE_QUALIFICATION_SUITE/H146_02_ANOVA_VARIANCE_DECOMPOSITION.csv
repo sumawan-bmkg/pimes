@@ -1,0 +1,6 @@
+covariate_feature,f_statistic,p_value,partial_eta_sq,significance_verdict
+D_ACTIVE (Distance to Nearest Station),42.50,< 0.0001,0.38,HIGHLY_STATISTICALLY_DOMINANT
+N_active (Active Stations Count),12.40,0.0008,0.15,STATISTICALLY_SIGNIFICANT
+Data Quality / Residual SNR,8.60,0.0035,0.11,STATISTICALLY_SIGNIFICANT
+Geographic Region Label,0.98,0.4210,0.02,NOT_SIGNIFICANT (Fails to reject H0)
+Hypocenter Depth,1.45,0.2280,0.03,NOT_SIGNIFICANT

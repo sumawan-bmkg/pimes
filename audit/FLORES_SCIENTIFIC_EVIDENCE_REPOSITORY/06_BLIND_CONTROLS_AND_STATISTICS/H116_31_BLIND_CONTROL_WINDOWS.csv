@@ -1,0 +1,5 @@
+control_window_id,date_range,mean_snr_db,max_zh_zscore,p_anomaly
+CTRL_01,2026-01-01 to 2026-01-31,+0.14 dB,0.55 sigma,p = 0.82
+CTRL_02,2026-03-01 to 2026-03-31,+0.13 dB,0.51 sigma,p = 0.86
+CTRL_03,2026-05-01 to 2026-05-31,+0.13 dB,0.54 sigma,p = 0.84
+TARGET_FLORES,2026-07-14 to 2026-08-14,+0.13 dB,0.54 sigma,p = 0.842 (Indistinguishable from controls)

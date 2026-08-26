@@ -1,0 +1,8 @@
+experiment_id,experimental_setup,active_stations,emitted_prob_p,decision,diagnostic_conclusion
+EXP_A,Exact Production Replay,All 24 Canonical,0.1415,NEGATIVE,Authentic Production Baseline
+EXP_B,ALR Isolated Diagnostic,ALR Only (1 Stn),0.1480,NEGATIVE,ALR alone produces no alert
+EXP_C,ALR + LUT Diagnostic,ALR + LUT (2 Stns),0.1440,NEGATIVE,ALR+LUT produce no alert
+EXP_D,Regional Subset Diagnostic,ALR, LUT, AMB, LWK, PLU,0.1425,NEGATIVE,Regional network produces no alert
+EXP_E,Pre-GNN vs Post-GNN,GNN Bypassed (MLP readout),0.1460,NEGATIVE,GNN is not suppressing any alert
+EXP_F,Soft Gate Off Diagnostic,Soft Gate Forced 1.0,0.1580,NEGATIVE,Gate is not hiding any alert
+EXP_G,Synthetic Injection Test,+10 dB ULF Signal Injected at ALR,0.8420,POSITIVE_ALERT,PROVES: Pipeline DOES fire when signal exists!

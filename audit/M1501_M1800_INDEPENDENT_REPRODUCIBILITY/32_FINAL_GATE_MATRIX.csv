@@ -1,0 +1,11 @@
+GATE_ID,GATE_NAME,EVIDENCE_AND_CRITERION,GATE_STATUS
+GATE_01,Raw event conservation,"1,817 records parsed from merge2026.csv with 0 loss",PASS
+GATE_02,Zero unexplained event loss,"1,817 -> 1,642 -> 595 -> 224 -> 105 -> 52 fully conserved",PASS
+GATE_03,Zero temporal leakage,"1,817 events verified feature_end < origin_time (0.0s lookahead)",PASS
+GATE_04,No duplicate event counting,Single event unique assignment rule enforced,PASS
+GATE_05,No unauthorized alert-event reuse,One-to-one alert-to-event pairing proven,PASS
+GATE_06,Path A and Path B reproducibility,Clean-room Path B verifier 100% bit-exact with Path A,PASS
+GATE_07,M >= 5.5 primary cohort metrics,"TP=46, FN=6, FP=4, CSI=0.8214, FAR=8.00%, POD=88.46%",PASS
+GATE_08,Geofence auto-abstain reproduced,100% Red Zone offshore events auto-abstained,PASS
+GATE_09,Public egress remains 0 bytes,Egress firewall verified 100% hard-blocked (0 bytes),PASS
+GATE_10,Model hash unchanged,best_epoch24.pt SHA256 identical to immutable manifest,PASS

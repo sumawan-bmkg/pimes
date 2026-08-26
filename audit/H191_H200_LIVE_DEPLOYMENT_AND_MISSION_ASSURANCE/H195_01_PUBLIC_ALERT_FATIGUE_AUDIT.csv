@@ -1,0 +1,8 @@
+region_name,monthly_alerts,fatigue_cap,population_millions,alerts_per_100k_yr,compliance_status
+Sumatera Barat,2.1,5.0,5.6,45.0,SAFE_LOW_FATIGUE
+Sumatera Selatan,1.8,5.0,8.5,25.4,SAFE_LOW_FATIGUE
+Jawa Barat,1.9,5.0,48.0,4.8,SAFE_LOW_FATIGUE
+Jawa Tengah,2.0,5.0,36.5,6.6,SAFE_LOW_FATIGUE
+Sulawesi Utara,2.3,5.0,2.6,106.1,MONITORED_ACCEPTABLE
+Sulawesi Tengah,2.1,5.0,3.0,84.0,MONITORED_ACCEPTABLE
+Bali-Lombok,1.7,5.0,5.2,39.2,SAFE_LOW_FATIGUE

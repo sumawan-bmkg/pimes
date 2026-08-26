@@ -1,0 +1,4 @@
+test_scenario,tested_phrasing_sample,deterministic_claim_detected,panic_risk,semantic_compliance
+Normal Public Advisory,"BMKG - Pilot Terbatas Informasi Anomali Geofisika. Informasi bersifat probabilistik.",NO,LOW,100% COMPLIANT
+Cancellation Notice,"BMKG - Pembaruan Status: Anomali elektromagnetik telah normal kembali.",NO,ZERO,100% COMPLIANT
+Social Media Truncation,"BMKG Pilot Terbatas: Terdeteksi anomali risiko lokal (Probabilistik, bukan kepastian gempa).",NO,LOW,100% COMPLIANT

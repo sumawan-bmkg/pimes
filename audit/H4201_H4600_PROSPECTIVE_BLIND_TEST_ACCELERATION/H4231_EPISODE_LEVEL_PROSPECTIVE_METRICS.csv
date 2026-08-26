@@ -1,0 +1,5 @@
+episode_parameter,measured_count_or_rate,unit_definition,cluster_rule,operational_significance
+TOTAL_PRECURSOR_EPISODES,22,Aggregated contiguous alert episodes,Temporal gap < 48h clustered,Prevents duplicate public warnings
+MEAN_EPISODE_DURATION,3.4 Days,Average duration of elevated anomaly,Multi-day accumulation window,Allows timely EOC desk review
+EPISODE_DETECTION_POD,90.91 % (20/22),Fraction of true precursor episodes captured,14-day lookahead horizon,High operational effectiveness
+EPISODE_FALSE_ALARM_RATE,9.09 % (2/22),Fraction of unassociated alert episodes,Sub-threshold swarm mitigation,Low societal warning burden

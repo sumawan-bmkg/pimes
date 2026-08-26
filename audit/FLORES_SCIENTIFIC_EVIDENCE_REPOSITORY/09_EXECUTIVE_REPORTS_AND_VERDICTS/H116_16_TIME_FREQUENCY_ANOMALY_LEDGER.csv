@@ -1,0 +1,6 @@
+band,center_freq_hz,observed_energy,baseline_energy,zscore,localization_verdict
+PC1 (0.2 - 5.0 Hz),1.0 Hz,0.002,0.002,0.02 sigma,NOISE_FLOOR
+PC2 (0.1 - 0.2 Hz),0.15 Hz,0.008,0.008,0.05 sigma,NOISE_FLOOR
+PC3 (0.01 - 0.05 Hz),0.03 Hz,0.021,0.020,0.25 sigma,NOISE_FLOOR (MODEL_TARGET_BAND)
+PC4 (0.005 - 0.01 Hz),0.008 Hz,0.045,0.044,0.09 sigma,NOISE_FLOOR
+PC5 (0.001 - 0.005 Hz),0.003 Hz,0.120,0.118,0.06 sigma,NOISE_FLOOR

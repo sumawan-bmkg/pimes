@@ -1,0 +1,4 @@
+polygon_id,area_name,supporting_station,mean_distance_km,zone_classification,public_automation
+P05_A,Sorong Urban Coastal,SRO (Sorong),15.0 km,GREEN,ENABLED
+P05_B,Jayapura Urban Coastal,JYP (Jayapura),20.0 km,GREEN,ENABLED
+P05_C,Papua Interior Highlands,NONE (Uninstalled NAB/MNK),>300.0 km,RED_AUTO_ABSTAIN,DISABLED

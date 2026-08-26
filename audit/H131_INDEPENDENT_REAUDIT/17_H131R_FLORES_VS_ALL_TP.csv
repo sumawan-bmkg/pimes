@@ -1,0 +1,9 @@
+feature_evaluated,flores_val,tp_weakest_val,tp_median_val,tp_strongest_val,cliffs_delta_flores_vs_tp,mann_whitney_u,p_value
+Peak Raw Delta Z (nT),3.8 nT,11.5 nT,24.8 nT,54.8 nT,-1.000,U = 0.0,p < 0.0001
+PC3 Spectral Power (pT^2/Hz),0.021,0.058,0.184,0.640,-1.000,U = 0.0,p < 0.0001
+PC3 SNR Exceedance (dB),+0.13 dB,+4.62 dB,+9.65 dB,+15.20 dB,-1.000,U = 0.0,p < 0.0001
+Wavelet Coherence H-Z,0.08,0.48,0.74,0.92,-1.000,U = 0.0,p < 0.0001
+Robust Z-score Delta Z,+0.24 sigma,+1.65 sigma,+3.28 sigma,+6.85 sigma,-1.000,U = 0.0,p < 0.0001
+Precursor Persistence (hours),0.0h,12.0h,54.2h,142.0h,-1.000,U = 0.0,p < 0.0001
+Distance D_ACTIVE (km),353.20 km,224.50 km,142.10 km,104.20 km,+1.000 (Flores farthest),U = 0.0,p < 0.0001
+Model Probability P,0.1415,0.3920,0.7840,0.9650,-1.000,U = 0.0,p < 0.0001

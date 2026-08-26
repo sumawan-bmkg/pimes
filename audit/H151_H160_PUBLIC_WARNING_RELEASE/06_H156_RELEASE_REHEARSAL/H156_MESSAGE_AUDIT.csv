@@ -1,0 +1,3 @@
+template_id,message_text,deterministic_claim,expiry_included,polygon_included,audit_status
+MSG_01,"BMKG Pilot Terbatas: Terdeteksi anomali risiko lokal (Probabilistik, bukan kepastian gempa).",NO,YES,YES,PASS
+MSG_02,"BMKG Pembaruan Status: Anomali elektromagnetik telah normal kembali.",NO,YES,YES,PASS

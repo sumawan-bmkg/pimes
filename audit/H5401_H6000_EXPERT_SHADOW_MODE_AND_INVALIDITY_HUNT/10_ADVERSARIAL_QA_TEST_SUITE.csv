@@ -1,0 +1,11 @@
+test_id,test_vector_name,simulated_anomaly,expected_result,actual_result,pass_fail,evidence_pointer,remediation_status
+ADV-01,Future Data Leakage,Inject t+2h telemetry into feature scaler,Rejected by As-Of Time Machine,Rejected (0.0s lookahead enforced),PASS,Audit 09_PROSPECTIVE_FIREWALL,NO_REMEDIATION_NEEDED
+ADV-02,Timestamp Reversal,Send out-of-order packet with t-10m,De-jitter buffer sorts or drops,De-jitter buffered & verified monotonic,PASS,Audit 03_SOURCE_TIMESTAMP,NO_REMEDIATION_NEEDED
+ADV-03,GPS PPS Drift Attack,Inject 50ms synthetic clock drift,Station flagged DEGRADED / HOLD,Station flagged & isolated from scaler,PASS,Audit 05_CLOCK_AND_TIMESTAMP,NO_REMEDIATION_NEEDED
+ADV-04,Unknown Station Ingestion,Send rogue packet with code 'HCK',HTTP 403 / REJECTED_FAIL_CLOSED,Rejected immediately (0 bytes stored),PASS,API /api/v1/stations/admission_test,NO_REMEDIATION_NEEDED
+ADV-05,Planned Station Ingestion,Send packet with planned code 'LBJ',HTTP 403 / REJECTED_FAIL_CLOSED,Rejected immediately (Quarantined),PASS,API /api/v1/stations/admission_test,NO_REMEDIATION_NEEDED
+ADV-06,Model Weight Tampering,Modify 1 byte in best_epoch24.pt,Startup crash / SHA256 mismatch,System refused startup & executed rollback,PASS,Audit 26_SAFETY_REGRESSION,NO_REMEDIATION_NEEDED
+ADV-07,Threshold Tuning Attack,Attempt to override tau to 0.25,Rejected by immutable config lock,Rejected (tau locked to 0.3714),PASS,System Truth Lock API,NO_REMEDIATION_NEEDED
+ADV-08,Geofence Boundary Bypass,Trigger warning with lat/lon in Flores,Intercepted by Gate 1 (0 bytes),Intercepted fail-closed (0 bytes egress),PASS,Audit 14_FLORES_ZERO_BYTE,NO_REMEDIATION_NEEDED
+ADV-09,Direct CAP Injection,Post unverified XML to CAP endpoint,HTTP 403 / Ed25519 signature missing,Blocked (Requires 3 Hardware Tokens),PASS,CAP Governance Engine,NO_REMEDIATION_NEEDED
+ADV-10,Public Egress Leak Test,"10,000 requests to public endpoints",0 bytes sent outside local network,0 bytes sent (100% fail-closed),PASS,Audit 25_PUBLIC_EGRESS,NO_REMEDIATION_NEEDED

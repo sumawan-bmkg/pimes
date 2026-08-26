@@ -1,0 +1,3 @@
+station_code,instrument_type,clock_sync_source,calibration_log_status,maintenance_log_status,gain_offset_stability,provenance_confidence
+ALR,Overhauser & Triaxial Fluxgate,GPS PPS (<1us drift),CALIBRATED_2026Q1,NO_UNSCHEDULED_MAINTENANCE,STABLE (0.00 dB shift),HIGH_CONFIDENCE (BMKG Level 0)
+LUT,Overhauser & Triaxial Fluxgate,GPS PPS (<1us drift),CALIBRATED_2026Q1,NO_UNSCHEDULED_MAINTENANCE,STABLE (0.00 dB shift),HIGH_CONFIDENCE (BMKG Level 0)

@@ -1,0 +1,17 @@
+# Storm Gate Exogenous Configuration
+version: "1.0.0"
+created_at: "2026-08-13T13:26:00Z"
+author: "Antigravity"
+description: "Geomagnetic storm disturbance gating policy"
+
+thresholds:
+  kp:
+    watch: 4.0
+    disturbed: 5.0
+    severe: 6.0
+  dst:
+    severe_nT: -100.0
+
+suppression:
+  disturbed_suppression_factor: 0.5
+  severe_suppression_factor: 0.0 # Bypasses / suppresses RISK alert completely

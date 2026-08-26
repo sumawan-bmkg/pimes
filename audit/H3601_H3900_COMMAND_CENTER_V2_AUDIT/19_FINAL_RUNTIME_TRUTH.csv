@@ -1,0 +1,6 @@
+Parameter,Value,Status
+SystemState,STATE_3C (LIMITED_GEOFENCED_PUBLIC_PILOT),LOCKED
+StationCount,24 Physical Canonical,LOCKED
+ModelHash,44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938,LOCKED
+Threshold,0.3714,LOCKED
+State4Eligibility,FALSE (Held Safe),LOCKED

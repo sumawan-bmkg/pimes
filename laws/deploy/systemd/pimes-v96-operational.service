@@ -1,0 +1,50 @@
+# /etc/systemd/system/pimes-v96-operational.service
+# MAGNITU V9.6 — 23-Station Operational Telemetry Daemon (Track B)
+#
+# Deploy steps:
+#   sudo cp deploy/systemd/pimes-v96-operational.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now pimes-v96-operational.service
+
+[Unit]
+Description=MAGNITU V9.6 23-Station Operational Telemetry Daemon (Track B, PUBLIC_WARNING=DISABLED)
+Documentation=file:///opt/pimes/laws/deploy/PHASE4_MLOPS_RUNBOOK.md
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=laws
+Group=laws
+
+WorkingDirectory=/opt/pimes/laws
+ExecStart=/opt/pimes/laws/venv/bin/python /opt/pimes/laws/audit/phase4_operational_telemetry_daemon.py
+Restart=on-failure
+RestartSec=10
+TimeoutStartSec=180
+TimeoutStopSec=30
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/opt/pimes/laws/data
+PrivateDevices=true
+
+# Environment
+EnvironmentFile=/etc/pimes/phase4.env
+Environment=PHASE4_MODE=OPERATIONAL_MULTI23
+Environment=PUBLIC_WARNING_STATE=DISABLED
+Environment=MODEL_VERSION=MAGNITU_V9.6_MULTI23_CANDIDATE
+Environment=DATABASE_TARGET=phase4_operational_telemetry
+
+# Resource limits
+LimitNOFILE=65536
+
+# Logging (journald)
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

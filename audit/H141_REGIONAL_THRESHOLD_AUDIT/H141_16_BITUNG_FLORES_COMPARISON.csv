@@ -1,0 +1,7 @@
+feature_name,bitung_mw76,flores_mw768,contrast_ratio
+D_ACTIVE,131.20 km,353.18 km,Bitung is 222 km closer to sensor
+Peak Delta Z,28.40 nT,3.82 nT,Bitung is 7.43x stronger physically
+PC3 Spectral Power,0.2450 pT^2/Hz,0.0212 pT^2/Hz,Bitung is 11.56x more powerful
+SNR,+11.8 dB,-3.8 dB,Bitung coherent signal; Flores noise
+Model Probability,0.8120,0.1415,Bitung clears tau=0.3714 easily
+Outcome,TRUE_POSITIVE,FAIL_CLOSED,Both 100% causally correct

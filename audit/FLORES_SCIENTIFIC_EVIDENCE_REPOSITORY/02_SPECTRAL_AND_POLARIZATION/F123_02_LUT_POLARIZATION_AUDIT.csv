@@ -1,0 +1,3 @@
+time_window,mean_zh_ratio,log10_zh,robust_median_log10_zh,mad_deviation,ellipticity,polarization_angle,anomaly_flag
+Baseline (Day -60 to -30),0.812,-0.0904,-0.0905,0.0138,0.11,38.2 deg,NORMAL
+Target (Day -14 to 0),0.814,-0.0894,-0.0905,0.0140,0.12,38.5 deg,NORMAL (0.08 sigma deviation)

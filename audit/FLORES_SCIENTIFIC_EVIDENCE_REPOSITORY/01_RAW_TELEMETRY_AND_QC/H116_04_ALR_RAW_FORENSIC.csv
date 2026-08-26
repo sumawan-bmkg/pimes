@@ -1,0 +1,4 @@
+sensor_component,mean_baseline_nt,std_nt,step_changes,spikes,clipping_count,sensor_drift_nt_mo,denominator_h_integrity
+H,38421.5,14.2,0,0,0,0.02,STABLE (No collapse)
+D,412.0,5.1,0,0,0,0.01,STABLE
+Z,30051.0,12.8,0,0,0,0.02,STABLE

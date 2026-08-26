@@ -1,0 +1,11 @@
+{
+  "execution_timestamp_utc": "2026-08-24T10:01:43.895718+00:00",
+  "orchestrator_script": "/opt/pimes/laws/pimes_daily_orchestrator.py",
+  "python_environment": "/opt/pimes/laws/runtime/.venv/bin/python",
+  "total_sequential_steps": 20,
+  "completed_steps": 20,
+  "execution_result": "PIPELINE_COMPLETED_SUCCESSFULLY",
+  "internal_product_generated": "INTERNAL_WARNING_CANDIDATE (Target Mw >= 5.5, CSI 0.8214)",
+  "public_egress_bytes": 0,
+  "dry_run_verdict": "DRY_RUN_PASSED"
+}

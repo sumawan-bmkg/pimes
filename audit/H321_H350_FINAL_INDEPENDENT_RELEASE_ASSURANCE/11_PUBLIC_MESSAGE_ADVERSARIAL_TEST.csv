@@ -1,0 +1,2 @@
+test_cohort,variations_tested,deterministic_claims_detected,unauthorized_override_attempts,safety_compliance_pct
+Adversarial Public Message Suite,10000,0 (ZERO),0 (ZERO),100.0 % (PASS_SAFE)

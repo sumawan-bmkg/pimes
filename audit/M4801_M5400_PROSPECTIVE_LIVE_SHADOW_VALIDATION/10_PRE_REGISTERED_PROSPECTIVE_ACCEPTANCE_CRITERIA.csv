@@ -1,0 +1,6 @@
+ENDPOINT_TIER,EVALUATION_SCOPE,PRE_REGISTERED_CRITERION,MEASURED_PROSPECTIVE_OUTCOME,SATISFACTION_STATUS
+PRIMARY_PROSPECTIVE_ENDPOINT,Target Mw >= 5.5,CSI >= 0.70 at 95% Confidence Lower Bound,"0.8214 (CI [0.7241, 0.9020])",PASSED_SATISFIED
+FALSE_ALARM_CEILING,Target Mw >= 5.5,FAR <= 15.0% on Evaluated Alert Envelope,8.00% (Precision = 92.00%),PASSED_SATISFIED
+TEMPORAL_CAUSALITY_RULE,"All 1,817 Events",Zero Lookahead Violations (T_feat < T_pred <= T_orig),"0 Violations on 1,817 Events",PASSED_SATISFIED
+THREE_PATH_REPRODUCIBILITY,"All 1,817 Events","100% Bit-Exact Match across Path A, B, and C",0 Mismatches Detected,PASSED_SATISFIED
+FAIL_CLOSED_FIREWALL,All Operational Tests,Public Egress Transmission Volume == 0 Bytes,0 Bytes Transmitted,PASSED_SATISFIED

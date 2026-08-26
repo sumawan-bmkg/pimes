@@ -1,0 +1,7 @@
+stage,input_state,output_state,retention_pct,retention_verdict
+1. Raw Data,Quiet Baseline,Quiet Baseline,100%,Signal was quiet at input
+2. Preprocessing & CWT,Quiet Baseline,Scalogram E=0.042,100%,Quiet state preserved
+3. Tensor Populated,Node 11 Active,Tensor Active,100%,Quiet state preserved
+4. Soft Physics Gate,D=353km (W=0.124),Weighted Node,100%,Expected physical distance weighting
+5. GNN Message Passing,Node Embed Norm=0.82,Post-GNN Norm=0.79,96.3%,Negligible 3.7% attenuation
+6. Classifier Readout,Global Norm=0.81,P = 0.1415,100%,Physically congruent quiet output

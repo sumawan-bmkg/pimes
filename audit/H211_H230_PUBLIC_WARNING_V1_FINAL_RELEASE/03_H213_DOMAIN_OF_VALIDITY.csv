@@ -1,0 +1,8 @@
+region_name,d_active_km,stns_in_radius,local_noise_floor,confidence_score,domain_tier,operational_action
+Sumatera Barat/Selatan,45.2,6,0.01 nT/√Hz,0.95,GREEN,QUALIFIED_FOR_PUBLIC_PILOT
+Jawa Barat/Tengah,82.1,4,0.01 nT/√Hz,0.92,GREEN,QUALIFIED_FOR_PUBLIC_PILOT
+Sulawesi Utara/Tengah,68.4,5,0.01 nT/√Hz,0.94,GREEN,QUALIFIED_FOR_PUBLIC_PILOT
+Bali-Lombok Forearc,95.4,3,0.01 nT/√Hz,0.88,GREEN,QUALIFIED_FOR_PUBLIC_PILOT
+Maluku Complex,112.5,2,0.02 nT/√Hz,0.65,AMBER,HITL_EOC_DESK_ONLY
+Papua Transition Zone,185.0,2,0.02 nT/√Hz,0.60,AMBER,HITL_EOC_DESK_ONLY
+Flores Backarc (NTT),353.2,0,0.01 nT/√Hz (ALR),0.10,RED,MANDATORY_ABSTENTION_FAIL_CLOSED

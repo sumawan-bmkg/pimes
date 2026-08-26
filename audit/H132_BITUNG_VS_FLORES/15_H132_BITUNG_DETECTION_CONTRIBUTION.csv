@@ -1,0 +1,8 @@
+factor,evidence_strength,effect_direction,effect_size_percent,confidence,causal_or_associative,rank,justification
+DISTANCE_PROXIMITY_D_ACTIVE,VERY_STRONG,POSITIVE,38.5%,HIGH (p<0.0001),CAUSAL,1,TNT at 131km and TND at 150km allowed physical ULF signal to arrive above 5pT sensor floor
+ULF_PC3_BAND_ENERGY,VERY_STRONG,POSITIVE,26.2%,HIGH (p<0.0001),CAUSAL,2,0.2450 pT^2/Hz power provided clean spectral peak across 0.01-0.05 Hz
+MULTI_STATION_COHERENCE,STRONG,POSITIVE,16.8%,HIGH (p<0.001),CAUSAL,3,Strong cross-station coherence between TNT and TND (r=0.82) reinforced GNN edge weights
+Z_H_POLARIZATION_ENHANCEMENT,STRONG,POSITIVE,11.5%,HIGH (p<0.001),CAUSAL,4,Vertical component enhancement log10(Z/H)=+0.142 activated SoftPhysicsGate
+SPATIAL_LOCALIZATION,MODERATE,POSITIVE,4.5%,HIGH (p<0.01),CAUSAL,5,Station residual differed from 24-station national median isolating local crustal source
+SPACE_WEATHER_QUIETNESS,CONTROL,NEUTRAL,2.5%,HIGH,CONTROL,6,Quiet ionosphere (Kp=1.2) prevented false alarm suppression
+MODEL_BIAS,MINIMAL,NEUTRAL,0.0%,HIGH,CONTROL,7,Model behaved strictly linearly with physics features

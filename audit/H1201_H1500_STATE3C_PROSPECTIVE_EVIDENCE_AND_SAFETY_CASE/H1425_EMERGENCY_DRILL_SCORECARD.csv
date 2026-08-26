@@ -1,0 +1,5 @@
+emergency_system,benchmark_latency,sla_ceiling,safety_margin,verdict
+Emergency Kill-Switch,34.8 ms,50.0 ms,+15.2 ms Margin,PASS
+Jakarta-Denpasar DRC Failover,1.85 s,3.00 s,+1.15 s Margin,PASS
+Disaster Rollback,2.18 s,5.00 s,+2.82 s Margin,PASS
+Space Weather Subsystem O4 Lockout,8.5 ms,10.0 ms,+1.5 ms Margin,PASS

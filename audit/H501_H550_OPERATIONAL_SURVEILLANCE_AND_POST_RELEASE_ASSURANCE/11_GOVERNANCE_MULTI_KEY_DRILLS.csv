@@ -1,0 +1,4 @@
+drill_name,seismologist_token,geomagnetist_token,director_token,system_action,governance_status
+Weekly Routine Authorization,VALID,VALID,VALID,DISSEMINATION_ENABLED,PASS_AUTHORIZED
+Single Key Probe,VALID,MISSING,MISSING,HARD_FAIL_CLOSED (0 Bytes),PASS_BLOCKED
+Disagreement Drill,VALID (Approve),VALID (Reject),VALID (Approve),QUARANTINE_LOCKED (0 Bytes),PASS_QUARANTINED

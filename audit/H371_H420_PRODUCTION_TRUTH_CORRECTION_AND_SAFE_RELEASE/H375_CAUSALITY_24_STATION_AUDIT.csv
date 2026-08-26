@@ -1,0 +1,2 @@
+window_cohort,tested_windows,causal_leakage_count,lookahead_seconds,failed_windows,status
+24_Physical_Stations_Cohort,5789 Windows,0,0.0 s,0,PASS_CAUSALITY_VERIFIED

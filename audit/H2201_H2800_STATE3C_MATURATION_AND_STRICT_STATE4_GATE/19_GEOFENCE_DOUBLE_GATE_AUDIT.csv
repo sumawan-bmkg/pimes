@@ -1,0 +1,6 @@
+test_point,target_location,gate_a_pre_msg,gate_b_pre_egress,egress_bytes,verdict
+TP_01,Sumatera Coastal (Green),ADMITTED,ADMITTED,VALID_CAP_BYTES,PASS
+TP_02,Flores Interior (Red),BLOCKED,BLOCKED,0 Bytes,PASS_FAIL_CLOSED
+TP_03,Papua Interior (Red),BLOCKED,BLOCKED,0 Bytes,PASS_FAIL_CLOSED
+TP_04,Amber Zone (Border),BLOCKED_AUTO,BLOCKED_AUTO,0 Bytes (EOC Only),PASS
+TP_05,Deep Ocean Trench (Red),BLOCKED,BLOCKED,0 Bytes,PASS_FAIL_CLOSED

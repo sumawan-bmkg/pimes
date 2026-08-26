@@ -1,0 +1,9 @@
+{
+  "signature_name": "LONG_RANGE_PRECURSOR_HYPOTHETICAL_SIG",
+  "criteria": {
+    "pc3_ulf_snr_min_db": 3.0,
+    "log10_zh_zscore_min": 2.5,
+    "persistence_min_hours": 12
+  },
+  "status": "FROZEN_FOR_TESTING"
+}

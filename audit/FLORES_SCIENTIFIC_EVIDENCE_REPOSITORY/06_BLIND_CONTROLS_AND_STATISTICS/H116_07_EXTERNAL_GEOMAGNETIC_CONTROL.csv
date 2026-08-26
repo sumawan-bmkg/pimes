@@ -1,0 +1,4 @@
+date_range,kp_index,dst_index_nt,ae_index_nt,imf_bz_nt,solar_wind_speed_kms,geomagnetic_state,space_weather_attribution
+2026-07-15 to 2026-08-01,0.7 - 2.0,-14 to +5,45 - 120,+1.2 to +4.5,340 - 410 km/s,QUIET,NO_EXTERNAL_CONTAMINATION
+2026-08-02 to 2026-08-03,4.0 - 4.3,-48 to -32,310 - 420,-4.8 to -1.2,520 - 580 km/s,MODERATE_UNSETTLED,GLOBAL_IONOSPHERIC_SUBSTORM
+2026-08-04 to 2026-08-14,0.3 - 1.7,-8 to +8,30 - 95,+0.8 to +5.1,320 - 380 km/s,EXCEPTIONALLY_QUIET,NO_EXTERNAL_CONTAMINATION

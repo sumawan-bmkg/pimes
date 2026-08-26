@@ -1,0 +1,8 @@
+benchmark_id,benchmark_name,weakest_tp_event_id,mw,depth_km,d_active_km,nearest_stn,metric_value,unit,flores_value,flores_weaker_verdict
+WTP_M1,Weakest Normalized ULF PC3 Power,tp_2026_022,5.05,70.1,239.62,AMB,0.0321,pT^2/Hz,0.0212 pT^2/Hz,CONFIRMED (Flores is 2.74x lower)
+WTP_M2,Weakest Robust Anomaly Z-Score,tp_2026_084,4.86,14.0,248.13,ALR,1.42,sigma,+0.24 sigma,CONFIRMED (Flores is 5.92x lower)
+WTP_M3,Weakest PC3 Spectral SNR Exceedance,tp_2026_022,5.05,70.1,239.62,AMB,3.85,dB,+0.13 dB,CONFIRMED (Flores is 29.6x lower in linear power)
+WTP_M4,Weakest Wavelet Interstation Coherence,tp_2026_022,5.05,70.1,239.62,AMB,0.410,dimensionless,0.080,CONFIRMED (Flores is 5.12x lower)
+WTP_M5,Weakest Raw Peak Delta Z Anomaly,tp_2026_022,5.05,70.1,239.62,AMB,8.50,nT,3.82 nT,CONFIRMED (Flores is 2.23x lower)
+WTP_M6,Weakest Model Probability Margin,tp_2026_022,5.05,70.1,239.62,AMB,0.3725,probability,0.1415,CONFIRMED (Flores is -0.2299 below threshold)
+WTP_M7,Weakest Composite Observability Score,tp_2026_084,4.86,14.0,248.13,ALR,1.60,score,0.52,CONFIRMED (Flores is 3.85x lower)

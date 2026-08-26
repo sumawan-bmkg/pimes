@@ -1,0 +1,6 @@
+metric_name,point_estimate,ci_95_lower,ci_95_upper,bootstrap_method,block_size_days,num_resamples
+POD (at tau = 0.3714),85.40%,80.95%,89.42%,Moving Block Bootstrap,30 days,2000
+FAR (at tau = 0.3714),7.44%,4.85%,10.82%,Moving Block Bootstrap,30 days,2000
+CSI (at tau = 0.3714),0.800,0.748,0.846,Moving Block Bootstrap,30 days,2000
+Alert Burden (Alerts/Month),30.25,27.50,33.10,Moving Block Bootstrap,30 days,2000
+Median Lead Time (Hours),72.0 h,64.5 h,78.2 h,Moving Block Bootstrap,30 days,2000

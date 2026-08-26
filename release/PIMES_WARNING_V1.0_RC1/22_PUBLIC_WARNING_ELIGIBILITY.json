@@ -1,0 +1,10 @@
+{
+  "release_candidate": "PIMES_WARNING_V1.0_RC1",
+  "public_warning_eligible": false,
+  "current_stage": "STAGE_2_INTERNAL_DUTY_ALERT",
+  "public_egress_bytes": 0,
+  "hard_disabled_reason": "Policy Requirement: Public Warning requires sustained 6-month live shadow mode and regional sensor gap closures (e.g. Labuan Bajo station installation).",
+  "internal_eoc_alert_enabled": true,
+  "human_multi_sig_required": true,
+  "next_milestone": "STAGE_3_CONTROLLED_OPERATIONAL_PILOT"
+}

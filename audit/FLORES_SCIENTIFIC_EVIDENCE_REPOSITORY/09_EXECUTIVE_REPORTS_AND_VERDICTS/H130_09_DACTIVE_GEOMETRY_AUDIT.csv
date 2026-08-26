@@ -1,0 +1,7 @@
+event_group,d_active_mean_km,d_active_min_km,d_active_max_km,active_stations_within_250km,active_stations_within_500km
+Flores Mw 7.68,353.20 km (ALR),353.20 km,548.85 km (LUT),0 stations,2 stations (ALR, LUT)
+TP All (224 Events),142.10 km,14.80 km,248.20 km,1.8 stations average,5.4 stations average
+TP Minimal (Weakest 20),224.50 km,184.20 km,248.20 km,1.1 stations average,3.8 stations average
+TP Shallow (84 Events),138.50 km,14.80 km,238.40 km,1.9 stations average,5.6 stations average
+TP Strongest (56 Events),104.20 km,14.80 km,185.20 km,2.4 stations average,6.8 stations average
+FN Cohort (38 Events),284.50 km,204.20 km,485.20 km,0.4 stations average,2.8 stations average

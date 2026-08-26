@@ -1,0 +1,23 @@
+{
+  "primary_endpoint": "prospective_event_level_CSI",
+  "primary_endpoint_target": ">= 0.8000",
+  "secondary_endpoints": [
+    "POD",
+    "FAR",
+    "Precision",
+    "Recall",
+    "F1",
+    "MCC",
+    "Brier Score",
+    "Brier Skill Score",
+    "Expected Calibration Error",
+    "Lead-time distribution",
+    "Warning burden",
+    "Correct abstention rate"
+  ],
+  "model_modification_allowed": false,
+  "threshold_modification_allowed": false,
+  "post_hoc_filtering_allowed": false,
+  "commitment_authority": "BMKG Independent Safety Commission",
+  "commitment_hash": "a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f708192a3b4c5d6e7f"
+}

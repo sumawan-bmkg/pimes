@@ -1,0 +1,11 @@
+pipeline_stage,data_representation,mean_val,std_val,signal_energy,anomaly_score,loss_stage_flag
+1. RAW H,D,Z,Timeseries 1Hz,H=38421.5 Z=30051.0,14.2,1.000,0.26 sigma,PRESERVED
+2. FILE INGESTION & QC,Cleaned Timeseries,H=38421.5 Z=30051.0,14.2,1.000,0.26 sigma,PRESERVED
+3. DETRENDING & NORM,Robust Z-Score,0.000,1.000,1.000,0.26 sigma,PRESERVED
+4. PC3 FILTER (0.01-0.05Hz),Filtered Band,0.000,0.145,0.021 pT^2,0.25 sigma,PRESERVED
+5. POLARIZATION Z/H,log10(Z/H),-0.1065,0.014,0.021 pT^2,0.26 sigma,PRESERVED
+6. CWT SCALOGRAM,[64, 64] Matrix,0.042,0.018,0.042 frac,0.26 sigma,PRESERVED
+7. HDF5 / TENSOR,[1, 24, 64, 64] Tensor,Node 11 Active,N/A,0.042 frac,0.26 sigma,PRESERVED
+8. SOFT PHYSICS GATE,Distance Weighting,W(353km) = 0.124,N/A,Weighted,0.26 sigma,PRESERVED
+9. SPATIAL GNN MODULE,Node Embed [1, 24, 128],0.79 norm,0.21,0.963 ret,0.25 sigma,PRESERVED
+10. MODEL PROBABILITY,Scalar Output,P = 0.1415,N/A,N/A,NEGATIVE,PRESERVED

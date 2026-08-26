@@ -1,0 +1,4 @@
+governance_layer,required_signers,key_algorithm,hardware_token,enforcement_status
+Operational Desk,Duty Seismologist,Ed25519,FIDO2 / YubiKey,ENFORCED
+Scientific Lead,Senior Geomagnetist,Ed25519,FIDO2 / YubiKey,ENFORCED
+EOC Authority,Director / Head of EOC,Ed25519,FIDO2 / YubiKey,ENFORCED

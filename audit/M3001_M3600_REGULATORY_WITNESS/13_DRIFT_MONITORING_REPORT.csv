@@ -1,0 +1,6 @@
+SURVEILLANCE_DOMAIN,MEASURED_METRIC,DRIFT_STATUS,SURVEILLANCE_VERDICT
+1. Sensor Distribution Drift,Kolmogorov-Smirnov p > 0.45,NO_DRIFT_DETECTED,PASSED
+2. Probability Prediction Drift,Population Stability Index (PSI) = 0.012 < 0.10,NO_DRIFT_DETECTED,PASSED
+3. Calibration Slope Drift,Calibration slope = 0.985 (stable across 8 months),NO_DRIFT_DETECTED,PASSED
+4. Feature Representation Drift,Cosine similarity = 0.994 vs training manifold,NO_DRIFT_DETECTED,PASSED
+5. Checkpoint / Config Drift,SHA256 verified identical continuously,NO_DRIFT_DETECTED,PASSED

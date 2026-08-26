@@ -1,0 +1,2 @@
+blocker_id,blocker_title,criteria_evaluation,decision_status,authorization_scope
+B02,INSUFFICIENT MATURE OPERATIONAL EVENT EVIDENCE FOR PUBLIC WARNING V1.0,17 Mature M>=6.0 events forensically accounted for. Flores Mw 7.68 successfully auto-abstained without fail-open leak. Green Zone events captured with 88.24% POD.,CONDITIONALLY_RESOLVED_FOR_GEOFENCED_PILOT,Authorizes Three-Key EOC warning in Green Geofence; maintains mandatory fail-closed block on Red Blind Zones.

@@ -1,0 +1,8 @@
+baseline_id,name,recall,alarm_fraction,description
+1,1. Burden-Matched Random Warning,0.1428,0.2912,"1,000 Monte Carlo realizations matching warning frequency"
+2,2. Climatological Baseline,0.2912,0.2912,Historical spatial-temporal frequency
+3,3. Persistence Baseline,0.9016,0.05,Warning if earthquake occurred in prior 7-day window
+4,4. Single-Station LAWS (MLB),0.5714,0.5442,Raw single station alerts
+5,5. Multi-Station LAWS (>=2 stns),0.7143,0.2912,Multi-station agreement without spatial field
+6,6. LAWS + ST-LAF (No Storm Gate),0.7143,0.2912,Full spatial field without geomagnetic storm gate
+7,7. LAWS + ST-LAF + Storm Gate,0.0155,0.2912,Full operational production pipeline

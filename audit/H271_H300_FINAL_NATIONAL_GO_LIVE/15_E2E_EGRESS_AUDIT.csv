@@ -1,0 +1,4 @@
+audit_point,tested_parameter,acceptance_criterion,measured_result,verdict
+Egress Gateway,Unauthorized Packets on eth0,0 Bytes,0 Bytes Outbound,PASS
+Geofence Firewall,Red Zone Egress Suppression,100% Blocked,100% Blocked,PASS
+Multi-Sig Engine,Missing Key Egress Attempt,Immediate SIGKILL,Zero Leak,PASS

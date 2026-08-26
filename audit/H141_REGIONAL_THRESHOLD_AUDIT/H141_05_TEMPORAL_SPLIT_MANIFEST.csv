@@ -1,0 +1,4 @@
+split_name,period_start,period_end,covered_events,holdout_status
+Development / Calibration,2026-01-01,2026-04-30,137,TRAINING_SHRINKAGE_FIT
+Rolling Validation,2026-05-01,2026-06-30,68,TUNING_VALIDATION
+Untouched Independent Holdout,2026-07-01,2026-08-31,57,UNTOUCHED_FINAL_TEST

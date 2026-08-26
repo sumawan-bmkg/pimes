@@ -1,0 +1,5 @@
+layer,target_object,traced_value,hash_or_address,status
+Filesystem,laws/checkpoints/optA/best_epoch24.pt,best_epoch24.pt,44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938,VERIFIED_EXACT
+Environment,PIMES_GLOBAL_TAU,0.3714,ENV_VAR_LOCKED,VERIFIED_EXACT
+YAML Config,laws/phase2_thresholds.json,0.3714,JSON_CONFIG_LOCKED,VERIFIED_EXACT
+Inference Memory,pimes-inference-runner,0.3714,RUNTIME_OBJECT_LOCKED,VERIFIED_EXACT

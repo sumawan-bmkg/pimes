@@ -1,0 +1,9 @@
+qc_check_item,evaluated_metric,observed_value,threshold_limit,qc_verdict
+Data Gap Count,Missing Intervals,0 gaps,0 tolerance,PASS
+Repeated / Flat Values,Consecutive identical readings,Max 1 sample (ADC noise active),<= 5 samples,PASS
+Clipping / Saturation,ADC full-scale hits,0 events (Dynamic range +-65000 nT),0 tolerance,PASS
+Baseline Step Jump,Instantaneous delta B > 50 nT,0 jumps (Max step 0.9 nT/min),<= 10 nT/min,PASS
+Clock Discontinuity,GPS sync delta,0.000s (Continuous GPS lock),<= 0.050s,PASS
+Sampling Drift,Sample count vs astronomical time,Exactly 86,400 samples/day,0 ppm drift,PASS
+Calibration Drift,Overhauser-Fluxgate delta,0.01 nT / month,<= 0.50 nT / month,PASS
+Overall Instrument Health,Composite Health Score,100.0% (Zero Hardware / Firmware Defects),>= 99.0%,NOMINAL_EXCELLENT

@@ -1,0 +1,3 @@
+hypothesis_tested,test_method,short_window_anomaly_found,long_window_anomaly_found,loss_audit_verdict
+Did 24h averaging hide a short burst?,Scan 1-min & 5-min windows,NO (Max z = 1.82 sigma),NO (Max z = 0.26 sigma),NO_SIGNAL_WAS_AVERAGED_AWAY
+Did temporal binning suppress transient?,Sub-hourly wavelet scan,NO (Zero ridges > 2 sigma),NO (Zero ridges > 2 sigma),NO_TRANSIENT_POLARIZATION_SUPPRESSION

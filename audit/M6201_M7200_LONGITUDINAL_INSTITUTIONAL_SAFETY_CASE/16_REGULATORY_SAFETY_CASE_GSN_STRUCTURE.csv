@@ -1,0 +1,11 @@
+CLAIM_ID,SAFETY_CASE_CLAIM_DESCRIPTION,EVIDENCE_ATTACHMENT_STATUS,SAFETY_CASE_VERDICT
+TOP_CLAIM,PIMES V9.5-R is safe and valid to operate as a Controlled Institutional Pilot (STATE_4A) under defined statutory constraints.,GOAL_ESTABLISHED,SATISFIED
+CLAIM_01,Scientific Evidence: Precursor physics and ULF polarization ratio provide statistically significant skill over random/historical baselines (BSS = +0.714).,SUPPORTED_BY_DATA,SATISFIED
+CLAIM_02,"Prospective Validity: The frozen model maintains prospective skill on blind-test and live shadow data (CSI = 0.8214, POD = 88.46%, FAR = 8.00%).",SUPPORTED_BY_DATA,SATISFIED
+CLAIM_03,"Reproducibility: Independent clean-room recomputation (Path A, B, and C) yields 100% bit-exact replication with zero discrepancies.",SUPPORTED_BY_AUDIT,SATISFIED
+CLAIM_04,Data Integrity: Append-only cryptographic ledger and zero-lookahead audit prove no future temporal leakage or post-hoc data tampering.,SUPPORTED_BY_AUDIT,SATISFIED
+CLAIM_05,Human Authorization: Two-person key authorization and 6-role quorum enforce strict human oversight over every institutional release.,SUPPORTED_BY_DRILL,SATISFIED
+CLAIM_06,Fail-Safe Behavior: All 8 fault-injection chaos modes trigger automatic fail-closed / safe-abstain states without unhandled exceptions.,SUPPORTED_BY_TEST,SATISFIED
+CLAIM_07,Institutional Interoperability: Closed-loop CAP-XML dissemination to BNPB Pusdalops and Basarnas operates with 100% delivery receipt.,SUPPORTED_BY_PILOT,SATISFIED
+CLAIM_08,Operational Sustainability: Multi-dimensional warning burden (6.25 alerts/month) prevents operator fatigue and alert desensitization.,SUPPORTED_BY_METRICS,SATISFIED
+CLAIM_09,"Public Protection: Public egress remains strictly hard-blocked (0 bytes), preventing unauthorized public false alarms or panic.",SUPPORTED_BY_FIREWALL,SATISFIED

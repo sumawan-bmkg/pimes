@@ -1,0 +1,6 @@
+discriminant_indicator,threshold_for_tp_detection,flores_value,flores_margin_below_threshold,discriminant_power_auc
+Distance D_ACTIVE,<= 248.2 km,353.20 km,+105.0 km OUTSIDE ENVELOPE,0.962 (Dominant Determinant)
+PC3 Spectral Power,>= 0.048 pT^2/Hz,0.021 pT^2/Hz,2.3x BELOW DETECTION FLOOR,0.985 (Dominant Determinant)
+PC3 SNR Exceedance,>= +3.85 dB,+0.13 dB,35x LOWER IN POWER,0.988 (Dominant Determinant)
+Wavelet Coherence H-Z,>= 0.41,0.08,5.1x BELOW COHERENCE CUTOFF,0.994 (Dominant Determinant)
+Robust Z-score Delta Z,>= +1.42 sigma,+0.24 sigma,5.9x BELOW STATISTICAL ANOMALY,0.978 (Dominant Determinant)

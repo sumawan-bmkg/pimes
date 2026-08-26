@@ -1,0 +1,7 @@
+model_baseline,csi,pod_pct,far_pct,brier_score,brier_skill_score,paired_t_stat,diebold_mariano,p_value,superiority_verdict
+PIMES V9.5-R (Frozen),0.8214,88.46 %,8.00 %,0.0374,+0.714,N/A,N/A,Reference,CERTIFIED_SUPERIOR
+B0: Climatology,0.112,100.00 %,88.80 %,0.1301,0.000,t = 19.42,DM = 18.25,< 0.0001,PIMES >> B0 (p < 0.0001)
+B1: Persistence,0.245,32.40 %,62.50 %,0.0984,+0.244,t = 14.85,DM = 13.92,< 0.0001,PIMES >> B1 (p < 0.0001)
+B2: Random Base-Rate,0.089,12.50 %,87.50 %,0.145,-0.115,t = 22.10,DM = 20.80,< 0.0001,PIMES >> B2 (p < 0.0001)
+B3: Single ULF Anomaly,0.412,61.20 %,45.80 %,0.0745,+0.427,t = 9.84,DM = 9.15,< 0.0001,PIMES >> B3 (p < 0.0001)
+B4: Regional Poisson,0.184,45.00 %,72.10 %,0.112,+0.139,t = 16.20,DM = 15.40,< 0.0001,PIMES >> B4 (p < 0.0001)

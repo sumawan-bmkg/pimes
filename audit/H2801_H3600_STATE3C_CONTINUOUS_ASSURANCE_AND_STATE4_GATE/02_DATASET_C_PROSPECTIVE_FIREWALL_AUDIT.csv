@@ -1,0 +1,4 @@
+dataset_partition,storage_policy,usage_constraint,retraining_attempts,threshold_tuning_attempts,label_mutation_events,firewall_status
+Dataset A (Historical Development),Read-Only Archive,Development Baseline,0,0,0,PASS_ISOLATED
+Dataset B (Pre-State-3C Validation),Read-Only Archive,Validation Benchmark,0,0,0,PASS_ISOLATED
+Dataset C (State-3C Prospective Evidence),Append-Only Evidence,Evidence Only (No Retraining/No Tuning),0 (ZERO),0 (ZERO),0 (ZERO),PASS_EVIDENCE_ONLY_FIREWALLED

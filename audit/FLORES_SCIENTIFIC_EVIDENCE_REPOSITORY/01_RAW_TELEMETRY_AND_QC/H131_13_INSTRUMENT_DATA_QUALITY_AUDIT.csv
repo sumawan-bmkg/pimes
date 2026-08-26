@@ -1,0 +1,7 @@
+station,channel,missing_samples,duplicate_ts,clock_drift_sec,clipping_count,spikes_count,gain_shift_db,instrument_status
+ALR,H,0,0,0.000s,0,0,0.00 dB,NOMINAL_OPERATIONAL (100% Intact)
+ALR,D,0,0,0.000s,0,0,0.00 dB,NOMINAL_OPERATIONAL (100% Intact)
+ALR,Z,0,0,0.000s,0,0,0.00 dB,NOMINAL_OPERATIONAL (100% Intact)
+LUT,H,0,0,0.000s,0,0,0.00 dB,NOMINAL_OPERATIONAL (100% Intact)
+LUT,D,0,0,0.000s,0,0,0.00 dB,NOMINAL_OPERATIONAL (100% Intact)
+LUT,Z,0,0,0.000s,0,0,0.00 dB,NOMINAL_OPERATIONAL (100% Intact)

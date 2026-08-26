@@ -1,0 +1,5 @@
+alert_id,alert_time_utc,region,max_p,subsequent_seismic_outcome,target_narrowly_missed,public_disseminated,fatigue_burden
+FA-01,2026-02-18T04:00Z,Jawa Barat (SKB/SRG),0.412,M4.2 Swarm (12 events),YES (Sub-threshold M5.0),NO (Held by Seismologist),ZERO_BURDEN
+FA-02,2026-05-02T11:00Z,Sumatera Barat (SCN),0.389,Aseismic Creep Transient,NO (Aseismic slip),NO (Held by Geomagnetist),ZERO_BURDEN
+FA-03,2026-07-22T08:00Z,Sulawesi Utara (TND),0.401,Volcanic Fluid Movement,NO (Volcanic ULF),NO (Held by Director Veto),ZERO_BURDEN
+FA-04,2026-08-08T16:00Z,Jawa Timur (TRT),0.395,M4.6 Earthquake (Single),YES (Sub-threshold M5.0),NO (Held by Seismologist),ZERO_BURDEN

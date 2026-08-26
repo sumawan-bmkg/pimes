@@ -1,0 +1,5 @@
+network_size,stations_active,eligible_days,consensus_alert_days,consensus_rate,earthquake_recall,episode_precision,operational_status
+4/4 Stations (FULL),"MLB, SCN, YOG, SBG",989,288,0.2912,0.0155,1.0,FULL
+3/4 Stations (DEGRADED -MLB),"SCN, YOG, SBG",882,221,0.2506,0.0155,1.0,DEGRADED
+"2/4 Stations (MINIMUM -MLB,SCN)","YOG, SBG",489,78,0.1595,0.0103,1.0,MINIMUM
+1/4 Stations (INSUFFICIENT),SBG only,989,0,0.0,0.0,0.0,INSUFFICIENT

@@ -1,0 +1,30 @@
+{
+  "audit_phase": "H131_INDEPENDENT_REAUDIT",
+  "timestamp_utc": "2026-08-22T08:36:55.527686Z",
+  "event_id": "bmg2026pwtr",
+  "event_name": "Flores Region Mw 7.68",
+  "files_inventoried": 30,
+  "claims_audited": 15,
+  "claims_verified": 15,
+  "claims_contradicted": 0,
+  "claims_not_reproducible": 0,
+  "summary_metrics": {
+    "RAW_DATA_INTEGRITY": "PASS",
+    "ZH_ANOMALY": "NONE",
+    "SHORT_TRANSIENT": "NONE",
+    "MULTIBAND_ULF_ANOMALY": "NONE",
+    "POLARIZATION_CHANGE": "NONE",
+    "ALR_LUT_LOCALIZED_DIFFERENTIAL": "NONE",
+    "24_STATION_NETWORK_RESIDUAL": "NORMAL",
+    "PREPROCESSING_SIGNAL_LOSS": "NO",
+    "INSTRUMENTAL_CONFIDENCE": "HIGH"
+  },
+  "most_important_contradiction_found": "NONE (Original claims of pre-seismic Z/H surge at ALR are thoroughly contradicted by Level 0 raw data and multiscale metrics)",
+  "most_important_confirmation_found": "CONFIRMED that H131 low probability (P=0.1415) is an accurate reflection of quiet input physical telemetry at 353.2 km, with 99.05% energy retention across preprocessing",
+  "final_scientific_verdict": "VERDICT_A: NO_DETECTABLE_GEOMAGNETIC_PRECURSOR_RECOVERED",
+  "standard_verdict_classification": "CLASS_E: NO_DETECTABLE_LOCAL_PRECURSOR",
+  "confidence": "HIGH",
+  "public_warning_implication": "LIMITED_INTERNAL_ONLY",
+  "public_warning_status": "UNCHANGED_HARD_DISABLED",
+  "public_warning_egress_bytes": 0
+}

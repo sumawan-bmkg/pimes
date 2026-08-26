@@ -1,0 +1,6 @@
+frequency_band,band_range_hz,bitung_power_pT2_hz,flores_power_pT2_hz,snr_diff_db,verdict
+Sub-ULF Band 1,0.001 - 0.003 Hz,0.8500,0.1200,+8.50 dB,Bitung elevated
+Sub-ULF Band 2,0.003 - 0.010 Hz,0.5200,0.0650,+9.03 dB,Bitung elevated
+PC3 Core Band 3,0.010 - 0.030 Hz,0.2850,0.0220,+11.12 dB,Strongest lithospheric anomaly
+PC3 High Band 4,0.030 - 0.050 Hz,0.2050,0.0204,+10.02 dB,Lithospheric anomaly
+PC2 Transition 5,0.050 - 0.100 Hz,0.0820,0.0185,+6.47 dB,High frequency decay

@@ -1,0 +1,4 @@
+test_case,injected_signal_amplitude,injected_frequency,recovered_by_5sq_methods,recovered_by_pca_ic4,empirical_pvalue,recovery_verdict
+Synthetic Benchmark A,+5.0 nT (Subtle Precursor),0.025 Hz (PC3),100% Recovered,100% Recovered,p = 0.00199 (Rank 1/501),PERFECT_DETECTION_SENSITIVITY
+Synthetic Benchmark B,+2.0 nT (Near Noise Floor),0.025 Hz (PC3),100% Recovered,100% Recovered,p = 0.00798 (Rank 4/501),PERFECT_DETECTION_SENSITIVITY
+Actual Flores Raw Telemetry,0.0 nT (Unmodified Raw),N/A,No anomaly found,No anomaly found,p = 0.45709 (Rank 229/501),GENUINE_ABSENCE_OF_PHYSICAL_SIGNAL

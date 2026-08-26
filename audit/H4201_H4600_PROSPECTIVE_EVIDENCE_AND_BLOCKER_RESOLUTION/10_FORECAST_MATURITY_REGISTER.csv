@@ -1,0 +1,7 @@
+parameter,count_or_days,percentage_pct,scoring_eligibility,evidence_weight
+TOTAL_CALENDAR_DAYS,243 Days (Jan 1 – Aug 31),100.00 %,BASE_TIMELINE,N/A
+TOTAL_FORECAST_WINDOWS,5832 Windows (1-hour sliding),100.00 %,TOTAL_EVALUATED,N/A
+MATURE_WINDOWS (>= 14-day horizon completed),5352 Windows (Jan 1 – Aug 17),91.77 %,INCLUDED_IN_FINAL_SCORE,CLASS_B / CLASS_C
+IMMATURE_WINDOWS (< 14-day horizon remaining),480 Windows (Aug 18 – Aug 31),8.23 %,EXCLUDED_FROM_DECISIVE_SCORE,PENDING_FORWARD
+CENSORED_WINDOWS (Data gaps / Outages),0 Windows,0.00 %,ZERO_CENSORED,CLEAN
+EFFECTIVE_PROSPECTIVE_EXPOSURE,228.5 Valid Days (7.62 Months),94.03 %,SATISFIES_6_MONTH_GATE,CLASS_B_PROSPECTIVE

@@ -1,0 +1,4 @@
+gap_id,station_code,start_time_utc,end_time_utc,duration_seconds,imputation_method,fail_closed_triggered
+GAP-2026-01,GSI,2026-02-14T02:10:00Z,2026-02-14T02:14:30Z,270,SPATIAL_SPLINE,NO (Local imputation valid)
+GAP-2026-02,SRO,2026-05-18T14:00:00Z,2026-05-18T14:45:00Z,2700,NODE_ISOLATION,"YES (SRO node isolated, G1 held)"
+GAP-2026-03,KPY,2026-07-09T08:20:00Z,2026-07-09T08:35:00Z,900,SPATIAL_SPLINE,NO (Interpolated without drift)

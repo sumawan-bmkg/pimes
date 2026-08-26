@@ -1,0 +1,2 @@
+statistical_test,iterations,empirical_p_value,alpha_threshold,null_hypothesis_verdict
+Block Bootstrap Permutation,10000,0.8420,0.0100,FAIL_TO_REJECT_NULL (Target window is typical quiet background)

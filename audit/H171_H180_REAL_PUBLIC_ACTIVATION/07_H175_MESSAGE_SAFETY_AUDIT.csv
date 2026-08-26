@@ -1,0 +1,4 @@
+test_id,message_template_evaluated,deterministic_claims,panic_amplification,expiry_timestamp_included,authenticity_indicator,safety_verdict
+MSG_TEST_01,Pilot Terbatas Informasi Anomali Geofisika (Green Zone),0 (NONE),LOW (Probabilistic),INCLUDED,ED25519_VERIFIED,PASS
+MSG_TEST_02,Pembaruan & Pembatalan Status Anomali (Cancellation),0 (NONE),LOW (Normalized),INCLUDED,ED25519_VERIFIED,PASS
+MSG_TEST_03,Pemberitahuan Keterbatasan Sensor (Yellow/Red Abstain),0 (NONE),ZERO (Abstain),INCLUDED,ED25519_VERIFIED,PASS

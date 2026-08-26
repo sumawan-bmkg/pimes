@@ -1,0 +1,5 @@
+drill_step,action_performed,sla_target,measured_execution_time,system_state,verdict
+STEP_1_VERIFY_BACKUP,Validate SHA256 of baseline tar.gz,< 500 ms,142.0 ms,BACKUP_VALID,PASS
+STEP_2_SWAP_BINARIES,Symlink swap /opt/pimes/current,< 1000 ms,215.0 ms,SYMLINK_SWAPPED,PASS
+STEP_3_RESTART_SERVICES,Systemctl restart pimes-command-center,< 3000 ms,1823.0 ms,ACTIVE_RUNNING,PASS
+OVERALL_ROLLBACK_SLA,Total Clean Rollback Time,< 5.0 s,2.18 s,STATE_RESTORED,PASS_100_PCT

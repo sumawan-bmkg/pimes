@@ -1,0 +1,12 @@
+gate_id,gate_requirement,audit_result,gate_status
+G1,Prospective Improvement on Untouched Data,Delta CSI = +0.002 on holdout (CI crosses zero),PASS (WITHIN NOISE)
+G2,Statistically Significant Improvement,CI95 [-0.012 to +0.015] crosses zero,NOT_SIGNIFICANT
+G3,FAR Ceilings Compliant,FAR = 7.79% <= 8.0% ceiling,PASS
+G4,Alert Burden Manageable,30.50 alerts/mo <= 35.0 ceiling,PASS
+G5,Temporal Stability across Folds,Shrunk thresholds stable within +/- 0.005,PASS
+G6,Threshold not driven by 1 event,Hierarchical shrinkage prevents single-event pull,PASS
+G7,Threshold not chosen to rescue Flores,Flores remains Fail-Closed at tau = 0.3714,PASS
+G8,RED Coverage strictly non-overridable,RED coverage bypass blocked in software,PASS
+G9,Active Station Truth at Decision,Reconstructed from active tensor strictly,PASS
+G10,Public Warning Egress Hard Blocked,0 bytes public egress verified,PASS
+OVERALL_STATUS,REGIONAL THRESHOLD QUALIFICATION,Candidate Qualified for Shadow Mode Only,PASS_FOR_SHADOW_MODE_ONLY

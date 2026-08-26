@@ -1,0 +1,5 @@
+spatial_metric,bitung_event,flores_event,ratio_or_diff,interpretation
+Local Residual vs 24-Stn Median,+3.42 sigma,+0.32 sigma,+3.10 sigma,Bitung is strong local outlier
+Wavelet Coherence Nearest Pair,0.820 (TNT-TND),0.080 (ALR-LUT),+0.740 (10.25x),Bitung regional pair is tightly coupled
+Network Mahalanobis Distance D_M,8.45,0.24,+8.21,Bitung is distinct from national background
+Spatial Decay Fit (1/R^n),n = 2.85 (Dipolar),N/A (No signal),Matches Dipole,Bitung follows classical physical attenuation

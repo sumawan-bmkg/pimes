@@ -1,0 +1,5 @@
+metric,count,percentage,audit_verdict
+Total Committed Decisions,4344,100.0%,VERIFIED_IMMUTABLE
+Pre-Event Causal Decisions,4344,100.0%,PASS (Lookahead = 0s)
+Post-Event Decisions,0,0.0%,PASS (Zero post-event violations)
+Synthetic Data Records,0,0.0%,PASS (Zero synthetic in primary metrics)

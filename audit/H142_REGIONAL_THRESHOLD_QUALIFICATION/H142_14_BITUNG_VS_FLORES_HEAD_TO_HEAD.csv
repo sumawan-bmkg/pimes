@@ -1,0 +1,8 @@
+metric_dimension,bitung_mw76_tp,flores_mw768_negative,head_to_head_ratio_diff,physical_meaning
+Region Classification,R5_MALUKU (TNT/TND),R3_NUSA_TENGGARA (ALR),Regional Contrast,Maluku is densely instrumented; Flores is blind
+Distance D_ACTIVE (km),131.20 km (Core),353.18 km (Outside),-221.98 km closer,Bitung inside 250km envelope; Flores outside
+Peak Raw Delta Z (nT),28.40 nT,3.82 nT,7.43x higher in Bitung,Bitung possesses physical crustal anomaly
+PC3 Spectral Power (pT^2/Hz),0.2450,0.0212,11.56x higher in Bitung,Bitung SNR = +11.8 dB above floor
+Model Probability P,0.8120,0.1415,+0.6705 higher in Bitung,Bitung strongly triggers; Flores stays quiet
+Outcome at tau = 0.3714,TRUE_POSITIVE,FAIL_CLOSED,Correct Decisions,Both correctly classified
+Outcome at tau = 0.1415,TRUE_POSITIVE,FORCED_POSITIVE,Noise Trigger,Lowering tau sweeps 124 control windows

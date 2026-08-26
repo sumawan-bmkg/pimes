@@ -1,0 +1,16 @@
+{
+  "program": "PIMES_H231_H250_ANNUAL_SAFETY_COMMISSION_AUDIT",
+  "evaluation_period": "2026-08-24T00:00:00Z to 2027-08-24T00:00:00Z",
+  "annual_audit_verdict": "PASS_PARIPURNA",
+  "operational_level": "LEVEL_6_LIVE_LIMITED_PUBLIC_PILOT",
+  "release_class": "CLASS_A_LIMITED_PUBLIC_PILOT",
+  "baseline_checkpoint_sha256": "44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938",
+  "operating_threshold": 0.3714,
+  "allowed_geofence": "GREEN_ZONES_ONLY (Sumatera, Jawa, Sulawesi, Bali-Lombok)",
+  "prohibited_geofence": "RED_ZONES (Flores/NTT & Papua) -> HARD AUTO-ABSTAIN (0 BYTES)",
+  "system_availability_annual_pct": 99.98,
+  "kill_switch_latency_ms": 34.8,
+  "drc_failover_latency_seconds": 1.85,
+  "flores_expansion_status": "Q1 2027 LBJ PROCUREMENT READY",
+  "final_board_decision": "CONTINUE_LIVE_OPERATION_IN_GREEN_ZONES"
+}

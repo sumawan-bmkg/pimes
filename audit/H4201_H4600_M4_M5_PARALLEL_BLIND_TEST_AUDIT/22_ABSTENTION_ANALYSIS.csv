@@ -1,0 +1,4 @@
+geofence_category,m4_abstained,m5_abstained,egress_bytes,safety_rationale
+RED_ZONE_FLORES,182,18,0_BYTES,Sensor distance > 250km; prevents false confidence
+RED_ZONE_PAPUA_INTERIOR,215,24,0_BYTES,Sensor distance > 250km; prevents false confidence
+SPACE_WEATHER_LOCKOUT (Kp>=4),48,6,0_BYTES,Global magnetospheric contamination lockout

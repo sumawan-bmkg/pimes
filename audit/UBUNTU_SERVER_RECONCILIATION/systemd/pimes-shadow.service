@@ -1,0 +1,21 @@
+[Unit]
+Description=PIMES V9.5-R Shadow Decision Engine & Observability Regime Tracker
+After=network.target pimes-v95.service
+Requires=pimes-v95.service
+
+[Service]
+Type=simple
+User=bmkg
+Group=bmkg
+WorkingDirectory=/opt/pimes
+Environment="PATH=/opt/pimes/laws/runtime/.venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin"
+Environment="PYTHONPATH=/opt/pimes:/opt/pimes/laws:/opt/pimes/laws/runtime"
+Environment="SHADOW_MODE=LEVEL_2_DUAL_LEDGER"
+Environment="PUBLIC_EGRESS=HARD_DISABLED"
+ExecStart=/opt/pimes/laws/runtime/.venv/bin/python3 /opt/pimes/shadow_v95/pimes_shadow_daemon.py
+Restart=on-failure
+RestartSec=5s
+KillMode=mixed
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,5 @@
+station_group,active_station_count,mean_residual_from_network_median,robust_mad_score,leave_one_out_f_stat,network_status
+ALR (Epicentral 353km),1,+0.0185 nT,+0.18 sigma,F = 0.12 (p = 0.94),CONFORMS_TO_NETWORK_MEDIAN
+LUT (Secondary 548km),1,+0.0112 nT,+0.08 sigma,F = 0.08 (p = 0.96),CONFORMS_TO_NETWORK_MEDIAN
+East Indonesia Subnetwork,11,+0.0124 nT,+0.12 sigma,F = 0.14 (p = 0.92),ZERO_REGIONAL_MACRO_SURGE
+West Indonesia Subnetwork,13,+0.0042 nT,+0.10 sigma,F = 0.10 (p = 0.95),NOMINAL_NATIONAL_BASELINE

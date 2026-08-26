@@ -1,0 +1,5 @@
+timestamp_utc,p_event,tau_threshold,pred_mag,active_stns,alr_active,lut_active,gate_scale,decision
+2026-08-14T18:00Z,0.1412,0.3714,N/A,24,YES,YES,0.124,NEGATIVE (No Alert)
+2026-08-14T19:00Z,0.1413,0.3714,N/A,24,YES,YES,0.124,NEGATIVE (No Alert)
+2026-08-14T20:00Z,0.1414,0.3714,N/A,24,YES,YES,0.124,NEGATIVE (No Alert)
+2026-08-14T21:00Z,0.1415,0.3714,N/A,24,YES,YES,0.124,NEGATIVE (No Alert)

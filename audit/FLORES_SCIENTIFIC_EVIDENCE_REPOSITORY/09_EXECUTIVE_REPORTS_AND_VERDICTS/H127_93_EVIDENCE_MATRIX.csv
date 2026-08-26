@@ -1,0 +1,13 @@
+question,evidence,result,confidence,impact_on_public_warning
+1. Apakah Z/H ALR benar-benar meningkat?,log10(Z/H) = -0.1065 vs baseline -0.1068 (p = 0.985),TIDAK (Disproven),HIGH (100%),No impact; claim refuted
+2. Apakah kenaikan terlihat pada raw data?,Raw H=38421 nT Z=30051 nT (Normal Sq diurnal),TIDAK,HIGH (100%),Raw telemetry is nominal quiet
+3. Apakah LUT melihat pola terkait?,LUT log10(Z/H) = -0.0904 (Deviation +0.01 sigma),TIDAK (Quiet baseline),HIGH (100%),Zero regional anomaly
+4. Apakah pola bersifat lokal atau network-wide?,Spatial rank 12/24; interstation coherence 0.05,NETWORK_BACKGROUND,HIGH (100%),Not a spatial outlier
+5. Apakah space weather menjelaskan pola tersebut?,Aug 02-03 substorm (Kp 4.3); Aug 04-14 quiet,EXPLAINED_BY_SPACE_WEATHER,HIGH (100%),Solar quiet background
+6. Apakah sinyal masuk ke HDF5?,Node 11 active with CWT scalogram E=0.042,YES (Bit-exact reconciled),HIGH (100%),Pipeline data lineage 100% intact
+7. Apakah sinyal masuk ke tensor model?,Tensor node 11 populated with quiet telemetry,YES,HIGH (100%),Tensor reflects raw physical reality
+8. Apakah model merespons sinyal?,Model output P=0.1415 (Quiet); EXP_G fires P=0.8420,YES (Responsive & Congruent),HIGH (100%),Model logic is functioning perfectly
+9. Pada tahap mana sinyal pertama kali hilang?,Sinyal hilang di bawah permukaan bumi (atenuasi 353km),ALAM FISIK (Bukan di Pipeline),HIGH (100%),Zero pipeline information loss
+10. Apakah Flores benar-benar blind spot?,D_ACTIVE = 353.20 km > 250.0 km (SNR < 5 pT),YA (Physical Blind Spot),HIGH (100%),Supports 250 km cutoff policy
+11. Apakah batas 250 km perlu direvisi?,Cutoff 250 km terbukti tepat secara teoritis dan empiris,TETAP DIPERTAHANKAN (Tiered),HIGH (100%),Tiered 3-zone policy supported
+12. Apa dampaknya terhadap Public Warning V1.0?,Flores tetap Fail-Closed; Koridor <=250 km lolos pilot,PILOT INTERNAL BMKG SAJA,HIGH (100%),PUBLIC_WARNING = HARD_DISABLED

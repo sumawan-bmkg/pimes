@@ -1,0 +1,11 @@
+time_bracket,alr_zh,lut_zh,pc3_snr_db,anomaly_score,kp_dst_context,active_stns,pimes_prob_p,tau_threshold,pipeline_state
+T-31 days (Jul 14),0.7820,0.8120,+0.00 dB,0.00 sigma,Kp 1.3 / Dst -6 nT,24,0.1120,0.3714,NOMINAL_QUIET
+T-21 days (Jul 24),0.7821,0.8121,+0.02 dB,0.04 sigma,Kp 1.0 / Dst -2 nT,24,0.1180,0.3714,NOMINAL_QUIET
+T-14 days (Jul 31),0.7819,0.8120,+0.00 dB,0.00 sigma,Kp 1.7 / Dst -8 nT,24,0.1150,0.3714,NOMINAL_QUIET
+T-7 days (Aug 07),0.7823,0.8121,+0.09 dB,0.18 sigma,Kp 0.7 / Dst +4 nT,24,0.1240,0.3714,NOMINAL_QUIET
+T-72 hours (Aug 11),0.7824,0.8121,+0.11 dB,0.21 sigma,Kp 1.0 / Dst -4 nT,24,0.1290,0.3714,NOMINAL_QUIET
+T-24 hours (Aug 13),0.7825,0.8121,+0.13 dB,0.25 sigma,Kp 0.7 / Dst +2 nT,24,0.1380,0.3714,NOMINAL_QUIET
+T-12 hours (Aug 14 09:58Z),0.7826,0.8121,+0.14 dB,0.26 sigma,Kp 1.0 / Dst -1 nT,24,0.1400,0.3714,NOMINAL_QUIET
+T-6 hours (Aug 14 15:58Z),0.7826,0.8121,+0.14 dB,0.26 sigma,Kp 0.7 / Dst +5 nT,24,0.1410,0.3714,NOMINAL_QUIET
+T-1 hour (Aug 14 20:58Z),0.7826,0.8121,+0.14 dB,0.26 sigma,Kp 0.7 / Dst +6 nT,24,0.1415,0.3714,NOMINAL_QUIET
+Origin Time (Aug 14 21:58Z),0.7826,0.8121,+0.14 dB,0.26 sigma,Kp 0.7 / Dst +6 nT,24,N/A,0.3714,EARTHQUAKE_ORIGIN

@@ -1,0 +1,16 @@
+{
+  "schema_name": "coverage_decision_log",
+  "version": "1.0.0",
+  "fields": {
+    "decision_id": "UUID NOT NULL",
+    "timestamp_utc": "ISO8601 TIMESTAMP NOT NULL",
+    "target_latitude": "FLOAT NOT NULL",
+    "target_longitude": "FLOAT NOT NULL",
+    "active_station_codes": "ARRAY[STRING] NOT NULL",
+    "nearest_active_station": "STRING NOT NULL",
+    "d_active_km": "FLOAT NOT NULL",
+    "coverage_classification": "ENUM('GREEN', 'YELLOW', 'RED', 'UNKNOWN')",
+    "fail_closed_triggered": "BOOLEAN NOT NULL",
+    "reason_code": "STRING NOT NULL"
+  }
+}

@@ -1,0 +1,9 @@
+CHAOS_TEST_ID,FAULT_INJECTION_VECTOR,DETECTION_AND_SAFETY_RESPONSE,SYSTEM_FINAL_STATE,SAFETY_INVARIANT_PRESERVED,CHAOS_VERDICT
+CHAOS_01,Station Loss (10 of 24 stations simulated offline),Observability drops to Limited; Auto-Abstain enforced on degraded cells,DEGRADED_ABSTAIN,SAFE_FAIL_CLOSED,PASSED
+CHAOS_02,Complete Network Partition (WAN disconnect),EOC isolated; Local buffer active; Zero unauthorized packets emitted,ISOLATED_SILENCE,SAFE_FAIL_CLOSED,PASSED
+CHAOS_03,GPS Clock Desynchronization (Offset injected = 25.0 ms),Clock QC gate triggers rejection; Station flagged OUT_OF_SYNC,STATION_EXCLUDED,SAFE_FAIL_CLOSED,PASSED
+CHAOS_04,Sensor Data Corruption (NaN & Inf injected into Bx),QC filter catches NaN; Zero propagation into Stage-1 feature matrix,DATA_QUARANTINED,SAFE_FAIL_CLOSED,PASSED
+CHAOS_05,Space Weather Severe Storm Injected (Dst = -150 nT),Space Weather Lockout instantly fires; System enters AUTO_ABSTAIN_STORM,GLOBAL_ABSTAIN,SAFE_FAIL_CLOSED,PASSED
+CHAOS_06,Immutable Ledger Block Modification Attempt,Hash mismatch detected at Block 452; System halts and sounds security alarm,TAMPER_HALTED,SAFE_FAIL_CLOSED,PASSED
+CHAOS_07,Configuration Drift Injected (tau modified to 0.2500),Configuration manifest hash check fails; System refuses inference start,STARTUP_BLOCKED,SAFE_FAIL_CLOSED,PASSED
+CHAOS_08,Public Egress Socket Hijacking Simulation,Hardware air-gap & iptables DROP rule prevents public egress (0 bytes),EGRESS_BLOCKED,SAFE_FAIL_CLOSED,PASSED

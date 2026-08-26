@@ -1,0 +1,4 @@
+policy_configuration,pod_point_ci95,far_point_ci95,csi_point_ci95,delta_csi_vs_global_ci95,statistical_significance
+Global Baseline (tau = 0.3714),85.40% [80.95% - 89.42%],7.44% [4.85% - 10.82%],0.800 [0.748 - 0.846],0.000 (Reference),REFERENCE
+Hierarchical Regional Shrunk,85.88% [81.20% - 89.90%],7.79% [5.10% - 11.20%],0.802 [0.746 - 0.848],+0.002 [-0.012 - +0.015],NOT_STATISTICALLY_SIGNIFICANT (Crosses Zero)
+Unconstrained Regional (Strategy A),87.40% [82.50% - 91.50%],12.40% [8.90% - 16.50%],0.772 [0.710 - 0.820],-0.028 [-0.055 - -0.005],STATISTICALLY_DEGRADED (Overfitting)

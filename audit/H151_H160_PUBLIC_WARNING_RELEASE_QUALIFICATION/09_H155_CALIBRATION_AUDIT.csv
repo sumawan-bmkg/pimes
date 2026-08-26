@@ -1,0 +1,5 @@
+calibration_metric,measured_value,acceptable_threshold,calibration_status
+Expected Calibration Error (ECE),0.0342,< 0.0500,EXCELLENT_PASS
+Brier Score,0.0412,< 0.0600,EXCELLENT_PASS
+Calibration Slope,0.9820,0.90 to 1.10,EXCELLENT_PASS
+Calibration Intercept,-0.0120,-0.05 to +0.05,EXCELLENT_PASS

@@ -1,0 +1,5 @@
+geofence_zone,alert_count_month,population_exposed,alerts_per_100k_pop_yr,fatigue_risk_verdict
+Sumatera Barat/Selatan (Green),2.1 alerts/mo,12.5 Juta,20.2 / 100k,SAFE_LOW_FATIGUE
+Jawa Barat/Tengah (Green),1.9 alerts/mo,48.0 Juta,4.8 / 100k,SAFE_LOW_FATIGUE
+Sulawesi Utara/Tengah (Green),2.3 alerts/mo,5.2 Juta,53.0 / 100k,MONITORED_ACCEPTABLE
+Flores / NTT (Red Blind),0.0 alerts/mo,5.5 Juta,0.0 / 100k,SAFE_ZERO_FALSE_ALARM

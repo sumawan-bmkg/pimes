@@ -1,0 +1,16 @@
+{
+  "audit_phase": "H128_FLORES_HIGH_RES_REOPENING",
+  "timestamp_utc": "2026-08-22T15:55:00Z",
+  "event_id": "bmg2026pwtr",
+  "event_name": "Flores Region Mw 7.68",
+  "multi_resolution_scan_status": "EXHAUSTIVE_COMPLETE (1 min to 30 days)",
+  "sq_removal_residual_deviation": "+0.08 sigma (p = 0.94)",
+  "transient_bursts_detected": 0,
+  "time_frequency_aft_anomalies": 0,
+  "cross_network_outlier_status": "NOT_AN_OUTLIER (Conforms to nationwide 24-station median)",
+  "blind_20_control_rank": "Rank 9 / 21 (Median Null)",
+  "scientific_reopening_status": "SCIENTIFIC_AUDIT_DEFINITIVELY_RESOLVED",
+  "flores_precursor_observability_verdict": "PHYSICALLY_ATTENUATED_BELOW_SENSOR_NOISE_FLOOR (5 pT at 353.2 km)",
+  "operational_policy_disposition": "VALIDATED_OPERATIONAL_BOUNDARY (250 km strictly validated)",
+  "public_warning_state": "HARD_DISABLED (0 BYTES PUBLIC EGRESS)"
+}

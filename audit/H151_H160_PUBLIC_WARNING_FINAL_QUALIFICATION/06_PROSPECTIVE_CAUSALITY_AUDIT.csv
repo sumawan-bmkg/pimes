@@ -1,0 +1,5 @@
+audit_parameter,required_value,observed_value,violations_count,causality_status
+Lookahead Seconds,0 seconds,0.0 seconds,0,PASS (100% Causal)
+Post-Event Telemetry Ingestion,0 rows,0 rows,0,PASS (Pre-event data only)
+Label Backfill Contamination,0 rows,0 rows,0,PASS (Strict temporal freeze)
+Retrospective Threshold Shopping,PROHIBITED,0 instances,0,PASS (Pre-registered tau)

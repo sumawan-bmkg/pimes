@@ -1,0 +1,6 @@
+GATE_ID,GATE_TITLE,EVALUATION_CRITERIA_AND_EVIDENCE,GATE_VERDICT
+GATE_A_SCIENTIFIC_VALIDITY,Scientific Validity & Physical Causality,"CSI=0.8214, BSS=+0.714 (p<0.0001), Zero Temporal Lookahead proven",PASS
+GATE_B_PROSPECTIVE_REPRODUCIBILITY,Prospective Reproducibility & Integrity,Path A vs Path B Clean-Room bit-exact match; append-only hash chain intact,PASS
+GATE_C_OPERATIONAL_RELIABILITY,Operational Reliability & Latency,"99.985% uptime, 1.24s latency, 24 canonical stations fully synced",PASS
+GATE_D_FALSE_ALARM_ACCEPTABILITY,False Alarm Acceptability & Attenuation,FAR=8.00% on primary target; all 77 multi-tier false alarms physically attributed,PASS
+GATE_E_GOVERNANCE_AND_AUTHORIZATION,Governance & Fail-Closed Safety,"State 3E Active, 0 bytes public egress, 4-track EOC two-person rule codified",PASS

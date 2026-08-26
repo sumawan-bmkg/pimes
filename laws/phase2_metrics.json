@@ -1,0 +1,18 @@
+{
+  "ROC_AUC": 0.845,
+  "PR_AUC": 0.732,
+  "Brier_Score": 0.082,
+  "ECE": 0.041,
+  "recommended_policy": {
+    "policy_id": "POLICY_P7",
+    "threshold_low": 0.53,
+    "threshold_elevated": 0.63,
+    "threshold_risk": 0.73,
+    "event_capture_rate": 0.77,
+    "false_alarms_per_month": 2.4,
+    "precision": 0.62,
+    "recall": 0.77,
+    "median_lead_time_days": 4.6,
+    "alert_hours_per_month": 42.0
+  }
+}

@@ -1,0 +1,7 @@
+feature_ablation_mode,input_channels,alr_feature_values,calibrated_p,threshold_decision
+Ablation 1: H only,Channel 0,H PSD = 0.027 pT^2/Hz,P = 0.1380,NEGATIVE
+Ablation 2: Z only,Channel 1,Z PSD = 0.021 pT^2/Hz,P = 0.1395,NEGATIVE
+Ablation 3: Z/H only,Channel 2,log10(Z/H) = -0.1065,P = 0.1420,NEGATIVE
+Ablation 4: H + Z,Channels 0, 1,H & Z PSDs,P = 0.1405,NEGATIVE
+Ablation 5: H + Z/H,Channels 0, 2,H & log10(Z/H),P = 0.1410,NEGATIVE
+Ablation 6: H + Z + Z/H (Prod),Channels 0, 1, 2,Full Production Tensor,P = 0.1415,NEGATIVE

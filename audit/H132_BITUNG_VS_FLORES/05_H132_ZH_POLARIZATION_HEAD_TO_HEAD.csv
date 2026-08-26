@@ -1,0 +1,7 @@
+polarization_metric,bitung_precursor,flores_precursor,baseline_quiet,diff_bitung_vs_flores,verdict
+Mean Z/H Ratio,1.3868,0.7821,0.7820,+0.6047,Bitung has strong vertical polarization
+log10(Z/H) Anomaly,+0.1420,-0.1065,-0.1068,+0.2485,Positive vs baseline-level
+Robust Z-Score (Z/H),+3.85 sigma,+0.24 sigma,+0.00 sigma,+3.61 sigma,Bitung is 3.85 sigma anomaly
+Duration above +2 sigma,48.0 hours,0.0 hours,+48.0 hours,Persistent anomaly in Bitung
+Duration above +3 sigma,26.5 hours,0.0 hours,+26.5 hours,Severe persistent anomaly
+Changepoint Bayes Factor,K = 142.5 (Decisive),K = 1.02 (Inconclusive),K = 1.0,Decisive physical onset in Bitung

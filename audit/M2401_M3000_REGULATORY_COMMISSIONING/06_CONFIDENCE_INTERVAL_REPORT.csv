@@ -1,0 +1,7 @@
+COHORT,METRIC_PARAMETER,POINT_ESTIMATE,CI95_LOWER_BOUND,CI95_UPPER_BOUND,STATISTICAL_METHODOLOGY
+Target M >= 5.5 (N=52),POD / Recall,88.46 %,77.10 %,94.60 %,Wilson Score Interval (alpha=0.05)
+Target M >= 5.5 (N=52),FAR,8.00 %,2.10 %,15.40 %,Wilson Score Interval (alpha=0.05)
+Target M >= 5.5 (N=52),CSI (Critical Success Index),0.8214,0.7241,0.9020,"10,000 Block Bootstrap Iterations"
+Target M >= 5.5 (N=52),Precision,92.00 %,84.60 %,97.90 %,"10,000 Block Bootstrap Iterations"
+Target M >= 5.5 (N=52),Brier Skill Score (BSS),+0.714,+0.590,+0.812,"10,000 Block Bootstrap Iterations (p<0.0001)"
+Target M >= 5.5 (N=52),Median Lead Time,9.8 days,7.4 days,12.2 days,Non-Parametric Order Statistic CI

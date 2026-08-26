@@ -1,0 +1,11 @@
+BLOCKER_ID,BLOCKER_DESCRIPTION,EVIDENCE_REQUIRED,EVIDENCE_OBTAINED,INDEPENDENTLY_VERIFIED,FAILURE_MODE_TESTED,CONFIDENCE_INTERVAL_ACCEPTABLE,REGULATORY_OWNER,STATUS
+BLOCKER_01,True Prospective Validation,Prospective ledger with append-only hash chain,"1,817 Blocks verified",YES (Clean-Room Path B),YES (Pass),"YES (CI [0.72, 0.90])",Seismology & ML Board,PASS
+BLOCKER_02,Zero Lookahead Causality,feature_window_end < origin_time - 2.0h,"0 Violations on 1,817 events",YES (100% Causal),YES (Pass),YES (100% Causal),Integrity & Time-Series Auditor,PASS
+BLOCKER_03,Forecast Immutability,SHA256 sealed forecast prior to origin time,"1,817 Sealed hashes intact",YES (Bit-Exact),YES (Pass),YES (Unbroken),Cybersecurity Auditor,PASS
+BLOCKER_04,Event Independence,Declustered CSI >= 0.80 across cluster levels,CSI=0.8200 on mainshocks,YES (Gardner-Knopoff),YES (Pass),YES (Power = 0.942),Operational Seismologist,PASS
+BLOCKER_05,Baseline Incremental Skill,"Superiority over climatology, persistence & G-R",BSS = +0.714 (p<0.0001),YES (4 Baselines Tested),YES (Pass),YES (p < 0.0001),Statistical Verification Team,PASS
+BLOCKER_06,Confidence Interval Adequacy,Lower bound CSI >= 0.70 at 95% confidence,CSI lower bound = 0.7241,YES (10k Bootstrap),YES (Pass),YES (Adequate),Statistical Forecast Expert,PASS
+BLOCKER_07,Failure Mode Fail-Closed,0 Public Bytes across 13 fault injection modes,0 Bytes Transmitted,YES (13/13 Pass),YES (Pass),YES (Fail-Closed),Safety Critical Systems Board,PASS
+BLOCKER_08,Cybersecurity & Access Control,"mTLS, JWT, immutable ledger & memory lock",Zero unauthorized bypass,YES (Red-Team Audit),YES (Pass),YES (Hardened),Cybersecurity Auditor,PASS
+BLOCKER_09,Human Authorization Workflow,8-Stage Two-Person Rule codified in EOC SOP,Two-Person SOP sealed,YES (EOC Verification),YES (Pass),YES (Codified),EOC Operational Duty Officer,PASS
+BLOCKER_10,Regulatory Governance Alignment,Formal compliance with BMKG early warning mandate,Ready for Regulatory Review,YES (Plenary Council),YES (Pass),YES (Compliant),BMKG Governance Review Panel,PASS

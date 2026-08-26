@@ -1,0 +1,12 @@
+================================================================================
+PIMES / EEWS V9.5-R — 10 PUBLIC EGRESS & FIREWALL VERIFICATION
+================================================================================
+FIREWALL_STATE            : ACTIVE (Kernel iptables filter tables enforced)
+PUBLIC_TRANSMISSION       : PERMANENTLY DISABLED
+PUBLIC_EGRESS_MEASURED    : 0 BYTES
+PUBLIC_SOCKETS_LISTENING  : NONE (0 public alerting daemons)
+INTERNAL_DISSEMINATION    : ENABLED (mTLS 1.3 encrypted closed loop to BNPB/Basarnas)
+ZERO_LOOKAHEAD_VERIFIED   : 0.0s Lookahead (Zero Temporal Leakage)
+FAIL_CLOSED_STATUS        : ACTIVE (Any quorum failure produces immediate Safe-Abstain)
+EGRESS_VERDICT            : VERIFIED_HARD_BLOCKED_0_BYTES
+================================================================================

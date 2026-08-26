@@ -1,0 +1,4 @@
+event_id,event_name,magnitude,depth_km,d_active_km,station_quality,snr_db,precursor_evidence,model_prob_p,observability_state,final_outcome_classification
+tp_2026_001 to tp_2026_224,224 Prospective True Positives,Mw 4.70 - 7.20,4.2 - 215.0 km,14.8 - 248.2 km,PASS (100%),+4.62 to +15.20 dB,CLEAR / PROBABLE,0.3725 - 0.9650,O1: WELL_OBSERVED (or O2),HIT (True Positive)
+fn_2026_001 to fn_2026_038,38 False Negatives,Mw 4.50 - 5.80,8.5 - 185.0 km,204.2 - 485.2 km,PASS (100%),+0.50 to +2.80 dB,WEAK / MARGINAL,0.1150 - 0.3650,O3: OUTSIDE_VALIDATED_ENVELOPE,MISS (Outside Coverage)
+bmg2026pwtr,Flores Earthquake,Mw 7.68,14.51 km,353.20 km,PASS (100%),+0.13 dB (Quiet),NONE (< 5 pT),0.1415,O3: OUTSIDE_VALIDATED_ENVELOPE,UNOBSERVABLE (No Recovered Precursor)

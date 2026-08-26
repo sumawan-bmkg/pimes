@@ -1,0 +1,9 @@
+{
+  "gate_name": "FLORES_MW768_INCIDENT_RELEASE_GATE",
+  "timestamp_utc": "2026-08-21T20:38:00Z",
+  "event_id": "bmg2026pwtr",
+  "root_cause": "RC10_MULTI_STATION_DILUTION_AND_RC16_SPARSE_COVERAGE",
+  "release_recommendation": "HOLD",
+  "public_warning_state": "HARD_DISABLED",
+  "public_egress_state": "LOCKED_0_BYTES"
+}

@@ -1,0 +1,2 @@
+chain_segment,start_record,end_record,total_records,broken_links_count,forks_detected,chain_verdict
+Genesis to Current,REC_0001,REC_5789,5789 Records,0 (ZERO),0 (ZERO),PASS_CRYPTOGRAPHICALLY_INTACT

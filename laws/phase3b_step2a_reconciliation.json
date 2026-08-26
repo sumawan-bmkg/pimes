@@ -1,0 +1,38 @@
+{
+  "proof_dim_check": {
+    "X_synth_shape": [
+      2,
+      3,
+      4
+    ],
+    "med_shape": [
+      2,
+      1,
+      4
+    ],
+    "iqr_shape": [
+      2,
+      1,
+      4
+    ],
+    "scaled_shape": [
+      2,
+      3,
+      4
+    ],
+    "med_w0_t0": 10.0,
+    "expected_med_w0_t0": 10.0,
+    "q25_w0_t0": 5.5,
+    "q75_w0_t0": 55.0
+  },
+  "cross_window_dependence": false,
+  "diff_win0": 0.0,
+  "test_influence_on_train": false,
+  "diff_train": 0.0,
+  "future_time_influence": false,
+  "diff_past_t": 0.0,
+  "mixes_channels": true,
+  "mixes_windows": false,
+  "realtime_compatible": true,
+  "reconciliation_verdict": "PASS"
+}

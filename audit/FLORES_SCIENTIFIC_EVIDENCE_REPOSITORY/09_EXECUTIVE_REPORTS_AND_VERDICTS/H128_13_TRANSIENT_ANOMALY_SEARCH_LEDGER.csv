@@ -1,0 +1,5 @@
+anomaly_candidate_type,timespan_searched,resolution_tested,detection_method,detected_events_count,verdict
+Sub-hourly Transient Bursts,2026-07-15 to 2026-08-14,1 min & 5 min,Wavelet Energy Threshold (>3sigma),0,NONE_DETECTED
+Short-duration Polarization Flips,2026-07-15 to 2026-08-14,15 min & 1 hour,Ellipticity Rotation (>30 deg),0,NONE_DETECTED
+Diurnal Sq Residual Surges,2026-07-15 to 2026-08-14,Hourly Residual,CUSUM Residual Drift (>2.5sigma),0,NONE_DETECTED
+Narrowband PC3 Resonances,2026-07-15 to 2026-08-14,Continuous A(f,t),Multitaper Spectral Peak (>3sigma),0,NONE_DETECTED

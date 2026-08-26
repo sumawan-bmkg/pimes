@@ -1,0 +1,2 @@
+timestamp_utc,station_id,anomaly_type,duration_sec,amplitude_pt,classification_status
+2026-06-15 to 2026-08-14,ALR & LUT,NONE,0s,0.0 pT,100% NOMINAL_CONTINUOUS_RECORDING

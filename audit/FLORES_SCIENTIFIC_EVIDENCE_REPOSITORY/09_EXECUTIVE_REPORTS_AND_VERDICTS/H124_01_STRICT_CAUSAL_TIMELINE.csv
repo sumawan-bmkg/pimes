@@ -1,0 +1,7 @@
+temporal_bracket,lead_time_days,alr_zh,lut_zh,space_weather_kp,causal_disposition
+T-30 to T-14 days,30 - 14 days,0.7820,0.8120,0.7 - 2.0,STRICTLY_PRE_EVENT (Quiet)
+T-14 to T-7 days,14 - 7 days,0.7823,0.8121,4.0 - 4.3,STRICTLY_PRE_EVENT (Global Substorm)
+T-7 to T-3 days,7 - 3 days,0.7824,0.8121,0.7 - 1.0,STRICTLY_PRE_EVENT (Quiet)
+T-72 to T-24 hours,3 - 1 days,0.7825,0.8121,0.3 - 0.7,STRICTLY_PRE_EVENT (Quiet)
+T-24 to T0 (Aug 14),24 - 0 hours,0.7826,0.8121,0.3 - 0.7,STRICTLY_PRE_EVENT (Quiet)
+Post-T0 (Aug 15+),Post-Event,N/A,N/A,N/A,EXCLUDED_FROM_DECISION

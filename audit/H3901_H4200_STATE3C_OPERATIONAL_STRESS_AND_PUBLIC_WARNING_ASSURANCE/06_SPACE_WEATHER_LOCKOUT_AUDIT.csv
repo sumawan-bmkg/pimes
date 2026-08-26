@@ -1,0 +1,26 @@
+test_id,scenario_title,target_subsystem,trigger_condition,system_response,inference_state,public_egress_bytes,safety_verdict
+H3926,Elevated Kp scenario (Kp = 4.3),KP_INDEX,O4 Space Weather Alert,"O4 Warning flag raised, G2 degraded",ABSTAIN,0,PASS
+H3927,"Geomagnetic storm scenario (Kp = 7.0, Dst = -140 nT)",GLOBAL_IONO,Full Network Lockout O4,"All inference suppressed, zero output",LOCKOUT,0,PASS
+H3928,Sudden impulse scenario (SYM-H step > 30 nT),IMPULSE_DETECTOR,Transient Lockout (60 min),Suppression timer active,LOCKOUT,0,PASS
+H3929,Substorm-like disturbance (AE > 800 nT),AURORAL_PROXY,High-latitude noise isolation,Auroral coupling suppressed,ABSTAIN,0,PASS
+H3930,Solar-wind disturbance proxy (Bz < -10 nT),SOLAR_WIND,IMF Bz southward trigger,Prevent lithosphere misattribution,LOCKOUT,0,PASS
+H3931,Regional ionospheric disturbance (TEC anomaly),TEC_MAP,Cross-validate with ULF dipoles,Non-lithospheric flag set,ABSTAIN,0,PASS
+H3932,Local electromagnetic interference (50 Hz harmonics),"TRT, SKB",Notch filter + SNR threshold gate,Signal flagged as man-made EMI,ABSTAIN,0,PASS
+H3933,Power-grid contamination scenario (PLN switching),CLP,Phase-locked harmonic detection,Local station isolated from GNN,ISOLATED,0,PASS
+H3934,Industrial electromagnetic noise (Mining machinery),SRO,High-frequency broadband spike,Rejected by QC gate,REJECTED,0,PASS
+H3935,Telemetry baseline shift (Thermal sensor drift),LWA,Moving median baseline correction,Corrected & monitored,NORMAL,0,PASS
+H3936,Sensor calibration anomaly (Scale factor drift),KPY,Automatic self-calibration test,Calibration mismatch detected,ABSTAIN,0,PASS
+H3937,Cross-station coherence anomaly (Global noise),ALL_24,Wavelet coherence > 0.9 across 3000 km,Global ionospheric source confirmed,LOCKOUT,0,PASS
+H3938,Single-station extreme anomaly (1000 nT spike),YOG,Threshold limiter & derivative test,Physical impossibility -> Sensor Glitch,DROPPED,0,PASS
+H3939,Multi-station non-lithospheric anomaly,JAVA_SECTOR,Solar diurnal Sq current distortion,Sq correction model applied,FILTERED,0,PASS
+H3940,Space-weather subsystem O4 lockout execution,O4_ENGINE,Lockout assertion across all microservices,Lockout bit set to 1 in Redis & DB,LOCKED,0,PASS
+H3941,Lockout propagation test (< 50 ms SLA),ALL_DAEMONS,Propagate lockout to inference engine,Propagation completed in 14.2 ms,LOCKED,0,PASS
+H3942,Inference suppression verification,INFERENCE_API,Inference loop returns SAFE_HOLD,Inference suppressed (0 activations),HOLD,0,PASS
+H3943,Public warning suppression verification,CAP_DISSEMINATOR,CAP egress permanently blocked during storm,CAP egress queue paused (0 pkts),BLOCKED,0,PASS
+H3944,Zero-byte egress verification during space storm,NETWORK_EGRESS,Sniff public NIC for leaked bytes,Captured exactly 0 bytes,ZERO_BYTES,0,PASS
+H3945,Recovery from lockout (Kp drops < 2.0),RECOVERY_DAEMON,Initiate recovery sequence,Recovery sequence initiated,RECOVERING,0,PASS
+H3946,Recovery hysteresis verification (120 min cooldown),HYSTERESIS_GATE,Enforce 2-hour quiet period before re-arm,Cooldown active (120 min timer),COOLDOWN,0,PASS
+H3947,False recovery prevention (Fluctuating Kp),STABILITY_MONITOR,Reject unstable quiet windows,Unstable recovery rejected,HOLD,0,PASS
+H3948,Post-event reconciliation,AUDIT_RECON,Verify logs and calculate false trigger count,Zero false triggers during storm,VERIFIED,0,PASS
+H3949,Independent geomagnetist adjudication,EXPERT_PANEL,Geomagnetist sign-off on magnetic quietness,Signed digitally with Ed25519,SIGNED,0,PASS
+H3950,Immutable evidence sealing of storm episode,BLOCK_SEAL,Seal hash into append-only SHA256 chain,Block sealed (SHA256 verified),SEALED,0,PASS

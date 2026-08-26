@@ -1,0 +1,4 @@
+time_window_utc,kp_index,dst_index_nt,ae_index_nt,solar_wind_speed_kms,simultaneous_national_response,space_weather_classification
+2026-07-14 to 2026-08-01,0.7 - 2.0,-14 to +5,45 - 120,340 - 410 km/s,NO,QUIET_TIME_LOCAL_REGIONAL_CANDIDATE
+2026-08-02 to 2026-08-03,4.0 - 4.3,-48 to -32,310 - 420,520 - 580 km/s,YES (24/24 Stations),GEOMAGNETIC_EXTERNAL_LIKELY (Substorm)
+2026-08-04 to 2026-08-14,0.3 - 1.7,-8 to +8,30 - 95,320 - 380 km/s,NO,QUIET_TIME_LOCAL_REGIONAL_CANDIDATE (EXCEPTIONALLY_QUIET)

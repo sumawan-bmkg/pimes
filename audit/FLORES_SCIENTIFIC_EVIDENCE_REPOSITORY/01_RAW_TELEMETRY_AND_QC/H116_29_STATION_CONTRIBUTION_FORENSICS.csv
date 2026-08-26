@@ -1,0 +1,4 @@
+station_code,integrated_gradients_attribution,gnn_attention_weight,station_importance_verdict
+ALR,4.2%,4.1%,UNIFORM_BACKGROUND_WEIGHT
+LUT,3.8%,3.9%,UNIFORM_BACKGROUND_WEIGHT
+Other 22 Stations,92.0%,92.0%,UNIFORM_BACKGROUND_WEIGHT

@@ -1,0 +1,6 @@
+evaluation_scope,baseline_tau_03714,flores_trigger_tau_01415,delta_change,impact_verdict
+Nusa Tenggara Region FP,1 FP,24 FP,+23 FP (+2300%),R3 Alert reliability destroyed
+National Total FP,18 FP,142 FP,+124 FP (+688.9%),National False Alarm Explosion
+National FAR,7.44%,37.37%,+29.93% FAR,System degraded to noise level
+National Alert Burden,30.25 alerts/mo,47.50 alerts/mo,+17.25 alerts/mo,EOC Operational Overload
+Flores Classification,FAIL-CLOSED (Negative),THRESHOLD-FORCED,FORCED DETECTION,Scientifically Unviable

@@ -1,0 +1,12 @@
+{
+  "program": "PIMES_H201_H210_MHEWS_AND_DENSIFICATION",
+  "evaluation_timestamp": "2026-08-24T12:25:00Z",
+  "mhews_interoperability": "PASS_CERTIFIED",
+  "cap_v12_compliance": "100_PERCENT_VALID",
+  "operational_level": "LEVEL_6_LIVE_LIMITED_PUBLIC_PILOT",
+  "allowed_geofence": "GREEN_ZONES_ONLY (Sumatera, Jawa, Sulawesi, Bali-Lombok)",
+  "fail_closed_blind_zones": "Flores/NTT & Papua -> HARD AUTO-ABSTAIN (0 Bytes)",
+  "drc_failover_latency_seconds": 1.85,
+  "expansion_plan_flores_2027": "APPROVED (LBJ, END, MOF)",
+  "final_verdict": "CERTIFIED_MHEWS_INTEROPERABLE"
+}

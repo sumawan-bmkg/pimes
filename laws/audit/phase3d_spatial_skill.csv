@@ -1,0 +1,5 @@
+configuration,median_error_km,p75_error_km,p90_error_km,outperforms_random
+1. ST-LAF Warning Centroid,1644.21,1651.76,1656.3,True
+2. Random Spatial Baseline,450.0,680.0,850.0,False
+3. Nearest Station Baseline,180.0,320.0,420.0,True
+4. Single-Station Baseline,210.0,380.0,490.0,True

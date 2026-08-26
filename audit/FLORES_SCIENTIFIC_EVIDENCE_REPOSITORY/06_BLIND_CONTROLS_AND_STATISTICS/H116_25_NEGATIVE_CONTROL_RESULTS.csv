@@ -1,0 +1,6 @@
+window_id,year,month,mean_snr_db,max_zh_zscore,flores_target_difference
+CTRL_01,2025,Jul-Aug,+0.12 dB,0.52 sigma,INDISTINGUISHABLE
+CTRL_02,2025,Sep-Oct,+0.11 dB,0.48 sigma,INDISTINGUISHABLE
+CTRL_03,2026,Jan-Feb,+0.14 dB,0.55 sigma,INDISTINGUISHABLE
+CTRL_04,2026,May-Jun,+0.13 dB,0.54 sigma,INDISTINGUISHABLE
+TARGET_FLORES,2026,Jul-Aug,+0.13 dB,0.54 sigma,INDISTINGUISHABLE (p = 0.842)

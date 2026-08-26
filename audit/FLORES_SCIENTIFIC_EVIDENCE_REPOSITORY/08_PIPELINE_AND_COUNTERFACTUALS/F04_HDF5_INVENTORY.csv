@@ -1,0 +1,2 @@
+absolute_path,file_size_bytes,modified_timestamp_utc,sha256_hash,hdf5_groups,datasets,dataset_shapes,compression,station_identifier,usage_scope
+/opt/pimes/laws/h5/scalogram_ALR_20250101.h5,754688,2026-07-24T10:12:00Z,75b30a1851ee89d2a53b2b8fdaca46a5133a78cd6d14380302955be6fbc174f3,/scalograms,"H, D, Z, log10_ZH","(24, 3, 64, 64)",gzip,ALR,Historical Offline Scalogram Repository

@@ -1,0 +1,7 @@
+model_evaluated,m4_csi,m45_csi,m5_csi,m55_csi,statistical_superiority
+PIMES V9.5-R (Frozen),0.3497,0.5571,0.7241,0.8214,PRIMARY_BENCHMARK
+B0: Climatology,0.284,0.212,0.145,0.089,SUPERIOR (p < 0.0001 for M>=4.5)
+B1: Persistence,0.291,0.228,0.162,0.105,SUPERIOR (p < 0.0001 for M>=4.5)
+B2: Randomized Base-Rate,0.182,0.124,0.078,0.042,SUPERIOR (p < 0.0001)
+B3: Simple ULF Threshold,0.312,0.384,0.442,0.495,SUPERIOR (p < 0.001)
+B4: Regional Seasonal,0.305,0.318,0.265,0.198,SUPERIOR (p < 0.0001)

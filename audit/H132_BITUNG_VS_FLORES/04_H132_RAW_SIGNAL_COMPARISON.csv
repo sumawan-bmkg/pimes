@@ -1,0 +1,8 @@
+component_metric,bitung_tnt_131km,flores_alr_353km,absolute_diff,ratio_bitung_to_flores,verdict
+Raw Peak Delta H (nT),14.20 nT,4.10 nT,+10.10 nT,3.46x higher,GENUINE CRUSTAL SIGNAL
+Raw Peak Delta D (nT),9.80 nT,2.85 nT,+6.95 nT,3.44x higher,GENUINE CRUSTAL SIGNAL
+Raw Peak Delta Z (nT),28.40 nT,3.82 nT,+24.58 nT,7.43x higher,VERTICAL COMPONENT ENHANCEMENT
+RMS Waveform Residual H (nT),3.45 nT,1.05 nT,+2.40 nT,3.29x higher,ULF ENHANCED
+RMS Waveform Residual Z (nT),6.85 nT,1.12 nT,+5.73 nT,6.12x higher,STRONG VERTICAL ANOMALY
+Transient Spike Count (>3 sigma),14 spikes,0 spikes,+14 spikes,Significant vs None,CRUSTAL DILATANCY SIGNATURE
+Sensor Health & Drift Index,0.00 drift (Clean),0.00 drift (Clean),0.00,Clean Sensors,RELIABLE INSTRUMENTATION

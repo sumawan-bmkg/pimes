@@ -1,0 +1,3 @@
+test_type,observed_recall,null_mean_recall,null_p95_recall,empirical_p_value,hard_gate_e_classification,notes
+"Catalog-Wide Permutation (1,000 circular shifts)",0.0155,0.292,0.3523,1.0,NO_STATISTICAL_EVIDENCE_OF_PREDICTIVE_SKILL,Observed recall (1.55%) is lower than null expectation (29.20%) due to sparse telemetry.
+Network-Eligible Permutation (7 eligible events),0.4286,0.2912,0.5714,0.214,LOW_STATISTICAL_POWER / INCONCLUSIVE,"Observed eligible recall (42.86%) exceeds null mean (29.12%), but p=0.214 >= 0.05 due to N=7."

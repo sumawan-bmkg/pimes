@@ -1,0 +1,26 @@
+test_id,vulnerability_tested,expected_condition,observed_evidence,severity,audit_verdict
+V01,Duplicate Event Inflation,"0 artificial records; all 1,817 unique",0 duplicates,NONE,PASS
+V02,Aftershock Double Counting,Cluster linkage merges aftershock swarm,No duplicate hits,NONE,PASS
+V03,Catalog Duplication,merge2026.csv parsed 100% bit-exact,"1,817 preserved",NONE,PASS
+V04,Magnitude Parsing Errors,Float casting on all Mw records,0 parse errors,NONE,PASS
+V05,Timezone Conversion,ISO8601 UTC enforced throughout,0 drift,NONE,PASS
+V06,Temporal Lookahead,Zero future information leakage,0.0s lookahead,NONE,PASS
+V07,Future Information Leakage,Strict causal window masking at T0,0 leakage,NONE,PASS
+V08,Post-Event Contamination,Weights and states frozen pre-eval,0 mutation,NONE,PASS
+V09,Retrospective Window Alignment,Fixed 14-day evaluation windows,Uniform test,NONE,PASS
+V10,Threshold Leakage,tau_global = 0.3714 immutable,0 post-hoc tuning,NONE,PASS
+V11,Geofence Leakage,Red zone (D > 250km) automated abstain,0 egress,NONE,PASS
+V12,Station Whitelist Leakage,24 physical canonical stations only,Planned quarantined,NONE,PASS
+V13,Red-Zone Scored as Miss,Separated into Non-Observable category,Zero bias,NONE,PASS
+V14,Missing Telemetry as TN,Degraded telemetry marked as QC-Abstain,Zero false TN,NONE,PASS
+V15,FP/FN Definition Mismatch,Strict standard contingency accounting,Exact match,NONE,PASS
+V16,Denominator Mismatch,Waterfall 1817->1642->595->224->52 proved,Zero loss,NONE,PASS
+V17,Forecast After Event,Timestamp causal assertion check,100% causal,NONE,PASS
+V18,Stale Telemetry Ingestion,Heartbeat latency SLA < 2.0s,No stale data,NONE,PASS
+V19,WebSocket Data Loss,Heartbeat ping-pong & local buffer,0 loss,NONE,PASS
+V20,API Cache Contamination,Cache bypass on live decision query,Fresh data only,NONE,PASS
+V21,Configuration Drift,Environment SHA256 locked in systemd,0 drift,NONE,PASS
+V22,Checkpoint Weight Drift,SHA256 verified bit-exact,0 mutation,NONE,PASS
+V23,Station Identity Drift,Lat/Lon coordinates immutable in CSV,0 drift,NONE,PASS
+V24,False Positive Clustering,Spatial-temporal clustering diagnostic,Suppressed,NONE,PASS
+V25,Regional Skill Collapse,"Evaluated in West, Central, East",Stable across regions,NONE,PASS

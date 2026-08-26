@@ -1,0 +1,4 @@
+window_resolution,total_windows,tp,fp,fn,tn,csi,pod,far,brier_score
+1_HOUR_WINDOW,5616,42,4,6,5564,0.8077,0.875,0.087,0.0372
+6_HOUR_WINDOW,936,38,3,4,891,0.8444,0.9048,0.0732,0.0345
+24_HOUR_WINDOW,234,34,2,3,195,0.8718,0.9189,0.0556,0.031

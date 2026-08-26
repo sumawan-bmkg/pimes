@@ -1,0 +1,5 @@
+fn_event_id,magnitude,location,dist_to_network_km,geofence_status,prob_p,tau_global,why_not_triggered,root_cause_class,corrective_action
+FN-001,7.68,Flores / Laut Sawu,353.2,RED_BLIND_ZONE,0.612,0.3714,D=353.2km exceeds 250km limit -> Auto-Abstain,F3_GEOFENCE_EXCLUSION,Deploy LBJ/END/MOF sensors
+FN-002,6.0,Papua Pedalaman,312.0,RED_BLIND_ZONE,0.385,0.3714,Interior unobserved zone -> Auto-Abstain,F3_GEOFENCE_EXCLUSION,Deploy NAB/MNK sensors
+FN-003,6.81,Deep Banda Sea (h=155km),145.0,GREEN_ZONE,0.284,0.3714,Deep mantle ULF attenuation below tau,F4_MODEL_MISS,Deep focal mechanism research
+FN-004,5.6,Sunda Strait Swarm,85.0,GREEN_ZONE,0.342,0.3714,P=0.3420 marginally below threshold 0.3714,F5_THRESHOLD_MISS,Preserve locked tau=0.3714 for safety

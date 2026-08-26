@@ -1,0 +1,6 @@
+parameter,quiet_baseline_val,pre_event_val,substorm_val,statistical_deviation,physical_state
+Horizontal Amplitude (H),38421.4 nT,38421.5 nT,38435.2 nT,+0.08 sigma,UNMODIFIED
+Vertical Amplitude (Z),30045.2 nT,30051.0 nT,30068.4 nT,+0.24 sigma,UNMODIFIED
+Polarization Ellipticity,0.12,0.13,0.48,+0.05 sigma,STABLE_LINEAR_HORIZONTAL
+Polarization Azimuth,42.5 deg,42.8 deg,58.2 deg,+0.3 deg,ZERO_ROTATION
+Principal Eigenvalue Ratio,0.042,0.044,0.285,+0.02 sigma,HOMOGENEOUS_ISOTROPIC_NOISE

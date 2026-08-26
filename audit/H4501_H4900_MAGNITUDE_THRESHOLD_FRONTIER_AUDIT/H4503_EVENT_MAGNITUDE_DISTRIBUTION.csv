@@ -1,0 +1,8 @@
+magnitude_band,count,percentage,cumulative_gte,cumulative_percentage
+M < 4.0 (Excluded Low Energy),175,9.63 %,1817,100.00 %
+4.0 <= Mw < 4.5 (Cohort A),1085,59.71 %,1642,90.37 %
+4.5 <= Mw < 5.0 (Cohort B),387,21.30 %,557,30.65 %
+5.0 <= Mw < 5.5 (Cohort C),112,6.16 %,170,9.36 %
+5.5 <= Mw < 6.0 (Cohort D),41,2.26 %,58,3.19 %
+6.0 <= Mw < 7.0 (Cohort E),16,0.88 %,17,0.94 %
+Mw >= 7.0 (Cohort F - Flores),1,0.06 %,1,0.06 %

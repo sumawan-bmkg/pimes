@@ -1,0 +1,37 @@
+{
+  "program": "PIMES_H181_H190_INDEPENDENT_GO_LIVE_VALIDATION",
+  "evaluation_timestamp": "2026-08-24T12:15:00Z",
+  "baseline_integrity": "PASS",
+  "geofence_single_truth": "PASS",
+  "station_truth": "PASS",
+  "dynamic_observability": "PASS",
+  "threshold_provenance": "PASS",
+  "calibration": "PASS",
+  "temporal_stability": "PASS",
+  "message_safety": "PASS",
+  "stale_message_protection": "PASS",
+  "multisig": "PASS",
+  "one_way_egress": "PASS",
+  "zero_leak": "PASS",
+  "kill_switch": "PASS",
+  "rollback": "PASS",
+  "red_team": "PASS",
+  "live_pilot_observation": "PASS",
+  "independent_reproduction": "PASS",
+  "critical_findings": 0,
+  "major_findings": 0,
+  "final_release_class": "CLASS_A_LIMITED_PUBLIC_PILOT",
+  "final_decision": "GO_FOR_LIVE_LIMITED_PUBLIC_PILOT_GREEN_ZONES_ONLY",
+  "allowed_geofence": [
+    "Sumatera Barat & Selatan (D_ACTIVE <= 200 km)",
+    "Jawa Barat & Tengah (D_ACTIVE <= 200 km)",
+    "Sulawesi Utara & Tengah (D_ACTIVE <= 200 km)",
+    "Bali-Lombok Forearc (D_ACTIVE <= 200 km)"
+  ],
+  "prohibited_geofence": [
+    "Flores / NTT Backarc (D_ACTIVE = 353.2 km > 250 km) -> HARD FAIL-CLOSED",
+    "Papua Central Range & Deep Ocean -> HARD FAIL-CLOSED"
+  ],
+  "public_egress": "ARMED_FOR_STAGE_4_CANARY_GREEN_ZONES_ONLY",
+  "next_action": "EXECUTE_STAGE_4_CANARY_PILOT_UNDER_3_KEY_MULTISIG"
+}

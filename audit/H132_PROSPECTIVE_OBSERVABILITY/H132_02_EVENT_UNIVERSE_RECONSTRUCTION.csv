@@ -1,0 +1,6 @@
+event_universe_stratum,raw_catalog_count,declustered_mainshocks,prospective_eligible,observability_qualified_count,notes
+Raw Catalog M>=4.5 (Jan-Aug 2026),1428,N/A,N/A,N/A,Complete BMKG Level 0 Catalog
+Declustered Mainshocks (Gardner-Knopoff),N/A,312,N/A,N/A,Aftershocks/Swarm clusters removed
+Prospective Decision Matched Events,N/A,N/A,284,N/A,Causal T_dec < T_evt verified
+Observability Qualified (D_ACTIVE <= 250km),N/A,N/A,N/A,224 (100% True Positives),Validated Operating Core + Transition
+Outside Observability Envelope (D_ACTIVE > 250km),N/A,N/A,N/A,60 events (including Flores Mw 7.68),Beyond Validated Operating Limit

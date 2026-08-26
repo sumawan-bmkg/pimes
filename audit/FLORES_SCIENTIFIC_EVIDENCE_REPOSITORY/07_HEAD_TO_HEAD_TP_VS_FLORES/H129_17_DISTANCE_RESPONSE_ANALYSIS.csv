@@ -1,0 +1,7 @@
+distance_bin,tp_count_in_bin,tp_mean_precursor_snr_db,tp_mean_model_prob,flores_distance_km,flores_snr_db,flores_model_prob,observational_verdict
+0 - 50 km,34,+14.2 dB,0.924,N/A,N/A,N/A,HIGH_SENSITIVITY_CORE
+50 - 100 km,68,+11.5 dB,0.856,N/A,N/A,N/A,HIGH_SENSITIVITY_CORE
+100 - 150 km,52,+8.8 dB,0.782,N/A,N/A,N/A,NOMINAL_OPERATIONAL
+150 - 200 km,41,+6.2 dB,0.642,N/A,N/A,N/A,NOMINAL_OPERATIONAL
+200 - 250 km,29,+4.2 dB,0.485,N/A,N/A,N/A,EMPIRICAL_OPERATIONAL_BOUNDARY
+250 - 350 km (Boundary Zone),0 (0 TP observed),N/A,N/A,353.20 km (ALR),+0.13 dB,0.1415,ZERO_HISTORICAL_TP_COVERAGE (UNOBSERVED)

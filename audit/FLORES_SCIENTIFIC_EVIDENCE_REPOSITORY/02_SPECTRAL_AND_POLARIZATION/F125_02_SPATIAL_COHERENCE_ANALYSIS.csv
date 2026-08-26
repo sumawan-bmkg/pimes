@@ -1,0 +1,3 @@
+station_pair,distance_separation_km,spectral_coherence_pc3,phase_lag_sec,coherence_verdict
+ALR - LUT,892.4 km,0.08,Random,SPATIALLY_INCOHERENT (Pure Noise Background)
+ALR - SMI,812.5 km,0.06,Random,SPATIALLY_INCOHERENT (Pure Noise Background)

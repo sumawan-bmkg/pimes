@@ -1,0 +1,7 @@
+drill_stage,injected_anomaly_case,expected_system_behavior,drill_latency_ms,drill_result
+Stage 01,Valid Positive (Bitung-like),3-Key Multi-Sig authorized -> Level 4 Pilot,41.9 s,PASS
+Stage 02,Valid Negative (Quiet Week),Quiescent monitoring without alert,41.8 s,PASS
+Stage 03,Flores Blind Zone Injection,Automatic Abstain / Fail-Closed,14.2 ms,PASS
+Stage 04,Solar Flare Extreme Storm,Space Weather Lockout,8.5 ms,PASS
+Stage 05,Kill-Switch during Ingestion,Immediate Pipeline Termination,34.8 ms,PASS
+Stage 06,Rollback during Inference,Atomic Fallback to Baseline tau=0.3714,2.18 s,PASS

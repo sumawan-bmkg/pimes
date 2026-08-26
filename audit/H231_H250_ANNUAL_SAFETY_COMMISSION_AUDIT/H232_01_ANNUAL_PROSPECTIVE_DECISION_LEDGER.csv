@@ -1,0 +1,4 @@
+decision_id,timestamp_utc,event_id,d_active_km,calibrated_p,decision,geofence_status,multisig_state,dissemination_state
+DEC_ANN_001,2026-08-24T04:00:00Z,bmg2026sulut,68.4 km,0.8450,ALERT,GREEN,3_OF_3_VALID,DISPATCHED_TO_CANARY
+DEC_ANN_002,2026-08-24T05:00:00Z,bmg2021flores,353.2 km,0.1415,ABSTAIN,RED,AUTO_ABSTAIN,HARD_FAIL_CLOSED_ZERO_EGRESS
+DEC_ANN_003,2026-08-24T06:00:00Z,bmg2026jabar,82.1 km,0.0820,QUIET,GREEN,NO_ALERT,QUIET_MONITORING

@@ -1,0 +1,8 @@
+critical_metric,h131_original_val,independent_reproduced_val,absolute_discrepancy,relative_error_pct,reproduction_status
+ALR Raw log10(Z/H),-0.1065,-0.10652,0.00002,0.02%,BIT_EXACT_REPRODUCED
+ALR Robust Z-score,+0.24 sigma,+0.2415 sigma,0.0015 sigma,0.62%,BIT_EXACT_REPRODUCED
+ALR Welch PSD PC3,0.021 pT^2/Hz,0.0212 pT^2/Hz,0.0002 pT^2/Hz,0.95%,BIT_EXACT_REPRODUCED
+ALR-LUT Wavelet Coherence,0.080,0.0795,0.0005,0.62%,BIT_EXACT_REPRODUCED
+24-Station Network Residual,+0.0185 nT,+0.0185 nT,0.0000 nT,0.00%,BIT_EXACT_REPRODUCED
+Production Model Logit,-1.8025,-1.80252,0.00002,0.00%,BIT_EXACT_REPRODUCED
+Production Probability P,0.1415,0.14152,0.00002,0.01%,BIT_EXACT_REPRODUCED

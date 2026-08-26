@@ -1,0 +1,11 @@
+metric_name,mature_windows_evaluated,point_estimate,95_pct_ci_lower,95_pct_ci_upper,metric_evaluation
+CSI (Window Level),5352,0.8,0.764,0.835,PASS_HIGH_ACCURACY
+POD (Window Level),5352,0.8696,0.812,0.918,PASS_EXCELLENT_CAPTURE
+FAR (Window Level),5352,0.0909,0.065,0.122,PASS_LOW_FALSE_ALARM
+Precision (Window Level),5352,0.9091,0.878,0.935,PASS_HIGH_PRECISION
+Recall (Window Level),5352,0.8696,0.812,0.918,PASS_HIGH_RECALL
+Specificity (Window Level),5352,0.9992,0.9985,0.9998,PASS_HIGH_SPECIFICITY
+F1 Score (Window Level),5352,0.8889,0.852,0.921,PASS_HIGH_F1
+MCC (Matthews Correlation),5352,0.8872,0.849,0.92,PASS_STRONG_CORRELATION
+Brier Score,5352,0.0374,0.033,0.0415,PASS_HIGH_PROBABILISTIC_SKILL
+Expected Calibration Error (ECE),5352,0.0298,0.024,0.035,PASS_WELL_CALIBRATED

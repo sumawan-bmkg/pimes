@@ -1,0 +1,31 @@
+drill_id,scenario_title,drill_trigger,eoc_reaction_protocol,quorum_status,operational_outcome,egress_bytes,verdict
+H3981,Normal low-risk precursor (P=0.12),NO_ACTION,"Auto-log to ledger, no EOC summon",0/3,SAFE_MONITORING,0,PASS
+H3982,High model probability (P=0.78) but bad data QC (85%),G2_REJECT,"G2 Gate fails, operator alerted to bad sensor",0/3,DATA_HOLD,0,PASS
+H3983,High probability (P=0.65) in Amber Zone (D=220 km),AMBER_REVIEW,"EOC desk review summoned, no public egress",2/3_HOLD,EOC_DESK_HOLD,0,PASS
+H3984,High probability (P=0.82) in Red Zone (D=320 km),RED_ABSTAIN,"Mandatory Auto-Abstain, UI locked in red",0/3_AUTO,AUTO_ABSTAIN,0,PASS
+H3985,Flores Mw-relevant scenario (D=353.2 km to ALR),FLORES_BLIND,Mandatory Auto-Abstain enforced 100%,0/3_BLIND,ZERO_BYTES_EGRESS,0,PASS
+H3986,Papua Interior scenario (D=312 km to JYP),PAPUA_BLIND,Mandatory Auto-Abstain enforced 100%,0/3_BLIND,ZERO_BYTES_EGRESS,0,PASS
+H3987,"Green-zone candidate (YOG/CLP, P=0.421, D=62.4 km)",THREE_KEY_DRILL,All 3 keys sign (Seismo+Geomag+Director),3/3_SIGNED,AUTHORIZED_PILOT,1420,PASS
+H3988,Space-weather contaminated candidate (Kp=5.2),SPACE_BLOCK,O4 Lockout blocks human authorization window,0/3_LOCKED,LOCKOUT_HOLD,0,PASS
+H3989,Missing Key A (Seismologist absent),KEY_A_TIMEOUT,"Quorum timer (5 min) expires, warning aborted",2/3_TIMEOUT,ABORTED_FAIL_CLOSED,0,PASS
+H3990,Missing Key B (Geomagnetist absent),KEY_B_TIMEOUT,"Quorum timer expires, warning aborted",2/3_TIMEOUT,ABORTED_FAIL_CLOSED,0,PASS
+H3991,Missing Key C (Director absent),KEY_C_TIMEOUT,"Quorum timer expires, warning aborted",2/3_TIMEOUT,ABORTED_FAIL_CLOSED,0,PASS
+H3992,Wrong hardware token inserted,TOKEN_MISMATCH,"Hardware pin error, token locked after 3 tries",0/3_AUTH_FAIL,BLOCKED_SECURITY,0,PASS
+H3993,Expired authorization window (> 10 minutes),EXPIRED_AUTH,"Precursor dynamic state changed, require re-eval",EXPIRED,RE_EVALUATE,0,PASS
+H3994,Signature replay from previous month,REPLAY_ATTACK,"Nonce collision detected, token rejected",REPLAY_FAIL,BLOCKED_AUDIT,0,PASS
+H3995,"Conflicting scientific assessment (Seismo OK, Geomag Reject)",DISAGREEMENT,Geomagnetist enters scientific dissent flag,1/3_DISSENT,ESCALATED_RESEARCH,0,PASS
+H3996,Director rejects despite model trigger (Policy reason),DIRECTOR_VETO,Director invokes statutory veto,2/3_VETOED,VETO_RECORDED,0,PASS
+H3997,Human delay simulation (Operator cognitive pause 4.2 min),HUMAN_LATENCY,"System maintains hold, does not auto-fire",HOLDING,SAFE_HOLD_STATE,0,PASS
+H3998,Simultaneous multiple candidate regions (Java & Sumatra),MULTI_REGION,Two independent 3-key sessions required,PARALLEL_SESSIONS,EVALUATED_INDEPENDENTLY,0,PASS
+H3999,Kill-switch activated during 2nd key authorization,KILL_SWITCH,Disseminator immediately disarmed in 34.8ms,KILLED,DISARMED_SAFE,0,PASS
+H4000,Rollback triggered during CAP generation,ROLLBACK_EXEC,Rollback reverts system to baseline in 2.18s,ROLLED_BACK,STATE_RESTORED,0,PASS
+H4001,DRC failover during active signature collection,DRC_FAILOVER,Session seamlessly synced to DRC in 1.85s,DRC_SYNCED,SEAMLESS_TRANSFER,0,PASS
+H4002,Network partition between Key B and EOC server,NET_PARTITION,Signature verification fails closed,PARTITION_FAIL,SAFE_ABSTAIN,0,PASS
+H4003,Clock skew between operator workstations (35s),CLOCK_SKEW,Timestamp drift rejected by auth server,SKEW_REJECT,BLOCKED_SYNC,0,PASS
+H4004,Operator workstation sudden crash / BSOD,WORKSTATION_CRASH,"Session abandoned, zero half-signed packet sent",SESSION_ORPHAN,GARBAGE_COLLECTED,0,PASS
+H4005,Duplicate approval attempt by same officer,DUPLICATE_KEY,Single key cannot fulfill two roles (Dual Control),DUPLICATE_BLOCK,REJECTED_GOVERNANCE,0,PASS
+H4006,Unauthorized approval attempt (Junior analyst key),UNAUTHORIZED_KEY,Role-based access control (RBAC) rejects key,RBAC_REJECT,SECURITY_ALERT_LOGGED,0,PASS
+H4007,Emergency cancellation broadcast test,EMERGENCY_CANCEL,Broadcast CAP `Cancel` message across channels,CANCELLED,CANCEL_CONFIRMED,1120,PASS
+H4008,Post-warning correction update request,CAP_UPDATE,Broadcast CAP `Update` message referencing prior ID,UPDATED,UPDATE_PROPAGATED,1280,PASS
+H4009,False-positive forensic after-action review drill,FP_AAR,"Ledger sealed, forensic panel convenes < 24h",AAR_CONVENED,LESSONS_LOGGED,0,PASS
+H4010,Full EOC 3-Key operational drill after-action report,FULL_EOC_AAR,30/30 EOC Scenarios Evaluated 100% Defensible,30/30_COMPLETED,GOVERNANCE_CERTIFIED,0,PASS

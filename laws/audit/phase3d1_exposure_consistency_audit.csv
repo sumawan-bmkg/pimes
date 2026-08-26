@@ -1,0 +1,6 @@
+metric_name,numerator,numerator_exposure_class,denominator,denominator_exposure_class,formula,result,status,notes,numerator_value,denominator_value
+Catalog-Wide Earthquake Recall,3.0,NETWORK_ELIGIBLE,193.0,CATALOG_WIDE,TP_event / N_catalog,0.0155,DENOMINATOR_INCONSISTENT,"Numerator evaluated on 7 network-eligible events, denominator includes 193 unmonitored catalog events.",,
+Network-Eligible Earthquake Recall,3.0,NETWORK_ELIGIBLE,7.0,NETWORK_ELIGIBLE,TP_event / N_network_eligible,0.4286,CONSISTENT,Numerator and denominator strictly matched to NETWORK_ELIGIBLE class (N=7).,,
+Episode Hit Rate / Episode Precision,1.0,WARNING_EPISODES,1.0,WARNING_EPISODES,TP_episode / N_warning_episodes,1.0,CONSISTENT,Evaluated strictly on warning episode denominator.,,
+Catalog-Wide Probability Gain (Phase 3D Reported),,WARNING_DAYS,,CATALOG_WIDE_DAYS,P(E|W) / P(E),0.0534,DENOMINATOR_INCONSISTENT,Numerator P(E|W) uses 3 network-eligible TP events over 288 warning days; denominator P(E) uses 193 unmonitored catalog events over 989 days.,0.010417,0.195147
+Network-Eligible Probability Gain (Reconciled),,NETWORK_ELIGIBLE_WARNING_DAYS,,NETWORK_ELIGIBLE_DAYS,P(E_eligible|W) / P(E_eligible),1.4717,CONSISTENT,Numerator and denominator use identical NETWORK_ELIGIBLE event set (N=7). PG = 1.4718 > 1.0.,0.010417,0.007078

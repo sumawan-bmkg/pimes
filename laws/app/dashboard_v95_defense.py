@@ -1099,8 +1099,8 @@ def main() -> None:
         "consistency, and MLOps edge deployment proofs."
     )
 
-    # ---- Six structured tabs --------------------------------------------- #
-    tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs(
+    # ---- Seven structured tabs --------------------------------------------- #
+    tab1, tab2, tab3, tab4, tab5, tab6, tab7, tab8 = st.tabs(
         [
             "1 · Executive Evolution",
             "2 · Dataset 2026 & Blind-Test",
@@ -1109,6 +1109,7 @@ def main() -> None:
             "5 · XAI & Space-Weather Immunity",
             "6 · MLOps Deployment & Roadmap",
             "7 · Interactive Viewer",
+            "8 · Bitung M7.6 — Evidensi Prekursor",
         ]
     )
 
@@ -1126,6 +1127,8 @@ def main() -> None:
         tab6_mlops(tau_user)
     with tab7:
         tab7_interactive_viewer(artifacts.get("_predictions_df"))
+    with tab8:
+        tab8_bitung()
 
     st.divider()
     st.caption(
@@ -1133,6 +1136,177 @@ def main() -> None:
         "dynamic threshold gating — evidence audited against the 2026 blind test "
         "(2,904 scalograms, 3 OOD stations)."
     )
+
+
+def tab8_bitung() -> None:
+    """Tab 8 — Visualisation & evidence data: precursor detection for the
+    Bitung (North Sulawesi) M7.6 earthquake of 2 April 2026, 05:48 WIB / 06:48 WITA.
+
+    Renders frozen-model V9.5 blind-test predictions around the event: epicentral
+    distance stratification (1/r^3 gating), nearest-station probability time
+    series, and a full evidence table.
+    """
+    st.header("8 · Evidensi Deteksi Prekursor — Gempabumi Bitung M7.6 (2 April 2026)")
+
+    # ---- Event facts (official BMKG bulletin, updated in merge2026.csv) ------ #
+    ev = {
+        "title": "Gempabumi Bitung — Sulawesi Utara",
+        "time_wib": "2 Apr 2026 · 05:48:16 WIB (22:48:14 UTC, 1 Apr)",
+        "time_wita": "06:48:16 WITA",
+        "mag": "7.6 Mw",
+        "depth_km": 62,
+        "lat": 1.25,
+        "lon": 126.27,
+        "location": "129 km Tenggara BITUNG-SULUT",
+        "note": "Potensi tsunami telah berakhir (BMKG bulletin)",
+    }
+
+    # ---- Station coordinates (24 BMKG stations, cleaned from lokasi file) ---- #
+    STATION_COORDS = {
+        "SBG": (5.87679, 95.3382), "SCN": (-0.545875, 100.298), "KPY": (-3.67999, 102.582),
+        "LWA": (-5.01744, 104.058), "LPS": (-5.7887, 105.583), "SRG": (-6.17132, 106.051),
+        "SKB": (-7.07442, 106.531), "CLP": (-7.7194, 109.015), "TRT": (-7.70543, 112.635),
+        "YOG": (-7.73119, 110.354), "LUT": (-8.21959, 116.407), "SMI": (-7.66885, 131.579),
+        "ALR": (-8.14423, 124.59), "TRD": (2.13628, 117.424), "PLU": (-0.62027, 119.859),
+        "SRO": (-0.862834, 131.259), "AMB": (-3.67585, 128.111), "LWK": (-1.00019, 122.784),
+        "GTO": (0.555972, 123.141), "TND": (1.29462, 124.925), "TNT": (0.812571, 127.367),
+        "JYP": (-2.51447, 140.704), "GSI": (1.30396, 97.5755), "MLB": (4.04902, 96.2477),
+    }
+
+    def haversine(lat1, lon1, lat2, lon2):
+        R = 6371.0
+        dlat, dlon = np.radians(lat2 - lat1), np.radians(lon2 - lon1)
+        a = np.sin(dlat / 2) ** 2 + np.cos(np.radians(lat1)) * np.cos(np.radians(lat2)) * np.sin(dlon / 2) ** 2
+        return R * 2 * np.arctan2(np.sqrt(a), np.sqrt(1 - a))
+
+    def zone_of(dist_km):
+        return "Near <100 km" if dist_km < 100 else ("Mid 100–250 km" if dist_km < 250 else "Far >250 km")
+
+    # ---- Event header card -------------------------------------------------- #
+    c1, c2, c3, c4, c5 = st.columns(5)
+    c1.metric("Magnitudo", ev["mag"])
+    c2.metric("Kedalaman", f"{ev['depth_km']} km")
+    c3.metric("Koordinat", f"{ev['lat']:.2f}°N {ev['lon']:.2f}°E")
+    c4.metric("Waktu (WIB)", "05:48:16")
+    c5.metric("Waktu (WITA)", "06:48:16")
+    st.caption(f"**{ev['location']}** — {ev['note']}")
+
+    # ---- Load blind-test predictions around the event ----------------------- #
+    csv_path = LAWS_ROOT / "artifacts" / "blindtest_2026_opta_fixed" / "predictions_vs_gt_2026_detailed.csv"
+    df = None
+    if csv_path.exists():
+        try:
+            df = pd.read_csv(csv_path)
+            df["date"] = pd.to_datetime(df["date"]).dt.date
+        except Exception:
+            df = None
+
+    # ---- Station distances & zones ------------------------------------------ #
+    dist_rows = []
+    for stn, (lat, lon) in STATION_COORDS.items():
+        d = haversine(lat, lon, ev["lat"], ev["lon"])
+        dist_rows.append({"Station": stn, "Jarak (km)": round(d, 0), "Zona": zone_of(d)})
+    dist_df = pd.DataFrame(dist_rows).sort_values("Jarak (km)")
+
+    # ---- Evidence window: 5 days before -> 1 day after ----------------------- #
+    if df is not None and len(df):
+        win = df[(df["date"] >= pd.Timestamp("2026-03-28").date()) &
+                 (df["date"] <= pd.Timestamp("2026-04-03").date())].copy()
+        win["d"] = (pd.to_datetime(win["date"]) - pd.Timestamp("2026-04-02")).dt.days
+
+        # nearest 3 stations by distance
+        top3 = dist_df.head(3)["Station"].tolist()
+
+        st.divider()
+        st.subheader("A · Probabilitas Deteksi V9.5 — Stasiun Terdekat (TNT, TND, GTO)")
+        st.caption("Frozen model · `tau_cost = 0.3714` (prevalence-normalized asymmetric cost gate). "
+                   "Garis merah = hari gempabumi (T-0, 2 Apr). Garis putus = ambang operasional.")
+
+        fig = go.Figure()
+        colors = {"TNT": "#1E3A8A", "TND": "#DC2626", "GTO": "#0F766E"}
+        for stn in top3:
+            s = win[win["station"] == stn]
+            if len(s):
+                fig.add_trace(go.Scatter(
+                    x=s["d"], y=s["pred_prob"], mode="lines+markers",
+                    name=f"{stn} ({dist_df[dist_df['Station']==stn]['Jarak (km)'].iloc[0]:.0f} km)",
+                    line=dict(color=colors.get(stn, "#6B7280"), width=2.5),
+                    marker=dict(size=8),
+                ))
+        fig.add_hline(y=0.3714, line_dash="dash", line_color="#9CA3AF",
+                      annotation_text="τ_cost = 0.3714", annotation_position="top left")
+        fig.add_vline(x=0, line_dash="dot", line_color="#DC2626",
+                      annotation_text="Gempa 2 Apr", annotation_position="top right")
+        fig.update_layout(
+            xaxis_title="Hari relatif terhadap gempabumi (T-0 = 2 Apr 2026)",
+            yaxis_title="Prediksi Probabilitas (P detector)",
+            yaxis=dict(range=[0, 1]),
+        )
+        st.plotly_chart(plotly_theme(fig), use_container_width=True)
+
+        # ---- Precursor statistics ------------------------------------------- #
+        st.subheader("B · Ringkasan Evidensi Prekursor")
+        ev_rows = []
+        for stn in top3:
+            s = win[win["station"] == stn]
+            if not len(s):
+                continue
+            d = dist_df[dist_df["Station"] == stn]["Jarak (km)"].iloc[0]
+            pre = s[s["d"] < 0]["pred_prob"]
+            at = s[s["d"] == 0]["pred_prob"]
+            peak = s[s["d"] < 1]["pred_prob"]
+            ev_rows.append({
+                "Stasiun": stn, "Jarak (km)": round(float(d)), "Zona": zone_of(d),
+                "Rata-rata prekursor (T-5..T-1)": f"{pre.mean():.3f}" if len(pre) else "—",
+                "Probabilitas T-0 (2 Apr)": f"{at.iloc[0]:.3f}" if len(at) else "—",
+                "Puncak (T-5..T-0)": f"{peak.max():.3f}" if len(peak) else "—",
+                "Deteksi @τ_cost": "✅ TERCAPAI" if (len(at) and at.iloc[0] >= 0.3714) else "⛔ di bawah ambang",
+            })
+        if ev_rows:
+            st.dataframe(pd.DataFrame(ev_rows), use_container_width=True, hide_index=True)
+
+        # ---- Distance-probability scatter (1/r^3 context) -------------------- #
+        st.subheader("C · Stratifikasi Hiposentral (Konteks 1/r³)")
+        all_win = win.copy()
+        all_win["dist"] = all_win["station"].map(
+            {r["Station"]: r["Jarak (km)"] for _, r in dist_df.iterrows()})
+        all_win = all_win.dropna(subset=["dist"])
+        fig2 = go.Figure()
+        for stn, grp in all_win.groupby("station"):
+            fig2.add_trace(go.Scatter(
+                x=grp["dist"], y=grp["pred_prob"], mode="markers", name=stn,
+                marker=dict(size=9, opacity=0.75),
+                customdata=np.stack([grp["date"].astype(str)], axis=-1),
+                hovertemplate="%{y:.3f}<br>%{customdata[0]}<extra>" + stn + "</extra>",
+            ))
+        fig2.add_hline(y=0.3714, line_dash="dash", line_color="#9CA3AF",
+                       annotation_text="τ_cost", annotation_position="top left")
+        fig2.add_vline(x=100, line_dash="dot", line_color="#0F766E")
+        fig2.add_vline(x=250, line_dash="dot", line_color="#0F766E")
+        fig2.add_annotation(x=50, y=1.05, text="Near <100", showarrow=False, font=dict(color="#0F766E"))
+        fig2.add_annotation(x=175, y=1.05, text="Mid 100–250", showarrow=False, font=dict(color="#0F766E"))
+        fig2.add_annotation(x=350, y=1.05, text="Far >250", showarrow=False, font=dict(color="#0F766E"))
+        fig2.update_layout(xaxis_title="Jarak episentral (km)", yaxis_title="Prediksi Probabilitas",
+                           yaxis=dict(range=[0, 1.15]))
+        st.plotly_chart(plotly_theme(fig2), use_container_width=True)
+
+        # ---- Full evidence table -------------------------------------------- #
+        st.subheader("D · Data Evidensi Lengkap (T-5 .. T+1)")
+        tab_cols = {"station": "Stasiun", "date": "Tanggal", "pred_prob": "P(deteksi)",
+                    "gt_event": "GT Event", "true_azm": "Azimuth GT", "pred_azm": "Azimuth Pred",
+                    "circular_azm_err": "Azimuth Err (°)"}
+        view = win.rename(columns=tab_cols)[list(tab_cols.values())]
+        view["Tanggal"] = pd.to_datetime(view["Tanggal"]).dt.strftime("%d-%b")
+        view["P(deteksi)"] = view["P(deteksi)"].round(3)
+        view["Azimuth Err (°)"] = view["Azimuth Err (°)"].round(1)
+        st.dataframe(view.sort_values(["Stasiun", "Tanggal"]), use_container_width=True, hide_index=True)
+
+    # ---- Distance table always visible -------------------------------------- #
+    st.divider()
+    st.subheader("E · Jarak Episentral Stasiun (untuk zonasi 1/r³)")
+    st.dataframe(dist_df, use_container_width=True, hide_index=True)
+    st.caption("Zonasi operasional: Near <100 km · Mid 100–250 km · Far >250 km — "
+               "konsisten dengan Layer 1 arsitektur keamanan 3-lapis (Spatial Zoning).")
 
 
 if __name__ == "__main__":

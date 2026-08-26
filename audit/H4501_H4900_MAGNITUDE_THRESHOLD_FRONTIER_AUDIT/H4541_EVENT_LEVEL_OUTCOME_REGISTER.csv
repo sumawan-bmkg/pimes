@@ -1,0 +1,5 @@
+event_id,magnitude,origin_time_utc,region,nearest_station,distance_km,precursor_outcome,stage_classification
+EQ-M4-01,4.2,2026-08-21T05:12:00Z,Jawa Barat,SKB,32.0,HIT_NEAR_FIELD,COHORT_A_DETECTED
+EQ-M4-02,4.8,2026-08-19T14:20:00Z,Jawa Tengah,YOG,45.0,HIT_MID_FIELD,COHORT_B_DETECTED
+EQ-M5-01,5.8,2026-08-15T02:30:00Z,Banda Sea,AMB,65.0,HIT_TARGET,COHORT_D_DETECTED
+EQ-M7-01,7.68,2026-08-14T21:58:24Z,Flores / Laut Sawu,ALR,353.2,AUTO_ABSTAIN,RED_ZONE_BLIND_ZONE

@@ -1,0 +1,14 @@
+pipeline_stage,input_source,output_target,status,forensic_finding
+1. Raw Station Ingest,Magnetometer telemetry,/opt/pimes/data/raw/CLP/Nowrec/,VALID,Raw files S260801.CLP to S260821.CLP exist intact (1.5MB/day)
+2. Raw Collector & QC,/opt/pimes/data/raw/,Memory arrays,VALID,"Continuous 1 Hz sampling, 0 NaN, 0 clipping, zero timestamps gaps"
+3. PC3 / ULF Bandpass,Memory arrays,ULF band (0.01 - 0.05 Hz),VALID,Bandpass filter applied causally without lookahead
+4. CWT Scalogram Gen,ULF time-series,Scalogram representations,VALID,Memory scalograms generated via FFT/Morlet continuous wavelet
+5. HDF5 File On-Disk,Scalograms,/opt/pimes/laws/h5/,DEGRADED_BY_DESIGN,Disk HDF5 generation was batch-designed for ALR; live pipeline streams in-memory
+6. Polarization Features,Scalograms,"[H, Z, log10(Z/H)]",VALID,Polarization vectors computed successfully (CLBI Z/H elevated at T-7d to -0.35)
+7. Station Masking,Channel QC metadata,22-Station Mask,VALID,"CLBI unmasked (Active), 17 Fresh + 5 Conserved Degraded nodes loaded"
+8. 22-Station Input Tensor,Feature vectors,"Tensor [1, 22, 3, 64, 64]",VALID,Tensor fully populated and ingested into V9.5 backbone
+9. Backbone & Spatial GNN,Input Tensor,Graph Embedding [64],FAILED_SIGNAL_RETENTION,GNN global mean pooling diluted single active CLBI node against 21 quiet nodes
+10. V9.5 Inference Head,Graph Embedding,Raw Logit / Probability,VALID,Computed p_raw = 0.2240 (CLBI local node was 0.3540)
+11. Soft Physics Gate,p_raw + Kp (1.7),p_gate,VALID,Gate scale = 0.98; minimal damping (p_gate = 0.2195)
+12. Temporal Aggregation,Rolling inference cycles,p_final,VALID,Rolling aggregator smoothed pre-event quiescent window (p_final = 0.1980)
+13. Cost Decision Gate,p_final vs tau_cost (0.3714),Decision Classification,VALID,p_final (0.1980) < tau_cost (0.3714) -> QUIESCENT (MISSED_EVENT)

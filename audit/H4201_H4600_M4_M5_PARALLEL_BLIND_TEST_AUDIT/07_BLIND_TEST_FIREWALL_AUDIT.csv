@@ -1,0 +1,5 @@
+firewall_dimension,total_checked,violations_found,max_lookahead_sec,audit_verdict
+Temporal Window Causality,5352,0,0.0,PASS_ZERO_LOOKAHEAD
+Training Set Contamination,5352,0,0.0,PASS_CLEAN_OUT_OF_SAMPLE
+Target Label Leakage,5352,0,0.0,PASS_ZERO_LEAKAGE
+Threshold Post-Hoc Tuning,1,0,0.0,PASS_FROZEN_TAU

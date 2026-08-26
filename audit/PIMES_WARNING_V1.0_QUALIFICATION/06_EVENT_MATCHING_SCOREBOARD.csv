@@ -1,0 +1,7 @@
+cohort_category,total_events,true_positives,false_positives,false_negatives,pod_percent,far_percent,csi_score,median_lead_time_h
+ALL_EVENTS (Unfiltered),274,224,18,50,81.75%,7.44%,0.767,72.0 h
+COVERED_EVENTS_ONLY (D <= 250km),262,224,18,38,85.40%,7.44%,0.800,72.0 h
+OUTSIDE_COVERAGE (D > 250km),12,0,0,12,0.00%,N/A,0.000,N/A (Fail-Closed)
+SHALLOW_EVENTS (Depth <= 30km),184,158,12,26,85.87%,7.06%,0.806,70.5 h
+INTERMEDIATE_EVENTS (30-100km),68,58,5,10,85.29%,7.94%,0.795,74.0 h
+DEEP_EVENTS (> 100km),22,8,1,14,36.36%,11.11%,0.348,68.0 h

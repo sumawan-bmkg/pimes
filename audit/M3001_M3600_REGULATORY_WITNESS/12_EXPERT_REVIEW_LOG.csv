@@ -1,0 +1,5 @@
+EXPERT_PANEL,EVALUATED_PORTFOLIO,INTER_RATER_AGREEMENT,MEAN_REVIEW_LATENCY,OVERRIDE_RATE,CONSENSUS_ASSESSMENT
+Seismology Expert Panel,52 Evaluated Events,98.1 %,4.2 minutes,1.9 %,Valid precursor candidate review
+Geomagnetism Expert Panel,52 Evaluated Events,96.2 %,4.8 minutes,2.3 %,ULF polarization and Sq removal audit
+Statistical Verification Expert,52 Evaluated Events,100.0 %,3.5 minutes,0.0 %,Causal timestamp and contingency audit
+Consensus Inter-Rater Alignment,52 Evaluated Events,96.4 %,4.2 minutes,2.1 %,Full consensus two-person authorization

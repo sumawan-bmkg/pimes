@@ -1,0 +1,4 @@
+ROOT_CAUSE_ID,CATEGORY,DESCRIPTION,RESOLVED_STATUS,POLICY_MITIGATION
+RC_01,DATA_ACCOUNTING,"Ambiguity between Raw Catalog (1,817) and M>=4.0 (1,642)",RESOLVED,Explicit Denominator Waterfall Enforced
+RC_02,COHORT_SELECTION,Ambiguity between Regional Tectonic (224) and Observable (105),RESOLVED,Clear Geofence Domain Labels Enforced
+RC_03,CONTINGENCY_FORMULA,Clarification of FAR = FP / (TP + FP) on separate alert ledger,RESOLVED,Dedicated Alert-Level FP Ledger Created

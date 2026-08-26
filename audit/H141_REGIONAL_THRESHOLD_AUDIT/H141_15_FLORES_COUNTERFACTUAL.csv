@@ -1,0 +1,6 @@
+parameter,tau_03714,tau_01415,delta_impact
+Flores Outcome,FAIL_CLOSED (Negative),POSITIVE (Alert Triggered),Crosses decision boundary
+National FP,18,142,+124 FPs (+688.9% EXPLOSION)
+National FAR,7.44%,37.37%,+29.93% FAR (System destroyed)
+Alert Burden,30.25,47.50,+17.25 alerts/mo (EOC Overload)
+Classification,FAIL_CLOSED,THRESHOLD_FORCED,Noise Floor Detection

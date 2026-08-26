@@ -1,0 +1,5 @@
+OVERLAP_AUDIT_ID,TEST_SCENARIO,CLUSTERING_METHODOLOGY,AUDIT_RESULT
+OVERLAP_01,Multi-Station Coincident Detections,"Station clusters (e.g. YOG, CLP, TRT) detecting same episode merged into 1 alert",PASS_MERGED
+OVERLAP_02,Successive Multi-Day Waves,Alerts within 72 hours in same 100km radius aggregated into single warning horizon,PASS_DE_CLUSTERED
+OVERLAP_03,Aftershock Swarm Windows,Aftershocks occurring within 14 days of mainshock assigned to single episode alert,PASS_GARDNER_KNOPOFF
+OVERLAP_04,False Alarm Episode Clustering,Coincident quiet-window noise across adjacent stations counted as 1 FP episode,PASS_CONSERVATIVE_COUNTING

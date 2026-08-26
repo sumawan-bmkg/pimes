@@ -1,0 +1,3 @@
+pipeline_checkpoint,raw_data_state,post_qc_state,post_filter_state,post_norm_state,in_cwt_state,in_hdf5_state,in_tensor_state,model_response
+ALR Aug 14 21:00 UTC (1h pre-event),Quiet (H=38421, Z=30051),100% Passed,PC3 Power = 0.021 pT^2,z = +0.26 sigma,E_frac = 0.042,Present & Hashed,Present Node 11,P = 0.1415 (Quiet)
+Root Cause Diagnostic,RC_A_RAW_NOT_REAL (No pre-seismic anomaly existed in raw data),N/A,N/A,N/A,N/A,N/A,N/A,MODEL_OPERATED_WITH_100_PERCENT_CONGRUENCE

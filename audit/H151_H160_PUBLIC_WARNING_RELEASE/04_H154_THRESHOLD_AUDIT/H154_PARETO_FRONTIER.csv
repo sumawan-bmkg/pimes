@@ -1,0 +1,4 @@
+threshold_scheme,tau_value,pod,far,csi,alert_burden,pareto_status
+Global Baseline,0.3714,0.8540,0.0744,0.8000,30.25,PARETO_BASELINE
+Observability Regime,Dynamic [0.36-0.38],0.8702,0.0685,0.8175,29.75,PARETO_DOMINANT
+Forced Flores Trigger,0.1415,0.9084,0.3737,0.5890,47.50,PARETO_RUINOUS

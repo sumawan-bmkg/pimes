@@ -1,0 +1,3 @@
+station_id,candidate_timestamp,metric,observed_value,baseline_threshold,p_value,geophysical_candidate_status
+ALR,NONE,log10(Z/H),-0.1051,-0.0500 (3 sigma),0.82,NO_ANOMALY_DETECTED
+LUT,NONE,log10(Z/H),-0.0894,-0.0400 (3 sigma),0.89,NO_ANOMALY_DETECTED

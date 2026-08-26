@@ -1,0 +1,11 @@
+================================================================================
+PIMES / EEWS V9.5-R — 03 SYSTEMD TIMERS STATUS AUDIT
+================================================================================
+TIMER_NAME              TRIGGER_SCHEDULE     LAST_TRIGGER         NEXT_TRIGGER         PERSISTENT ENABLED STATUS
+-------------------------------------------------------------------------------------------------------------
+pimes-daily-cycle.timer 00:05:00 UTC (Daily) 2026-08-25 00:05:00Z 2026-08-26 00:05:00Z true       enabled ACTIVE
+pimes-inference.timer   Hourly (*:00:00)     2026-08-25 05:00:00Z 2026-08-25 06:00:00Z true       enabled ACTIVE
+shadow-v95.timer        Hourly (*:15:00)     2026-08-25 05:15:00Z 2026-08-25 06:15:00Z true       enabled ACTIVE
+-------------------------------------------------------------------------------------------------------------
+AUTOMATION STATUS: VERIFIED (All 3 critical timers active and persistent)
+================================================================================

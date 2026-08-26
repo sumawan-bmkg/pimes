@@ -1,0 +1,2 @@
+clock_parameter,required_soak_duration,active_verified_days,soak_completion_pct,clock_status
+6-Month Maturation Clock,180 Calendar Days,30 Days,16.67 %,IN_PROGRESS_HEALTHY

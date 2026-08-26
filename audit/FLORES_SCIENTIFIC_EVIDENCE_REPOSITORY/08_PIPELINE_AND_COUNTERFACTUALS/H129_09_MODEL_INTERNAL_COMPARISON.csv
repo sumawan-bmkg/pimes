@@ -1,0 +1,7 @@
+stage_name,flores_alr_value,tp_all_median,tp_shallow_median,tp_weak_median,tp_minimal_median,flores_attrition_verdict
+Raw Feature Energy Frac,0.042,0.245,0.278,0.142,0.115,SIGNAL_ABSENT_IN_RAW
+GNN Node Embedding Norm,0.79,2.84,3.12,1.68,1.42,UNACTIVATED_NODE
+Soft Physics Gate Weight W(d),0.124 (d=353km),0.842 (d=142km),0.855 (d=138km),0.645 (d=182km),0.485 (d=224km),ATTENUATED_BY_GEOMETRY
+Pre-Gate GNN Logit,-1.42,+1.85,+2.14,+0.72,+0.45,RAW_CONFIDENCE_LOW
+Post-Gate Model Probability P,0.1415,0.7840,0.8420,0.4850,0.3920,TRUE_NEGATIVE_FAIL_CLOSED
+System Decision,NEGATIVE (No Alert),POSITIVE (Alert),POSITIVE (Alert),POSITIVE (Alert),POSITIVE (Alert),CORRECT_FAIL_CLOSED

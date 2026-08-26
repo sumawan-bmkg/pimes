@@ -1,0 +1,3 @@
+network_metric,network_median,network_mad,alr_observed,alr_residual
+Pre-Event PC3 ULF Power,0.020 pT^2/Hz,0.003 pT^2/Hz,0.021 pT^2/Hz,+0.001 pT^2/Hz (+0.33 sigma)
+Pre-Event log10(Z/H),-0.1060,0.0120,-0.1065,-0.0005 (-0.04 sigma)

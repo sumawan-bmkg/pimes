@@ -1,0 +1,6 @@
+invariant_rule,expected_behavior,observed_jan_aug_behavior,regression_found,verdict
+Zero Retraining,Frozen checkpoint best_epoch24.pt,Hash matches bit-exactly,NO,PASS
+Zero Threshold Shift,tau_global = 0.3714 locked,Exact 0.3714 throughout replay,NO,PASS
+Zero Ghost Ingestion,LBJ/END/MOF/NAB/MNK blocked,100% blocked at ingestion,NO,PASS
+Flores Blind Zone Policy,Auto-abstain 100%,Zero byte public egress,NO,PASS
+Papua Interior Policy,Auto-abstain 100%,Zero byte public egress,NO,PASS

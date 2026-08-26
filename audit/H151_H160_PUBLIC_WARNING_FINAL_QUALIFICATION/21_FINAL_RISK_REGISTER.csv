@@ -1,0 +1,5 @@
+risk_id,risk_description,severity,mitigation_control,residual_risk
+RISK_01,Blind Zone Earthquake (Flores case),HIGH,Observability Gate (Red Zone >250km Auto-Abstain),LOW
+RISK_02,Solar Storm Geomagnetic Interference,HIGH,Space Weather Gate (O4 Lockout on Kp>=5),ZERO
+RISK_03,Accidental Public Broadcast Leak,CRITICAL,Hardware Firewall Socket Block (0 Bytes Egress),ZERO
+RISK_04,Operator Alert Fatigue,MEDIUM,Observability Regime Filtering (Burden < 30 alerts/mo),LOW

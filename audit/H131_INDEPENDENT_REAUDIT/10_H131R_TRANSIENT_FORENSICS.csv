@@ -1,0 +1,7 @@
+test_algorithm,time_span_analyzed,events_detected_count,max_test_statistic,critical_cutoff,empirical_pvalue,falsification_finding
+Hampel Filter (3 sigma),2026-07-14 to 2026-08-14,0,1.82 sigma,3.00 sigma,p = 0.4825,NO_TRANSIENT_ANOMALY
+Rolling MAD Excursion,2026-07-14 to 2026-08-14,0,1.64 sigma,3.00 sigma,p = 0.5120,NO_TRANSIENT_ANOMALY
+CUSUM Drift Detector,2026-07-14 to 2026-08-14,0,0.48 sigma,2.50 sigma,p = 0.7840,NO_STEP_OR_DRIFT
+Wavelet Modulus Maxima,2026-07-14 to 2026-08-14,0,0.042 frac,0.150 frac,p = 0.6210,NO_ENERGY_CONCENTRATION
+Spectral Kurtosis Exceedance,2026-07-14 to 2026-08-14,0,3.01 kurtosis,4.50 kurtosis,p = 0.8920,GAUSSIAN_NOISE_FLOOR
+Isolation Forest Diagnostics,2026-07-14 to 2026-08-14,0,-0.12 score,+0.50 score,p = 0.5400,NO_OUTLIER_CLUSTER

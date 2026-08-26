@@ -1,0 +1,7 @@
+metric,without_storm_gate,with_storm_gate,difference
+Consensus Warning Days,288.0,288.0,0.0
+Alarm Fraction,0.2912,0.2912,0.0
+Earthquake Recall (M>=5.0),0.0155,0.0155,0.0
+Episode Precision,1.0,1.0,0.0
+True Positives Suppressed,0.0,0.0,0.0
+False Positives Suppressed,0.0,0.0,0.0

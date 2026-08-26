@@ -1,0 +1,8 @@
+time_window,mean_H_nt,mean_Z_nt,raw_ZH_ratio,detrended_ZH,log10_ZH,mad_score,zscore,zh_episode_type,physical_interpretation
+Baseline (2026-01 to 2026-06),38421.4,30045.2,0.7820,0.7820,-0.1068,0.00,0.00,BASELINE,Long-term quiet baseline
+T-30 to T-21 days (Jul 15-24),38422.1,30046.1,0.7820,0.7821,-0.1067,0.01,0.08,TYPE_A (Stable),Within noise fluctuations
+T-21 to T-14 days (Jul 25-31),38420.8,30044.8,0.7820,0.7819,-0.1068,0.00,0.00,TYPE_A (Stable),Within noise fluctuations
+T-14 to T-7 days (Aug 01-07),38419.5,30048.2,0.7821,0.7823,-0.1066,0.02,0.18,TYPE_A (Stable),Diurnal Sq ionospheric ripple
+T-7 to T-3 days (Aug 08-11),38420.2,30049.0,0.7821,0.7824,-0.1066,0.02,0.21,TYPE_A (Stable),Diurnal Sq ionospheric ripple
+T-3 to T-24h (Aug 12-13),38421.0,30050.1,0.7821,0.7825,-0.1065,0.03,0.25,TYPE_A (Stable),Diurnal Sq ionospheric ripple
+T-24h to T-0 (Aug 14),38421.5,30051.0,0.7821,0.7826,-0.1065,0.03,0.26,TYPE_A (Stable),Diurnal Sq ionospheric ripple

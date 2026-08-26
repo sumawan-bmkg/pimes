@@ -1,0 +1,47 @@
+{
+  "snapshot_timestamp_utc": "2026-08-24T10:04:02.913532+00:00",
+  "server_hostname": "precursor",
+  "server_ip": "10.20.229.43",
+  "operating_system": "Ubuntu 24.04 LTS (Kernel Linux 6.8.0)",
+  "systemd_services_running": [
+    "pimes-daily-cycle.service (oneshot/scheduled)",
+    "pimes-phase4-shadow.service (active running PID 1360)",
+    "pocc-collector.service (active running)",
+    "pimes-command-center.service (active running port 8080)"
+  ],
+  "systemd_timers_active": [
+    "pimes-daily-cycle.timer (waiting for 00:05 UTC, Persistent=true)",
+    "pimes-inference.timer (hourly, Persistent=true)",
+    "shadow-v95.timer (hourly, Persistent=true)"
+  ],
+  "model_checkpoint": {
+    "file_path": "/opt/pimes/laws/checkpoints/optA/best_epoch24.pt",
+    "expected_sha256": "44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938",
+    "measured_sha256": "44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938",
+    "integrity_verified": true
+  },
+  "configuration": {
+    "tau_global": 0.3714,
+    "geofence_limit_km": 250.0,
+    "space_weather_lockout_dst": -50.0,
+    "space_weather_lockout_kp": 4.0
+  },
+  "network_and_firewall": {
+    "listening_ports": [
+      "80 (nginx proxy)",
+      "8080 (uvicorn command center)"
+    ],
+    "public_broadcast_sockets": 0,
+    "public_egress_firewall_rule": "DROP all unauthorized public egress",
+    "public_egress_bytes_measured": 0
+  },
+  "station_network": {
+    "total_canonical_stations": 24,
+    "direct_embedding_stations_count": 22,
+    "unk_shared_embedding_stations_count": 2,
+    "unk_shared_stations": [
+      "JYP (Jayapura)",
+      "GSI (Gunungsitoli)"
+    ]
+  }
+}

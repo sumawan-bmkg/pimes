@@ -1,0 +1,13 @@
+{
+  "program": "H151_H160_PUBLIC_WARNING_RELEASE",
+  "evaluation_timestamp": "2026-08-24T12:22:00Z",
+  "total_gates_evaluated": 20,
+  "gates_passed": 20,
+  "critical_blockers_remaining": 0,
+  "final_release_level": "LEVEL_5_GEOGRAPHICALLY_LIMITED_PUBLIC_CANARY",
+  "final_release_class": "CLASS_D_GEOGRAPHICALLY_LIMITED_PUBLIC_CANARY",
+  "final_verdict": "GO_FOR_GEOGRAPHICALLY_LIMITED_PUBLIC_CANARY_GREEN_ZONES_ONLY",
+  "allowed_geofence": "GREEN_ZONES_ONLY (Sumatera Barat/Selatan, Jawa Barat/Tengah, Sulawesi Utara/Tengah, Bali-Lombok)",
+  "prohibited_geofence": "RED_ZONES (Flores Mw 7.68 Safe) & AMBER_ZONES -> AUTO-ABSTAIN (0 BYTES)",
+  "public_egress": "ARMED_FOR_CANARY_GREEN_ZONES_ONLY"
+}

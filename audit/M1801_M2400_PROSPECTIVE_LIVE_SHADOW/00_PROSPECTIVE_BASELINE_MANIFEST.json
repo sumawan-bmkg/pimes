@@ -1,0 +1,20 @@
+{
+  "prospective_cohort_id": "COHORT_2026_PROSPECTIVE_LIVE_SHADOW_M1801_M2400",
+  "timestamp_utc": "2026-08-24T09:14:13.542738+00:00",
+  "production_locks": {
+    "model_checkpoint": "laws/checkpoints/optA/best_epoch24.pt",
+    "model_sha256": "44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938",
+    "tau_global": 0.3714,
+    "active_canonical_stations_count": 24,
+    "geofence_policy": "Green<=200km, Amber<=250km, Red>250km Auto-Abstain",
+    "feature_window_days": 14.0,
+    "forecast_horizon_days": 14.0,
+    "safety_buffer_hours": 2.0,
+    "public_egress": "0_BYTES_HARD_BLOCKED"
+  },
+  "freeze_invariants": {
+    "model_change_policy": "ANY_MODEL_CHANGE_INVALIDATES_PROSPECTIVE_COHORT",
+    "threshold_change_policy": "ANY_THRESHOLD_CHANGE_STARTS_NEW_COHORT",
+    "matching_rule_policy": "ANY_MATCHING_RULE_CHANGE_STARTS_NEW_COHORT"
+  }
+}

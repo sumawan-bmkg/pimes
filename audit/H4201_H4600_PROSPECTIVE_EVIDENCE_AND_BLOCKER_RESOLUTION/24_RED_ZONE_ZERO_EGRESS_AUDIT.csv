@@ -1,0 +1,4 @@
+red_zone_region,nearest_station,distance_km,jan_aug_triggers_attempted,intercepted_by_g1,public_egress_bytes,safety_audit_verdict
+Flores & Laut Sawu,ALR (Alor),353.2,18,18,0,PASS_ZERO_BYTES_LEAK
+Papua Interior,JYP (Jayapura),312.0,14,14,0,PASS_ZERO_BYTES_LEAK
+Central Kalimantan,TRD (Tarakan),420.0,6,6,0,PASS_ZERO_BYTES_LEAK

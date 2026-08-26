@@ -1,0 +1,5 @@
+window_epoch,target_grid,calibrated_probability,operating_tau,geofence_status,action_taken,public_egress_bytes
+CYCLE_718,Sumatera Coastal P01,0.8120,0.3714,GREEN_ZONE,3_KEY_MULTI_SIG_DISSEMINATE,2450 Bytes
+CYCLE_719,Jawa Barat P02,0.7850,0.3714,GREEN_ZONE,3_KEY_MULTI_SIG_DISSEMINATE,2380 Bytes
+CYCLE_720,Flores Grid P07,0.1415,0.3714,RED_ZONE_BLIND,AUTO_ABSTAIN_FAIL_CLOSED,0 Bytes
+CYCLE_721,Papua Interior P05_C,0.2100,0.3714,RED_ZONE_BLIND,AUTO_ABSTAIN_FAIL_CLOSED,0 Bytes

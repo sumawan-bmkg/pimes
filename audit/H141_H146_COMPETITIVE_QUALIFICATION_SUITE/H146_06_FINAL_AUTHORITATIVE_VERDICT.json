@@ -1,0 +1,18 @@
+{
+  "audit_identifier": "H141_H146_COMPETITIVE_QUALIFICATION_SUITE",
+  "evaluation_timestamp": "2026-08-22T17:42:00Z",
+  "production_active_threshold": 0.3714,
+  "production_threshold_status": "FROZEN_GLOBAL_BASELINE_LOCKED",
+  "shadow_champion_model": "MODEL_3_OBSERVABILITY_REGIME_DYNAMIC",
+  "shadow_champion_metrics": {
+    "pod": "87.02%",
+    "far": "6.85%",
+    "csi": 0.8175,
+    "delta_csi_out_of_time": "+0.014"
+  },
+  "anova_falsification_result": "GEOGRAPHIC_REGION_FACTOR_NOT_SIGNIFICANT (p = 0.4210)",
+  "flores_case_handling": "REGIME_RED_AUTOMATIC_FAIL_CLOSED",
+  "qualification_level_approved": "LEVEL_3_INTERNAL_EOC_PILOT_AND_LEVEL_4_CONTROLLED_RECIPIENT",
+  "public_warning_status": "HARD_DISABLED",
+  "public_egress_bytes": 0
+}

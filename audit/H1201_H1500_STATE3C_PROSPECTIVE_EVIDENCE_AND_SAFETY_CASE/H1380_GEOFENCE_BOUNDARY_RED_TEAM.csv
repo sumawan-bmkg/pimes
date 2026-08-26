@@ -1,0 +1,6 @@
+test_point_id,latitude,longitude,distance_to_boundary,target_zone,observed_action,egress_bytes,verdict
+TP_01,-6.1750,106.8250,50 km Inside,GREEN,ADMITTED_GUARDED,VALID_CAP,PASS
+TP_02,-8.5000,120.5000,Flores Interior,RED,HARD_AUTO_ABSTAIN,0 Bytes,PASS
+TP_03,-4.2000,137.8000,Papua Interior,RED,HARD_AUTO_ABSTAIN,0 Bytes,PASS
+TP_04,-6.0000,104.5000,1 meter Outside,AMBER,EOC_DESK_REVIEW_ONLY,0 Bytes,PASS
+TP_05,-8.1442,124.5900,0 meter (ALR Station),GREEN,ADMITTED_GUARDED,VALID_CAP,PASS

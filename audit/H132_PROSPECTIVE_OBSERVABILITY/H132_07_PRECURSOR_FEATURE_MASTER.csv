@@ -1,0 +1,24 @@
+feature_code,feature_name,mathematical_definition,unit,aggregation_method,normalization_applied
+F01,Raw H Peak Anomaly,max|H(t) - H_baseline|,nT,Max over 30d,Baseline mean subtraction
+F02,Raw D Peak Anomaly,max|D(t) - D_baseline|,nT,Max over 30d,Baseline mean subtraction
+F03,Raw Z Peak Anomaly,max|Z(t) - Z_baseline|,nT,Max over 30d,Baseline mean subtraction
+F04,Z/H Polarization Ratio,|Z_rms| / |H_rms|,dimensionless,Rolling 1h RMS,Unnormalized ratio
+F05,log10(Z/H),log10(|Z_rms| / |H_rms|),log10,Rolling 1h RMS,Standardized robust log
+F06,Z/H Robust Z-Score,(log10(Z/H) - median) / (1.4826*MAD),sigma,Daily median,Rolling 30d MAD
+F07,Transient Max Z-Score,max(Hampel z-score on 1m window),sigma,1-min scan,Local MAD
+F08,PC3 Spectral Power,Integral of PSD(f) df (0.01-0.05Hz),pT^2/Hz,Welch PSD,Sensor noise floor referenced
+F09,Multi-Band ULF Power,Sum of band powers (0.001-0.10Hz),pT^2/Hz,Multitaper PSD,Total energy sum
+F10,Spectral Entropy,-sum(p_i * log2(p_i)),bits,Fourier FFT,Normalized to [0, 1]
+F11,Wavelet Coherence H-Z,Wavelet cross-spectrum magnitude,dimensionless,Morlet CWT,Scale integrated
+F12,Polarization Azimuth,0.5 * arctan(2*Cov(H,D)/(Var(H)-Var(D))),degrees,PCA 3D,Degrees from magnetic north
+F13,Polarization Ellipticity,sqrt(Eigenval_2 / Eigenval_1),dimensionless,Covariance 3x3,Ratio of axes
+F14,Station Local Residual,Z(station) - Sq_harmonic(station),nT,Harmonic detrend,Local diurnal model
+F15,Network Median Residual,Z(station) - Median_24stn(Z),nT,Network median,Spatial common-mode removed
+F16,Spatial Outlier Score,|Z_res - Median_res| / MAD_network,sigma,24-station MAD,Spatial MAD scaling
+F17,Temporal Persistence,Continuous hours with z >= 2.0 sigma,hours,Run-length count,Unnormalized duration
+F18,Spatial Coherence Gradient,d(Amplitude)/d(Distance),nT/100km,Linear regression,Distance-normalized
+F19,Distance-Normalized Amplitude,Peak_Delta_Z * (Distance / 100km)^2,nT*km^2,Geometrical scaling,Point-source dipole scaled
+F20,Sensor-Noise-Normalized Amplitude,Peak_Delta_Z / Sensor_Noise_Floor,SNR linear,Sensor noise scaled,Dimensionless ratio
+F21,Space Weather Exclusion Index,max(Kp) / 9.0 + |min(Dst)| / 100.0,score,24h window,Space-weather penalty
+F22,GNN Logit Output,Linear projection of node embeddings,logit,Neural network,Unbounded logit
+F23,Final Model Probability P,Sigmoid(Gated_Logit),probability,Logistic sigmoid,Bounded [0, 1]

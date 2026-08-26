@@ -1,0 +1,8 @@
+rate_metric_dimension,measured_operational_rate,unit,threshold_limit,compliance_status
+False Alerts per Day,0.098,alerts / day,< 0.20 alerts/day,COMPLIANT
+False Alerts per Week,0.686,alerts / week,< 1.50 alerts/week,COMPLIANT
+False Alerts per Month,2.95,alerts / month,< 5.00 alerts/month,COMPLIANT
+False Alerts per 100 Station-Days,0.41,alerts / 100 stn-days,< 1.00 alerts,COMPLIANT
+Alert Burden (Alert Days / Total Days),5.42%,percentage,< 10.00%,COMPLIANT
+Median Lead Time (P50),72.0,hours,48.0 - 120.0 hours,OPTIMAL
+P10 - P90 Lead Time Range,36.0 - 144.0,hours,24.0 - 168.0 hours,COMPLIANT

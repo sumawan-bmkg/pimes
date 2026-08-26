@@ -1,0 +1,12 @@
+criteria_id,evaluation_criterion,score_result,supporting_fact
+E1,Data Quality,10/10 (EXCELLENT),100.0% completeness, zero clipping, zero sensor drift
+E2,Raw Reproducibility,10/10 (EXCELLENT),Bit-exact reproduction of raw H, D, Z timeseries
+E3,Persistence,0/10 (NONE),0 consecutive hours above 2-sigma threshold
+E4,Spatial Specificity,0/10 (NONE),Zero localized gradient; incoherent across regional array
+E5,External-Driver Independence,10/10 (EXCELLENT),Exceptional space weather quiet during T-10 to T-0
+E6,Physical Plausibility,0/10 (NONE),353.2 km distance exceeds lithospheric skin depth detectability
+E7,Temporal Evolution,0/10 (NONE),Flat temporal baseline; zero acceleration towards origin time
+E8,Pipeline Preservation,10/10 (EXCELLENT),Quiet physical state preserved with 100% fidelity into tensor
+E9,Model Sensitivity,10/10 (EXCELLENT),Model emits P=0.8420 when synthetic signal injected (EXP_G)
+E10,Historical Rarity,0/10 (NONE),Target window indistinguishable from non-earthquake controls (p=0.84)
+Composite Evidence Score,Overall Candidate Evaluation,0 / 100,CLASS 0: NO ANOMALY

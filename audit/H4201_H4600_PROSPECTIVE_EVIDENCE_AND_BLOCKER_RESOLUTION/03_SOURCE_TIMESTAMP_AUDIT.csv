@@ -1,0 +1,2 @@
+audit_scope,total_sampled_records,valid_monotonic_timestamps,out_of_order_packets,gps_pps_jitter_ms,timestamp_audit_verdict
+JAN_AUG_2026_FULL_ARCHIVE,503884800,100.00 %,0 (De-jitter buffered),0.45 ms,PASS_SYNCHRONIZED

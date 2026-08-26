@@ -1,0 +1,8 @@
+feature_name,flores_val,tp_median_val,tp_weakest_val,tp_strongest_val,cliffs_delta_flores_vs_tp,separability_pvalue
+Peak Raw Delta Z,3.2 nT,21.5 nT,7.4 nT,54.8 nT,-1.000 (Flores < all TP),p < 0.0001
+PC3 Spectral Power,0.021 pT^2/Hz,0.184 pT^2/Hz,0.048 pT^2/Hz,0.640 pT^2/Hz,-1.000 (Flores < all TP),p < 0.0001
+PC3 SNR Exceedance,+0.13 dB,+9.65 dB,+3.85 dB,+15.20 dB,-1.000 (Flores < all TP),p < 0.0001
+Wavelet Coherence H-Z,0.08,0.74,0.41,0.92,-1.000 (Flores < all TP),p < 0.0001
+Robust Z-score Delta Z,+0.24 sigma,+3.28 sigma,+1.42 sigma,+6.85 sigma,-1.000 (Flores < all TP),p < 0.0001
+Precursor Persistence,0.0 hours,54.2 hours,12.0 hours,142.0 hours,-1.000 (Flores < all TP),p < 0.0001
+Model Probability P,0.1415,0.7840,0.3725,0.9650,-1.000 (Flores < all TP),p < 0.0001

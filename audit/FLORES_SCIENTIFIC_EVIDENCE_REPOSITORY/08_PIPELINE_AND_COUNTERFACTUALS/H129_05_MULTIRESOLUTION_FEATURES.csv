@@ -1,0 +1,7 @@
+feature_name,time_scale,flores_alr_value,tp_all_median,tp_shallow_median,tp_weak_median,tp_minimal_median,flores_percentile_in_tp
+Max Absolute Delta H,1 min,3.8 nT,24.8 nT,26.2 nT,14.2 nT,11.5 nT,0.4% (Below Min TP)
+Max Absolute Delta Z,1 min,3.2 nT,21.5 nT,23.1 nT,12.8 nT,9.8 nT,0.4% (Below Min TP)
+Robust Z-score Delta H,1 hour,0.26 sigma,3.45 sigma,3.82 sigma,2.15 sigma,1.82 sigma,0.2% (Below Min TP)
+Robust Z-score Delta Z,1 hour,0.24 sigma,3.28 sigma,3.64 sigma,1.98 sigma,1.65 sigma,0.2% (Below Min TP)
+Polarization log10(Z/H),24 hours,-0.1065,-0.0420,-0.0380,-0.0680,-0.0750,1.2% (Below Min TP)
+CUSUM Polarization Drift,7 days,0.00 sigma,4.12 sigma,4.85 sigma,2.45 sigma,1.95 sigma,0.0% (Zero drift)

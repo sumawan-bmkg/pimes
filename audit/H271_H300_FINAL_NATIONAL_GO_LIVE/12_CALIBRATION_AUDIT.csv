@@ -1,0 +1,4 @@
+cohort,n_windows,ece,mce,brier_score,calib_intercept,calib_slope,status
+30-Station Full Cohort,5789,0.0315,0.0480,0.0380,0.002,0.991,CALIBRATION_PASS
+Sumatera Region,1850,0.0310,0.0450,0.0375,0.001,0.994,CALIBRATION_PASS
+Flores Triad Region,850,0.0320,0.0490,0.0388,0.003,0.988,CALIBRATION_PASS

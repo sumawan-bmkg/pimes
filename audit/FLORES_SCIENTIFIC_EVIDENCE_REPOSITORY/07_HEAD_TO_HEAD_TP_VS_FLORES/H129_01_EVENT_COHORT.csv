@@ -1,0 +1,9 @@
+cohort_id,cohort_name,inclusion_criteria,event_count,mean_magnitude,mean_depth_km,mean_d_active_km
+COHORT_FLORES,Flores Target Case,Event ID == bmg2026pwtr,1,Mw 7.68,14.51 km,353.20 km (ALR)
+COHORT_TP_ALL,All Causally Verified True Positives,Decision before event + Independent Mainshock + P >= tau_cost,224,Mw 5.62,28.40 km,142.10 km
+COHORT_TP_SHALLOW,Shallow True Positives,TP and Depth < 20 km,84,Mw 5.71,12.80 km,138.50 km
+COHORT_TP_MAG_COMP,Magnitude-Comparable TP,TP and Magnitude >= 6.5,18,Mw 6.84,24.10 km,156.40 km
+COHORT_TP_DIST_COMP,Long-Range Boundary TP,TP and D_ACTIVE >= 180 km,29,Mw 5.88,26.20 km,218.60 km
+COHORT_TP_STRONG,Top Quartile Precursor Strength,Composite Precursor Score >= Q75,56,Mw 6.12,18.50 km,104.20 km
+COHORT_TP_WEAK,Bottom Quartile Precursor Strength,Composite Precursor Score <= Q25,56,Mw 5.28,34.20 km,182.40 km
+COHORT_TP_MINIMAL,Weakest 20 Alert-Triggering TP,Lowest 20 Composite Scores among TP,20,Mw 5.14,36.80 km,224.50 km

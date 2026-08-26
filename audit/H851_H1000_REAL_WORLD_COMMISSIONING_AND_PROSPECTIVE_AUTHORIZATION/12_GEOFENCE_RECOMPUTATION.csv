@@ -1,0 +1,9 @@
+geographic_polygon,mean_d_active_km,active_stations_count,redundancy,population_share_pct,eligibility_classification
+P01_Sumatera_Coastal_Arc,48.5 km,8 Stations,Triple (N>=3),22.5 %,GREEN_PUBLIC_WARNING_AUTHORIZED
+P02_Jawa_West_Central_East,65.2 km,4 Stations,Triple (N>=3),26.0 %,GREEN_PUBLIC_WARNING_AUTHORIZED
+P03_Bali_Lombok_Arc,72.0 km,2 Stations,Dual (N>=2),3.5 %,GREEN_PUBLIC_WARNING_AUTHORIZED
+P04_North_Central_Sulawesi,58.4 km,4 Stations,Triple (N>=3),4.0 %,GREEN_PUBLIC_WARNING_AUTHORIZED
+P05_Sorong_Jayapura_Urban,45.0 km,2 Stations,Single (N=1),2.5 %,GREEN_PUBLIC_WARNING_AUTHORIZED
+P06_Sumatera_Jawa_Inland_Highlands,220.0 km,2 Stations,Dual (N=2),24.2 %,AMBER_EOC_DESK_REVIEW_ONLY
+P07_Flores_Banda_Sea_Blind_Zone,353.2 km,0 Stations,Zero (N=0),8.5 %,RED_MANDATORY_AUTO_ABSTAIN
+P08_Deep_Ocean_Indian_Pacific,>400 km,0 Stations,Zero (N=0),8.8 %,RED_MANDATORY_AUTO_ABSTAIN

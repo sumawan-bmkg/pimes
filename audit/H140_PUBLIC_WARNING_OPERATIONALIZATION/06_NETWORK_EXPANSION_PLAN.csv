@@ -1,0 +1,6 @@
+proposed_station_code,location_name,target_latitude,target_longitude,blind_zone_targeted,d_active_reduction_km,incremental_pop_covered,priority_tier,estimated_cost_idr
+LBJ,Labuan Bajo (West Flores),-8.5000,119.8800,Flores Sea & Komodo Back-Arc,-225.0 km,1850000,TIER_1_CRITICAL,450000000
+END,Ende (Central Flores),-8.8400,121.6600,Flores Central & Savu Sea,-280.0 km,2200000,TIER_1_CRITICAL,450000000
+WGP,Waingapu (Sumba Island),-9.6500,120.2600,Sumba Megathrust Gap,-195.0 km,1100000,TIER_2_STRATEGIC,450000000
+MRK,Merauke (Southern Papua),-8.4900,140.4000,Southern Arafura Blind Zone,-340.0 km,850000,TIER_2_STRATEGIC,550000000
+PKN,Palangkaraya (Central Kalimantan),-2.2100,113.9200,Borneo Intraplate Gap,-410.0 km,1500000,TIER_3_REGIONAL,450000000

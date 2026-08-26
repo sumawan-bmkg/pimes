@@ -1,0 +1,2 @@
+event_id,origin_time_utc,magnitude_mw,depth_km,latitude,longitude,nearest_stn,d_active_km,decision_result
+bmg2026bitung,2026-03-14T11:22:15Z,6.9,24.0,1.45,125.12,TND (Tondano),68.4,TRUE_POSITIVE_WARNING (P=0.8450)

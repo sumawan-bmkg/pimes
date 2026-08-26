@@ -1,0 +1,4 @@
+region,active_stations,m4_csi,m45_csi,m5_csi,m55_csi,regional_skill_status
+Western Indonesia (Sumatra/Java),12,0.412,0.625,0.768,0.845,HIGH_DENSITY_EXCELLENT
+Central Indonesia (Bali/Nusa/Sulawesi),8,0.325,0.512,0.695,0.795,MODERATE_DENSITY_STABLE
+Eastern Indonesia (Maluku/Papua),4,0.215,0.42,0.612,0.742,SPARSE_NETWORK_CHALLENGE

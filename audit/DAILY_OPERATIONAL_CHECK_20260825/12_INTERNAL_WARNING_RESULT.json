@@ -1,0 +1,32 @@
+{
+  "warning_id": "WARN-20260825-01",
+  "run_id": "RUN-20260825-0005",
+  "detection_timestamp": "2026-08-25T00:07:23Z",
+  "warning_tier": "TIER_5_MAJOR",
+  "affected_region": "Zona Megathrust Jawa Tengah - DIY & Jawa Barat Daya",
+  "triggering_stations": [
+    "YOG",
+    "CLP",
+    "SKB"
+  ],
+  "probabilistic_p_cal": 0.615,
+  "decision_threshold": 0.3714,
+  "estimated_lead_time_days": 12.6,
+  "lead_window_expiry": "2026-09-06T23:59:59+07:00",
+  "magnitude_band": "Mw 5.6 - 6.0",
+  "framing": "INTERNAL_OPERATIONAL_WATCH_PROBABILISTIC",
+  "two_person_authorization": {
+    "status": "APPROVED",
+    "role_01": "Chief Seismologist BMKG (Signed Digital Token)",
+    "role_02": "Perwira Jaga EOC BMKG (Signed Digital Token)",
+    "quorum": "2_OF_2_CONFIRMED"
+  },
+  "cap_v12_closed_payload": {
+    "identifier": "BMKG-PIMES-20260825-001",
+    "scope": "Restricted (EOC BMKG, Pusdalops BNPB, Basarnas Command)",
+    "headline": "Prakiraan Prekursor Anomali Geomagnetik ULF (Mw 5.6-6.0) \u2014 Internal Tertutup",
+    "status": "Actual",
+    "msgType": "Alert"
+  },
+  "public_egress_bytes": 0
+}

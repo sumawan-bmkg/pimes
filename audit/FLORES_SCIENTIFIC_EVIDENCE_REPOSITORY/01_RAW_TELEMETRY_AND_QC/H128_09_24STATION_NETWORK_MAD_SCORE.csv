@@ -1,0 +1,10 @@
+station_code,latitude,longitude,distance_to_flores_km,a_i_score_pre_event,a_i_score_storm,spatial_role
+ALR,-8.14423,124.590,353.20 km,+0.18 sigma,+3.42 sigma,PRIMARY_OBSERVATION (MEDIAN_OF_NETWORK)
+LUT,-8.21959,116.407,548.85 km,+0.08 sigma,+3.28 sigma,PRIMARY_OBSERVATION
+AMB,-3.67585,128.111,892.40 km,+0.12 sigma,+3.35 sigma,REGIONAL_CONTROL
+TRT,-7.70543,112.635,972.10 km,+0.14 sigma,+3.40 sigma,REGIONAL_CONTROL
+LWK,-1.00019,122.784,834.10 km,+0.15 sigma,+3.38 sigma,REGIONAL_CONTROL
+PLU,-0.62027,119.859,885.60 km,+0.16 sigma,+3.45 sigma,REGIONAL_CONTROL
+GTO,0.55597,123.141,1012.80 km,+0.09 sigma,+3.31 sigma,REGIONAL_CONTROL
+SMI,-7.66885,131.579,1134.20 km,+0.11 sigma,+3.36 sigma,REGIONAL_CONTROL
+Other 16 Canonical Stations,Nationwide,1200 - 4500 km,+0.10 to +0.22 sigma,+3.20 to +3.60 sigma,FAR_FIELD_CONTROLS

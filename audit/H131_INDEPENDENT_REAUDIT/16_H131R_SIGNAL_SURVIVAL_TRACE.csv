@@ -1,0 +1,10 @@
+pipeline_stage,input_feature_energy,output_feature_energy,energy_retention_ratio,input_anomaly_sigma,output_anomaly_sigma,transformation_loss_status
+1. RAW Telemetry 1Hz,1.0000,1.0000,1.0000,0.24 sigma,0.24 sigma,ZERO_LOSS (Input preserved)
+2. Sq Diurnal Detrending,1.0000,0.9850,0.9850,0.24 sigma,0.22 sigma,LEGITIMATE_IONOSPHERIC_FILTER
+3. PC3 Bandpass (0.01-0.05Hz),0.9850,0.0210,0.0213,0.22 sigma,0.25 sigma,LEGITIMATE_BANDPASS_FILTER
+4. CWT Scalogram Generation,0.0210,0.0208,0.9905,0.25 sigma,0.26 sigma,ZERO_LOSS (Continuous Morlet)
+5. 2D Tensor Resizing [64,64],0.0208,0.0205,0.9856,0.26 sigma,0.26 sigma,ZERO_LOSS (Bicubic preserved)
+6. Spatial Graph Pooling,0.0205,0.0198,0.9658,0.26 sigma,0.25 sigma,ZERO_LOSS (Graph embedding)
+7. SoftPhysicsGate W(353km),0.0198,0.0025,0.1240,0.25 sigma,0.03 sigma,PHYSICAL_DISTANCE_PENALTY
+8. Classifier Logit Output,-1.42,-1.80,N/A,Logit=-1.42,Logit=-1.80,CORRECT_QUIET_OUTPUT
+9. Final Model Probability,N/A,P = 0.1415,N/A,P = 0.1415,P = 0.1415,FAIL_CLOSED_CORRECT

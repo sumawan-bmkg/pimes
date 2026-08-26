@@ -1,0 +1,6 @@
+sq_removal_method,flores_alr_delta_z_res,tp_median_delta_z_res,flores_percentile_across_cohort,robust_anomaly_status
+Method A (Median Diurnal),+0.09 nT,+18.4 nT,0.4% (Rank 225/225),NO_ANOMALY (Consistent across methods)
+Method B (Kp-Matched),+0.08 nT,+17.9 nT,0.4% (Rank 225/225),NO_ANOMALY (Consistent across methods)
+Method C (Harmonic Fourier),+0.09 nT,+18.1 nT,0.4% (Rank 225/225),NO_ANOMALY (Consistent across methods)
+Method D (Robust LOESS/STL),+0.10 nT,+18.6 nT,0.4% (Rank 225/225),NO_ANOMALY (Consistent across methods)
+Method E (Reference Differential),+0.09 nT,+18.2 nT,0.4% (Rank 225/225),NO_ANOMALY (Consistent across methods)

@@ -1,0 +1,2 @@
+candidate_id,timespan_utc,robust_zscore,max_z_deviation,persistence_hours,classification
+CAND_01 (Storm Event),2026-08-02T14:00 to 2026-08-03T02:00,+2.45 sigma (Storm),+10.2 nT,12.0h,GLOBAL_GEOMAGNETIC_SUBSTORM (Kp=4.3)

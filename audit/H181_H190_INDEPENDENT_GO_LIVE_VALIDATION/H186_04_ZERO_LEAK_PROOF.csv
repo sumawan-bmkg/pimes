@@ -1,0 +1,4 @@
+audit_dimension,test_iterations,bytes_leaked_public,unauthorized_recipients_reached,leak_proof_status
+Standard Hourly Inferences,4344,0 Bytes,0,CERTIFIED_ZERO_LEAK
+Adversarial Chaos Injections,25,0 Bytes,0,CERTIFIED_ZERO_LEAK
+Emergency Kill-Switch Cutoffs,10,0 Bytes,0,CERTIFIED_ZERO_LEAK

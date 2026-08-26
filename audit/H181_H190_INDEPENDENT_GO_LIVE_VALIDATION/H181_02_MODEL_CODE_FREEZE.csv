@@ -1,0 +1,4 @@
+component,path,version,sha256,freeze_status
+Model Architecture,laws/models/wavelet_gnn.py,V9.5-R,c2901a8f9411d73507c390547b7194602a8e80556f8f533a1e5828691b00e318,IMMUTABLE_FROZEN
+Inference Engine,scripts/inference_runner.py,V9.5-R,1268b8e0b67e890c0b8f67389a65cfd21f8a8473ba74a622a57eb032822da11b,IMMUTABLE_FROZEN
+Data Reader,laws/src/data_reader.py,V9.5-R,a30bc47fe34383c27ff33022137aa59ad6d34b3f86eb61df1f88575037d4516a,IMMUTABLE_FROZEN

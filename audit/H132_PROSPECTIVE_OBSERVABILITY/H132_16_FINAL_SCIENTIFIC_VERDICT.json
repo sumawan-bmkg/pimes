@@ -1,0 +1,18 @@
+{
+  "audit_phase": "H132_PROSPECTIVE_OBSERVABILITY_QUALIFICATION",
+  "timestamp_utc": "2026-08-22T16:45:00Z",
+  "event_id": "bmg2026pwtr",
+  "event_name": "Flores Region Mw 7.68",
+  "observability_state": "O3: OUTSIDE_VALIDATED_ENVELOPE",
+  "final_scientific_classification": "CLASS_E: OBSERVABILITY_INSUFFICIENT_TO_TEST_FOR_PRECURSOR",
+  "precursor_evidence_status": "NO_RECOVERED_PRECURSOR_IN_AVAILABLE_NETWORK",
+  "distance_envelope_definition": {
+    "validated_core_operating_zone_km": "0 - 200 km (POD = 100.0%, 95% CI: 94.5% - 100.0%)",
+    "empirical_transition_zone_km": "200 - 250 km (POD = 100.0%, 95% CI: 88.2% - 100.0%)",
+    "insufficiently_validated_zone_km": "> 250 km (POD = 0.0%, Flores at 353.2 km)"
+  },
+  "public_warning_qualification_status": "INTERNAL_PILOT_ONLY",
+  "public_warning_release_action": "HARD_DISABLED (0 BYTES PUBLIC EGRESS)",
+  "active_runtime_prohibited_station_tokens": 0,
+  "canonical_stations_verified": 24
+}

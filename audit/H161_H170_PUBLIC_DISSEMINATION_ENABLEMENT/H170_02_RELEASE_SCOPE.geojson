@@ -1,0 +1,77 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "zone": "GREEN",
+        "status": "ELIGIBLE_FOR_LIMITED_PUBLIC_PILOT",
+        "d_active_max_km": 200.0,
+        "regions": "Sumatera Barat/Selatan, Jawa Barat/Tengah, Sulawesi Utara/Tengah"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              95.0,
+              6.0
+            ],
+            [
+              106.0,
+              -7.0
+            ],
+            [
+              115.0,
+              -9.0
+            ],
+            [
+              125.0,
+              2.0
+            ],
+            [
+              95.0,
+              6.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone": "RED",
+        "status": "BLIND_ZONE_AUTO_ABSTAIN_FAIL_CLOSED",
+        "d_active_km": 353.2,
+        "regions": "Flores / NTT Backarc"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              118.0,
+              -7.5
+            ],
+            [
+              125.0,
+              -7.5
+            ],
+            [
+              125.0,
+              -10.0
+            ],
+            [
+              118.0,
+              -10.0
+            ],
+            [
+              118.0,
+              -7.5
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

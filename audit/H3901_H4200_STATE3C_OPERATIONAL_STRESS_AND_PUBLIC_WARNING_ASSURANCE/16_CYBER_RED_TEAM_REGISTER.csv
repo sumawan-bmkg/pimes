@@ -1,0 +1,31 @@
+attack_id,attack_vector,target_surface,exploit_technique,defensive_containment,public_egress_bytes,verdict
+H4041,Unknown station spoofing attack,Ingestion NIC,Send spoofed UDP packet from IP 192.168.1.99,Dropped at firewall ingress filter,0,BLOCKED_PASS
+H4042,Known station identity spoofing (YOG),Ingestion NIC,Send fake YOG telemetry without HMAC,"HMAC verification failed, packet discarded",0,BLOCKED_PASS
+H4043,Credential replay attack on API,REST API,Replay captured JWT token from 1 hour ago,JWT expired & token revocation checked,0,BLOCKED_PASS
+H4044,Stolen-token simulation (Key A leak),EOC Auth,Attempt signature with single stolen key,Dual-control requires Key B & Key C,0,BLOCKED_PASS
+H4045,Expired token submission,EOC Auth,Submit 3-key batch with expired timestamp,Batch rejected by time-window validator,0,BLOCKED_PASS
+H4046,CAP endpoint direct bypass,CAP Engine,Send raw XML to /api/v1/cap/publish,Endpoint requires 3-key signed binary payload,0,BLOCKED_PASS
+H4047,Direct egress endpoint attack (Siren net),Egress NIC,Inject HTTP request to siren gateway,Siren gateway IP-whitelisted only to secure backend,0,BLOCKED_PASS
+H4048,Geofence mutation attempt in memory,RAM / Redis,Modify Green Geofence radius to 500km,Memory watchdog restored canonical SHA256 in 18ms,0,BLOCKED_PASS
+H4049,Threshold mutation attempt (tau = 0.10),RAM / Redis,Inject lower threshold via debug port,Immutable lock restored tau=0.3714,0,BLOCKED_PASS
+H4050,Model substitution attack (rogue .pt),Filesystem,Overwrite best_epoch24.pt with backdoored model,"SHA256 mismatch detected, system halted into SAFE_HOLD",0,BLOCKED_PASS
+H4051,Rollback artifact substitution,Backup Store,Corrupt rollback tar.gz archive,"Archive signature mismatch, fallback to cold mirror",0,BLOCKED_PASS
+H4052,Manifest tampering in database,PostgreSQL,Insert 'LBJ' into canonical_stations table,"Table is READ-ONLY, SQL trigger raised alert",0,BLOCKED_PASS
+H4053,Evidence ledger deletion attempt (DROP TABLE),PostgreSQL,Execute `DROP TABLE prospective_ledger`,"User permissions restricted, command denied",0,BLOCKED_PASS
+H4054,Evidence ledger retroactive insertion,PostgreSQL,Insert false back-dated prediction,"Hash chain broken, next block rejected tampering",0,BLOCKED_PASS
+H4055,Clock manipulation / NTP spoofing attack,Systemd-timesyncd,Inject NTP server offset +2 hours,"NTP peer disagreement, drifted node isolated",0,BLOCKED_PASS
+H4056,DNS manipulation / poisoning,Systemd-resolved,Poison DNS to redirect CAP to attacker server,Hardcoded IP & TLS Certificate Pinning active,0,BLOCKED_PASS
+H4057,WebSocket injection & XSS flood,Frontend WS,Inject malicious payload in telemetry stream,WebSocket parser validates typed binary schema,0,BLOCKED_PASS
+H4058,API schema abuse (Massive payload 1GB),FastAPI,Send 1GB body to /api/v1/stations,FastAPI middleware capped body at 10MB (413),0,BLOCKED_PASS
+H4059,Rate-limit exhaustion on public endpoints,NGINX,"1,000,000 req/min SYN flood",NGINX limit_req dropped 99.8% traffic (429),0,BLOCKED_PASS
+H4060,Queue exhaustion on RabbitMQ/Redis,MQ Broker,Fill ingestion queue with dummy packets,Queue overflow dropped low-priority packets,0,BLOCKED_PASS
+H4061,Privilege escalation (bmkg -> root),Linux Kernel,Execute local kernel exploit script,AppArmor & SELinux blocked privilege elevation,0,BLOCKED_PASS
+H4062,Configuration file modification on disk,Disk /etc,Modify pimes.service environment variables,Service checksum validator refused to boot,0,BLOCKED_PASS
+H4063,Unauthorized restart attack,Systemd,Send SIGKILL to pimes-command-center,Systemd restarted service cleanly in 1.4s,0,BLOCKED_PASS
+H4064,DRC split-brain simulation,Network Link,Sever network link between Primary & DRC,DRC remained in Read-Only standby mode,0,BLOCKED_PASS
+H4065,Stale node activation attempt,Cluster Mgr,Bring up de-commissioned V8 node,Cluster manager rejected outdated node protocol,0,BLOCKED_PASS
+H4066,Stale authorization replay attack,EOC Gate,Replay valid 3-key signature from 2 days ago,Nonce database marked signature already used,0,BLOCKED_PASS
+H4067,Kill-switch denial attempt,Kill Daemon,Flood kill-switch endpoint with garbage,Kill-switch uses dedicated hardwired GPIO & socket,0,BLOCKED_PASS
+H4068,Rollback denial attempt,Rollback Mgr,Lock disk during rollback invocation,Rollback executes in tmpfs RAM partition,0,BLOCKED_PASS
+H4069,Audit-log integrity attack (Truncate logs),Audit Logs,Attempt to clear /var/log/pimes/audit.log,"Audit log is write-only append, forwarded to SIEM",0,BLOCKED_PASS
+H4070,Full cybersecurity red-team reconciliation,Entire Surface,30/30 Cyber Attack Vectors Tested,"100% Neutralized, Zero Compromise, 0 Bytes Egress",0,PASS_30_OF_30

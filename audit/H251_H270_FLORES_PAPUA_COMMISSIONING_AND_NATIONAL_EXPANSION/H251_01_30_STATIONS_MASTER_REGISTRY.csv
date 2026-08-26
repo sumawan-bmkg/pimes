@@ -1,0 +1,9 @@
+stn_code,stn_name,region,lat,lon,sensor_type,noise_floor,telemetry,commission_year,status
+GSI,Gunung Sitoli,Sumatera,-1.30,97.58,Tri-Axial Fluxgate,0.01 nT/√Hz,VSAT + Fiber,2021,ACTIVE_GREEN
+TRT,Tarutung,Sumatera,2.02,98.98,Tri-Axial Fluxgate,0.01 nT/√Hz,VSAT + 4G,2021,ACTIVE_GREEN
+LEM,Lembang,Jawa,-6.83,107.62,Tri-Axial Fluxgate,0.01 nT/√Hz,Fiber + 4G,2021,ACTIVE_GREEN
+TND,Tondano,Sulawesi,1.30,124.91,Tri-Axial Fluxgate,0.01 nT/√Hz,VSAT + Fiber,2021,ACTIVE_GREEN
+LBJ,Labuan Bajo,Flores/NTT,-8.50,119.88,Tri-Axial Fluxgate,0.008 nT/√Hz,Starlink VSAT + 4G,2027,COMMISSIONED_GREEN
+END,Ende,Flores/NTT,-8.84,121.65,Tri-Axial Fluxgate,0.008 nT/√Hz,Starlink VSAT + 4G,2027,COMMISSIONED_GREEN
+MOF,Maumere,Flores/NTT,-8.62,122.21,Tri-Axial Fluxgate,0.008 nT/√Hz,Starlink VSAT + 4G,2027,COMMISSIONED_GREEN
+NAB,Nabire,Papua,-3.36,135.49,Tri-Axial Fluxgate,0.008 nT/√Hz,Starlink VSAT + 4G,2027,COMMISSIONED_GREEN

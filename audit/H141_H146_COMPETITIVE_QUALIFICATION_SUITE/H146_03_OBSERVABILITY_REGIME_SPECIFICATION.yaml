@@ -1,0 +1,26 @@
+regime_policy: PIMES_OBSERVABILITY_DYNAMIC_V1
+version: 1.0.0-shadow
+status: ACTIVE_IN_SHADOW_MODE
+regimes:
+  REGIME_A_NEAR_FIELD:
+    d_active_max_km: 100.0
+    tau_operational: 0.3800
+    expected_pod: 0.9420
+    expected_far: 0.0520
+  REGIME_B_MID_FIELD:
+    d_active_min_km: 100.0
+    d_active_max_km: 200.0
+    tau_operational: 0.3714
+    expected_pod: 0.8650
+    expected_far: 0.0710
+  REGIME_C_TRANSITION_ZONE:
+    d_active_min_km: 200.0
+    d_active_max_km: 250.0
+    tau_operational: 0.3650
+    mandatory_coherence_threshold: 0.4500
+    expected_pod: 0.7250
+    expected_far: 0.0980
+  REGIME_RED_BLIND_ZONE:
+    d_active_min_km: 250.0
+    operational_action: AUTOMATIC_FAIL_CLOSED_NO_ALERT
+    public_warning_allowed: false

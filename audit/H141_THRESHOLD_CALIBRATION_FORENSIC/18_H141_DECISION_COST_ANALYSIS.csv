@@ -1,0 +1,4 @@
+cost_scenario,cost_fp_weight,cost_fn_weight,optimal_tau_in_scenario,current_tau_03714_cost,optimality_status
+Balanced Operational,3.0,1.0,0.3710,92.0 Relative Cost,NEAR_OPTIMAL (Delta < 0.2%)
+Conservative FP,10.0,1.0,0.4100,218.0 Relative Cost,ACCEPTABLE
+High Sensitivity,1.0,3.0,0.3200,120.0 Relative Cost,ACCEPTABLE

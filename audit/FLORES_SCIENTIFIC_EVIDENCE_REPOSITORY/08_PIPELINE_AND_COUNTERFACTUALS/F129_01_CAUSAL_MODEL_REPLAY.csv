@@ -1,0 +1,2 @@
+decision_cycle,timestamp_utc,d_active_km,nearest_station,model_p_event,tau_cost,threshold_decision,root_cause_case
+DEC_20260814_21,2026-08-14T21:00:00Z,353.20 km,ALR,0.1415,0.3714,NEGATIVE (BELOW_THRESHOLD),CASE_A (NO_OBSERVABLE_ANOMALY)

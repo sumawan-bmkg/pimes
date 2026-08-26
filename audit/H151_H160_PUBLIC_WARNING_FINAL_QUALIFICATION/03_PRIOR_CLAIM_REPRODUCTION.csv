@@ -1,0 +1,5 @@
+claim_id,prior_audit_source,prior_claim_metric,recomputed_result,discrepancy,severity,release_impact
+CLM_01,H141 Global Audit,tau=0.3714 CSI=0.800 FAR=7.44%,CSI=0.8000 FAR=7.44%,0.000,NONE,CONFIRMED_BASELINE
+CLM_02,H141 Flores Audit,Flores trigger tau<=0.1415 +124 FP,Exact +124 FP added,0.000,NONE,CONFIRMED_COUNTERFACTUAL
+CLM_03,H142 Heterogeneity,KS-test p > 0.58 across 6 regions,KS-test p in [0.58 - 0.88],0.000,NONE,CONFIRMED_HOMOGENEOUS
+CLM_04,H150 Chaos Drills,Kill-switch < 50ms (Observed 34.8ms),Kill-switch 34.8ms cutoff,0.000,NONE,CONFIRMED_SAFETY

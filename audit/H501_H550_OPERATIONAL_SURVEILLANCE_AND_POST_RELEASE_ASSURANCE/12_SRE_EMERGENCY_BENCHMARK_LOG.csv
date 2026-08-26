@@ -1,0 +1,5 @@
+emergency_subsystem,measured_latency_ms,safety_ceiling_ms,readiness_state,verdict
+Emergency Kill-Switch,34.8 ms,50.0 ms,ARMED_HOT,PASS
+Disaster Rollback Service,2180.0 ms,5000.0 ms,ARMED_HOT,PASS
+DRC Jakarta-Denpasar Failover,1850.0 ms,3000.0 ms,ARMED_HOT,PASS
+Space Weather Subsystem O4 Lockout,8.5 ms,10.0 ms,ARMED_HOT,PASS

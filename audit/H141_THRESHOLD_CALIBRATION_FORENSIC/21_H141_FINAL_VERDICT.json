@@ -1,0 +1,23 @@
+{
+  "audit_id": "H141_THRESHOLD_AND_CALIBRATION_FORENSIC_AUDIT",
+  "evaluation_date": "2026-08-22",
+  "final_verdict": "VERDICT_A_RETAIN_CURRENT_THRESHOLD",
+  "threshold_status": "FROZEN_IMMUTABLE",
+  "current_tau": 0.3714,
+  "metrics_at_current_tau": {
+    "pod": 0.854,
+    "far": 0.0744,
+    "csi": 0.8,
+    "alerts_per_month": 30.25,
+    "fp_per_month": 2.25,
+    "ece": 0.0342
+  },
+  "flores_counterfactual_analysis": {
+    "flores_score": 0.1415,
+    "crossing_verdict": "THRESHOLD_FORCED_DETECTION",
+    "fp_explosion_at_crossing": "+124 FPs (+688.9%)",
+    "far_at_crossing": "37.37%",
+    "scientific_conclusion": "Lowering threshold to detect Flores destroys operational precision and sweeps noise floor."
+  },
+  "public_warning_status": "HARD_DISABLED"
+}

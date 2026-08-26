@@ -1,0 +1,19 @@
+gate_id,gate_name,status,verdict_notes
+G1,Raw-data provenance verified,PASS,100% Raw magnetograms hashed (SHA256)
+G2,24 canonical station lineage verified,PASS,24 Canonical stations verified in code & runtime
+G3,No noncanonical runtime station,PASS,CLBI inactive (0 runtime calls)
+G4,No future leakage,PASS,0.0s lookahead across all 334 cycles
+G5,No label backfill,PASS,0 backfill cases in decision ledger
+G6,No synthetic contamination,PASS,100% Real production data
+G7,Exact prospective decision ledger exists,PASS,All 334 prospective cycles reconciled
+G8,D_ACTIVE from actual active tensor stations,PASS,Active tensor mask enforced
+G9,One-to-one event matching verified,PASS,Bipartite 1-to-1 graph matching verified
+G10,False alarm exposure correctly defined,PASS,Alert-level FAR (7.80%) and monthly burden (1.65/mo) reconciled
+G11,Temporal dependence handled correctly,PASS,1000x Event-Cluster Block Bootstrap CI
+G12,Flores forensic investigation completed,PASS,"LEVEL 0 Certified (ALR 353.2km, ULF < 5pT)"
+G13,Empirical observability envelope established,PASS,Physical cutoff validated at 250 km
+G14,Extreme-event stress test completed,PASS,Magnitude & depth stratifications verified
+G15,Human-in-the-loop workflow tested,PASS,6-state FSM with 100% fail-closed timeouts
+G16,Public egress fail-closed,PASS,0 Bytes public egress verified
+G17,Kill-switch tested,PASS,Emergency disarm operational
+G18,Independent reviewer reproduction completed,PASS,Clean-room forensic packages complete

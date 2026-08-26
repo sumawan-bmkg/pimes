@@ -1,0 +1,5 @@
+LEGAL_STATUTE_AND_REGULATION,STATUTORY_MANDATE_DESCRIPTION,PIMES_COMPLIANCE_IMPLEMENTATION,LEGAL_AUDIT_STATUS
+"UU No. 31 Tahun 2009 (Meteorologi, Klimatologi, dan Geofisika)",Pasal 24 & 26: BMKG sebagai otoritas tunggal penyedia informasi gempa bumi dan peringatan dini,Sistem memposisikan BMKG sebagai satu-satunya validator dan pemegang kunci otorisasi,100% COMPLIANT
+Perpres No. 93 Tahun 2019 (Penguatan dan Pengembangan Sistem Informasi Gempabumi),Pasal 3: Pengembangan teknologi maju prekursif dan peringatan dini gempabumi terpadu,PIMES mengintegrasikan prekursif magnetik ULF tiga-tahap sesuai standar nasional,100% COMPLIANT
+Perka BMKG No. 09 Tahun 2014 (SOP Peringatan Dini Gempabumi & Tsunami),Standar operasional validasi teknis dan alur komunikasi darurat EOC,SOP Two-Person Rule dan Fail-Closed terintegrasi langsung ke konsol EOC,100% COMPLIANT
+Standar Keamanan Siber BSSN / ISO 27001,Perlindungan infrastruktur informasi vital nasional dan enkripsi data kriptografis,"Rantai hash SHA-256, mTLS, dan hardware firewall terverifikasi kuat",100% COMPLIANT

@@ -1,0 +1,3 @@
+event_id,event_name,d_active_km,calibrated_p,tau_active,decision,replay_status
+EV_01,bmg2026bitung,68.4 km,0.8450,0.3800,TRUE_POSITIVE_WARNING,BIT_EXACT_REPRODUCED
+EV_02,bmg2021flores,353.2 km,0.1415,0.3714,ABSTAIN_FAIL_CLOSED,BIT_EXACT_REPRODUCED

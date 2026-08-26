@@ -1,0 +1,4 @@
+AUDIT_CHECK,RULE_ENFORCED,DUPLICATE_COUNT,AUDIT_VERDICT
+Check 1: Single Event Claimed by Multiple Alerts,1-to-1 Matching Rule,0,PASS_ZERO_DOUBLE_COUNTING
+Check 2: Single Alert Claimed by Multiple Events,Unique Alert Assignment Rule,0,PASS_ZERO_DOUBLE_COUNTING
+Check 3: Multi-Station Redundant Triggers,72h Spatiotemporal Clustering,0,PASS_ZERO_DOUBLE_COUNTING

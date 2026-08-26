@@ -1,0 +1,8 @@
+{
+  "v95_checkpoint": "44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938",
+  "v95_model_wrapper": "746c1309a2fc2df20595998137897c6e7a22aac2283a7d69c81f31c785f30ada",
+  "v95_model_arch": "c8629d1586f1a6f248b884abdc17ad3ba63778d583e5f89249a1ed992e75bf9e",
+  "preprocessing_v62": "NOT_FOUND",
+  "v62_dataset": "f3a7f9fadb247912c0942de74f95e072ce523bacdc1ed9d8f78e136bb935791d",
+  "inference_v95": "5fe2f761c4147e536bfaf8d558285450b03dcf03040f6ed52e94ada22990849a"
+}

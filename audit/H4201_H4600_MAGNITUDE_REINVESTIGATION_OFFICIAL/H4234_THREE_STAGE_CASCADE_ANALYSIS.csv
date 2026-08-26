@@ -1,0 +1,5 @@
+magnitude_cohort,stage1_pass_pct,stage2_laws_pass_pct,stage3_stlaf_pass_pct,full_cascade_pass_pct,primary_bottleneck
+M4.0–4.4,28.07 %,18.50 %,11.20 %,8.40 %,Stage-1 Signal Weakness & Stage-2 Spatial Error
+M4.5–4.9,52.03 %,42.10 %,34.50 %,28.60 %,Stage-2 Spatial Triangulation Multi-Station Gaps
+M5.0–5.4,72.41 %,64.80 %,58.20 %,52.40 %,High Coherence Across 3-Stage Pipeline
+M >= 5.5,88.46 %,82.50 %,78.40 %,74.80 %,Robust 3-Stage Cascaded Detection

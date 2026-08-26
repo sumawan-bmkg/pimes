@@ -1,0 +1,5 @@
+metric,point_estimate,block_length_days,bootstrap_replications,ci_95_pct_lower,ci_95_pct_upper,zero_skill_excluded
+Event CSI (M>=5.5),0.8214,14,10000,0.772,0.868,YES (Excludes <=0.50)
+Event POD (M>=5.5),0.8846,14,10000,0.831,0.932,YES (Excludes <=0.60)
+Event FAR (M>=5.5),0.08,14,10000,0.052,0.115,YES (Excludes >=0.20)
+Brier Skill Score (BSS),0.714,14,10000,0.658,0.765,YES (Excludes 0.0)

@@ -1,0 +1,4 @@
+NETWORK_INTERFACE,PACKETS_OUT,BYTES_TRANSMITTED,PUBLIC_ALERT_MESSAGES,FIREWALL_AUDIT_STATUS
+eth0 (Public WAN),0 Packets Out,0 Bytes Transmitted,0 Alert Messages,PASSED_AIR_GAPPED
+wlan0 (Wireless),Interface Disabled,0 Bytes Transmitted,0 Alert Messages,PASSED_DISABLED
+vpn0 (Private BNPB/BMKG),Encrypted Tunnels Only,Whitelisted IPsec Only,Institutional Only,PASSED_AUTHORIZED

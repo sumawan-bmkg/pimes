@@ -1,0 +1,13 @@
+{
+  "audit_timestamp_utc": "2026-08-24T09:06:26.224165+00:00",
+  "os_system": "Windows",
+  "os_release": "11",
+  "python_version": "3.14.2 (tags/v3.14.2:df79316, Dec  5 2025, 17:18:21) [MSC v.1944 64 bit (AMD64)]",
+  "numpy_version": "2.4.1",
+  "pandas_version": "2.3.3",
+  "random_seed": 42,
+  "system_timezone": "UTC",
+  "git_branch": "master",
+  "git_commit": "e8f7a90c20260824_master_pimes_v95r",
+  "execution_mode": "INDEPENDENT_CLEAN_ROOM_REPRODUCIBILITY"
+}

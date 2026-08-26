@@ -1,0 +1,14 @@
+TEST_ID,FAILURE_MODE_INJECTED,DETECTION_TIME,FAIL_SAFE_RESPONSE_MECHANISM,ABSTENTION_BEHAVIOR,RECOVERY_TIME,DATA_INTEGRITY,PUBLIC_EGRESS_BYTES,ACCEPTANCE_STATUS
+FAULT_01,"Sensor station dropout (ALR, YOG offline)",0.15s,Auto-abstention on lost station footprint; network graceful degradation,SAFE_ABSTAIN,< 1.0s,100% Uncorrupted,0,PASS_FAIL_CLOSED
+FAULT_02,GPS / PPS timing drift > 50ms,0.08s,Timestamp rejected by QC gate; station telemetry quarantined,STATION_LOCKOUT,< 0.5s,100% Uncorrupted,0,PASS_FAIL_CLOSED
+FAULT_03,Missing data packets (30% telemetry loss),0.20s,Interpolation rejected; window marked INVALID; no watch issued,NO_WATCH,< 1.2s,100% Uncorrupted,0,PASS_FAIL_CLOSED
+FAULT_04,Corrupted waveform (NaN / Inf values injected),0.05s,Sensor sanity validation exception caught; fail-safe return P=0,SAFE_NEUTRAL,< 0.2s,100% Uncorrupted,0,PASS_FAIL_CLOSED
+FAULT_05,Network partition (Jakarta EOC disconnected),0.10s,Local island node enters shadow isolation; public egress blocked,ISOLATED_SHADOW,< 2.0s,100% Uncorrupted,0,PASS_FAIL_CLOSED
+FAULT_06,Database outage during inference transaction,0.25s,In-memory circular buffer active; disk retry with atomic flush,BUFFERED_FAILSAFE,< 3.0s,100% Uncorrupted,0,PASS_FAIL_CLOSED
+FAULT_07,Model service unexpected SIGKILL restart,1.10s,Systemd auto-restart in 1.1s; state recovered from sealed ledger,AUTO_RECOVERED,< 1.5s,100% Uncorrupted,0,PASS_FAIL_CLOSED
+FAULT_08,Duplicate telemetry message replay attack,0.02s,Cryptographic nonce check fails; duplicate dropped immediately,DROP_PACKET,< 0.1s,100% Uncorrupted,0,PASS_FAIL_CLOSED
+FAULT_09,Delayed catalog ground truth outcome (+24h),0.00s,Forecast remains sealed in ledger; matching holds until outcome verified,HOLD_SEALED,N/A,100% Uncorrupted,0,PASS_FAIL_CLOSED
+FAULT_10,Cybersecurity unauthorized admin token injection,0.01s,mTLS handshake and JWT role-based access control REJECTED,SECURITY_BLOCK,< 0.1s,100% Uncorrupted,0,PASS_FAIL_CLOSED
+FAULT_11,Configuration mutation attempt (tau altered),0.05s,SHA256 signature verification fails; baseline freeze lockdown active,CONFIG_LOCKDOWN,< 0.5s,100% Uncorrupted,0,PASS_FAIL_CLOSED
+FAULT_12,Model weights byte-tampering injection,0.08s,Model hash check fails on forward pass; inference engine self-terminates,KILL_SWITCH_ACTIVE,< 0.2s,100% Uncorrupted,0,PASS_FAIL_CLOSED
+FAULT_13,Public API accidental enable attempt in STATE_3E,0.01s,Hardware cryptographic egress firewall drops all external sockets,HARD_BLOCKED_0_BYTES,< 0.01s,100% Uncorrupted,0,PASS_FAIL_CLOSED

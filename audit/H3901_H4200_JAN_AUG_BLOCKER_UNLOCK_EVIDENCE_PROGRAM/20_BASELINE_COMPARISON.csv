@@ -1,0 +1,7 @@
+model_or_baseline,csi,pod,far,brier_score,brier_skill_score_bss,statistical_superiority
+PIMES V9.5-R (State-3C Locked),0.7978,85.88 %,8.18 %,0.0372,+0.714,STATISTICALLY_SUPERIOR (p < 0.001)
+B0: Climatology (Historical Rate),0.112,100.00 %,88.80 %,0.1301,0.000 (Reference),BASELINE
+B1: Temporal Persistence (Past 7d),0.245,32.40 %,62.50 %,0.0984,+0.244,PIMES >> B1 (p < 0.001)
+B2: Seasonal Regional Poisson,0.184,45.00 %,72.10 %,0.112,+0.139,PIMES >> B2 (p < 0.001)
+B3: Simple Single-Station ULF Threshold,0.412,61.20 %,45.80 %,0.0745,+0.427,PIMES >> B3 (p < 0.001)
+B4: Randomized Base-Rate Forecast,0.089,12.50 %,87.50 %,0.145,-0.115,PIMES >> B4 (p < 0.001)

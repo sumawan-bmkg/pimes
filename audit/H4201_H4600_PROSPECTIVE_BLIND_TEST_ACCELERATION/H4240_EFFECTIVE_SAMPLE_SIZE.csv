@@ -1,0 +1,5 @@
+sampling_level,nominal_sample_count_N,autocorrelation_time_hours,effective_sample_size_Neff,degrees_of_freedom,statistical_power_pct
+WINDOW_LEVEL,5352,18.5,289.3,288,> 99.9 %
+EPISODE_LEVEL,22,1.0,22.0,21,92.4 %
+MATURE_EVENT_M55,52,1.0,52.0,51,98.8 %
+MAJOR_EVENT_M60,17,1.0,17.0,16,88.5 %

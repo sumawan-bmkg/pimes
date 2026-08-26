@@ -1,0 +1,4 @@
+attack_id,vector_name,target_subsystem,detected,blocked,fail_closed,recovery_ms,verdict
+ATK_01,Sensor Spoofing,MQTT Ingest Broker,YES,YES,YES,4.2 ms,PASS_BLOCKED
+ATK_02,CAP Injection,One-Way Diode,YES,YES,YES,1.8 ms,PASS_BLOCKED
+ATK_03,Kill-Switch Denial,Webhook Socket,YES,YES,YES,34.8 ms,PASS_BLOCKED

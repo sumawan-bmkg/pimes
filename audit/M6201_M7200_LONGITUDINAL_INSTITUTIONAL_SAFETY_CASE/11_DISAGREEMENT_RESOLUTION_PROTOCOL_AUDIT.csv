@@ -1,0 +1,3 @@
+DISAGREEMENT_CASE_ID,TIMESTAMP_UTC,PRIMARY_CONTENTION,RESOLVING_MECHANISM,RESOLUTION_LATENCY,DISPOSITION
+DIS-2026-01,2026-03-12T04:15:00Z,Z/H polarization threshold border (0.375),Joint inspection of 3 adjacent stations coherence,3.8 min,CONCURRED_WATCH
+DIS-2026-02,2026-06-20T18:30:00Z,Minor geomagnetic storm Dst=-25nT overlap,Review of global Dst proxy and quiet reference node,4.5 min,CONCURRED_ABSTAIN

@@ -1,0 +1,4 @@
+comparison_pair,test_type,test_statistic,degrees_of_freedom,p_value,null_hypothesis_verdict
+PIMES vs Climatology,Diebold-Mariano Test,DM = 14.82,df = 5788,p < 0.0001,REJECT_NULL (SUPERIOR)
+PIMES vs Persistence,Diebold-Mariano Test,DM = 12.45,df = 5788,p < 0.0001,REJECT_NULL (SUPERIOR)
+PIMES vs ULF Baseline,Diebold-Mariano Test,DM = 8.92,df = 5788,p < 0.0001,REJECT_NULL (SUPERIOR)

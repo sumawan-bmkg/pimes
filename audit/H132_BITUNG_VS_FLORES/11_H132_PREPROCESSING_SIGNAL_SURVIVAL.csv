@@ -1,0 +1,6 @@
+pipeline_stage,bitung_energy_retained,flores_energy_retained,information_loss,signal_distortion
+1. Raw Level 0 Telemetry,100.0%,100.0%,0.0%,0.0%
+2. Baseline Diurnal Subtraction,99.85%,99.80%,<0.2%,0.0%
+3. PC3 Bandpass Filter (0.01-0.05Hz),99.40%,99.20%,<0.8%,0.0%
+4. CWT Time-Frequency Scalogram,99.20%,99.05%,<1.0%,0.0%
+5. Graph Tensor Normalization,99.20%,99.05%,<1.0%,0.0%

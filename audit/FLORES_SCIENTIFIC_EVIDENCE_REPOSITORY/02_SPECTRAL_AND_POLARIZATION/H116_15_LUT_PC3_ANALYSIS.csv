@@ -1,0 +1,2 @@
+period_window,psd_z_pT2_hz,psd_h_pT2_hz,psd_zh_ratio,cwt_energy_frac,spectral_entropy,snr_db,pc3_status
+Pre-Event Final 7d (Aug 08-14),0.018,0.022,0.818,0.038,0.94,+0.08 dB,QUIET_NOISE_FLOOR

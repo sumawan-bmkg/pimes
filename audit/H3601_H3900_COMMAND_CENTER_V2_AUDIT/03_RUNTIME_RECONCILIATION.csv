@@ -1,0 +1,6 @@
+Component,ExpectedSpec,RuntimeObserved,Verdict
+ServerHost,10.20.229.43,10.20.229.43,PASS
+ServiceProcess,pimes-command-center.service,active (running),PASS
+ReverseProxy,Nginx Port 80 -> 8080,200 OK,PASS
+ModelHash,44d96367...580a938,44d96367...580a938,PASS_BIT_EXACT
+StationCount,24,24,PASS_EXACT

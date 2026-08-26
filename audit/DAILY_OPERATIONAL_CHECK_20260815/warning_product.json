@@ -1,0 +1,13 @@
+{
+  "warning_id": null,
+  "warning_status": "SAFE_ABSTAIN_ACTIVATED",
+  "operational_summary": "System engaged fail-closed abstention: Geomagnetic Kp=6.8 Storm Lockout",
+  "internal_severity": "SAFETY_LOCKOUT",
+  "candidate_region": "Abstained",
+  "lead_window": "N/A",
+  "confidence_pcal": null,
+  "affected_stations": [],
+  "supporting_evidence": "Geomagnetic Kp=6.8 Storm Lockout",
+  "scientific_disclaimer": "Sistem beralih ke mode aman fail-closed untuk mencegah diseminasi yang tidak valid.",
+  "safety_decision": "SUPPRESS_ALL_WARNINGS_FAIL_CLOSED"
+}

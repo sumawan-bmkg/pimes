@@ -1,0 +1,25 @@
+station_code,station_name,latitude,longitude,status,noise_floor_nt_sqrthz,firmware
+ALR,Alor, NTT,-8.14423,124.59,Active,0.01,v2.4.1-bmkg
+LUT,Lombok Utara, NTB,-8.21959,116.407,Active,0.01,v2.4.1-bmkg
+LWK,Luwuk, Sulawesi Tengah,-1.00019,122.784,Active,0.01,v2.4.1-bmkg
+PLU,Palu, Sulawesi Tengah,-0.62027,119.859,Active,0.01,v2.4.1-bmkg
+AMB,Ambon, Maluku,-3.67585,128.111,Active,0.01,v2.4.1-bmkg
+TRT,Tretes, Jawa Timur,-7.70543,112.635,Active,0.01,v2.4.1-bmkg
+GTO,Gorontalo,0.55597,123.141,Active,0.01,v2.4.1-bmkg
+SMI,Saumlaki, Maluku Tenggara,-7.66885,131.579,Active,0.01,v2.4.1-bmkg
+TND,Tondano, Sulawesi Utara,1.29462,124.925,Active,0.01,v2.4.1-bmkg
+YOG,Yogyakarta, DIY,-7.73119,110.354,Active,0.01,v2.4.1-bmkg
+TNT,Ternate, Maluku Utara,0.81257,127.367,Active,0.01,v2.4.1-bmkg
+TRD,Tarakan, Kaltara,2.13628,117.424,Active,0.01,v2.4.1-bmkg
+CLP,Cilacap, Jawa Tengah,-7.7194,109.015,Active,0.01,v2.4.1-bmkg
+SRO,Sorong, Papua Barat Daya,-0.86283,131.259,Active,0.01,v2.4.1-bmkg
+SKB,Sukabumi, Jawa Barat,-7.07442,106.531,Active,0.01,v2.4.1-bmkg
+SRG,Serang, Banten,-6.17132,106.051,Active,0.01,v2.4.1-bmkg
+LPS,Kalianda, Lampung Selatan,-5.7887,105.583,Active,0.01,v2.4.1-bmkg
+LWA,Liwa, Lampung,-5.01744,104.058,Active,0.01,v2.4.1-bmkg
+KPY,Kepahiang, Bengkulu,-3.67999,102.582,Active,0.01,v2.4.1-bmkg
+JYP,Jayapura, Papua,-2.51447,140.704,Active,0.01,v2.4.1-bmkg
+SCN,Sicincin, Sumatera Barat,-0.54588,100.298,Active,0.01,v2.4.1-bmkg
+GSI,Gunungsitoli, Nias,1.30396,97.5755,Active,0.01,v2.4.1-bmkg
+MLB,Meulaboh, Aceh,4.04902,96.2477,Active,0.01,v2.4.1-bmkg
+SBG,Sabang, Aceh,5.87679,95.3382,Active,0.01,v2.4.1-bmkg

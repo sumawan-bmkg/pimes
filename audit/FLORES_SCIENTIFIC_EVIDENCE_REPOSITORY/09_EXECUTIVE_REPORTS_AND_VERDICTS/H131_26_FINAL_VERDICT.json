@@ -1,0 +1,20 @@
+{
+  "audit_phase": "H131_SIGNAL_RESCUE_FORENSICS",
+  "timestamp_utc": "2026-08-22T16:30:00Z",
+  "event_id": "bmg2026pwtr",
+  "event_name": "Flores Region Mw 7.68",
+  "final_verdict_box": {
+    "FLORES_RAW_ANOMALY": "NONE",
+    "FLORES_LOCALIZED_ANOMALY": "NO",
+    "FLORES_SPACE_WEATHER_EXPLANATION": "NONE",
+    "FLORES_INSTRUMENTAL_EXPLANATION": "NONE",
+    "FLORES_PREPROCESSING_SIGNAL_LOSS": "NO",
+    "FLORES_MODEL_SUPPRESSION": "NO",
+    "FLORES_CREDIBLE_PRECURSOR_CANDIDATE": "NO",
+    "H115_VERDICT_CHANGE": "NO",
+    "PUBLIC_WARNING_STATUS": "UNCHANGED_HARD_DISABLED"
+  },
+  "selected_pre_registered_verdict": "VERDICT_A: NO_RESCUABLE_GEOMAGNETIC_PRECURSOR_FOUND",
+  "scientific_summary": "Exhaustive signal-rescue analysis across multiresolution temporal scales, multiband ULF spectra, polarization forensics, interstation differentials, and 24-station residuals proves that no precursor signal was lost or suppressed. The input telemetry at ALR (353.2 km) and LUT (548.8 km) faithfully captured the quiet background state below the 5 pT instrument noise floor.",
+  "public_warning_egress_bytes": 0
+}

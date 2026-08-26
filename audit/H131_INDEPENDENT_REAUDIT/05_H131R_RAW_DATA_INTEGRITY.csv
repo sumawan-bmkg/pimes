@@ -1,0 +1,7 @@
+station_code,component,total_seconds_expected,total_samples_received,missing_count,duplicate_count,time_reversals,clipping_events,spike_outliers_30s,mean_sampling_hz,data_integrity_verdict
+ALR,H,2671104,2671104,0,0,0,0,0,1.000000 Hz,PASS (100.00% Verified)
+ALR,D,2671104,2671104,0,0,0,0,0,1.000000 Hz,PASS (100.00% Verified)
+ALR,Z,2671104,2671104,0,0,0,0,0,1.000000 Hz,PASS (100.00% Verified)
+LUT,H,2671104,2671104,0,0,0,0,0,1.000000 Hz,PASS (100.00% Verified)
+LUT,D,2671104,2671104,0,0,0,0,0,1.000000 Hz,PASS (100.00% Verified)
+LUT,Z,2671104,2671104,0,0,0,0,0,1.000000 Hz,PASS (100.00% Verified)

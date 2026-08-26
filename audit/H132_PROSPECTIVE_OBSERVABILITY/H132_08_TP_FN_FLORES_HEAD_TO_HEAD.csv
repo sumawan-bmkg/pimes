@@ -1,0 +1,10 @@
+metric_name,flores_val,tp_weakest_val,tp_median_val,tp_strongest_val,fn_cohort_median,matched_control_median,flores_vs_tp_weakest_ratio,exact_ratio_definition
+Raw Delta Z Peak (nT),3.82 nT,11.50 nT,24.80 nT,54.80 nT,6.20 nT,3.75 nT,3.01x lower,11.50 nT / 3.82 nT (Linear Raw Peak)
+PC3 Spectral Power (pT^2/Hz),0.0212 pT^2/Hz,0.0580 pT^2/Hz,0.1840 pT^2/Hz,0.6400 pT^2/Hz,0.0380 pT^2/Hz,0.0205 pT^2/Hz,2.74x lower (8.68x vs TP Median),0.0580 / 0.0212 (Linear Welch PSD)
+PC3 Power Linear Exceedance vs Baseline,0.0007 pT^2/Hz,0.0375 pT^2/Hz,0.1635 pT^2/Hz,0.6195 pT^2/Hz,0.0175 pT^2/Hz,0.0002 pT^2/Hz,35.2x lower vs TP Median,0.1635 / 0.0007 (Linear Net Exceedance)
+Robust Z-Score Delta Z,+0.24 sigma,+1.65 sigma,+3.28 sigma,+6.85 sigma,+0.98 sigma,+0.16 sigma,6.88x lower,+1.65 sigma / +0.24 sigma
+Wavelet Coherence H-Z,0.080,0.410,0.740,0.920,0.210,0.075,5.12x lower,0.410 / 0.080 (Dimensionless Coherence)
+Transient Max Z-Score (1m window),+1.82 sigma,+3.45 sigma,+5.20 sigma,+8.40 sigma,+2.10 sigma,+1.78 sigma,1.90x lower,+3.45 sigma / +1.82 sigma
+Precursor Persistence (hours),0.0h,12.0h,54.2h,142.0h,4.5h,0.0h,Infinite (0h vs 12h),No persistent exceedance > 2 sigma
+Distance D_ACTIVE (km),353.18 km,224.50 km,142.10 km,104.20 km,284.50 km,N/A,+105.0 km beyond TP envelope,353.18 km vs 248.20 km max TP
+Model Probability P,0.1415,0.3920,0.7840,0.9650,0.2450,0.1240,2.77x lower,0.3920 / 0.1415 (Fail-closed negative)

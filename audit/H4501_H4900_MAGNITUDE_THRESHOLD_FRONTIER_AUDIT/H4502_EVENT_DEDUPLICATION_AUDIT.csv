@@ -1,0 +1,3 @@
+audit_check,total_checked,duplicates_found,deduplication_method,verdict
+Exact Timestamp & Spatial Duplicates,1817,3,Spatial-temporal hash collision audit,PASS_DEDUPLICATED
+Cross-Catalog Collision,1817,0,Merge2026 internal sequence check,PASS_UNIQUE

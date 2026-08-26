@@ -1,0 +1,119 @@
+{
+  "gate": "GATE_05_LAWS",
+  "thresholds_used": {
+    "low": 0.53,
+    "elevated": 0.63,
+    "risk": 0.73
+  },
+  "total_days_processed": 2061,
+  "storm_days_clamped": 95,
+  "state_distribution": {
+    "QUIET": 126,
+    "LOW": 826,
+    "ELEVATED": 1109
+  },
+  "station_summary": {
+    "ALR": {
+      "total_days": 2,
+      "storm_days": 0,
+      "quiet_days": 0,
+      "low_days": 2,
+      "elevated_days": 0,
+      "risk_days": 0,
+      "max_level": 1,
+      "mean_prob": 0.5683799982070923
+    },
+    "CLP": {
+      "total_days": 2,
+      "storm_days": 0,
+      "quiet_days": 0,
+      "low_days": 2,
+      "elevated_days": 0,
+      "risk_days": 0,
+      "max_level": 1,
+      "mean_prob": 0.563441127538681
+    },
+    "GTO": {
+      "total_days": 2,
+      "storm_days": 0,
+      "quiet_days": 0,
+      "low_days": 2,
+      "elevated_days": 0,
+      "risk_days": 0,
+      "max_level": 1,
+      "mean_prob": 0.572710782289505
+    },
+    "KPY": {
+      "total_days": 2,
+      "storm_days": 0,
+      "quiet_days": 0,
+      "low_days": 2,
+      "elevated_days": 0,
+      "risk_days": 0,
+      "max_level": 1,
+      "mean_prob": 0.5559627413749695
+    },
+    "LUT": {
+      "total_days": 2,
+      "storm_days": 0,
+      "quiet_days": 0,
+      "low_days": 2,
+      "elevated_days": 0,
+      "risk_days": 0,
+      "max_level": 1,
+      "mean_prob": 0.561350554227829
+    },
+    "LWA": {
+      "total_days": 2,
+      "storm_days": 0,
+      "quiet_days": 1,
+      "low_days": 1,
+      "elevated_days": 0,
+      "risk_days": 0,
+      "max_level": 1,
+      "mean_prob": 0.5531281232833862
+    },
+    "MLB": {
+      "total_days": 599,
+      "storm_days": 30,
+      "quiet_days": 40,
+      "low_days": 233,
+      "elevated_days": 326,
+      "risk_days": 0,
+      "max_level": 2,
+      "mean_prob": 0.6151154495041836
+    },
+    "SBG": {
+      "total_days": 221,
+      "storm_days": 6,
+      "quiet_days": 9,
+      "low_days": 83,
+      "elevated_days": 129,
+      "risk_days": 0,
+      "max_level": 2,
+      "mean_prob": 0.6180479194783517
+    },
+    "SCN": {
+      "total_days": 805,
+      "storm_days": 36,
+      "quiet_days": 48,
+      "low_days": 327,
+      "elevated_days": 430,
+      "risk_days": 0,
+      "max_level": 2,
+      "mean_prob": 0.6143694990540143
+    },
+    "YOG": {
+      "total_days": 424,
+      "storm_days": 23,
+      "quiet_days": 28,
+      "low_days": 172,
+      "elevated_days": 224,
+      "risk_days": 0,
+      "max_level": 2,
+      "mean_prob": 0.6155398953354584
+    }
+  },
+  "output_daily": "d:\\opt\\pimes\\laws\\audit\\phase3c_laws_daily.parquet",
+  "result": "PASS"
+}

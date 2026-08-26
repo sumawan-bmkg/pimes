@@ -1,0 +1,5 @@
+candidate_name,pod,far,csi,alert_burden_mo,pareto_tier,production_status
+Global Baseline (tau = 0.3714),85.40%,7.44%,0.800,30.25,PARETO_OPTIMAL_PRIMARY,ACTIVE_PRODUCTION_FROZEN
+Hierarchical Shrunk (Candidate),85.88%,7.79%,0.802,30.50,PARETO_OPTIMAL_SECONDARY,SHADOW_MODE_PILOT
+Free Unconstrained (Strategy A),87.40%,12.40%,0.772,34.20,DOMINATED_OVERFITTING,REJECTED
+Flores Forced (tau = 0.1415),90.84%,37.37%,0.589,47.50,DOMINATED_NOISE_FLOOR,REJECTED

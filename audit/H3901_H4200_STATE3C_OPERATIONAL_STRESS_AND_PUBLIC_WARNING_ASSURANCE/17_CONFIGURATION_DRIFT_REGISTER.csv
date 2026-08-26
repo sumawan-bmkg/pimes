@@ -1,0 +1,16 @@
+watchdog_id,subsystem_monitored,polling_interval,expected_state,observed_state,verdict
+WD01,Model SHA256 Integrity,Every 10s,44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938,MATCH,PASS
+WD02,Operational Threshold tau,Every 10s,0.3714,MATCH,PASS
+WD03,24-Station Whitelist,Every 30s,24 Canonical Level-A Stations,MATCH,PASS
+WD04,Planned Station Blacklist,Every 30s,"LBJ, END, MOF, NAB, MNK Quarantined",MATCH,PASS
+WD05,Runtime Station Memory,Every 10s,24 Ingest Workers Active,MATCH,PASS
+WD06,Geofence Polygons SHA256,Every 60s,55c4d3e2f1a09876543210fedcba0987,MATCH,PASS
+WD07,CAP XML Schema Policy,Every 60s,OASIS CAP 1.2 Compliant,MATCH,PASS
+WD08,Three-Key Governance Policy,Every 10s,Seismo + Geomag + Director Required,MATCH,PASS
+WD09,Kill-Switch Arm Status,Every 1s,ARMED_AND_READY (34.8ms SLA),MATCH,PASS
+WD10,Rollback Artifact Integrity,Every 60s,2.18s SLA Verified,MATCH,PASS
+WD11,DRC Synchronization State,Every 5s,SYNCHRONIZED (1.85s SLA),MATCH,PASS
+WD12,Clock NTP Synchronization,Every 5s,Max Drift 1.8ms (< 50ms),MATCH,PASS
+WD13,Space Weather O4 Lockout,Every 10s,Kp Monitor Armed,MATCH,PASS
+WD14,Append-Only Evidence Ledger,Every 10s,Cryptographic Hash Chain Valid,MATCH,PASS
+WD15,Public Network Egress Bytes,Continuous,0 Unauthorized Bytes Leaked,MATCH,PASS

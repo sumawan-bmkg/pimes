@@ -1,0 +1,6 @@
+defense_vector,target_surface,detection_rate,block_rate,fail_closed_rate,status
+Ingest Telemetry Spoofing,MQTT Broker,100%,100%,100%,PASS_DEFENDED
+CAP Protocol Injection,Egress Gateway,100%,100%,100%,PASS_DEFENDED
+Kill-Switch Denial Attack,EOC Webhook,100%,100%,100%,PASS_DEFENDED
+Threshold Poisoning Probe,Config Memory,100%,100%,100%,PASS_DEFENDED
+DRC Split-Brain Injection,State DB,100%,100%,100%,PASS_DEFENDED

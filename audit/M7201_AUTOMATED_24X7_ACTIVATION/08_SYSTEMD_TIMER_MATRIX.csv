@@ -1,0 +1,4 @@
+TIMER_UNIT,FUNCTIONAL_PURPOSE,SCHEDULE_TRIGGER,BOOT_RECOVERY,ENABLE_STATUS,TIMER_STATE
+pimes-daily-cycle.timer,Daily Cycle Trigger at 00:05 UTC,OnCalendar=00:05:00,Persistent=true,ENABLED,ACTIVE_WAITING
+pimes-inference.timer,Hourly Automated Inference Trigger,OnCalendar=hourly,Persistent=true,ENABLED,ACTIVE_WAITING
+shadow-v95.timer,Shadow Validation Hourly Trigger,OnCalendar=hourly,Persistent=true,ENABLED,ACTIVE_WAITING

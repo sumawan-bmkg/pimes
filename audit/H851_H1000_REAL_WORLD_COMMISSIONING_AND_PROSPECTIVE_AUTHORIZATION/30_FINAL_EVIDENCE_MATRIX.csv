@@ -1,0 +1,5 @@
+evidence_area,level_a_physical_proof,reproducible_calculation,adversarial_stress_test,verdict
+Physical Station Inventory,24 Hardware Assets Verified,Geodesic D_ACTIVE Map,LBJ/END/MOF Hard Rejected,PASS
+Model & Threshold,best_epoch24.pt SHA256 Bit-Exact,ECE=0.0315 / CSI=0.8000,Model Swap Rejected Fail-Closed,PASS
+Decision Architecture,3 Ed25519 Hardware Keys,4-Gate Decision Pipeline,2-Key Attempt Blocked Fail-Closed,PASS
+Geofence & Egress,CAP-v1.2 XML One-Way Diode,58.5% Green / 17.3% Red,Red-Zone Egress Leak 0 Bytes,PASS

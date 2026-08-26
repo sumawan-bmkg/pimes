@@ -1,0 +1,81 @@
+{
+  "test_run_timestamp": "2026-08-25T23:48:09.865904+00:00",
+  "target_host": "10.20.229.43",
+  "target_date": "2026-08-26",
+  "total": 14,
+  "passed": 3,
+  "failed": 11,
+  "commissioning_eligible": false,
+  "results": [
+    {
+      "label": "Registry version identical",
+      "status": "FAIL",
+      "detail": "Got '', expected '1.0'"
+    },
+    {
+      "label": "Registry SHA-256 present and valid",
+      "status": "FAIL",
+      "detail": "config_sha256 = ..."
+    },
+    {
+      "label": "24/24 stations enumerated",
+      "status": "FAIL",
+      "detail": "Found 0 stations | Missing: {'LPS', 'SKB', 'GTO', 'KPY', 'SRG', 'JYP', 'TRD', 'SBG', 'SCN', 'TND', 'SMI', 'CLP', 'GSI', 'YOG', 'AMB', 'MLB', 'ALR', 'PLU', 'LWA', 'LWK', 'TNT', 'LUT', 'SRO', 'TRT'} | Extra: none"
+    },
+    {
+      "label": "Data provenance = LIVE (no synthetic fallback)",
+      "status": "PASS",
+      "detail": "Non-LIVE stations: none"
+    },
+    {
+      "label": "No synthetic/mock/dummy values in canonical report",
+      "status": "PASS",
+      "detail": "Tags found: none"
+    },
+    {
+      "label": "Raw telemetry timestamps valid (match report date)",
+      "status": "FAIL",
+      "detail": "Span: ''"
+    },
+    {
+      "label": "Model SHA-256 exact match",
+      "status": "FAIL",
+      "detail": "Server: ...\n       Expected: 44d96367b36b2af835eb8504..."
+    },
+    {
+      "label": "Configuration hash (config_sha256) present",
+      "status": "FAIL",
+      "detail": "config_sha256 = ..."
+    },
+    {
+      "label": "Inference completed (10/10 pipeline stages passed)",
+      "status": "FAIL",
+      "detail": "0/0 stages passed"
+    },
+    {
+      "label": "Daily report generated (report_id + SHA-256 present)",
+      "status": "FAIL",
+      "detail": "report_id= | SHA256=..."
+    },
+    {
+      "label": "Database persisted (today's report in history)",
+      "status": "FAIL",
+      "detail": "Available dates: ['2026-08-20', '2026-08-19', '2026-08-18', '2026-08-15', '2026-08-14']"
+    },
+    {
+      "label": "Dashboard retrieves same canonical report (SHA-256 match)",
+      "status": "FAIL",
+      "detail": "canonical=... dashboard=2f4452de07c6df2f..."
+    },
+    {
+      "label": "Report SHA-256 consistency (canonical == manifest)",
+      "status": "PASS",
+      "detail": "manifest=(not embedded)... canonical=..."
+    },
+    {
+      "label": "Public egress = 0 bytes (HARD-BLOCKED)",
+      "status": "FAIL",
+      "detail": "public_egress_bytes = -1"
+    }
+  ]
+}

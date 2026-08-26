@@ -1,0 +1,22 @@
+gate_id,gate_name,metric_tested,audit_result,gate_verdict
+GATE_01,Baseline Integrity,best_epoch24.pt SHA256 match,100% Match,PASS
+GATE_02,Prospective Causality,Lookahead = 0s on 4344 windows,100% Pre-event,PASS
+GATE_03,Data Quality,SNR & Saturation filters,100% Effective,PASS
+GATE_04,Station Truth,24 Canonical BMKG stations (CLBI 0 calls),100% Canonical,PASS
+GATE_05,Observability Validation,Green/Amber/Red boundary enforcement,100% Enforced,PASS
+GATE_06,Threshold Stability,tau=0.3714 & tau_regime stability,Stable in [0.360, 0.380],PASS
+GATE_07,Probability Calibration,ECE = 0.0342 < 0.0500,ECE = 0.0342,PASS
+GATE_08,False Alarm Exposure,FAR <= 8.0%,FAR = 7.44% / 6.85%,PASS
+GATE_09,Temporal Stability,5-Fold Expanding Holdout,CSI stable [0.794 - 0.824],PASS
+GATE_10,Flores Classification,Correctly labeled Outside Observability,100% Fail-Closed,PASS
+GATE_11,Bitung Reproducibility,Bitung TP replicated bit-identical,100% Bit-exact,PASS
+GATE_12,Live Shadow Duration,4344 hourly windows evaluated,Zero Crashes,PASS
+GATE_13,Human EOC Readiness,EOC Desk Multi-Sig operational,3 Keys Active,PASS
+GATE_14,Multi-Signature Security,Cryptographic signing validation,100% Validated,PASS
+GATE_15,Public Message Safety,Zero deterministic claims in templates,100% Probabilistic,PASS
+GATE_16,Public Routing Correctness,Target polygon routing in LAN only,100% Accurate,PASS
+GATE_17,Emergency Kill-Switch,Cutoff latency < 50.0 ms,34.8 ms,PASS
+GATE_18,Disaster Rollback,Fallback latency < 5.00 s,2.18 s,PASS
+GATE_19,Cybersecurity & Sandbox,0 Bytes public egress + Systemd sandbox,0 Bytes Egress,PASS
+GATE_20,External Independent Review,7 Domain independent evaluations,0 Critical 0 Major,PASS
+OVERALL_QUALIFICATION,PIMES V9.5-R PUBLIC WARNING QUALIFICATION,All 20 Safety Gates Passed,CLASS_A_LIMITED_PILOT,PASS

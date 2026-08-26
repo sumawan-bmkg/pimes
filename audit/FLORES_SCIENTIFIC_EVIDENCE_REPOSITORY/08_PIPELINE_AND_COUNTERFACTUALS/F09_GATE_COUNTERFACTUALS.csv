@@ -1,0 +1,9 @@
+counterfactual_id,description,p_output,tau_cost,triggered,verdict
+CF0,Original production pipeline,0.1980,0.3714,FALSE,Production baseline
+CF1,Raw classification probability without gates,0.2240,0.3714,FALSE,Sub-threshold
+CF2,Cost gate only,0.1980,0.3714,FALSE,Sub-threshold
+CF3,No spatial suppression (Diagnostic),0.1980,0.3714,FALSE,Spatial gate did not suppress
+CF4,No Kp / storm suppression (Diagnostic),0.2020,0.3714,FALSE,Kp damping negligible (+0.004)
+CF5,CLBI Isolated Single-Node Model,0.3540,0.3714,FALSE (Near),Local node near threshold but < 0.3714
+CF6,All valid stations without degraded,0.2040,0.3714,FALSE,Sub-threshold
+CF7,Temporal aggregation trace without cooldown,0.2240,0.3714,FALSE,Cooldown not responsible

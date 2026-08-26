@@ -1,0 +1,2 @@
+forensic_finding,model_inference_output,congruence_status,verdict
+No physical ULF signal at ALR (+0.13 dB),Model emitted quiet background P=0.1415,100% CONGRUENT,MODEL_OPERATED_CORRECTLY

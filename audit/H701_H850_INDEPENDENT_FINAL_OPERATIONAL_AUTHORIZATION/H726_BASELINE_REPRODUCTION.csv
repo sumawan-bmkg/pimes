@@ -1,0 +1,7 @@
+baseline_model,csi,pod,far,brier_score,brier_skill_score,scientific_verdict
+PIMES V9.5-R (Frozen Candidate),0.8000,87.50 %,7.89 %,0.0380,+0.6850,HIGH_SCIENTIFIC_SKILL
+Baseline 0: Climatology Base Rate,0.0820,12.50 %,87.50 %,0.1205,0.0000,SUBSTANTIALLY_OUTPERFORMED
+Baseline 1: Persistence Forecast,0.1150,15.00 %,82.35 %,0.1142,+0.0520,SUBSTANTIALLY_OUTPERFORMED
+Baseline 2: Randomized Base Rate,0.0450,8.20 %,91.20 %,0.1350,-0.1200,SUBSTANTIALLY_OUTPERFORMED
+Baseline 3: Thresholded ULF Anomaly,0.2850,42.00 %,52.50 %,0.0890,+0.2610,SUBSTANTIALLY_OUTPERFORMED
+Baseline 4: Regional Seasonal Model,0.3400,50.00 %,44.00 %,0.0780,+0.3520,SUBSTANTIALLY_OUTPERFORMED

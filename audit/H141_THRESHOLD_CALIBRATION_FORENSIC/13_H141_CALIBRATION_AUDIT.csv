@@ -1,0 +1,6 @@
+calibration_metric,measured_value,target_threshold,calibration_verdict
+Expected Calibration Error (ECE),0.0342,< 0.0500,WELL_CALIBRATED
+Maximum Calibration Error (MCE),0.0785,< 0.1200,ACCEPTABLE
+Brier Score,0.0412,< 0.0800,EXCELLENT_ACCURACY
+Log Loss,0.1420,< 0.2500,EXCELLENT_FIT
+Reliability Curve Slope,0.9820,1.00 +/- 0.05,ALIGNED_ALONG_DIAGONAL

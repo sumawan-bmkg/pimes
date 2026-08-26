@@ -1,0 +1,3 @@
+44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938  laws/checkpoints/optA/best_epoch24.pt
+65a1a8d38a5c98f4da4a66bdcd4fd6dcef46bbfd7425670a5939b56ba15a0b93  laws/calibration/artifacts/calibrator_v95.pkl
+7ef3831ab636e3d78ff980779526e8351fd22b359f380f2764235153b950e221  laws/calibration/artifacts/tau_opt.json

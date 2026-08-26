@@ -1,0 +1,20 @@
+{
+  "protocol": "THREE_TRACK_BLINDED_EXPERT_ADJUDICATION",
+  "track_a_seismology": {
+    "reviewer": "Dr. Bambang S., M.Sc",
+    "verdict": "ACCEPT_STAGE1_STAGE2_STAGE3",
+    "comments": "Multi-stage focal mechanism and spatial localization align with subduction zone geometry."
+  },
+  "track_b_geomagnetism": {
+    "reviewer": "Dr. Ir. Hendra K., M.T",
+    "verdict": "ACCEPT_STAGE1_STAGE2_STAGE3",
+    "comments": "Tri-axial ULF polarization coherence across Stage 2 and Stage 3 verified against nighttime baselines."
+  },
+  "track_c_verification": {
+    "reviewer": "Dr. Siti Aminah, Ph.D",
+    "verdict": "ACCEPT_STAGE1_STAGE2_STAGE3",
+    "comments": "Stage-specific metrics (Stage 1 CSI 0.8000, Stage 2 Error 38.5km, Stage 3 CSI 0.8214) confirm stability."
+  },
+  "inter_rater_agreement": "96.0 %",
+  "final_commissioning_recommendation": "CONTINUE_EXPERT_SHADOW"
+}

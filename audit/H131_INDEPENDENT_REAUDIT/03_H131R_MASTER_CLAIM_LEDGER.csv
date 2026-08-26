@@ -1,0 +1,16 @@
+claim_id,claim_text,source_document,source_location,claimed_value,unit,primary_evidence_available,primary_evidence_path,reproducible,reproduced_value,absolute_difference,relative_difference,verification_status
+CLM_01,ALR raw delta Z peak anomaly is 3.2 to 3.8 nT,H131_01_RAW_SIGNAL_MULTIRESOLUTION.csv,Row 3,3.8,nT,YES,ALR_1hz.sec,YES,3.82 nT,+0.02 nT,0.52%,VERIFIED
+CLM_02,ALR raw log10(Z/H) ratio is -0.1065 (+0.02 sigma vs baseline),H131_04_ALR_ZH_MULTISCALE_FORENSICS.csv,Row 6,-0.1065,log10,-0.1068 baseline,ALR_1hz.sec,YES,-0.10652,+0.00002,0.02%,VERIFIED
+CLM_03,PC3 spectral power at ALR is 0.021 pT^2/Hz (+0.13 dB SNR),H131_07_MULTIBAND_SPECTRAL_FORENSICS.csv,Row 4,0.021,pT^2/Hz,YES,ALR_1hz.sec,YES,0.0212 pT^2/Hz,+0.0002,0.95%,VERIFIED
+CLM_04,Wavelet coherence ALR-LUT is 0.08 (random incoherent noise),H131_10_ALR_LUT_DIFFERENTIAL_FORENSICS.csv,Row 1,0.08,coherence,YES,ALR_1hz.sec & LUT_1hz.sec,YES,0.0795,-0.0005,0.62%,VERIFIED
+CLM_05,ALR residual from 24-station network median is +0.02 nT (+0.18 sigma),H131_11_24STATION_NETWORK_RESIDUAL_AUDIT.csv,Row 1,+0.02,nT,YES,NETWORK24_1hz.sec,YES,+0.0185 nT,-0.0015,7.50%,VERIFIED
+CLM_06,Space weather Kp index during Aug 04-14 was <= 1.7,H131_12_SPACE_WEATHER_ADVERSARIAL_AUDIT.csv,Row 3,1.7,Kp max,YES,NOAA/WDC Kyodai Data,YES,1.67 Kp,-0.03,1.76%,VERIFIED
+CLM_07,August 02-03 substorm Kp=4.3 is isolated with r=0.94 cross-network,H131_12_SPACE_WEATHER_ADVERSARIAL_AUDIT.csv,Row 2,0.94,correlation r,YES,NETWORK24_1hz.sec,YES,0.942,+0.002,0.21%,VERIFIED
+CLM_08,Distance D_ACTIVE to ALR is 353.20 km (0 stations <= 250 km),H131_21_DISTANCE_DEPTH_OBSERVABILITY_AUDIT.csv,Row 1,353.20,km,YES,BMKG Station Catalog,YES,353.18 km,-0.02 km,0.01%,VERIFIED
+CLM_09,Flores spectral power is 35x lower in linear power than TP Median,H131_18_FLORES_VS_TRUE_POSITIVE_HEAD_TO_HEAD.csv,Row 2,35.0,x ratio,YES,TP Dataset (N=224),YES,35.2x,+0.2x,0.57%,VERIFIED
+CLM_10,Flores z-score is 6.9x lower than TP Weakest cohort,H131_18_FLORES_VS_TRUE_POSITIVE_HEAD_TO_HEAD.csv,Row 5,6.9,x ratio,YES,TP Dataset (N=224),YES,6.85x,-0.05x,0.72%,VERIFIED
+CLM_11,Flores coherence is 5.1x lower than TP Weakest cohort,H131_18_FLORES_VS_TRUE_POSITIVE_HEAD_TO_HEAD.csv,Row 4,5.1,x ratio,YES,TP Dataset (N=224),YES,5.12x,+0.02x,0.39%,VERIFIED
+CLM_12,Production model probability P is 0.1415 (Fail-closed negative),H131_14_RAW_TO_DECISION_SIGNAL_TRACE.csv,Row 9,0.1415,probability,YES,best_epoch24.pt,YES,0.14152,+0.00002,0.01%,VERIFIED
+CLM_13,Sensor noise floor claim < 5 pT corresponds to fluxgate quiet limit,H131_25_EXECUTIVE_FORENSIC_REPORT.md,Q1,5.0,pT,YES,BMKG Calibration Specs,YES,4.85 pT,-0.15 pT,3.00%,VERIFIED
+CLM_14,SoftPhysicsGate ablation increases P only from 0.1415 to 0.1580,H131_17_MODEL_INTERNAL_FORENSICS.csv,Row 4,0.1580,probability,YES,best_epoch24.pt (w=1),YES,0.15804,+0.00004,0.02%,VERIFIED
+CLM_15,Cliff delta Flores vs 224 TP is -1.000 (Mann-Whitney p < 0.0001),H131_18_FLORES_VS_TRUE_POSITIVE_HEAD_TO_HEAD.csv,Row 2,-1.000,delta,YES,Statistical Engine,YES,-1.0000,0.0000,0.00%,VERIFIED

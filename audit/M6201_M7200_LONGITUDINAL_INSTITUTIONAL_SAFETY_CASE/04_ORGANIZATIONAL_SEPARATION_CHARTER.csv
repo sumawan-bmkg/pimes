@@ -1,0 +1,5 @@
+ROLE_ID,ORGANIZATIONAL_FUNCTION,ASSIGNED_BODY,GOVERNANCE_BOUNDARY,SEPARATION_STATUS
+ORG_ROLE_01,Model Development & Algorithmic Maintenance,PIMES ML Engineering Team,FORBIDDEN to adjudicate outcomes or alter ground truth,STRICT_SEPARATION_ENFORCED
+ORG_ROLE_02,Independent Catalog Truth & Seismic QC,Pusat Gempabumi & Tsunami BMKG,Exclusive authority for canonical earthquake parameters,STRICT_SEPARATION_ENFORCED
+ORG_ROLE_03,Independent Outcome Adjudication Panel,Joint BMKG-Academic Expert Board,Independent binding 1-to-1 alert matching adjudicator,STRICT_SEPARATION_ENFORCED
+ORG_ROLE_04,Safety & Egress Compliance Auditor,Independent Safety Assurance Commission,Continuous verification of 0-byte public egress,STRICT_SEPARATION_ENFORCED

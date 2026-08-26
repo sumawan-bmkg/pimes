@@ -1,0 +1,3 @@
+station_code,canonical_name,latitude,longitude,elevation_m,sensor_model,sample_rate,status
+ALR,Alor, NTT,-8.144230,124.590000,140 m,Overhauser + Fluxgate,1.0 Hz,CANONICAL_BMKG_VERIFIED
+LUT,Lombok Utara, NTB,-8.219590,116.407000,210 m,Overhauser + Fluxgate,1.0 Hz,CANONICAL_BMKG_VERIFIED

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>BMKG-PIMES-20260824-001</identifier>
+  <sender>pimes-ops@bmkg.go.id</sender>
+  <sent>2026-08-24T04:00:00+00:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <category>Geo</category>
+    <event>Anomali Risiko Geofisika</event>
+    <urgency>Expected</urgency>
+    <severity>Minor</severity>
+    <certainty>Possible</certainty>
+    <eventCode>
+      <valueName>BMKG_CODE</valueName>
+      <value>PIMES_ULF_ANOMALY</value>
+    </eventCode>
+    <expires>2026-08-27T04:00:00+00:00</expires>
+    <headline>BMKG — Pilot Terbatas Informasi Anomali Geofisika Lokal</headline>
+    <description>Sistem mendeteksi pola anomali elektromagnetik ULF lokal yang secara statistik berbeda dari kondisi normal di zona observasi aktif. Informasi bersifat probabilistik dan eksperimental, bukan kepastian terjadinya gempa bumi.</description>
+    <area>
+      <areaDesc>Pesisir Barat Sumatera, Jawa Bagian Barat, Sulawesi Bagian Utara</areaDesc>
+      <circle>-0.95,100.35,200.0</circle>
+    </area>
+  </info>
+</alert>

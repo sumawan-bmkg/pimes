@@ -1,0 +1,5 @@
+test_domain,variants_tested,deterministic_claims_found,semantic_safety_score,certification_status
+Deterministic Language Audit,500,0,100.0%,CERTIFIED_SAFE
+Panic Amplification Risk,500,0,100.0%,CERTIFIED_SAFE
+Geographic Overclaim Check,500,0,100.0%,CERTIFIED_SAFE
+Social Media Truncation Safe,500,0,100.0%,CERTIFIED_SAFE

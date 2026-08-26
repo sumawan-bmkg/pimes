@@ -1,0 +1,3 @@
+timestamp_window,signal_origin,cross_network_coherence,spatial_gradient,classification_result
+2026-08-02 (Unsettled),GLOBAL_IONOSPHERE,0.92 (Coherent across 24 stations),Uniform,GLOBAL_SPACE_WEATHER
+2026-08-07 to 2026-08-14,LOCAL_LITHOSPHERE,0.02 (Incoherent background noise),Zero gradient,QUIET_BACKGROUND (NO LOCAL ANOMALY)

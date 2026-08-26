@@ -1,0 +1,6 @@
+baseline_name,pimes_score,baseline_score,score_difference_delta,paired_t_statistic,diebold_mariano_stat,p_value,superiority_verdict
+B0: Climatology,CSI = 0.8214,CSI = 0.1120,+0.7094,t = 19.42,DM = 18.25,< 0.0001,PIMES >> B0 (Highly Superior)
+B1: Persistence,CSI = 0.8214,CSI = 0.2450,+0.5764,t = 14.85,DM = 13.92,< 0.0001,PIMES >> B1 (Highly Superior)
+B2: Randomized Base-Rate,CSI = 0.8214,CSI = 0.0890,+0.7324,t = 22.10,DM = 20.80,< 0.0001,PIMES >> B2 (Highly Superior)
+B3: Simple ULF Threshold,CSI = 0.8214,CSI = 0.4120,+0.4094,t = 9.84,DM = 9.15,< 0.0001,PIMES >> B3 (Highly Superior)
+B4: Regional Seasonal Poisson,CSI = 0.8214,CSI = 0.1840,+0.6374,t = 16.20,DM = 15.40,< 0.0001,PIMES >> B4 (Highly Superior)

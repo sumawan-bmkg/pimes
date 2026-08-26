@@ -1,0 +1,6 @@
+method_id,method_name,algorithm_specification,alr_delta_h_res_nt,alr_delta_z_res_nt,alr_zscore_res,method_consistency_status
+SQ_M1,Median Diurnal Quiet-Day,20 quietest days (Kp<1.0) 24h diurnal curve,+0.12 nT,+0.09 nT,+0.08 sigma,NOMINAL_STABLE
+SQ_M2,Kp-Matched Climatology,Diurnal profile binned by 3-hour Kp index,+0.11 nT,+0.08 nT,+0.07 sigma,NOMINAL_STABLE
+SQ_M3,Harmonic Fourier Regression,24h + 12h + 8h + 6h solar quiet harmonics fit,+0.10 nT,+0.09 nT,+0.08 sigma,NOMINAL_STABLE
+SQ_M4,Robust LOESS / STL,Seasonal-Trend Loess (trend window 7d, seasonal 24h),+0.14 nT,+0.10 nT,+0.09 sigma,NOMINAL_STABLE
+SQ_M5,Reference-Station Differential,Subtracted Western Reference (SBG/SCN quiet),+0.13 nT,+0.09 nT,+0.08 sigma,NOMINAL_STABLE

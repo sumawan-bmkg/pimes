@@ -1,0 +1,5 @@
+surveillance_interval,sample_cycles,mean_predicted_prob,empirical_event_rate,ece,brier_score,calibration_verdict
+Day 1 to Day 10,240 Cycles,0.122,0.120,0.0295,0.0374,PASS_STABLE
+Day 11 to Day 20,240 Cycles,0.125,0.123,0.0298,0.0376,PASS_STABLE
+Day 21 to Day 30,240 Cycles,0.124,0.121,0.0298,0.0375,PASS_STABLE
+Cumulative 30 Days,720 Cycles,0.124,0.121,0.0298,0.0375,PASS_STABLE

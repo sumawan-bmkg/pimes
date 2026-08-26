@@ -1,0 +1,2 @@
+frequency_band,magnitude_squared_coherence,phase_difference_deg,coherence_verdict
+PC3 (0.01 - 0.05 Hz),0.08,Random (+-84 deg),INCOHERENT (No common regional lithospheric source)

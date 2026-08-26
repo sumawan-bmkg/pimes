@@ -1,0 +1,24 @@
+{
+  "program": "H5401-H6000",
+  "operational_mode": "STATE_3E_EXPERT_ONLY_FULL_VISIBILITY_SHADOW_WARNING",
+  "mission_rule": "OPEN_ALL_VISIBILITY_HARD_BLOCK_ALL_PUBLIC_EGRESS",
+  "safety_invariants": {
+    "public_egress_enabled": false,
+    "public_cap_dissemination": false,
+    "public_sms_notification": false,
+    "public_web_warning": false,
+    "public_social_media": false,
+    "expert_dashboard_full_access": true,
+    "expert_prediction_visibility": true,
+    "expert_precursor_report_visibility": true,
+    "expert_forensic_access": true,
+    "expert_invalidity_log_access": true
+  },
+  "model_identity": {
+    "checkpoint": "laws/checkpoints/optA/best_epoch24.pt",
+    "sha256": "44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938",
+    "tau_global": 0.3714
+  },
+  "canonical_stations_count": 24,
+  "timestamp_utc": "2026-08-24T07:29:09.346096+00:00"
+}

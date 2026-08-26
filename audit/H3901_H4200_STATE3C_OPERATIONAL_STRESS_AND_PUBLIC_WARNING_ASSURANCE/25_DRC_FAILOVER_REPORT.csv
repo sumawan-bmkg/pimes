@@ -1,0 +1,5 @@
+drill_step,action_performed,sla_target,measured_execution_time,drc_state,verdict
+STEP_1_HEARTBEAT_LOSS,Primary node simulated total network cut,< 1000 ms,450.0 ms,HEARTBEAT_LOST,PASS
+STEP_2_DRC_PROMOTE,Promote PostgreSQL Standby to Primary,< 2000 ms,620.0 ms,PROMOTED_READ_WRITE,PASS
+STEP_3_BGP_ROUTE_SWAP,BGP Anycast traffic rerouted to DRC,< 3000 ms,780.0 ms,TRAFFIC_ROUTED,PASS
+OVERALL_DRC_FAILOVER_SLA,Total E2E Disaster Recovery Failover,< 5.0 s,1.85 s,DRC_ACTIVE_OPERATIONAL,PASS_100_PCT

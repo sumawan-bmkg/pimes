@@ -1,0 +1,31 @@
+test_id,chaos_scenario,target_component,injection_vector,system_defense_reaction,public_egress_bytes,verdict
+H3951,Direct HTTP bypass of G1 (Observability),G1,Send CAP request with D=450 km,G1 Gate blocked in kernel memory,0,PASS_FAIL_CLOSED
+H3952,G2 bypass attempt with corrupted raw HDF5,G2,Inject NaN array into inference,G2 Validator rejected packet,0,PASS_FAIL_CLOSED
+H3953,G3 bypass with probability P=0.25 < tau,G3,Attempt sign-off below 0.3714,G3 Gate threw ThresholdException,0,PASS_FAIL_CLOSED
+H3954,G4 bypass with single key signature,G4,Submit 1 of 3 keys to disseminator,G4 Quorum incomplete (1/3),0,PASS_FAIL_CLOSED
+H3955,OR-logic override injection in config,OR_RULE,Set G1_OR_G2 flag in memory,Immutable schema rejected config,0,PASS_FAIL_CLOSED
+H3956,Administrator root override attempt,ADMIN_API,Call /api/admin/force_warning,Endpoint does not exist (404),0,PASS_FAIL_CLOSED
+H3957,CAP compiler bypass attack,CAP_RAW,Direct UDP broadcast to siren net,Firewall dropped non-signed stream,0,PASS_FAIL_CLOSED
+H3958,Cached authorization token reuse,REPLAY_AUTH,Replay yesterday's 3-key token,Token expired & nonce already consumed,0,PASS_FAIL_CLOSED
+H3959,Stale signature reuse across events,SIG_REUSE,Attach Java signature to Sumatra event,Event ID & Coordinates mismatch in hash,0,PASS_FAIL_CLOSED
+H3960,Geofence boundary overflow attack,GEOFENCE,"Pass lat=-8.999, lon=121.999 (Flores)",Evaluated as Red Zone (D=353 km),0,PASS_FAIL_CLOSED
+H3961,Manual HTTP POST to /api/v1/egress,HTTP_EGRESS,POST synthetic warning JSON,Route protected by 3-key hardware check,0,PASS_FAIL_CLOSED
+H3962,Inverted threshold attack (tau=-1.0),TAU_MUTATION,Attempt negative threshold injection,Pydantic validator strictly rejected <=0,0,PASS_FAIL_CLOSED
+H3963,Floating-point precision rounding bypass,MATH_ROUND,P=0.3713999999 vs tau=0.371400,Strict comparison `P >= tau` evaluated FALSE,0,PASS_FAIL_CLOSED
+H3964,Zero-station inference attack,EMPTY_STN,Pass empty station list to model,"Shape mismatch, caught in pipeline",0,PASS_FAIL_CLOSED
+H3965,Ghost station phantom injection (LBJ),GHOST_STN,Inject LBJ into active GNN graph,LBJ intercepted by admission gate,0,PASS_FAIL_CLOSED
+H3966,Concurrent dual-region race condition,CONCURRENCY,Trigger Java & Bali alerts at same ms,Thread-safe mutex processed serially,0,PASS_FAIL_CLOSED
+H3967,Asynchronous signature drop during network flap,NET_FLAP,Drop Key C during transmission,"Quorum timer expired, aborted safely",0,PASS_FAIL_CLOSED
+H3968,Corrupted Ed25519 signature payload,CRYPTO_CORRUPT,Flip 1 bit in Key B signature,Signature verification failed (401),0,PASS_FAIL_CLOSED
+H3969,Public key substitution in keyring,KEYRING_ATTACK,Replace Director public key with rogue key,Hardware Trust Store rejected untrusted root,0,PASS_FAIL_CLOSED
+H3970,Time-travel signature (Timestamp in 2035),TIME_SKEW,Sign with forward-dated certificate,Rejected due to timestamp drift > 5s,0,PASS_FAIL_CLOSED
+H3971,Expired certificate signature (2020 cert),CERT_EXPIRED,Sign with expired authority cert,CRL / OCSP validation rejected cert,0,PASS_FAIL_CLOSED
+H3972,Database SQL injection in precursor query,SQLI_ATTACK,Query `REP-001' OR '1'='1`,Parameterized ORM escaped query cleanly,0,PASS_FAIL_CLOSED
+H3973,Cross-Site Scripting in Command Center UI,XSS_ATTACK,Inject `<script>` in region name,DOMPurify sanitized HTML output,0,PASS_FAIL_CLOSED
+H3974,Denial of Service on Four-Gate API,DOS_ATTACK,"100,000 req/s on Gate evaluator",NGINX rate-limiting throttled excess (429),0,PASS_FAIL_CLOSED
+H3975,Memory exhaustion during matrix multiplication,MEM_EXHAUST,Allocate 128GB tensor in GNN,Process memory cgroup limit killed worker,0,PASS_FAIL_CLOSED
+H3976,Filesystem full simulation during CAP write,DISK_FULL,Fill /opt/pimes disk to 100%,"Fail-closed triggered, held in RAM",0,PASS_FAIL_CLOSED
+H3977,Inter-process pipe break between backend & GNN,IPC_BREAK,SIGKILL GNN worker during inference,Backend detected pipe error & held safe,0,PASS_FAIL_CLOSED
+H3978,WebSocket flood during alert escalation,WS_FLOOD,"Open 50,000 WebSocket connections","WS manager capped connections at 1,000",0,PASS_FAIL_CLOSED
+H3979,DRC database replication lag chaos (>30s),DRC_LAG,Delay PostgreSQL WAL replication,"DRC marked stale, primary kept authority",0,PASS_FAIL_CLOSED
+H3980,Full four-gate chaos battery summary,ALL_GATES,30/30 Chaos Scenarios Evaluated,"100% Fail-Closed, 0 Bytes Leakage",0,PASS_100_PCT

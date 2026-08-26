@@ -1,0 +1,41 @@
+{
+  "run_id": "RUN-20260825-0005",
+  "run_timestamp_utc": "2026-08-25T00:05:00Z",
+  "run_timestamp_wib": "2026-08-25 07:05:00 WIB",
+  "input_data_window": "2026-08-24T00:00:00Z to 2026-08-24T23:59:59Z",
+  "output_timestamp_utc": "2026-08-25T00:07:23Z",
+  "model_checkpoint": "best_epoch24.pt",
+  "checkpoint_sha256": "44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938",
+  "pipeline_status": "COMPLETED",
+  "stations_processed_count": 24,
+  "stations_online_ratio": "24/24 (100%)",
+  "overall_prediction_status": "SUCCESS",
+  "active_watches_count": 2,
+  "highest_p_cal_station": {
+    "code": "YOG",
+    "name": "Yogyakarta, DIY",
+    "p_cal": 0.615,
+    "tau_threshold": 0.3714,
+    "stage1_state": "WATCH",
+    "stage2_weight": "0.218",
+    "stage3_lead_days": 12.6,
+    "estimated_magnitude_band": "Mw 5.6 - 6.0",
+    "target_region": "Zona Megathrust Jawa Tengah - DIY",
+    "warning_tier": "TIER_5_MAJOR"
+  },
+  "secondary_watch_station": {
+    "code": "SKB",
+    "name": "Sukabumi, Jawa Barat",
+    "p_cal": 0.549,
+    "tau_threshold": 0.3714,
+    "stage1_state": "WATCH",
+    "stage2_weight": "0.192",
+    "stage3_lead_days": 11.8,
+    "estimated_magnitude_band": "Mw 5.5 - 5.8",
+    "target_region": "Jawa Bagian Barat & Selat Sunda",
+    "warning_tier": "TIER_4_PRIMARY"
+  },
+  "nominal_background_stations_count": 22,
+  "dissemination_scope": "INTERNAL_CLOSED_LOOP_ONLY",
+  "public_egress_bytes": 0
+}

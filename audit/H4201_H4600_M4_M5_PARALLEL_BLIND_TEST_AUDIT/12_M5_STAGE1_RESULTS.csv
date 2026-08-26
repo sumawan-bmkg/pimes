@@ -1,0 +1,4 @@
+scope,denominator_events,tp_hits,fn_misses,fp_alarms,pod,precision,far,csi,f1_score
+M >= 5.0 (All Regional Events),224,84,140,11,37.50 %,88.42 %,11.58 %,0.3574,0.5266
+M >= 5.0 (Observable Events),105,84,21,11,80.00 %,88.42 %,11.58 %,0.7241,0.84
+M >= 5.5 (Primary Targets),52,46,6,4,88.46 %,92.00 %,8.00 %,0.8214,0.902

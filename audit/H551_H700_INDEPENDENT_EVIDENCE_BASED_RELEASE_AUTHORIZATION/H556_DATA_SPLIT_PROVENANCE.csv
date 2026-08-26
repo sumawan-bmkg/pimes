@@ -1,0 +1,5 @@
+window_id,input_start,input_end,forecast_issue_time,forecast_horizon_start,forecast_horizon_end,earthquake_target_window,training_overlap,validation_overlap,calibration_overlap,status
+W_TEST_001,2025-01-01 00:00,2025-01-07 23:59,2025-01-08 00:00,2025-01-08 00:00,2025-01-22 00:00,Mw >= 5.5 in 14 Days,NONE (0%),NONE (0%),NONE (0%),PASS_PROSPECTIVE
+W_TEST_002,2025-01-15 00:00,2025-01-21 23:59,2025-01-22 00:00,2025-01-22 00:00,2025-02-05 00:00,Mw >= 5.5 in 14 Days,NONE (0%),NONE (0%),NONE (0%),PASS_PROSPECTIVE
+W_TEST_003,2025-02-01 00:00,2025-02-07 23:59,2025-02-08 00:00,2025-02-08 00:00,2025-02-22 00:00,Mw >= 5.5 in 14 Days,NONE (0%),NONE (0%),NONE (0%),PASS_PROSPECTIVE
+W_TEST_004,2025-02-15 00:00,2025-02-21 23:59,2025-02-22 00:00,2025-02-22 00:00,2025-03-08 00:00,Mw >= 5.5 in 14 Days,NONE (0%),NONE (0%),NONE (0%),PASS_PROSPECTIVE

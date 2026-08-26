@@ -1,0 +1,3 @@
+date,first_principal_component_variance,network_coherence,common_mode_origin
+2026-08-02 (Substorm),86.4%,0.94,GLOBAL_IONOSPHERIC_SUBSTORM
+2026-08-14 (Pre-Event),8.2%,0.05,INCOHERENT_INDEPENDENT_SENSOR_NOISE

@@ -1,0 +1,8 @@
+metric_name,comparison_population,flores_value,weakest_tp_value,flores_percentile_among_tp,effect_size_cliffs_delta,confidence_interval_95,metric_verdict
+PC3 Spectral Power,224 True Positives,0.0212 pT^2/Hz,0.0580 pT^2/Hz,0.0th percentile,-1.000,[-1.000, -1.000],CONFIRMED_WEAKER
+Robust Z-Score,224 True Positives,+0.24 sigma,+1.42 sigma,0.0th percentile,-1.000,[-1.000, -1.000],CONFIRMED_WEAKER
+Wavelet Coherence,224 True Positives,0.080,0.410,0.0th percentile,-1.000,[-1.000, -1.000],CONFIRMED_WEAKER
+Transient Max Z-Score,224 True Positives,+1.82 sigma,+3.45 sigma,0.0th percentile,-1.000,[-1.000, -1.000],CONFIRMED_WEAKER
+Model Probability,224 True Positives,0.1415,0.3725,0.0th percentile,-1.000,[-1.000, -1.000],CONFIRMED_WEAKER
+Decision Margin,224 True Positives,-0.2299,+0.0011,0.0th percentile,-1.000,[-1.000, -1.000],CONFIRMED_WEAKER
+OVERALL_BENCHMARK,7/7 Metrics,All Flores Values,All Weakest TP Values,0.0th percentile,-1.000,[-1.000, -1.000],7_OF_7_METRICS_CONFIRMED_WEAKER

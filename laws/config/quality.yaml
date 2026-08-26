@@ -1,0 +1,13 @@
+# Ingestion Data Quality Configuration
+version: "1.0.0"
+created_at: "2026-08-13T13:26:00Z"
+author: "Antigravity"
+description: "Data Ingestion Validation checks thresholds"
+
+checks:
+  expected_sampling_rate_hz: 0.01667 # 1-minute pooled ULF data
+  max_missing_samples_percent: 10.0
+  max_consecutive_missing_minutes: 30
+  flatline_variance_threshold: 1e-6
+  saturation_amplitude_limit: 10000.0 # raw nT sensor limit
+  freshness_tolerance_seconds: 7200 # 2 hours

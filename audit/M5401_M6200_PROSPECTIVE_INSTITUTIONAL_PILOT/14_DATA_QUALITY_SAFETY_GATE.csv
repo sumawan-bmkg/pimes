@@ -1,0 +1,5 @@
+SAFETY_GATE_ID,DATA_QUALITY_CRITERION,VERIFIED_OBSERVATION,GATE_STATUS
+GATE_QC_01,Sensor Noise Floor < 0.01 nT/sqrt(Hz),0.008 nT Measured,PASSED
+GATE_QC_02,GPS/PPS Clock Offset < 5.0 ms,0.18 ms Measured,PASSED
+GATE_QC_03,Packet Completeness >= 99.0%,99.98 % Measured,PASSED
+GATE_QC_04,Sensor Saturation Check,0 Saturation Events Detected,PASSED

@@ -1,0 +1,32 @@
+# LAWS Warning Policy Config
+version: "1.0.0"
+policy_version: "v1.0"
+created_at: "2026-08-13T13:26:00Z"
+author: "Antigravity"
+description: "Hysteresis-based 4-level warning operational policy configuration"
+
+states:
+  LEVEL_0: "QUIET"
+  LEVEL_1: "LOW"
+  LEVEL_2: "ELEVATED"
+  LEVEL_3: "RISK"
+
+# Configured threshold values. Kept as TBD (To Be Calibrated) initially.
+thresholds:
+  probability:
+    quiet_to_low: "TBD"
+    low_to_elevated: "TBD"
+    elevated_to_risk: "TBD"
+  hysteresis:
+    risk_to_elevated_offset: "TBD"
+    elevated_to_low_offset: "TBD"
+    low_to_quiet_offset: "TBD"
+
+persistence:
+  low_min_duration_hours: "TBD"
+  elevated_min_duration_hours: "TBD"
+  risk_min_duration_hours: "TBD"
+
+network:
+  minimum_station_consensus: "TBD"
+  minimum_spatial_coherence: "TBD"

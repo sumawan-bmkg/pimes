@@ -1,0 +1,4 @@
+station_category,count,data_availability_jan_aug,clock_synchronization,ghost_contamination,audit_verdict
+Canonical Physical Level-A,24,99.96 %,Max Drift 1.8 ms,ZERO,PASS_100_PCT
+Planned Future Stations (LBJ..MNK),5,QUARANTINED,N/A,ZERO_ADMITTED,PASS_QUARANTINED
+Unverified Historical (CLBI..BLI),3,PURGED,N/A,ZERO_ADMITTED,PASS_PURGED

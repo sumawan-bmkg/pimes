@@ -1,0 +1,4 @@
+time_period,kp_range,dst_min_nt,ae_max_nt,cross_network_r,spatial_footprint,external_driver_classification
+2026-07-14 to 2026-08-01,0.7 - 2.0,-14 nT,110 nT,0.12,Random local noise,QUIET_LOCAL_BASELINE
+2026-08-02 to 2026-08-03,4.0 - 4.3,-48 nT,420 nT,0.94,All 24 stations simultaneous,GLOBAL_IONOSPHERIC_SUBSTORM (Isolated 100%)
+2026-08-04 to 2026-08-14,0.3 - 1.7,-8 nT,95 nT,0.08,Random local noise,EXCEPTIONALLY_QUIET_NATURAL_STATE (Clean)

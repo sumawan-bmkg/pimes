@@ -1,0 +1,7 @@
+AUTHORIZATION_NODE,QUORUM_AVAILABILITY,REDUNDANCY_PROVISION,SINGLE_POINT_FAILURE_AUDIT,RESILIENCE_STATUS
+ROLE_01 (Kepala BMKG),Quorum Met (100%),Designated Alternate Active,Zero Single-Point of Failure,PASSED
+ROLE_02 (Deputi Geofisika),Quorum Met (100%),Designated Alternate Active,Zero Single-Point of Failure,PASSED
+ROLE_03 (Kapus Gempabumi),Quorum Met (100%),Designated Alternate Active,Zero Single-Point of Failure,PASSED
+ROLE_04 (Chief Seismologist),Quorum Met (100%),Dual-Officer Roster,Zero Single-Point of Failure,PASSED
+ROLE_05 (Chief Geomagnetist),Quorum Met (100%),Dual-Officer Roster,Zero Single-Point of Failure,PASSED
+ROLE_06 (Perwira Jaga EOC),24/7 Continuous (100%),3-Shift Redundancy,Zero Single-Point of Failure,PASSED

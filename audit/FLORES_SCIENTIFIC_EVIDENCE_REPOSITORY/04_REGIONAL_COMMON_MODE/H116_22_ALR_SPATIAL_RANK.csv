@@ -1,0 +1,3 @@
+audit_parameter,alr_rank,network_total,spatial_outlier_status
+Pre-Event PC3 ULF Power,12,24 Stations,NOT_A_SPATIAL_OUTLIER (Rank 12/24 is median)
+Pre-Event log10(Z/H),11,24 Stations,NOT_A_SPATIAL_OUTLIER (Rank 11/24 is median)

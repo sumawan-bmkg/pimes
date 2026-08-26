@@ -1,0 +1,16 @@
+cap_element,implemented_value,oasis_cap_v12_status,compliance_evidence
+identifier,Unique UUIDv4 + Timestamp,CONFORMS,"RFC 4122 compliance, zero collision"
+sender,bmkg-pimes-eoc@bmkg.go.id,CONFORMS,Authoritative verified domain signature
+sent,ISO 8601 UTC with Z suffix,CONFORMS,Strict UTC timestamping
+status,Actual / Exercise / Test,CONFORMS,Explicit status separation
+msgType,Alert / Update / Cancel / Ack,CONFORMS,Standard CAP 1.2 lifecycle transitions
+scope,Public / Restricted / Private,CONFORMS,Restricted to Limited Geofenced Pilot
+category,Geo (Geophysical Precursor),CONFORMS,WMO/ITU hazard category standard
+event,Geomagnetic ULF Precursor Evaluation,CONFORMS,Probabilistic precursor evaluation
+urgency,Expected / Future,CONFORMS,"Non-immediate, prospective monitoring"
+severity,Moderate / Severe,CONFORMS,Calibrated to estimated potential
+certainty,Possible (Probabilistic),CONFORMS,NEVER marked 'Observed' or 'Certain'
+areaDesc,Polygon Geofence Green Only,CONFORMS,Explicit Regency/City coordinates
+polygon,Well-Known Text (WKT) Polygons,CONFORMS,Green Geofence boundary locked
+language,id-ID / en-US,CONFORMS,Dual language support
+instruction,Follow Official BMKG Preparedness Protocols,CONFORMS,Standard disaster mitigation advice

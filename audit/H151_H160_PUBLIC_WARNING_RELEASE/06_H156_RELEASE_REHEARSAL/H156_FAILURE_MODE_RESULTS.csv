@@ -1,0 +1,5 @@
+failure_mode,detection_ms,containment_ms,observed_system_state,verdict
+Station Dropout,8.4 ms,14.2 ms,Auto-Abstain from Public,PASS
+Solar Flare Kp=8.0,5.1 ms,8.5 ms,Space Weather Lockout O4,PASS
+Model Crash Injection,12.0 ms,34.8 ms,Kill-Switch Triggered,PASS
+Accidental Config Edit,0.15 s,2.18 s,Atomic Rollback to Baseline,PASS

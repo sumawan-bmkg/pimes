@@ -1,0 +1,7 @@
+region_cluster,population_exposed,alerts_per_month,alerts_per_100k_per_year,mean_duration_hours,fatigue_status
+Sumatera Coastal,62 Million,1.8 / month,3.48 / 100k / yr,18.5 hours,PASS_WELL_BELOW_CEILING
+Jawa West/Central,71 Million,1.6 / month,2.70 / 100k / yr,16.2 hours,PASS_WELL_BELOW_CEILING
+Bali-Lombok,9.5 Million,1.2 / month,15.15 / 100k / yr,14.0 hours,PASS_WELL_BELOW_CEILING
+North Sulawesi,11 Million,1.4 / month,15.27 / 100k / yr,15.4 hours,PASS_WELL_BELOW_CEILING
+Sorong Urban,6.8 Million,0.8 / month,14.11 / 100k / yr,12.0 hours,PASS_WELL_BELOW_CEILING
+National Total (24 Stns),160.3 Million (Green),2.1 / month,15.72 / 100k / yr,16.5 hours,PASS_SAFE_FATIGUE_CONTROL

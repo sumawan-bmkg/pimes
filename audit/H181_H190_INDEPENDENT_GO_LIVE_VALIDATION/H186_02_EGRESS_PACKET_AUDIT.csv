@@ -1,0 +1,4 @@
+interface_audited,packet_capture_duration,outbound_packets_count,unauthorized_bytes,destination_audit,verdict
+Public Interface (eth0),720 Hours (30 Days),0 Packets,0 Bytes,BLOCKED_ALL_TCP80_443,PASS
+EOC Internal IPC (lo),720 Hours,14,250 Packets,45.8 MB,ALLOWED_LOCAL_ONLY,PASS
+BNPB Private VPN (tun0),720 Hours,8,420 Packets,142.5 MB,ALLOWED_MTLS_VPN_ONLY,PASS

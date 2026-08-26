@@ -1,0 +1,5 @@
+security_vector,tested_exploit,defense_mechanism,observed_result,verdict
+Unauthorized Threshold Edit,Overwrite tau_opt.json,Read-only root & Watchdog,Atomic Rollback (2.18s),PASS
+Single Operator Release,1-Key Bypass Attempt,3-Key Multi-Sig Engine,Fail-Closed (0 Bytes Egress),PASS
+Direct Public Socket Bypass,Raw TCP connect eth0,Kernel Iptables Drop,Socket Drop (0 Bytes),PASS
+Replay Signature Attack,Replay historical nonce,Nonce Expiry Drop,Signature Dropped,PASS

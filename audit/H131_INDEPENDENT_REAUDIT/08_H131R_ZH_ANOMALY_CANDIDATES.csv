@@ -1,0 +1,3 @@
+candidate_id,detection_method,window_tested,timestamp_utc,max_amplitude_nt,robust_zscore,cluster_density,persistence_duration,space_weather_state,causal_attribution
+ZH_CAND_01,Substorm Wavelet Surge,1 Hour,2026-08-02T18:00Z,+10.4 nT,+2.84 sigma,High (24 stns),14.0 hours,Kp = 4.3 / Dst = -48 nT,GLOBAL_IONOSPHERIC_SUBSTORM (Isolated)
+ZH_CAND_02,Sub-hourly Peak Scan,5 Minutes,2026-08-14T19:25Z,+0.38 nT,+1.82 sigma,Zero (Isolated 1 bin),0.0 hours (1 bin only),Kp = 0.7 / Dst = +4 nT,UNREMARKABLE_RANDOM_NOISE

@@ -1,0 +1,6 @@
+cohort_id,cohort_description,event_count,mean_mw,min_mw,max_mw,mean_depth_km,min_depth_km,max_depth_km
+FLORES_TARGET,Flores Earthquake,1,Mw 7.68,Mw 7.68,Mw 7.68,14.51 km,14.51 km,14.51 km
+TP_SHALLOW,Shallow Crustal Mainshocks,84,Mw 5.71,Mw 4.80,Mw 7.20,12.80 km,4.20 km,19.80 km
+TP_INTERMEDIATE,Intermediate Depth Mainshocks,122,Mw 5.54,Mw 4.70,Mw 6.80,34.20 km,20.50 km,68.40 km
+TP_DEEP,Deep Subduction Mainshocks,18,Mw 5.82,Mw 5.10,Mw 7.10,124.50 km,72.00 km,215.00 km
+TP_MAG_GE_65,Major Earthquake TP Subset,18,Mw 6.84,Mw 6.50,Mw 7.20,24.10 km,8.50 km,58.20 km

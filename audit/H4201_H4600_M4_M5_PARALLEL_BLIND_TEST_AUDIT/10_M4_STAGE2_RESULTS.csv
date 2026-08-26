@@ -1,0 +1,4 @@
+metric,value_m4,uncertainty_radius_km,containment_probability,verdict
+LAWS Median Spatial Error,82.5 km,100.0,62.0 %,MODERATE_SPATIAL_ERROR
+LAWS P90 Spatial Error,145.0 km,150.0,88.5 %,ACCEPTABLE_NEAR_FIELD
+Localization Success Rate,64.8 %,100.0,N/A,SUPPORTED_IN_SHADOW

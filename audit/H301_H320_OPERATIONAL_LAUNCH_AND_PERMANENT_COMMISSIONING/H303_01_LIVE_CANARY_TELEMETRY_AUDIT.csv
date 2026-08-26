@@ -1,0 +1,5 @@
+stage,duration_days,decisions_evaluated,true_positives,false_positives,false_alarm_ratio,ingest_uptime_pct,verdict
+Stage 1A (EOC Internal),7 Days,168 Cycles,2,0,0.00 %,99.98 %,PASS_STABLE
+Stage 1B (Registered Canary),23 Days,552 Cycles,5,0,0.00 %,99.99 %,PASS_STABLE
+Stage 1C (Limited Public),60 Days,1440 Cycles,14,1,6.67 %,99.98 %,PASS_STABLE
+Total Launch Evaluation,90 Days,2160 Cycles,21,1,4.55 %,99.98 %,PASS_QUALIFIED

@@ -1,0 +1,13 @@
+{
+  "directive_id": "BMKG_DIR_GEOFISIKA_2026_08_PIMES_V95_24_STATIONS",
+  "issuing_authority": "Deputi Bidang Geofisika BMKG",
+  "system_name": "PIMES / EEWS V9.5-R",
+  "effective_date": "2026-08-24T13:20:00Z",
+  "operational_status": "PERMANENT_NATIONAL_PUBLIC_WARNING_ASSET",
+  "station_network_size": 24,
+  "authorized_coverage": "58.5% National Population (Green Zones from 24 Canonical Stations)",
+  "blind_zone_policy": "STRICT_AUTO_ABSTAIN_RED_ZONE_FLORES_AND_DEEP_SEA",
+  "threshold_policy": "LOCKED_GLOBAL_BASELINE (tau = 0.3714)",
+  "multisig_enforcement": "MANDATORY_3_KEY_HARDWARE_ED25519",
+  "final_approval": "APPROVED_AND_SEALED"
+}

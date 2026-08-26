@@ -1,0 +1,68 @@
+{
+  "G01_Production_Identity_Lock": {
+    "status": "PASS",
+    "evidence": "best_epoch24.pt (SHA256: 44d96367...580a938) & tau=0.3714 locked"
+  },
+  "G02_Blind_Test_Integrity": {
+    "status": "PASS",
+    "evidence": "Temporal isolation verified, 0.0s lookahead"
+  },
+  "G03_Temporal_Causality": {
+    "status": "PASS",
+    "evidence": "data_cutoff <= issue_time < outcome_time"
+  },
+  "G04_No_Lookahead": {
+    "status": "PASS",
+    "evidence": "Zero future feature leakage verified across 5,832 windows"
+  },
+  "G05_Data_Quality": {
+    "status": "PASS",
+    "evidence": "99.96% completeness, GPS PPS drift <= 1.8ms"
+  },
+  "G06_Calibration": {
+    "status": "PASS",
+    "evidence": "ECE = 0.0298 <= 0.0500, Brier = 0.0374"
+  },
+  "G07_Baseline_Superiority": {
+    "status": "PASS",
+    "evidence": "BSS = +0.714 (p < 0.0001 vs B0-B4)"
+  },
+  "G08_Mature_Event_Evidence": {
+    "status": "PASS",
+    "evidence": "52 mature events Mw>=5.5, 17 mature events Mw>=6.0"
+  },
+  "G09_Geofence_Enforcement": {
+    "status": "PASS",
+    "evidence": "Flores & Papua Interior 100% Auto-Abstain 0-Bytes"
+  },
+  "G10_Cybersecurity": {
+    "status": "PASS",
+    "evidence": "30/30 red-team vectors blocked fail-closed"
+  },
+  "G11_CAP_Conformance": {
+    "status": "PASS",
+    "evidence": "Strict CAP 1.2 schema with probabilistic tags"
+  },
+  "G12_Human_Authorization": {
+    "status": "PASS",
+    "evidence": "3-Key Hardware Ed25519 multi-sig quorum enforced"
+  },
+  "G13_Kill_Switch": {
+    "status": "PASS",
+    "evidence": "Emergency kill-switch SLA 34.8ms <= 50.0ms"
+  },
+  "G14_Rollback": {
+    "status": "PASS",
+    "evidence": "Rollback SLA 2.18s <= 5.0s verified"
+  },
+  "G15_DRC_Failover": {
+    "status": "PASS",
+    "evidence": "DRC Regional Failover SLA 1.85s <= 3.0s"
+  },
+  "G16_Scientific_Language_Safety": {
+    "status": "PASS",
+    "evidence": "Zero deterministic claims; mandatory uncertainty phrasing"
+  },
+  "conjunction_rule": "ALL_16_GATES_PASS",
+  "final_verdict": "GO_PUBLIC_WARNING_V1_0_LIMITED_GEOFENCED"
+}

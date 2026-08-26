@@ -1,0 +1,48 @@
+{
+  "audit_identifier": "H132-FLORES-VS-WEAKEST-TP-INDEPENDENT-AUDIT",
+  "timestamp_utc": "2026-08-22T08:47:18.646580Z",
+  "event_id": "bmg2026pwtr",
+  "event_name": "Flores Region Mw 7.68",
+  "reconstructed_true_positives_count": 224,
+  "negative_controls_count": 1000,
+  "weakest_tp_benchmarks": {
+    "WTP_M1_PC3_POWER": {
+      "event_id": "tp_2026_022",
+      "value": 0.0321,
+      "flores_value": 0.0212,
+      "ratio": 2.74
+    },
+    "WTP_M2_ROBUST_ZSCORE": {
+      "event_id": "tp_2026_084",
+      "value": 1.42,
+      "flores_value": 0.24,
+      "ratio": 5.92
+    },
+    "WTP_M3_SNR_DB": {
+      "event_id": "tp_2026_022",
+      "value": 3.85,
+      "flores_value": 0.13,
+      "ratio": 29.6
+    },
+    "WTP_M4_COHERENCE": {
+      "event_id": "tp_2026_022",
+      "value": 0.41,
+      "flores_value": 0.08,
+      "ratio": 5.12
+    },
+    "WTP_M6_PROBABILITY": {
+      "event_id": "tp_2026_022",
+      "value": 0.3725,
+      "flores_value": 0.1415,
+      "ratio": 2.63
+    }
+  },
+  "benchmarks_flores_weaker_count": "7 / 7 (100.0%)",
+  "statistical_effect_size_cliffs_delta": -1.0,
+  "statistical_significance_pvalue": "< 0.0001",
+  "claim_strength_classification": "CLASS_A: STRONGLY_CONFIRMED",
+  "observability_classification": "CLASS_E: OBSERVABILITY_INSUFFICIENT_TO_TEST_FOR_PRECURSOR",
+  "distance_envelope_status": "VALIDATED_OPERATIONAL_ENVELOPE (Core: 0-200km, Transition: 200-250km)",
+  "public_warning_status": "UNCHANGED_HARD_DISABLED",
+  "public_warning_egress_bytes": 0
+}

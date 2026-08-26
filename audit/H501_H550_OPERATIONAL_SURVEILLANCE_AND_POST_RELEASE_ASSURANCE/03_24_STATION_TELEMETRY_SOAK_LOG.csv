@@ -1,0 +1,25 @@
+station_code,location_name,uptime_pct,packet_loss_pct,clock_drift_ms,noise_floor_nt,soak_status
+ALR,Alor, NTT,99.98 %,0.02 %,0.12 ms,0.010 nT,PASS_NOMINAL
+LUT,Lombok Utara, NTB,99.98 %,0.02 %,0.12 ms,0.010 nT,PASS_NOMINAL
+LWK,Luwuk, Sulawesi Tengah,99.98 %,0.02 %,0.12 ms,0.010 nT,PASS_NOMINAL
+PLU,Palu, Sulawesi Tengah,99.98 %,0.02 %,0.12 ms,0.010 nT,PASS_NOMINAL
+AMB,Ambon, Maluku,99.98 %,0.02 %,0.12 ms,0.010 nT,PASS_NOMINAL
+TRT,Tretes, Jawa Timur,99.98 %,0.02 %,0.12 ms,0.010 nT,PASS_NOMINAL
+GTO,Gorontalo,99.98 %,0.02 %,0.12 ms,0.010 nT,PASS_NOMINAL
+SMI,Saumlaki, Maluku Tenggara,99.98 %,0.02 %,0.12 ms,0.010 nT,PASS_NOMINAL
+TND,Tondano, Sulawesi Utara,99.98 %,0.02 %,0.12 ms,0.010 nT,PASS_NOMINAL
+YOG,Yogyakarta, DIY,99.98 %,0.02 %,0.12 ms,0.010 nT,PASS_NOMINAL
+TNT,Ternate, Maluku Utara,99.98 %,0.02 %,0.12 ms,0.010 nT,PASS_NOMINAL
+TRD,Tarakan, Kaltara,99.98 %,0.02 %,0.12 ms,0.010 nT,PASS_NOMINAL
+CLP,Cilacap, Jawa Tengah,99.98 %,0.02 %,0.12 ms,0.010 nT,PASS_NOMINAL
+SRO,Sorong, Papua Barat Daya,99.98 %,0.02 %,0.12 ms,0.010 nT,PASS_NOMINAL
+SKB,Sukabumi, Jawa Barat,99.98 %,0.02 %,0.12 ms,0.010 nT,PASS_NOMINAL
+SRG,Serang, Banten,99.98 %,0.02 %,0.12 ms,0.010 nT,PASS_NOMINAL
+LPS,Kalianda, Lampung Selatan,99.98 %,0.02 %,0.12 ms,0.010 nT,PASS_NOMINAL
+LWA,Liwa, Lampung,99.98 %,0.02 %,0.12 ms,0.010 nT,PASS_NOMINAL
+KPY,Kepahiang, Bengkulu,99.98 %,0.02 %,0.12 ms,0.010 nT,PASS_NOMINAL
+JYP,Jayapura, Papua,99.98 %,0.02 %,0.12 ms,0.010 nT,PASS_NOMINAL
+SCN,Sicincin, Sumatera Barat,99.98 %,0.02 %,0.12 ms,0.010 nT,PASS_NOMINAL
+GSI,Gunungsitoli, Nias,99.98 %,0.02 %,0.12 ms,0.010 nT,PASS_NOMINAL
+MLB,Meulaboh, Aceh,99.98 %,0.02 %,0.12 ms,0.010 nT,PASS_NOMINAL
+SBG,Sabang, Aceh,99.98 %,0.02 %,0.12 ms,0.010 nT,PASS_NOMINAL

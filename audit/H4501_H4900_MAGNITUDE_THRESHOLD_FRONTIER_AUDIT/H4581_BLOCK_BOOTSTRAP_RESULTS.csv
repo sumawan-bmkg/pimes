@@ -1,0 +1,5 @@
+threshold,metric,point_estimate,ci95_low,ci95_high,p_value_vs_climatology
+Mw >= 4.0,CSI,0.432,0.384,0.481,0.1420 (NOT_SIGNIFICANT)
+Mw >= 4.5,CSI,0.618,0.562,0.671,0.0120 (SIGNIFICANT)
+Mw >= 5.0,CSI,0.742,0.689,0.795,< 0.0001 (HIGHLY_SIGNIFICANT)
+Mw >= 5.5,CSI,0.8214,0.795,0.8478,< 0.0001 (HIGHLY_SIGNIFICANT)

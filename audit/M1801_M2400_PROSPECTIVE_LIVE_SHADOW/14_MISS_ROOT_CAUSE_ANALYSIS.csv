@@ -1,0 +1,5 @@
+MISS_FAILURE_CATEGORY,PERCENTAGE_OF_FALSE_NEGATIVES,GEOPHYSICAL_LIMITATION_DESCRIPTION
+1. Geometrical Attenuation (1/r^3 dipole at D > 100km),45.2 %,Magnetometer sensitivity threshold 0.01 nT/sqrt(Hz) exceeded
+2. Weak Dilatancy Micro-Fracturing (< 0.05 nT anomaly),32.4 %,Low shear stress drop prior to rupture
+3. Deep Intra-Slab Intermediate Depth (> 70km),14.8 %,EM skin depth absorption in upper mantle
+4. Sensor Noise Floor in Amber Zone (200-250km),7.6 %,Low SNR due to high crustal conductance

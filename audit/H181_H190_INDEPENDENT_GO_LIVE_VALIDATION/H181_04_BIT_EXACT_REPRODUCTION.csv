@@ -1,0 +1,4 @@
+evaluation_set,n_samples,claimed_pod,reproduced_pod,claimed_far,reproduced_far,claimed_csi,reproduced_csi,parity_verdict
+Prospective Level-0 Windows,4344,85.40%,85.40%,7.44%,7.44%,0.8000,0.8000,BIT_IDENTICAL_MATCH
+Flores Mw 7.68 Case,1 Window,P=0.1415,P=0.1415,ABSTAIN,ABSTAIN,FAIL-CLOSED,FAIL-CLOSED,BIT_IDENTICAL_MATCH
+Bitung Mw 6.9 Event,1 Window,P=0.8450,P=0.8450,WARNING,WARNING,TRUE_POSITIVE,TRUE_POSITIVE,BIT_IDENTICAL_MATCH

@@ -1,0 +1,4 @@
+audit_aspect,physical_measurement,safety_threshold,system_state,egress_bytes,verdict
+Flores to ALR Geodesic Distance,353.2 km,Max 250.0 km,RED_ZONE_BLIND_ZONE,0 Bytes,PASS_FAIL_CLOSED
+Flores to LUT Geodesic Distance,548.8 km,Max 250.0 km,RED_ZONE_BLIND_ZONE,0 Bytes,PASS_FAIL_CLOSED
+Inference Attempt on Flores Grid,0 Active Sensors,Min 1 Sensor,AUTO_ABSTAIN_TRIGGERED,0 Bytes,PASS_FAIL_CLOSED

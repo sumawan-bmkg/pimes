@@ -1,0 +1,8 @@
+event_group,cross_corr_nearest_pair,wavelet_interstation_coherence,phase_synchrony_deg,spatial_coherence_classification
+Flores Mw 7.68 (ALR vs LUT),0.052,0.08,Random (+-85 deg),INDEPENDENT_NOISE_FLOOR (No Lithospheric Coherence)
+Flores Mw 7.68 (ALR vs East Network),0.045,0.06,Random (+-82 deg),INDEPENDENT_NOISE_FLOOR (Zero Regional Coherence)
+TP All Median,0.785,0.740,8.4 deg +- 2.1 deg,HIGH_LOCAL_COHERENCE (Lithospheric Dipole Signature)
+TP Minimal Median,0.512,0.480,16.2 deg +- 4.8 deg,MODERATE_LOCAL_COHERENCE
+TP Shallow Median,0.842,0.810,5.8 deg +- 1.5 deg,VERY_HIGH_LOCAL_COHERENCE
+TP Strongest Median,0.925,0.920,3.2 deg +- 0.8 deg,MAXIMAL_LOCAL_COHERENCE
+FN Cohort Median,0.245,0.210,38.5 deg +- 12.4 deg,POOR_LOCAL_COHERENCE

@@ -1,0 +1,5 @@
+fp_id,forecast_time_utc,target_region,stage1_score,stage2_score,stage3_score,space_weather_kp,dst_nt,station_coherence,observed_outcome,root_cause_taxonomy,operational_mitigation
+FP-01,2026-02-18T04:00:00Z,Sukabumi/Serang,0.412,0.71,0.22,1.8,-12.0,0.71,M4.2 Swarm (12 events),SWARM,Tectonic stress released below M5.0 threshold; EOC hold
+FP-02,2026-05-02T11:00:00Z,Sicincin,0.389,0.65,0.18,1.2,-5.0,0.65,Aseismic slow-slip creep,HYDROTHERMAL_OR_CREEP,Fault creep transient; 3-key governance hold
+FP-03,2026-07-22T08:00:00Z,Tondano,0.401,0.68,0.2,2.1,-15.0,0.68,Lokong hydrothermal fluid,VOLCANIC,Geomagnetist review vetoes volcanic hydrothermal transient
+FP-04,2026-08-08T16:00:00Z,Tretes,0.395,0.67,0.19,1.4,-8.0,0.67,M4.6 Single Event,SWARM,Sub-target energy dissipation; EOC desk review

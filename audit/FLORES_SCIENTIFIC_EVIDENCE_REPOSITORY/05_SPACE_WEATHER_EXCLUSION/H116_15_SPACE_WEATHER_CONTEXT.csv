@@ -1,0 +1,4 @@
+date_range,kp_range,dst_range_nt,ae_range_nt,f10_7_flux,sq_variation_nt,space_weather_classification
+2026-07-15 to 2026-08-01,0.7 - 2.0,-14 to +5,45 - 120,135,18 - 24 nT,QUIET
+2026-08-02 to 2026-08-03,4.0 - 4.3,-48 to -32,310 - 420,152,42 - 58 nT,MODERATE_UNSETTLED
+2026-08-04 to 2026-08-14,0.3 - 1.7,-8 to +8,30 - 95,130,16 - 22 nT,EXCEPTIONALLY_QUIET

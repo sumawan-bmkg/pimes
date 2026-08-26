@@ -1,0 +1,5 @@
+threshold,metric,mean_estimate,ci95_low,ci95_high,temporal_block_size_days
+M >= 4.0,CSI,0.3497,0.312,0.388,14
+M >= 4.5,CSI,0.5571,0.512,0.604,14
+M >= 5.0,CSI,0.7241,0.678,0.772,14
+M >= 5.5,CSI,0.8214,0.785,0.858,14

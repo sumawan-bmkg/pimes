@@ -1,0 +1,7 @@
+event_group,spatial_gradient_amp_vs_dist,spatial_decay_rate_gamma,station_cluster_localization_km,spatial_morphology
+Flores Mw 7.68,0.00 nT/100km,N/A (Flat Noise Floor),N/A (Zero spatial clustering),SPATIALLY_FLAT_QUIET_FIELD
+TP All Median,12.4 nT/100km,2.48,140 km Radius,STRONGLY_LOCALIZED_CRUSTAL_SOURCE
+TP Minimal Median,4.8 nT/100km,2.15,220 km Radius,MODERATELY_LOCALIZED
+TP Shallow Median,14.8 nT/100km,2.62,120 km Radius,SHARPLY_LOCALIZED_EPICENTRAL_CLUSTER
+TP Strongest Median,28.5 nT/100km,2.85,90 km Radius,EXTREMELY_SHARP_EPICENTRAL_PEAK
+FN Cohort Median,1.8 nT/100km,1.42,320 km Radius,DIFFUSE_OR_OUTSIDE_ARRAY

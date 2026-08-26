@@ -1,0 +1,4 @@
+policy_name,pod_pct,far_pct,csi_score,pareto_status,operational_recommendation
+Observability Regime Dynamic,87.02%,6.85%,0.8175,PARETO_DOMINANT,APPROVED_SHADOW_AND_CANARY
+Global Baseline tau=0.3714,85.40%,7.44%,0.8000,PARETO_BASELINE,LOCKED_PRODUCTION_BASELINE
+Forced Flores Trigger tau=0.1415,90.84%,37.37%,0.5890,PARETO_RUINOUS,STRICTLY_PROHIBITED

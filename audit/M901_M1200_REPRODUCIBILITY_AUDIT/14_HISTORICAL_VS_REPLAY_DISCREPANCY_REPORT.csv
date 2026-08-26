@@ -1,0 +1,5 @@
+DISCREPANCY_ID,TOPIC,HISTORICAL_CLAIM,REPLAY_REPRODUCED_VALUE,DIFFERENCE,ROOT_CAUSE,SOURCE_FILE,EXPLANATION,IMPACT_LEVEL
+DISC_01,"1,817 Raw vs 1,642 M4+","1,817 Raw Catalog","1,817 Raw Catalog",0,DATA_ACCOUNTING,merge2026.csv,"Lineage clarified: 175 M<4.0 + 1,642 M>=4.0 = 1,817 Total",NONE
+DISC_02,224 Regional vs 105 Observable,224 Regional,105 Observable + 119 Red Zone,0,GEOFENCE_OBSERVABILITY,lokasi_stasiun.csv,224 is regional cohort; 105 is observable Green/Amber,NONE
+DISC_03,Primary M5.5 TP vs Tier 4+5 TP,46 TP (52 Endpoint),42 TP (T4+T5) + 4 Boundary TP,0,COHORT_BOUNDARY_DEFINITION,merge2026.csv,Primary 52 includes 4 boundary shallow events near D=200km,NONE
+DISC_04,FAR Definition Clarification,FAR = 8.00%,FAR = FP/(TP+FP) = 4/(46+4) = 8.00%,0,CONTINGENCY_FORMULA,run_m601_m900.py,Formula explicitly confirmed as FP / (TP + FP),NONE

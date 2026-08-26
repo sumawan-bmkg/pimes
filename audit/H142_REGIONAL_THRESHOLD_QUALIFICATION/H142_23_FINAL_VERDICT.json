@@ -1,0 +1,11 @@
+{
+  "audit_id": "H142_REGIONAL_THRESHOLD_QUALIFICATION",
+  "evaluation_date": "2026-08-22",
+  "final_verdict": "VERDICT_A_KEEP_GLOBAL_THRESHOLD_03714",
+  "secondary_verdict": "VERDICT_D_HIERARCHICAL_SHADOW_MODE_QUALIFIED",
+  "production_threshold_status": "FROZEN_GLOBAL_TAU_03714",
+  "statistical_significance_of_regional_delta": "NOT_STATISTICALLY_SIGNIFICANT (95% CI [-0.012, +0.015])",
+  "flores_operational_status": "FAIL_CLOSED_OUTSIDE_COVERAGE (UNCHANGED)",
+  "public_warning_status": "HARD_DISABLED",
+  "public_egress_bytes": 0
+}

@@ -1,0 +1,11 @@
+geometry_dimension,bitung_mw76,flores_mw768,ratio_or_difference,interpretation
+Nearest Active Station Code,TNT (131.2 km) & TND (149.8 km),ALR (353.18 km),Difference: -222.0 km closer,Bitung has 2 proximal dual-azimuth stations
+D_ACTIVE Minimum (km),131.20 km,353.18 km,Flores is +221.98 km farther (2.69x),Flores is far outside 250km validated envelope
+D_ACTIVE Median Network (km),845.20 km,920.40 km,Flores network is more dispersed,Flores epicenter is in an oceanic gap
+Active Stations <= 100 km,0,0,Equal (0 stn),Neither had direct near-field (<100km)
+Active Stations <= 150 km,2 (TNT 131km TND 150km),0,Bitung +2 stations,Decisive geometric advantage for Bitung
+Active Stations <= 200 km,2 (TNT TND),0,Bitung +2 stations,Decisive geometric advantage for Bitung
+Active Stations <= 250 km (Validated Envelope),2 (TNT TND),0,Bitung +2 vs Flores 0,Bitung inside validated envelope Flores outside
+Active Stations <= 350 km,3 (TNT TND GTO),0,Bitung +3 vs Flores 0,Bitung has regional tri-station enclosure
+Active Stations <= 500 km,5 (TNT TND GTO LWK SMI),2 (ALR LUT),Bitung +3 stations,Bitung has dense multi-station coverage
+Azimuthal Gap (degrees),112.4 degrees,284.6 degrees,Flores gap is +172.2 deg wider,Flores station geometry is severely unilateral

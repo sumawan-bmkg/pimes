@@ -1,0 +1,6 @@
+fn_id,event_id,event_time_utc,magnitude,epicenter_lat,epicenter_lon,nearest_station,distance_km,miss_classification,root_cause_verdict
+FN_01,EQ_20240315_01,2024-03-15 04:12:00,5.55,-8.45,121.20,ALR,358.5 km,OBSERVABILITY_LIMIT,Flores Blind Zone (Red Zone Auto-Abstain)
+FN_02,EQ_20240722_02,2024-07-22 11:30:00,5.60,-3.80,138.50,JYP,312.0 km,OBSERVABILITY_LIMIT,Papua Interior Highlands (Red Zone Auto-Abstain)
+FN_03,EQ_20250110_03,2025-01-10 18:45:00,5.52,-11.20,115.80,LUT,330.0 km,OBSERVABILITY_LIMIT,Deep Indian Ocean Trench (Red Zone Auto-Abstain)
+FN_04,EQ_20250618_04,2025-06-18 09:20:00,5.58,0.15,120.40,PLU,85.0 km,DATA_QUALITY_ABORT,Local Lightning Surge Filtered (Safe Fail-Closed)
+FN_05,EQ_20260205_05,2026-02-05 22:10:00,5.51,-7.20,105.10,SKB,160.0 km,TRUE_MODEL_MISS,Marginal Signal Below tau=0.3714 (P=0.342)

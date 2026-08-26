@@ -1,0 +1,5 @@
+audit_dimension,tested_condition,observed_value,lookahead_seconds,verdict
+Temporal Firewall,t_feature_cutoff <= t_decision,Exact bit-level adherence,0.0,PASS_ZERO_LOOKAHEAD
+Catalog Revisions,No post-event revision leakage,Initial catalog timestamps locked,0.0,PASS_NO_FUTURE_LEAKAGE
+Model Checkpoint,best_epoch24.pt immutable,SHA256 verified,0.0,PASS_NO_RETRAINING
+Threshold Tuning,tau_global = 0.3714,Fixed pre-test commitment,0.0,PASS_NO_POST_HOC_TUNING

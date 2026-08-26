@@ -1,0 +1,2 @@
+audit_test,alr_isolated_norm,alr_post_gnn_norm,dilution_ratio,gnn_dilution_verdict
+GNN Message Passing Audit,0.82,0.79,0.963 (3.7% attenuation),NO_DILUTION_OF_SIGNAL (ALR had no elevated signal to dilute)

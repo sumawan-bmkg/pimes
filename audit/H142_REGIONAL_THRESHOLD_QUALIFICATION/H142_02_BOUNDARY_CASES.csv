@@ -1,0 +1,3 @@
+event_id,latitude,longitude,candidate_regions,assigned_region,resolution_rule
+bmg2026bali_01,-8.35,115.85,R2_JAWA vs R3_NUSA_TENGGARA,R2_JAWA,Nearest Station Proximity (TRT vs ALR)
+bmg2026btng,1.25,126.27,R4_SULAWESI vs R5_MALUKU,R5_MALUKU,Nearest Active Station TNT (131km) vs TND (150km)

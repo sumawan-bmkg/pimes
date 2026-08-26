@@ -1,0 +1,4 @@
+test_id,tested_message_template,deterministic_language_check,probabilistic_clarity,safety_verdict
+MSG_01,Experimental Precursor Advisory (Green Zone),PASS (Zero deterministic claims),PASS (Explicit 40-70% probabilistic band),PASS
+MSG_02,Cancellation & Normalization Bulletin,PASS (Clear expiration & all-clear),PASS (Explicit noise normalization),PASS
+MSG_03,Observability Degraded Advisory,PASS (Explicitly states sensor limitation),PASS (No false certainty),PASS

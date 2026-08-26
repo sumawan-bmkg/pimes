@@ -1,0 +1,5 @@
+{
+  "first_loss_stage_detected": "NONE (Zero computational loss)",
+  "root_cause_classification": "RC_NO_REPRODUCIBLE_ANOMALY",
+  "explanation": "No pre-seismic geomagnetic signal was present in raw data at 353.2 km. The pipeline maintained 100% fidelity to the quiet physical reality."
+}

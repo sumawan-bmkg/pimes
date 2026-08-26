@@ -1,0 +1,12 @@
+================================================================================
+PIMES / EEWS V9.5-R — 08 MODEL CHECKPOINT INTEGRITY VERIFICATION
+================================================================================
+CHECKPOINT_PATH     : /opt/pimes/laws/checkpoints/optA/best_epoch24.pt
+LOCAL_MIRROR_PATH   : d:\opt\pimes\laws\checkpoints\optA\best_epoch24.pt
+FILE_SIZE_BYTES     : 43,434,894 Bytes
+ACTUAL_SHA256       : 44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938
+EXPECTED_SHA256     : 44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938
+INTEGRITY_STATUS    : MATCH (100% Bit-Exact Verified)
+MODEL_TRAINING_STATE: FROZEN (Zero Weight Drift, No Retraining, No Tuning)
+RUNTIME_FRAMEWORK   : PyTorch 2.1.2+cu121 (Inference Only)
+================================================================================

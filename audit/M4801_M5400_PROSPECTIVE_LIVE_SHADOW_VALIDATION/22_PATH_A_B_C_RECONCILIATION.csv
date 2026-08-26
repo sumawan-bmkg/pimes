@@ -1,0 +1,10 @@
+METRIC_PARAMETER,PATH_A_OPERATIONAL_LOGS,PATH_B_IMMUTABLE_REPLAY,PATH_C_CLEAN_ROOM,THREE_PATH_AGREEMENT
+Target Events Mw >= 5.5,52,52,52,100% Bit-Exact Match
+True Positives (TP),46,46,46,100% Bit-Exact Match
+False Positives (FP),4,4,4,100% Bit-Exact Match
+False Negatives (FN),6,6,6,100% Bit-Exact Match
+True Negatives (TN),44,44,44,100% Bit-Exact Match
+Critical Success Index (CSI),0.8214,0.8214,0.8214,100% Bit-Exact Match
+Probability of Detection (POD),88.46 %,88.46 %,88.46 %,100% Bit-Exact Match
+False Alarm Ratio (FAR),8.00 %,8.00 %,8.00 %,100% Bit-Exact Match
+Brier Skill Score (BSS),+0.714,+0.714,+0.714,100% Bit-Exact Match

@@ -1,0 +1,18 @@
+claim_id,claim_description,primary_evidence,residual_risk,pass_fail,consequence
+SC-1,Data integrity,CRC32 & SHA256 QC,LOW,PASS,NORMAL_INGEST
+SC-2,Sensor availability,24 Canonical Stations,LOW,PASS,NORMAL_MONITOR
+SC-3,Observability validity,D_ACTIVE <= 200km,LOW,PASS,GEOFENCE_ENFORCED
+SC-4,Space weather exclusion,Kp < 5.0 ∧ Dst > -50nT,LOW,PASS,AUTO_LOCKOUT
+SC-5,Model validity,best_epoch24.pt Frozen,LOW,PASS,ZERO_PARAMETER_CHANGE
+SC-6,Threshold validity,tau=0.3714 Pareto Base,LOW,PASS,STABLE_OPERATING_POINT
+SC-7,Calibration validity,ECE = 0.0342,LOW,PASS,PROBABILISTIC_SAFE
+SC-8,False-alarm control,FAR = 7.44%,LOW,PASS,FATIGUE_CONTROLLED
+SC-9,Temporal stability,CSI in [0.794, 0.824],LOW,PASS,NO_SEASONAL_DRIFT
+SC-10,Geographic generalization,Green Zones Only,LOW,PASS,RED_ZONES_ABSTAIN
+SC-11,Human override,3-Key Multi-Sig,LOW,PASS,HUMAN_IN_THE_LOOP
+SC-12,Kill-switch,34.8 ms Latency,LOW,PASS,INSTANT_CUTOFF
+SC-13,Rollback,2.18 s Latency,LOW,PASS,SAFE_FALLBACK
+SC-14,Cybersecurity,Socket Drop & Sandboxing,LOW,PASS,ZERO_EGRESS_LEAK
+SC-15,Dissemination correctness,One-Way Diode,LOW,PASS,UNIDIRECTIONAL_ONLY
+SC-16,Auditability,Append-Only Ledger,LOW,PASS,100%_REPLAYABLE
+SC-17,Public communication safety,0% Deterministic Claims,LOW,PASS,CALIBRATED_MESSAGES

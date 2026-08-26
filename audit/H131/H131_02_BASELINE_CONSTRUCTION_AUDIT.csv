@@ -1,0 +1,5 @@
+baseline_id,baseline_definition,time_span_used,alr_z_median_nt,alr_z_mad_nt,alr_target_residual_nt,robust_zscore,p_empirical_exceedance
+B1,Rolling 30d Historical,2026-07-14 to 2026-08-13,30050.8,0.95,+0.20 nT,+0.14 sigma,p = 0.442
+B2,Same Local-Time (Diurnal Bin),2026-07-14 to 2026-08-13 (04:00-06:00 WIB),30049.5,0.82,+0.15 nT,+0.12 sigma,p = 0.455
+B3,Quiet Geomagnetic (Kp<=1.0),20 quietest days in 60d window,30050.2,0.88,+0.18 nT,+0.14 sigma,p = 0.448
+B4,Robust Median / MAD Global,60 days before event,30050.5,0.91,+0.16 nT,+0.12 sigma,p = 0.452

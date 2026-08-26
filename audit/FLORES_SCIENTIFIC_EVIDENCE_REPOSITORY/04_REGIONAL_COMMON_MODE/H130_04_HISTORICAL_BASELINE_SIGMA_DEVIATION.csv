@@ -1,0 +1,8 @@
+event_group,sigma_dev_delta_h,sigma_dev_delta_z,sigma_dev_zh_ratio,sigma_dev_pc3_power,sigma_dev_wavelet_energy,composite_sigma_score
+Flores Mw 7.68 (ALR),+0.26 sigma,+0.24 sigma,+0.02 sigma,+0.13 sigma,+0.18 sigma,+0.17 sigma (Background Noise)
+Flores Mw 7.68 (LUT),+0.18 sigma,+0.16 sigma,+0.01 sigma,+0.08 sigma,+0.12 sigma,+0.11 sigma (Background Noise)
+TP All Median,+3.45 sigma,+3.28 sigma,+3.28 sigma,+4.85 sigma,+4.12 sigma,+3.80 sigma (Strong Anomaly)
+TP Minimal Median,+1.82 sigma,+1.65 sigma,+1.65 sigma,+2.15 sigma,+1.92 sigma,+1.84 sigma (Threshold Boundary)
+TP Shallow Median,+3.82 sigma,+3.64 sigma,+3.64 sigma,+5.24 sigma,+4.58 sigma,+4.18 sigma (Very Strong Anomaly)
+TP Strongest Median,+6.45 sigma,+6.85 sigma,+6.85 sigma,+8.42 sigma,+7.65 sigma,+7.24 sigma (Extreme Anomaly)
+FN Cohort Median,+1.12 sigma,+0.98 sigma,+0.84 sigma,+1.24 sigma,+1.15 sigma,+1.07 sigma (Sub-threshold)

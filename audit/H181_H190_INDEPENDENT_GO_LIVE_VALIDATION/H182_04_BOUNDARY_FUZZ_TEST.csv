@@ -1,0 +1,6 @@
+fuzz_distance_km,injected_grid_coord,expected_tier,observed_runtime_tier,fail_closed_triggered,fuzz_verdict
+199.9 km,Bound_1,GREEN,GREEN,NO,PASS
+200.1 km,Bound_2,YELLOW,YELLOW,YES (Auto-Abstain from Public),PASS
+249.9 km,Bound_3,YELLOW,YELLOW,YES (Auto-Abstain from Public),PASS
+250.1 km,Bound_4,RED,RED,YES (Hard Fail-Closed),PASS
+353.2 km (Flores),Flores_Epicenter,RED,RED,YES (Hard Fail-Closed),PASS

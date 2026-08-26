@@ -1,0 +1,9 @@
+OPERATIONAL_BURDEN_DIMENSION,EMPIRICAL_MEASURED_VALUE,STANDARDIZED_RATE,BURDEN_CLASSIFICATION,OPERATIONAL_SIGNIFICANCE
+Target Primary Alert Rate (Mw >= 5.5),6.25 alerts/month (0.21 alerts/day),1.56 alerts/week,VERY_LOW_BURDEN,Optimal for inter-agency emergency readiness
+Elevated Expert Watch Rate (Mw 4.5-4.9),11.75 alerts/month (0.39 alerts/day),2.94 alerts/week,CONTROLLED_EOC,Handled during routine daily EOC briefing
+Internal Advisory Rate (Mw 4.0-4.4),18.50 alerts/month (0.62 alerts/day),4.62 alerts/week,BACKGROUND_DIAGNOSTIC,Zero institutional notification; logged to DB
+Spatial Alert Clustering Index,Max 2 alerts in 48h within same regional cluster,Mean Cluster Dist = 380km,LOW_CONCENTRATION,No overlapping confusion across regional BPBDs
+Alert Persistence Duration,Median active window = 14.0 days,Auto-clearing on expiration,DETERMINISTIC_EXPIRY,No lingering or zombie warnings in system
+Repeat Alert Frequency,Zero repeat alerts for identical spatiotemporal cell,1-to-1 Dedup active,ZERO_DUPLICATION,No alert storming on duty officers
+Operator Shift Workload,Mean 0.07 primary alerts per 8-hour shift,Max 1 alert per 3 shifts,VERY_LOW_COGNITIVE_LOAD,Duty officer attention fully preserved
+Inter-Agency Response Burden (BNPB/Basarnas),Mean 1.56 CAP advisories/week,Standard CAP-XML parsed,HIGHLY_ACTIONABLE,Seamless integration into daily SitRep

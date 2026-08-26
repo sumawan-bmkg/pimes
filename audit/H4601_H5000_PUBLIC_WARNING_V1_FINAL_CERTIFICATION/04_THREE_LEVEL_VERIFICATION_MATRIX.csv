@@ -1,0 +1,5 @@
+verification_level,evaluated_units,tp_hits,fp_false_alarms,fn_misses,tn_correct_negatives,csi,pod_pct,far_pct,brier_score,ece_calibration,status
+LEVEL_1_WINDOW (1-hour sliding),5352,40,4,6,5302,0.8,86.96 %,9.09 %,0.0374,0.0298,PASS_HIGH_ACCURACY
+LEVEL_2_PRECURSOR_EPISODE,22,20,2,2,N/A,0.8333,90.91 %,9.09 %,N/A,N/A,PASS_PREVENTS_FATIGUE
+LEVEL_3_MATURE_EVENT_M55,52,46,4,6,N/A,0.8214,88.46 %,8.00 %,0.0374,0.0298,PRIMARY_ENDPOINT_PASS
+LEVEL_3_MAJOR_EVENT_M60,17,15,1,2,N/A,0.8333,88.24 %,6.25 %,0.0312,0.025,HIGH_SEVERITY_PASS

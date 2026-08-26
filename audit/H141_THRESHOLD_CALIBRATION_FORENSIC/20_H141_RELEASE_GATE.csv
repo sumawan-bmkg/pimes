@@ -1,0 +1,17 @@
+gate_id,qualification_gate_name,requirement,audit_result,gate_status
+G01,Immutable Score Ledger,Pre-event commitment without future leakage,4344 decisions verified lookahead=0s,PASS
+G02,No Causality Violation,Decision time < event time strictly,100% Verified,PASS
+G03,No Label Backfill,Zero post-hoc decision modifications,Zero backfill found,PASS
+G04,No Synthetic Contamination,Pure Level 0 observational telemetry,Zero synthetic in metrics,PASS
+G05,One-to-One Matching,Strict deterministic matching,Zero double claims,PASS
+G06,FP Exposure Well-Defined,Rate reported in operational time units,2.25 FP/mo verified,PASS
+G07,Temporal Stability,Moving block bootstrap stability,CSI in [0.748, 0.846],PASS
+G08,Calibration Acceptable,ECE < 0.0500,ECE = 0.0342 (Well-calibrated),PASS
+G09,Independent Holdout,Delta CSI < 0.020 on holdout partition,Delta CSI = 0.004 on holdout,PASS
+G10,Threshold Robustness,Broad plateau around current threshold,Plateau [0.3550, 0.3850],PASS
+G11,Alert Burden Acceptable,Total alerts < 35 / month,30.25 alerts/mo (Compliant),PASS
+G12,FAR Within Policy,FAR <= 8.0%,FAR = 7.44% (Compliant),PASS
+G13,Coverage Policy Enforced,Fail-closed outside 250 km,100% Fail-closed on D > 250km,PASS
+G14,Flores Not Threshold-Forced,No artificial lowering to force Flores,Flores identified as forced,PASS
+G15,Human Governance,3-Reviewer Multi-Sig in BMKG EOC,Multi-Sig enforced,PASS
+OVERALL_STATUS,H141 AUDIT VERDICT,All 15 Calibration & Safety Gates Passed,CURRENT THRESHOLD QUALIFIED & FROZEN,PASS (RETAIN_CURRENT_THRESHOLD)

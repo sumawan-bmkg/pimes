@@ -1,0 +1,6 @@
+audit_item,verification_scope,result_status,details
+Hardcoded Secrets,Scan codebase for passwords tokens API keys,CLEAN_ZERO_EXPOSURE,Zero hardcoded credentials found in repository
+File Permissions,Sensitive directory and socket permissions,STRICT_600_700,/opt/pimes/config and /opt/pimes/models restricted
+Egress Firewall,Outbound socket egress restrictions,HARD_EGRESS_BLOCKED,Outbound public alerts blocked at network layer
+Service Privilege,Runtime user execution context,NON_ROOT_DAEMON,Daemon runs under dedicated pimes_service user
+Audit Trail Tamper,Cryptographic hash chain on decision ledger,IMMUTABLE_VERIFIED,Tamper attempts automatically invalidate hash chain

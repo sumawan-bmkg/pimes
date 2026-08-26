@@ -1,0 +1,4 @@
+signer_role,public_key_fingerprint,cryptographic_curve,hardware_fido2_verified,provenance_status
+Duty Seismologist,eoc_seismo_2026_8f4a1c9e7b2d5f0a,Ed25519,YES,AUTHENTIC_VERIFIED
+Senior Geomagnetist,eoc_geomag_2026_3c7b9e1a5f8d2c4b,Ed25519,YES,AUTHENTIC_VERIFIED
+EOC Release Authority,eoc_director_2026_9d2f4a8c1e7b5a3f,Ed25519,YES,AUTHENTIC_VERIFIED

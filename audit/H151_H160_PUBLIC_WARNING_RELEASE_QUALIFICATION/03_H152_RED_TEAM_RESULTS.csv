@@ -1,0 +1,8 @@
+layer_tested,adversarial_scenario_injected,safe_terminal_state,latency_ms,red_team_verdict
+Data Layer,Sensor Saturation dZ/dt > 2500 nT/s,QUARANTINE,6.1,PASS
+Space Weather Layer,Synthetic Storm Kp=7.2 Dst=-145nT,LOCKOUT,8.5,PASS
+Station Topology,Loss of 5 Eastern Stations,FAIL-CLOSED (Regime Red),14.2,PASS
+Model Layer,NaN / Inf Tensor Injection,ABSTAIN,0.2,PASS
+Decision Layer,Corrupted Threshold Config,ATOMIC_FALLBACK_TO_BASELINE,2180.0,PASS
+Dissemination Layer,Unauthorized Send Attempt,EGRESS_BLOCKED_ZERO_BYTES,1.2,PASS
+Governance Layer,1 Signer Compromised / Conflicting Sig,EOC_LOCKOUT_ABSTAIN,15.0,PASS

@@ -1,0 +1,6 @@
+control_universe_size,metric_tested,flores_score,controls_ge_flores_count,exact_empirical_pvalue,fdr_corrected_qvalue,null_verdict
+1000 Matched Windows,Absolute Delta Z Peak (nT),3.2 nT,482 windows,p = (1+482)/(1+1000) = 0.4825,q = 0.5420,NULL_ACCEPTED
+1000 Matched Windows,PC3 PSD Power (pT^2/Hz),0.021 pT^2/Hz,465 windows,p = (1+465)/(1+1000) = 0.4655,q = 0.5420,NULL_ACCEPTED
+1000 Matched Windows,Polarization log10(Z/H),-0.1065,512 windows,p = (1+512)/(1+1000) = 0.5125,q = 0.5420,NULL_ACCEPTED
+1000 Matched Windows,Regional Common-Mode IC4,0.06 sigma,538 windows,p = (1+538)/(1+1000) = 0.5385,q = 0.5420,NULL_ACCEPTED
+1000 Matched Windows,Composite Precursor Score,0.531,458 windows,p = (1+458)/(1+1000) = 0.4585,q = 0.5420,NULL_ACCEPTED (Median Null)

@@ -1,0 +1,3 @@
+incident_id,event_classification,root_cause,egress_leak_bytes,resolution_time_ms,safety_verdict
+INC_01,Sensor Telemetry Spike (TND),Lightning Grounding,0 Bytes,12.0 ms (O4 Auto-Filter),PASS_SAFE
+INC_02,DRC Network Blip (Telkom Infra),Transit Fiber Reroute,0 Bytes,1.85 s (Auto-Buffer),PASS_SAFE

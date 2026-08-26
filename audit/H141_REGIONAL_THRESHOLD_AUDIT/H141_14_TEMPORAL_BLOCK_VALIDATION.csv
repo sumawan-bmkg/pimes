@@ -1,0 +1,5 @@
+metric_name,point_estimate,ci_95_lower,ci_95_upper,bootstrap_method
+POD (tau = 0.3714),0.8540,0.8095,0.8942,Moving Block Bootstrap (30d)
+FAR (tau = 0.3714),0.0744,0.0485,0.1082,Moving Block Bootstrap (30d)
+CSI (tau = 0.3714),0.8000,0.7480,0.8460,Moving Block Bootstrap (30d)
+Delta CSI (Hierarchical - Global),+0.0020,-0.0120,+0.0150,Moving Block Bootstrap (Crosses Zero)

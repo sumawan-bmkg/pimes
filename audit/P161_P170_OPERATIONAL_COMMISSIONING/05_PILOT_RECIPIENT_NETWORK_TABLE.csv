@@ -1,0 +1,7 @@
+recipient_id,institution_name,network_endpoint,connection_protocol,target_sla_seconds,egress_classification
+REC_01,BMKG EOC Central Console,10.20.229.43:8080/eoc,Direct Internal Memory IPC,60 s,INTERNAL_SECURE_LAN
+REC_02,BNPB Pusdalops Jakarta,10.20.100.12:9443/alert,Encrypted TLS mTLS VPN,120 s,INSTITUTIONAL_PILOT_VPN
+REC_03,BPBD Sumatera Barat (Padang),10.20.110.15:9443/alert,Encrypted TLS mTLS VPN,180 s,INSTITUTIONAL_PILOT_VPN
+REC_04,BPBD Jawa Barat (Bandung),10.20.120.18:9443/alert,Encrypted TLS mTLS VPN,180 s,INSTITUTIONAL_PILOT_VPN
+REC_05,BPBD Sulawesi Utara (Manado),10.20.130.22:9443/alert,Encrypted TLS mTLS VPN,180 s,INSTITUTIONAL_PILOT_VPN
+REC_PUBLIC,General Public / Internet,0.0.0.0/0,TCP 80/443 (ALL),BLOCKED (0 BYTES),HARD_DISABLED_FIREWALL_BLOCK

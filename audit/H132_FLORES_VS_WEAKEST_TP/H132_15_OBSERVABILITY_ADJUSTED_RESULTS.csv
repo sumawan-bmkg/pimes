@@ -1,0 +1,4 @@
+adjustment_model,input_distance_km,expected_signal_snr_db,observed_signal_snr_db,residual_snr_db,adjusted_verdict
+1. Empirical Dipole 1/R^3,353.18 km,+1.20 dB +- 0.80 dB,+0.13 dB,-1.07 dB,CONFORMS_TO_DISTANCE_ATTENUATION_BELOW_NOISE_FLOOR
+2. Crustal Skin-Depth Attenuation,353.18 km,+0.85 dB +- 0.65 dB,+0.13 dB,-0.72 dB,CONFORMS_TO_CONDUCTIVE_LITHOSPHERIC_ATTENUATION
+3. Multivariate Network Model,353.18 km,+1.45 dB +- 0.90 dB,+0.13 dB,-1.32 dB,SIGNAL_WEAKER_DUE_TO_UNFAVORABLE_GEOMETRY

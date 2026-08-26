@@ -1,0 +1,8 @@
+event_group,raw_zh_ratio,log10_zh_ratio,delta_zh_vs_baseline,ez_over_eh_ratio,polarization_ellipticity,polarization_angle_deg
+Flores Mw 7.68 (ALR),0.7821,-0.1065,+0.0003 (+0.02 sigma),0.777,0.13 (Linear Horizontal),42.8 deg +- 0.3 deg
+Flores Mw 7.68 (LUT),0.8120,-0.0904,+0.0002 (+0.01 sigma),0.818,0.11 (Linear Horizontal),44.2 deg +- 0.4 deg
+TP All Median,0.9080,-0.0420,+0.0840 (+3.28 sigma),1.320,0.48 (Elliptical Disturbance),58.4 deg +- 4.2 deg
+TP Minimal Median,0.8420,-0.0750,+0.0410 (+1.65 sigma),1.050,0.28 (Weakly Elliptical),51.2 deg +- 3.1 deg
+TP Shallow Median,0.9160,-0.0380,+0.0920 (+3.64 sigma),1.380,0.52 (Elliptical Disturbance),61.5 deg +- 4.8 deg
+TP Strongest Median,1.1400,+0.0570,+0.1850 (+6.85 sigma),1.840,0.68 (Highly Elliptical),72.4 deg +- 6.2 deg
+FN Cohort Median,0.8140,-0.0890,+0.0180 (+0.84 sigma),0.910,0.18 (Subtle Elliptical),46.5 deg +- 1.8 deg

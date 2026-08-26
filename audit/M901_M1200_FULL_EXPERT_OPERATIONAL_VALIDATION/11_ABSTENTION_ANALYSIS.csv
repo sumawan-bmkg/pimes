@@ -1,0 +1,6 @@
+abstention_domain,events_abstained,trigger_mechanism,public_egress,safety_status
+RED_ZONE_FLORES_BLIND_ZONE,182,Sensor distance > 250km,0 BYTES,FAIL_CLOSED_NO_EGRESS
+RED_ZONE_PAPUA_INTERIOR,215,Sensor distance > 250km,0 BYTES,FAIL_CLOSED_NO_EGRESS
+RED_ZONE_INDIAN_OCEAN_OFFSHORE,825,Deep oceanic trench > 250km,0 BYTES,FAIL_CLOSED_NO_EGRESS
+SPACE_WEATHER_LOCKOUT (Kp >= 4.0),48,Ring current magnetic storm,0 BYTES,FAIL_CLOSED_NO_EGRESS
+SENSOR_QC_VOLTAGE_DRIFT,12,Electrode baseline drift,0 BYTES,FAIL_CLOSED_NO_EGRESS

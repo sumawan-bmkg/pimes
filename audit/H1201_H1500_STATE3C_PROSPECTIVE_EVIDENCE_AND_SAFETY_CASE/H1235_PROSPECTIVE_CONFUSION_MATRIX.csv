@@ -1,0 +1,2 @@
+cohort_name,sample_size,tp,fp,fn,tn,mature_positive,mature_negative,pending_outcomes
+Mature Prospective Pilot Cohort,5789 Windows,35,3,5,5746,40 Events,5749 Non-Events,12 Active Windows

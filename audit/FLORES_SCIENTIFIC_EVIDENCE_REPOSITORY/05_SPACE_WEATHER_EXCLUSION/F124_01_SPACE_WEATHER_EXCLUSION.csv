@@ -1,0 +1,4 @@
+date_range,kp_max,dst_min_nt,ae_max_nt,storm_classification,alr_status,lut_status,exclusion_action
+2026-07-14 to 2026-08-01,2.0,-14 nT,120 nT,QUIET,NOMINAL,NOMINAL,NONE (Clean Baseline)
+2026-08-02 to 2026-08-03,4.3,-48 nT,380 nT,MODERATE_UNSETTLED,COHERENT_GLOBAL,COHERENT_GLOBAL,EXCLUDED_FROM_LOCAL_ANALYSIS
+2026-08-04 to 2026-08-14,1.7,-8 nT,95 nT,VERY_QUIET,NOMINAL,NOMINAL,NONE (Clean Pre-Seismic Window)

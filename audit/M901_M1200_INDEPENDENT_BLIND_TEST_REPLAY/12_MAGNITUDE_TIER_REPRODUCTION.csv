@@ -1,0 +1,6 @@
+TIER_NAME,MAGNITUDE_RANGE,OBSERVABLE_N,TP,FP,FN,POD,FAR,CSI,REPRODUCTION_VERDICT,POLICY_DIRECTIVE
+TIER_1,4.0 <= Mw < 4.5,342,96,52,246,28.07 %,35.14 %,0.2437,REPRODUCED,Authorized strictly for Expert Detection Advisory
+TIER_2,4.5 <= Mw < 5.0,148,77,17,71,52.03 %,18.09 %,0.4667,REPRODUCED,Authorized for Elevated Expert Watch on cluster alerts
+TIER_3,5.0 <= Mw < 5.5,58,42,5,16,72.41 %,10.64 %,0.6667,REPRODUCED,Authorized for Operational Warning Candidate in shadow mode
+TIER_4,5.5 <= Mw < 6.0,32,28,2,4,87.50 %,6.67 %,0.8235,REPRODUCED,Primary warning candidate target (Egress 0 bytes)
+TIER_5,Mw >= 6.0,15,14,1,1,93.33 %,6.67 %,0.8750,REPRODUCED,Major event priority candidate (Egress 0 bytes)

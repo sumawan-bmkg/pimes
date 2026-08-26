@@ -1,0 +1,95 @@
+{
+  "gate": "GATE_04_INFERENCE_COMPLETENESS",
+  "validation_period": "2018-01-01 to 2023-12-31",
+  "stations": {
+    "ALR": {
+      "success": 2,
+      "fail": 0,
+      "total_found": 2,
+      "success_rate": 1.0,
+      "missing_days": 2189,
+      "coverage": 0.0009128251939753537
+    },
+    "CLP": {
+      "success": 2,
+      "fail": 0,
+      "total_found": 2,
+      "success_rate": 1.0,
+      "missing_days": 2189,
+      "coverage": 0.0009128251939753537
+    },
+    "GTO": {
+      "success": 2,
+      "fail": 0,
+      "total_found": 2,
+      "success_rate": 1.0,
+      "missing_days": 2189,
+      "coverage": 0.0009128251939753537
+    },
+    "KPY": {
+      "success": 2,
+      "fail": 0,
+      "total_found": 2,
+      "success_rate": 1.0,
+      "missing_days": 2189,
+      "coverage": 0.0009128251939753537
+    },
+    "LUT": {
+      "success": 2,
+      "fail": 0,
+      "total_found": 2,
+      "success_rate": 1.0,
+      "missing_days": 2189,
+      "coverage": 0.0009128251939753537
+    },
+    "LWA": {
+      "success": 2,
+      "fail": 0,
+      "total_found": 2,
+      "success_rate": 1.0,
+      "missing_days": 2189,
+      "coverage": 0.0009128251939753537
+    },
+    "MLB": {
+      "success": 599,
+      "fail": 3,
+      "total_found": 602,
+      "success_rate": 0.9950166112956811,
+      "missing_days": 1589,
+      "coverage": 0.27339114559561845
+    },
+    "SBG": {
+      "success": 221,
+      "fail": 0,
+      "total_found": 221,
+      "success_rate": 1.0,
+      "missing_days": 1970,
+      "coverage": 0.10086718393427659
+    },
+    "SCN": {
+      "success": 805,
+      "fail": 10,
+      "total_found": 815,
+      "success_rate": 0.9877300613496932,
+      "missing_days": 1376,
+      "coverage": 0.36741214057507987
+    },
+    "YOG": {
+      "success": 424,
+      "fail": 0,
+      "total_found": 424,
+      "success_rate": 1.0,
+      "missing_days": 1767,
+      "coverage": 0.19351894112277498
+    }
+  },
+  "overall": {
+    "total_stations": 10,
+    "total_found_files": 2074,
+    "total_success": 2061,
+    "total_fails": 13,
+    "overall_success_rate": 0.993731918997107,
+    "overall_coverage": 0.0940666362391602
+  },
+  "result": "PASS"
+}

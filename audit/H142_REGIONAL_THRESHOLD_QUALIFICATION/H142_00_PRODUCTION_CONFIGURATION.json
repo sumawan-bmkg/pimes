@@ -1,0 +1,15 @@
+{
+  "release_candidate": "PIMES_WARNING_V1.0_RC1",
+  "global_threshold": 0.3714,
+  "regional_audit_id": "H142_REGIONAL_THRESHOLD_QUALIFICATION",
+  "regions_evaluated": [
+    "R1_SUMATERA",
+    "R2_JAWA",
+    "R3_NUSA_TENGGARA",
+    "R4_SULAWESI",
+    "R5_MALUKU",
+    "R6_PAPUA"
+  ],
+  "public_egress_enabled": false,
+  "public_warning_status": "HARD_DISABLED"
+}

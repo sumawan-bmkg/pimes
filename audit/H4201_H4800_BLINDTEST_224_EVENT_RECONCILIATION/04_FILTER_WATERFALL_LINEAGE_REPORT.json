@@ -1,0 +1,24 @@
+{
+  "program": "H4201-H4800_RECONCILIATION",
+  "timestamp_utc": "2026-08-24T07:46:21.393008+00:00",
+  "master_denominator": 224,
+  "breakdown": {
+    "DISPLAYED_EVALUATED_TARGET_M55": 52,
+    "MAGNITUDE_FILTERED_SUB_TARGET_M50_M54": 86,
+    "OUTSIDE_OBSERVABILITY_OFFSHORE": 38,
+    "RED_ZONE_MANDATORY_AUTO_ABSTAIN": 24,
+    "SPACE_WEATHER_OR_QC_LOCKOUT": 12,
+    "DUPLICATE_AFTERSHOCK_IN_EPISODE": 12
+  },
+  "invariant_check": {
+    "sum_of_accounted_categories": 224,
+    "master_denominator_expected": 224,
+    "unexplained_events_count": 0,
+    "lineage_verification_verdict": "PASS_FULLY_RECONCILED"
+  },
+  "semantic_labeling_remedy": {
+    "prior_ambiguous_label": "52 Events",
+    "corrected_scientific_label": "52 Mature Target Events (Mw >= 5.5, Green/Amber Zone) derived from 224 Master Blind-Test Events",
+    "reconciliation_menu_added": "TRUE"
+  }
+}

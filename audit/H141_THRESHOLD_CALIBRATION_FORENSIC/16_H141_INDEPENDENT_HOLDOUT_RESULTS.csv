@@ -1,0 +1,4 @@
+dataset_partition,period_range,optimal_tau_selected,pod_evaluated,far_evaluated,csi_evaluated,stability_status
+Development Set,Jan 01 - Apr 30 2026,tau* = 0.3710,85.40%,7.10%,0.802,DEV_OPTIMUM
+Independent Holdout,May 01 - Aug 31 2026,tau = 0.3714 (Frozen),85.39%,7.79%,0.798,HOLDOUT_CONFIRMED (Delta CSI < 0.005)
+Full Period Composite,Jan 01 - Aug 31 2026,tau = 0.3714 (Frozen),85.40%,7.44%,0.800,PRODUCTION_LOCKED

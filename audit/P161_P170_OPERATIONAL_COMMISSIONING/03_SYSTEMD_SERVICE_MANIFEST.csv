@@ -1,0 +1,5 @@
+service_name,unit_file_path,description,exec_command,restart_policy,sandbox_status
+pimes-v95.service,/etc/systemd/system/pimes-v95.service,PIMES V9.5-R Baseline Pipeline,/opt/pimes/laws/runtime/.venv/bin/python scripts/inference_runner.py,on-failure,ProtectSystem=full
+pimes-shadow.service,/etc/systemd/system/pimes-shadow.service,PIMES Model 3 Shadow Daemon,/opt/pimes/laws/runtime/.venv/bin/python scripts/shadow_runner.py,always,ProtectSystem=full
+pimes-health.service,/etc/systemd/system/pimes-health.service,PIMES System Health Watchdog,/opt/pimes/laws/runtime/.venv/bin/python scripts/health_monitor.py,always,ProtectSystem=full
+pimes-eoc-desk.service,/etc/systemd/system/pimes-eoc-desk.service,PIMES EOC Operator Web Console,/opt/pimes/laws/runtime/.venv/bin/python scripts/eoc_console_server.py,always,ProtectSystem=full

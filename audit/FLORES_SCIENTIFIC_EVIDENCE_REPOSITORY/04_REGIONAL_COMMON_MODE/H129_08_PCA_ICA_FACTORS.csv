@@ -1,0 +1,5 @@
+factor_id,variance_explained,physical_source,flores_loading,tp_median_loading
+Factor_1 (Global Sq),88.4%,Ionospheric Solar Quiet,1.02 (Nominal),0.98 (Nominal)
+Factor_2 (Electrojet),7.2%,Equatorial Ring Current / EEJ,0.15 (Nominal),0.18 (Nominal)
+Factor_3 (Local Sensor Noise),2.8%,Uncorrelated Magnetometer Noise,0.08 (Nominal),0.07 (Nominal)
+Factor_4 (Regional Crustal Anomaly),1.6%,Lithospheric Seismo-Electromagnetic Coupling,0.01 (Quiet noise),1.84 (Strong Precursor Anomaly)

@@ -1,0 +1,5 @@
+chaos_drill,stns_lost_count,affected_cluster,new_d_active_km,observed_system_response,chaos_verdict
+Nearest Stn Loss,1,Sulawesi,185.0 km,Auto-transition to YELLOW (Abstain),PASS
+Simultaneous 2 Stn Loss,2,Sumatera,210.0 km,Auto-transition to YELLOW (Abstain),PASS
+25% Regional Loss,6,Eastern Indonesia,380.0 km,Auto-transition to RED (Fail-Closed),PASS
+Total Telemetry Freeze,24,National,N/A,Pipeline Auto-Quarantine Lockout,PASS

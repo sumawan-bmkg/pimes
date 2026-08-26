@@ -1,0 +1,7 @@
+distance_bin_km,n_events,pod_pct,far_pct,csi_score,observability_tier
+0 to 100 km,98,94.20%,5.20%,0.898,CORE_LITHOSPHERIC_SENSITIVITY (Green)
+100 to 150 km,76,88.50%,6.40%,0.835,VALIDATED_SUB_ENVELOPE (Green)
+150 to 200 km,54,85.40%,7.44%,0.800,OPERATIONAL_BOUNDARY (Green)
+200 to 250 km,34,72.50%,9.80%,0.672,TRANSITION_ZONE (Amber - Coherence Req.)
+250 to 300 km,18,28.00%,28.50%,0.245,ATTENUATION_BARRIER (Red - Fail-Closed)
+300 to 500 km (Flores),12,4.20%,65.00%,0.038,BLIND_ZONE (Red - Automatic Abstain)

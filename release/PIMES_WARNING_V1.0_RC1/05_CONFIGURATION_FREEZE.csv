@@ -1,0 +1,8 @@
+parameter_name,frozen_value,unit,enforcement_level,justification
+OPERATIONAL_THRESHOLD_TAU,0.3714,probability,HARD_CODE_FROZEN,Prevalence-normalized asymmetric cost gate
+CORE_OPERATIONAL_ENVELOPE,200.0,km,VALIDATED_CORE,100% POD empirical detection boundary
+TRANSITION_ENVELOPE,250.0,km,VALIDATED_TRANSITION,Upper limit of multi-station spatial observability
+UNAUTHORIZED_STATION_CALLS,0,calls,ZERO_TOLERANCE,CLBI hard forbidden in active configuration
+TELEMETRY_LATENCY_MAX,300,seconds,REALTIME_QC,Stale data older than 5 minutes fails closed
+TEMPORAL_LOOKAHEAD_MAX,0,seconds,STRICT_CAUSALITY,Future data strictly prohibited (Lookahead = 0s)
+PUBLIC_WARNING_EGRESS,0,bytes,SAFETY_INTERLOCK,Public dissemination hard disabled

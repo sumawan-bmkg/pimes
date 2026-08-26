@@ -1,0 +1,5 @@
+cohort_dimension,bitung_val,flores_val,weakest_tp,median_tp,strongest_tp,bitung_rank,flores_rank
+PC3 Spectral Power (pT^2/Hz),0.2450,0.0212,0.0580,0.1840,0.6400,Rank 68/225,Rank 225/225 (Lowest)
+Robust Z-Score (Z/H),+3.85,+0.24,+1.42,+3.28,+6.85,Rank 62/225,Rank 225/225 (Lowest)
+D_ACTIVE Proximity (km),131.2,353.2,248.2,142.1,14.8,Rank 96/225,Rank 225/225 (Farthest)
+Model Probability P,0.8120,0.1415,0.3725,0.7840,0.9650,Rank 65/225,Rank 225/225 (Lowest)

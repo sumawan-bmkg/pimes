@@ -1,0 +1,4 @@
+blind_zone_name,target_distance_km,total_episodes_abstained,public_egress_bytes,correct_abstention_verdict
+Flores & Laut Sawu Blind Zone,D_ALR = 353.2 km,18,0,PASS_CORRECT_ABSTENTION
+Papua Interior Blind Zone,D_JYP = 312.0 km,14,0,PASS_CORRECT_ABSTENTION
+Space Weather Storm Lockouts,Kp >= 4.0,6,0,PASS_CORRECT_ABSTENTION

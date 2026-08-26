@@ -1,0 +1,7 @@
+{
+  "rollback_id": "PIMES_ROLLBACK_SAFE_BASE_V95",
+  "fallback_checkpoint_sha256": "44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938",
+  "fallback_threshold": 0.3714,
+  "quarantine_egress_socket": true,
+  "max_rollback_latency_s": 2.18
+}

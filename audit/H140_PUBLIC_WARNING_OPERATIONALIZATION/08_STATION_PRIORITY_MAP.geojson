@@ -1,0 +1,50 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "code": "LBJ",
+        "name": "Labuan Bajo",
+        "priority": "TIER_1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          119.88,
+          -8.5
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": "END",
+        "name": "Ende Flores",
+        "priority": "TIER_1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.66,
+          -8.84
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": "WGP",
+        "name": "Waingapu",
+        "priority": "TIER_2"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.26,
+          -9.65
+        ]
+      }
+    }
+  ]
+}

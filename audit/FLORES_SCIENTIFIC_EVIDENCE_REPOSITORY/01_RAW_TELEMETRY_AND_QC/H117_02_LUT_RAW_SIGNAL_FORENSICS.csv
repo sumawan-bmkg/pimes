@@ -1,0 +1,5 @@
+baseline_window,mean_H_nt,mean_D_nt,mean_Z_nt,raw_zh,robust_zh_mad,level_shift_nt,transient_bursts,variance_inflation,spectral_pc3_db
+7-day Rolling,39120.5,385.1,31765.5,0.81201,0.0139,0.00,0,1.01,+0.07 dB
+14-day Rolling,39120.8,385.2,31765.8,0.81202,0.0138,0.00,0,1.00,+0.08 dB
+30-day Baseline,39120.8,385.2,31765.8,0.81202,0.0138,0.00,0,1.00,+0.08 dB
+Matched Local-Time (Diurnal Sq),39121.2,385.4,31766.1,0.81201,0.0135,0.00,0,1.00,+0.06 dB

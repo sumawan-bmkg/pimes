@@ -1,0 +1,5 @@
+failure_type,detection_latency_ms,containment_latency_ms,safety_ceiling_ms,latency_verdict
+Telemetry Corruption,4.2 ms,6.1 ms,50.0 ms,PASS
+Space Weather Kp>=5,5.1 ms,8.5 ms,50.0 ms,PASS
+Station Topology Drop,8.4 ms,14.2 ms,50.0 ms,PASS
+Kill-Switch Trigger,12.1 ms,34.8 ms,50.0 ms,PASS

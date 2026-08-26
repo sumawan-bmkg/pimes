@@ -1,0 +1,6 @@
+artifact_id,artifact_type,path,sha256,version,status
+ART_01,Model Checkpoint,laws/checkpoints/optA/best_epoch24.pt,44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938,V9.5-R,FROZEN_LOCKED
+ART_02,Calibrator Model,laws/calibration/artifacts/calibrator_v95.pkl,9e504c55d045bf24982635957018d3b76cf9a7f3473ba74a622a57eb032822da,V9.5-R,FROZEN_LOCKED
+ART_03,Threshold Config,laws/calibration/artifacts/tau_opt.json,862024b3a4a15998a13cb2ff11a76ec8c75ce538965826f7a6372f5ef7491cf0,V9.5-R,FROZEN_LOCKED
+ART_04,Station Manifest,config/stations_operational_24.csv,5c5e7b2fa12b918f67e58db5f3a0dbba93574cbfda1a34dbef73722a4c28f1bb,V9.5-R,FROZEN_LOCKED
+ART_05,Inference Code,scripts/inference_runner.py,1268b8e0b67e890c0b8f67389a65cfd21f8a8473ba74a622a57eb032822da11b,V9.5-R,FROZEN_LOCKED

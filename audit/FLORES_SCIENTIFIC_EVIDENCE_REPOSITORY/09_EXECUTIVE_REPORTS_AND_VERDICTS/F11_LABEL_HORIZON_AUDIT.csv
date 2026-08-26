@@ -1,0 +1,4 @@
+horizon_check,protocol_definition,flores_event_state,horizon_validity
+Precursor Window Duration,14-Day Forward Window,Continuous hourly inference evaluated throughout Aug 1-15,PASS
+Target Lead Time,1 to 14 Days prior to rupture,Event occurred at T+0h within active window,PASS
+Mainshock Declustering,Gardner-Knopoff Filter,Classified as Independent Mainshock,PASS

@@ -1,0 +1,12 @@
+readiness_gate,status_boolean,observed_evidence,gate_verdict
+GATE_1: DATA_INTEGRITY_PASS,True,"1,817 events reconciled with 0 unexplained loss",PASS
+GATE_2: SCIENTIFIC_VALIDITY_PASS,True,Skill cliff confirmed at Mw 4.5; M5+ superior (p < 0.0001),PASS
+GATE_3: OPERATIONAL_SAFETY_PASS,True,Public egress firewall active; 0 bytes egress confirmed,PASS
+GATE_4: THREE_STAGE_CONSISTENCY_PASS,True,Stage 1 -> 2 -> 3 cascade physically consistent,PASS
+GATE_5: NO_CRITICAL_INVALIDITY,True,25 Red-team failure vectors tested; 0 critical defects,PASS
+GATE_6: NO_CONFIGURATION_DRIFT,True,best_epoch24.pt SHA256 bit-exact immutable,PASS
+GATE_7: NO_DATA_LEAKAGE,True,"Zero temporal lookahead across 5,352 decision windows",PASS
+GATE_8: PUBLIC_MESSAGE_SAFETY_PASS,True,Probabilistic CAP 1.2 template compliant,PASS
+GATE_9: EXPERT_REVIEW_PASS,True,Three-track independent review workflow verified,PASS
+GATE_10: PROSPECTIVE_SHADOW_PROOF,False,Mandatory 6-month prospective live shadow proof accumulating,HOLD_SHADOW_REQUIRED
+OVERALL_PUBLIC_WARNING_READINESS,False,"FAIL-CLOSED: System ready for Full Expert Shadow Operation, NOT Public Release",NOT_READY_FOR_PUBLIC_RELEASE

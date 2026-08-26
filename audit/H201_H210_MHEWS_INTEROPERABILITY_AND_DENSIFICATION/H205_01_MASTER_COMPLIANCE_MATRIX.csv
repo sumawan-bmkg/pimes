@@ -1,0 +1,5 @@
+compliance_standard,requirement,observed_evidence,status
+ISO 22301,Business Continuity Management,DRC Failover Latency = 1.85s <= 3.00s,COMPLIANT
+ITU-T X.1303,Common Alerting Protocol (CAP-v1.2),100% Schema Validation Pass,COMPLIANT
+WMO No. 558,Manual on Marine & Geohazard Services,Probabilistic Phrasing Verified,COMPLIANT
+BMKG Perka No. 09/2021,SOP Peringatan Dini Bencana Alam,3-Key Multi-Sig Enforced,COMPLIANT

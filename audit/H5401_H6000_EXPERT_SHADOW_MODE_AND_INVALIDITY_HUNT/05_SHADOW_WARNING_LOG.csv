@@ -1,0 +1,4 @@
+shadow_warning_id,generated_time_utc,target_region,prob_p,tau_global,classification,watermark_label,public_egress_status,expert_reviewers_notified,egress_bytes
+SHD-20260824-001,2026-08-24T12:35:00Z,Jawa Bagian Tengah & Selatan,0.421,0.3714,P6_OPERATIONALLY_ELIGIBLE,EXPERT REVIEW ONLY — NOT FOR PUBLIC DISSEMINATION,HARD_BLOCKED,Duty Seismo + Senior Geomag + Director,0
+SHD-20260824-002,2026-08-24T11:50:00Z,Flores & Laut Sawu,0.612,0.3714,P4_ABSTAIN,EXPERT REVIEW ONLY — NOT FOR PUBLIC DISSEMINATION,MANDATORY_AUTO_ABSTAIN,Duty Seismo + Senior Geomag,0
+SHD-20260824-003,2026-08-24T10:25:00Z,Papua Pedalaman,0.385,0.3714,P4_ABSTAIN,EXPERT REVIEW ONLY — NOT FOR PUBLIC DISSEMINATION,MANDATORY_AUTO_ABSTAIN,Duty Seismo + Senior Geomag,0

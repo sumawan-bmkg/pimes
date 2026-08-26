@@ -1,0 +1,5 @@
+timestamp_utc,frequency_hz,aft_amplitude_pT,baseline_aft_pT,aft_ratio,time_freq_anomaly_flag
+2026-08-14 18:00 UTC,0.015 Hz (66.7s),0.023,0.022,1.045,NONE (Noise floor)
+2026-08-14 19:00 UTC,0.025 Hz (40.0s),0.021,0.020,1.050,NONE (Noise floor)
+2026-08-14 20:00 UTC,0.035 Hz (28.6s),0.020,0.019,1.052,NONE (Noise floor)
+2026-08-14 21:00 UTC (T-1h),0.045 Hz (22.2s),0.019,0.018,1.055,NONE (Noise floor)

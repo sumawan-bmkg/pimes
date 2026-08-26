@@ -1,0 +1,20 @@
+{
+  "mission_id": "H116_FLORES_LONG_RANGE_PRECURSOR_FORENSIC",
+  "timestamp_utc": "2026-08-22T15:40:00Z",
+  "event_id": "bmg2026pwtr",
+  "event_name": "Flores Region Mw 7.68",
+  "hypocenter": {
+    "latitude": -8.41206,
+    "longitude": 121.39158,
+    "depth_km": 14.51
+  },
+  "nearest_station": "ALR (353.20 km)",
+  "hypothesis_testing_verdict": {
+    "H0_null_hypothesis": "ACCEPTED (Observed variations are normal quiet background fluctuations)",
+    "H1_long_range_precursor": "REJECTED (No statistically significant precursor evidence observed above 5 pT noise floor)"
+  },
+  "scientific_verdict_category": "A. NO_REPRODUCIBLE_ANOMALY",
+  "root_cause_summary": "Pre-seismic ULF signal dissipated below sensor noise floor across 353.2 km lithospheric path. Model output P=0.1415 was physically congruent and correct.",
+  "operational_disposition": "RC_G_OUTSIDE_VALIDATED_OBSERVABILITY (D_ACTIVE = 353.2 km > 250.0 km)",
+  "public_warning_status": "HARD_DISABLED (0 BYTES PUBLIC EGRESS)"
+}

@@ -1,0 +1,4 @@
+station_code,site_location,lat,lon,sensor_type,noise_floor,power_source,telemetry_backhaul,budget_idr,target_qtr
+LBJ,Labuan Bajo,-8.50,119.88,Tri-Axial Fluxgate,0.01 nT/√Hz,Solar + LiFePO4 500Ah,Starlink VSAT + 4G,450 Juta,Q1 2027
+END,Ende,-8.84,121.65,Tri-Axial Fluxgate,0.01 nT/√Hz,Solar + LiFePO4 500Ah,Starlink VSAT + 4G,450 Juta,Q2 2027
+MOF,Maumere,-8.62,122.21,Tri-Axial Fluxgate,0.01 nT/√Hz,Solar + LiFePO4 500Ah,Starlink VSAT + 4G,450 Juta,Q3 2027

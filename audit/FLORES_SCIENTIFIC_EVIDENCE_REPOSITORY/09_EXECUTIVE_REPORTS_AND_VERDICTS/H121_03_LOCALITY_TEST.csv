@@ -1,0 +1,2 @@
+test_hypothesis,f_statistic,p_value,locality_verdict
+Is ALR a spatial outlier before Flores?,F = 0.18,p = 0.88,NOT_A_LOCAL_ANOMALY (ALR is within normal network background)

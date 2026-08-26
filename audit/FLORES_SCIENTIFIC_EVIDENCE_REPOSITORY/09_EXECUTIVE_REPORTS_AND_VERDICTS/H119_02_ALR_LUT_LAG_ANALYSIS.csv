@@ -1,0 +1,2 @@
+time_window,lag_seconds,peak_correlation_r,lead_lag_direction
+2026-08-08 to 2026-08-14,Random (+-142s),0.06,NO_LEAD_LAG (Independent background noise)

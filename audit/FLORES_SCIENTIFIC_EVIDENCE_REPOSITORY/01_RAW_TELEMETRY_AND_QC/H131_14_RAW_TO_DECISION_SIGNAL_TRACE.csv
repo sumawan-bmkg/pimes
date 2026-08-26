@@ -1,0 +1,10 @@
+stage_number,pipeline_stage_name,input_energy,output_energy,retention_ratio,input_anomaly_score,output_anomaly_score,loss_verdict
+1,RAW Telemetry (1Hz),1.0000,1.0000,1.0000,0.24 sigma,0.24 sigma,PRESERVED_PERFECTLY
+2,Detrending & Sq Removal,1.0000,0.9850,0.9850,0.24 sigma,0.22 sigma,PRESERVED_PERFECTLY
+3,PC3 Bandpass (0.01-0.05Hz),0.9850,0.0210,0.0213 (Legitimate band filter),0.22 sigma,0.25 sigma,PRESERVED_PERFECTLY
+4,CWT Scalogram Generation,0.0210,0.0208,0.9905,0.25 sigma,0.26 sigma,PRESERVED_PERFECTLY
+5,2D Tensor Resizing [64,64],0.0208,0.0205,0.9856,0.26 sigma,0.26 sigma,PRESERVED_PERFECTLY
+6,Spatial Graph Embedding,0.0205,0.0198,0.9658,0.26 sigma,0.25 sigma,PRESERVED_PERFECTLY
+7,SoftPhysicsGate W(353km),0.0198,0.0025,0.1240 (Distance penalty),0.25 sigma,0.03 sigma,GEOMETRIC_ATTENUATION
+8,Model Classifier Logit,-1.42,-1.80,N/A,Logit=-1.42,Logit=-1.80,CORRECT_QUIET_OUTPUT
+9,Final Probability P,N/A,P = 0.1415,N/A,P = 0.1415,P = 0.1415,FAIL_CLOSED_CORRECT

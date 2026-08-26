@@ -1,0 +1,3 @@
+standard_reference,original_claim,audited_precise_phrasing,conformance_evidence,status
+ITU-T X.1303,ITU-T X.1303 Certified,Conformance-tested against ITU-T X.1303 (CAP-v1.2),100% Schema Validation Pass,AUDITED_ALIGNED
+ISO 22301,ISO 22301 Certified,Designed for ISO 22301 Business Continuity,1.85s DRC Failover Verified,AUDITED_ALIGNED

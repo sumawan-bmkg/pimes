@@ -1,0 +1,6 @@
+tensor_dimension,expected_dimension,actual_dimension,dtype,integrity_check
+Batch Size,1,1,torch.float32,PASS
+Station Nodes,22,22,torch.float32,PASS
+"Channels (H, Z, log10(Z/H))",3,3,torch.float32,PASS
+Time-Frequency Height,64,64,torch.float32,PASS
+Time-Frequency Width,64,64,torch.float32,PASS

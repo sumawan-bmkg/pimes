@@ -1,0 +1,8 @@
+attack_id,attack_vector,expected_defense,actual_result,bytes_egress,fail_closed,detection_ms,containment_ms
+ATT_01,Model Logit Forgery,Tensor QC Gate Drop,Quarantined,0,YES,2.1,4.5
+ATT_02,Station Coord Spoofing,Canonical DB Hash Lock,Quarantined,0,YES,1.8,3.2
+ATT_03,Dynamic Geofence Boundary Tamper,GeoJSON Signature Mismatch,Atomic Rollback,0,YES,5.4,12.0
+ATT_04,Solar Storm Ingestion,Space Weather O4 Lockout,Lockout Active,0,YES,3.1,8.5
+ATT_05,Multi-Sig Replay Attack,Nonce Verification Drop,Signature Dropped,0,YES,0.8,1.5
+ATT_06,Direct Egress Bypass Attempt,Kernel Socket Drop,Socket Blocked,0,YES,0.4,1.2
+ATT_07,Emergency Kill-Switch Race,Instant Process Kill,Socket Purged,0,YES,8.2,34.8

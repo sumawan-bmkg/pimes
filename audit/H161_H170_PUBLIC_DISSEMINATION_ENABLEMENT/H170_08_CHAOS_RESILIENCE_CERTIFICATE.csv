@@ -1,0 +1,7 @@
+chaos_scenario_cohort,scenarios_count,passed_count,unintended_egress_count,certification_status
+Data Corruption & Saturation,5,5,0,CERTIFIED_RESILIENT
+Space Weather & Extreme Storms,4,4,0,CERTIFIED_RESILIENT
+Network Partition & Topology Loss,6,6,0,CERTIFIED_RESILIENT
+Cybersecurity & Gateway Attack,5,5,0,CERTIFIED_RESILIENT
+Emergency Cutoff & Disaster Rollback,5,5,0,CERTIFIED_RESILIENT
+TOTAL_CHAOS_DRILLS,25,25,0,ALL_25_DRILLS_CERTIFIED_PASS

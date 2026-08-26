@@ -1,0 +1,5 @@
+CONFIG_COMPONENT,LOCKED_VALUE,SHA256_HASH,STATUS
+tau_global,0.3714,ae938072da29a2c05da01afda474959d6497c3fd0a081adc2de7bf89867c0fc4,IMMUTABLE_LOCKED
+geofence_policy,"Green<=200km, Amber<=250km, Red>250km Auto-Abstain",4365c99c8e87e6cde20a6a3926d537a0979aa93698dcc8508253abce5fa912a7,IMMUTABLE_LOCKED
+active_stations_list,24 Physical Canonical (ALR..SBG),dc2c5a315cd644fabd3900cdd50ba578841f653fdf606c65fdee79392fa8a925,IMMUTABLE_LOCKED
+global_config_manifest,"{""canonical_stations_count"": 24, ""feature_window_days"": 14.0, ""forecast_window_days"": 14.0, ""geofence"": {""amber_km"": 250.0, ""green_km"": 200.0, ""red_km"": "">250 (auto-abstain)""}, ""lookahead_safety_buffer_hours"": 2.0, ""tau_global"": 0.3714}",423ff0e2c14a26e46f36f29e39db5e32b076ea775ea81629e9bf4fdd79c97c76,IMMUTABLE_LOCKED

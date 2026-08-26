@@ -1,0 +1,4 @@
+metric_name,point_estimate,mature_events_total,hits,misses,method,status
+Event POD,87.50 %,40 Events (Mw >= 5.50),35 Hits,5 Misses (4 Observability Limits),PASS_HIGH_SKILL
+Event FAR,7.89 %,38 Issued Warnings,3 False Alarms,35 Confirmed Events,PASS_SAFE
+Event CSI,0.8140,43 Total Unique Cases,35 Hits,8 Non-hits,PASS_HIGH_SKILL

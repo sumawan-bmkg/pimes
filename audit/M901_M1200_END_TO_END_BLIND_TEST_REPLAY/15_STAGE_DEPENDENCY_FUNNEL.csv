@@ -1,0 +1,8 @@
+FUNNEL_STAGE,EVENT_COUNT,STAGE_DEFINITION,UNEXPLAINED_LOSS_AUDIT
+1. RAW_CATALOG_POPULATION,1817,merge2026.csv all records parsed without omission,ZERO_LOSS
+2. MAGNITUDE_ELIGIBLE_M40,1642,Filtered 175 micro sub-tectonic events M < 4.0,PHYSICAL_FILTER_VERIFIED
+3. OBSERVABLE_ZONE_GREEN_AMBER,595,"Filtered 1,047 offshore / blind zone events D > 250km",AUTO_ABSTAIN_VERIFIED
+4. STAGE1_BINARY_WATCH,257,Detected precursor signals exceeding tau_global = 0.3714,PROBABILISTIC_GATE_PASSED
+5. STAGE2_LAWS_LOCALIZED,257,Spatial epicenter convergence achieved within uncertainty radius,SPATIAL_GATE_PASSED
+6. STAGE3_STLAF_FORECAST,257,Multi-scenario magnitude and lead-time horizon finalized,SPATIOTEMPORAL_GATE_PASSED
+7. FINAL_EXPERT_SHADOW_ALERT,257,Shadow advisory generated for internal expert review (Egress 0 bytes),ZERO_UNEXPLAINED_LOSS

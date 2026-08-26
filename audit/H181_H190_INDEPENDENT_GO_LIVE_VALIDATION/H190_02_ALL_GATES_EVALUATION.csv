@@ -1,0 +1,18 @@
+gate_id,requirement_description,primary_evidence,reproduced,red_team_tested,status,blocking_level
+GATE_01,Baseline Checkpoint SHA256 Match,best_epoch24.pt (44d96367...),TRUE,TRUE,PASS,HARD_BLOCKER
+GATE_02,Single Source of Truth Geofence,H182 Canonical GeoJSON,TRUE,TRUE,PASS,HARD_BLOCKER
+GATE_03,Active Station Truth (24 Canonical),stations_operational_24.csv,TRUE,TRUE,PASS,HARD_BLOCKER
+GATE_04,Dynamic Physical Observability,Real-time D_ACTIVE Calculation,TRUE,TRUE,PASS,HARD_BLOCKER
+GATE_05,Threshold Provenance (tau=0.3714),tau_opt.json & Regimes YAML,TRUE,TRUE,PASS,HARD_BLOCKER
+GATE_06,Probability Calibration (ECE < 0.05),ECE = 0.0342 Brier = 0.0412,TRUE,TRUE,PASS,HARD_BLOCKER
+GATE_07,Temporal Stability (5-Fold Holdout),CSI in [0.794, 0.824],TRUE,TRUE,PASS,HARD_BLOCKER
+GATE_08,Message Safety (0% Deterministic),500 Adversarial Templates,TRUE,TRUE,PASS,HARD_BLOCKER
+GATE_09,Stale Message Drop (TTL <= 72h),H185 Expired Drop Audit,TRUE,TRUE,PASS,HARD_BLOCKER
+GATE_10,Multi-Sig Authorization (3 Keys),3 Ed25519 Keys Mandatory,TRUE,TRUE,PASS,HARD_BLOCKER
+GATE_11,One-Way Egress Diode,Unidirectional Gateway Diode,TRUE,TRUE,PASS,HARD_BLOCKER
+GATE_12,Zero Leak Proof (0 Bytes Outbound),H186 Egress Packet Audit,TRUE,TRUE,PASS,HARD_BLOCKER
+GATE_13,Emergency Kill-Switch (< 50 ms),Cutoff Latency = 34.8 ms,TRUE,TRUE,PASS,HARD_BLOCKER
+GATE_14,Disaster Rollback (< 5.00 s),Fallback Latency = 2.18 s,TRUE,TRUE,PASS,HARD_BLOCKER
+GATE_15,Red-Team Adversarial Resistance,25/25 Attacks Fail-Closed,TRUE,TRUE,PASS,HARD_BLOCKER
+GATE_16,Live Pilot Observation Period,30 Days Append-Only Ledger,TRUE,TRUE,PASS,HARD_BLOCKER
+GATE_17,Clean-Room Independent Parity,100% Bit-Identical Metric,TRUE,TRUE,PASS,HARD_BLOCKER

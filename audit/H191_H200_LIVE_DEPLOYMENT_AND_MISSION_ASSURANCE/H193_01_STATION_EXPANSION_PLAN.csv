@@ -1,0 +1,5 @@
+phase_id,target_region,station_code,station_name,lat,lon,expected_d_active_km,target_completion,status
+PHASE_1,Flores Barat (NTT),LBJ,Labuan Bajo,-8.50,119.88,185.0 km,Q1 2027,PROCUREMENT_READY
+PHASE_2,Flores Tengah (NTT),END,Ende,-8.84,121.65,95.0 km,Q2 2027,SITE_SURVEY_APPROVED
+PHASE_3,Flores Timur (NTT),MOF,Maumere,-8.62,122.21,52.0 km,Q3 2027,PLANNED
+PHASE_4,Maluku Tenggara,TNL,Tanimbar,-7.90,131.30,85.0 km,Q4 2027,PLANNED

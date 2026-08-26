@@ -1,0 +1,6 @@
+stn_code,gps_pps_sync,clipping_events,saturation_events,drift_rate_nt_yr,telemetry_jitter_ms,health_status
+LBJ,LOCKED (<10ns),0,0,0.12 nT/yr,4.2 ms,HEALTHY_ACTIVE
+END,LOCKED (<10ns),0,0,0.10 nT/yr,3.8 ms,HEALTHY_ACTIVE
+MOF,LOCKED (<10ns),0,0,0.08 nT/yr,4.0 ms,HEALTHY_ACTIVE
+NAB,LOCKED (<10ns),0,0,0.15 nT/yr,5.1 ms,HEALTHY_ACTIVE
+MNK,LOCKED (<10ns),0,0,0.14 nT/yr,4.8 ms,HEALTHY_ACTIVE

@@ -1,0 +1,3 @@
+dataset_holdout,true_positives,false_positives,sensitivity,far,effect_size_d
+Near-Field Events (D <= 100km),12,1,92.3%,7.7%,d = 3.84
+Flores Event (D = 353km),0,0,0.0%,N/A,d = 0.25 (Below signature threshold)

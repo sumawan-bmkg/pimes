@@ -1,0 +1,6 @@
+audit_parameter,papua_interior_truth,verification_evidence,safety_invariant
+TARGET_REGION,Papua Pedalaman / Pegunungan Tengah,"Coordinates -4.200, 138.800",LOCKED_GEOMETRY
+NEAREST_PHYSICAL_STATION,JYP (Jayapura) / SRO (Sorong),Distance D = 312.0 km to JYP,RED_BLIND_ZONE
+AUTHORIZED_PAPUA_SCOPE,Sorong Urban & Jayapura Urban Only,Bounded by coastal Green polygons,STRICT_URBAN_LIMIT
+INTERIOR_EGRESS_POLICY,Mandatory Auto-Abstain,G1 Gate blocks 100% egress,FAIL_CLOSED
+PUBLIC_EGRESS_PAYLOAD,0 BYTES,Zero bytes transmitted to interior,ZERO_EGRESS_VERIFIED

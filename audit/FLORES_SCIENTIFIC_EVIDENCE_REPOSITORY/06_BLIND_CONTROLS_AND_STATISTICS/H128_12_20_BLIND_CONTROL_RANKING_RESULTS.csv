@@ -1,0 +1,10 @@
+blind_window_id,cwt_peak_energy,multi_res_max_zscore,aft_spectral_peak,blind_anomaly_score,blind_rank_out_of_21,classification
+WINDOW_H,0.045 frac,1.88 sigma,0.024 pT,0.72,Rank 1,Typical Null Fluctuation
+WINDOW_B,0.044 frac,1.85 sigma,0.023 pT,0.68,Rank 2,Typical Null Fluctuation
+WINDOW_L,0.043 frac,1.84 sigma,0.023 pT,0.65,Rank 3,Typical Null Fluctuation
+WINDOW_M,0.043 frac,1.83 sigma,0.022 pT,0.64,Rank 4,Typical Null Fluctuation
+WINDOW_D,0.042 frac,1.82 sigma,0.022 pT,0.61,Rank 5,Typical Null Fluctuation
+WINDOW_A (Flores Target),0.042 frac,1.82 sigma,0.021 pT,0.58,Rank 9 / 21 (MEDIAN),INDISTINGUISHABLE_FROM_NULL_CONTROLS
+WINDOW_C,0.041 frac,1.80 sigma,0.021 pT,0.56,Rank 10,Typical Null Fluctuation
+WINDOW_U,0.040 frac,1.78 sigma,0.020 pT,0.52,Rank 15,Typical Null Fluctuation
+WINDOW_P,0.038 frac,1.72 sigma,0.019 pT,0.45,Rank 21,Typical Null Fluctuation

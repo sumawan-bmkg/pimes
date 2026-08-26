@@ -1,0 +1,5 @@
+date_window,mean_H_raw,mean_Sq_H,mean_H_res,mean_Z_raw,mean_Sq_Z,mean_Z_res,residual_polarization_zres_over_hres,zres_zscore
+Baseline (Jul 15-31),38421.4,38421.4,0.00 nT,30045.2,30045.2,0.00 nT,0.7812,0.00 sigma
+Early Watch (Aug 01-07),38422.3,38421.4,+0.90 nT,30046.5,30045.2,+1.30 nT,0.7815,+0.88 sigma (Storm residual)
+Pre-Event Final 7d (Aug 08-14),38421.5,38421.4,+0.10 nT,30045.3,30045.2,+0.10 nT,0.7813,+0.08 sigma (Quiet)
+Final 24 Hours (Aug 14),38421.6,38421.4,+0.20 nT,30045.4,30045.2,+0.20 nT,0.7814,+0.12 sigma (Quiet)

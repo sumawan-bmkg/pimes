@@ -1,0 +1,14 @@
+question_num,question_text,finding_answer,supporting_deliverable,verdict
+Q01,Apakah ALR benar-benar mengalami kenaikan Z/H?,TIDAK (log10(Z/H) = -0.1065 vs baseline -0.1068; p = 0.985),H116_07_ZH_RAW_RECONSTRUCTION.csv,DISPROVEN
+Q02,Kapan anomaly dimulai?,TIDAK ADA ONSET (0.0 jam di atas ambang batas 2-sigma),H116_11_ANOMALY_ONSET_DETECTION.csv,NO_ONSET
+Q03,Berapa lama anomaly berlangsung?,0.0 JAM (Energi anomali kumulatif = 0.00 pT^2),H116_10_TEMPORAL_ANOMALY_TIMELINE.csv,NO_PERSISTENCE
+Q04,Apakah LUT menunjukkan pola yang sama?,YA (LUT menunjukkan baseline tenang murni log10(Z/H) = -0.0904),H116_07_ZH_RAW_RECONSTRUCTION.csv,CONFIRMED_QUIET
+Q05,Apakah 24 stasiun menunjukkan common-mode disturbance?,YA pada 2-3 Ags (Substorm Kp=4.3); TIDAK pada 8-14 Ags (Tenang),H116_23_NETWORK_COMMON_MODE_ANALYSIS.csv,CONFIRMED
+Q06,Apakah anomaly ada setelah external control?,TIDAK (Residual anomali = +0.08 sigma; p = 0.94),H116_17_RESIDUAL_ANOMALY.csv,NO_RESIDUAL
+Q07,Apakah anomaly berada pada ULF band target?,TIDAK (Daya PC3 = +0.13 dB di bawah noise floor 5 pT),H116_18_ULF_BANDPOWER.csv,NO_ULF_SIGNAL
+Q08,Apakah anomaly berbeda dari periode tanpa gempa?,TIDAK (Secara statistik identik dengan 10 kontrol negatif p=0.842),H116_25_NEGATIVE_CONTROL_RESULTS.csv,IDENTICAL_TO_CONTROLS
+Q09,Apakah anomaly masuk ke tensor PIMES?,DATA MASUK LENGKAP tetapi merefleksikan kondisi tenang fisik,H116_09_FEATURE_LINEAGE_AUDIT.csv,PRESERVED_QUIET
+Q10,Di tahap mana model kehilangan sensitivity?,TIDAK ADA KEHILANGAN (Model bekerja benar; in situ sinyal memang nol),H116_30_PIPELINE_ANOMALY_RETENTION.csv,NO_PIPELINE_LOSS
+Q11,Apakah Flores tetap valid OUTSIDE_VALIDATED_COVERAGE?,YA (D_ACTIVE = 353.20 km > 250.0 km),H116_21_24ST_SPATIAL_ANOMALY_MATRIX.csv,VALID_OUTSIDE_COVERAGE
+Q12,Apakah ada evidence candidate long-range precursor?,TIDAK ADA EVIDEN (H0 diterima; H1 ditolak),H116_26_EMPIRICAL_NULL_DISTRIBUTION.csv,H0_ACCEPTED
+Q13,Apakah hasil ini mengubah kebijakan public warning?,TIDAK (Cutoff 250 km tetap terdukung kuat oleh bukti fisik),H116_35_PUBLIC_WARNING_IMPLICATION.md,POLICY_SUPPORTED

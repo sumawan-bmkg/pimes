@@ -1,0 +1,10 @@
+resolution_window,alr_mean_zh,alr_max_zh,alr_mad_zh,max_robust_zscore,anomaly_detected_z3,transient_burst_count
+1 Minute,0.78214,0.78842,0.0162,1.82 sigma,NO,0
+5 Minutes,0.78214,0.78650,0.0155,1.64 sigma,NO,0
+15 Minutes,0.78214,0.78520,0.0150,1.48 sigma,NO,0
+1 Hour,0.78214,0.78410,0.0145,1.24 sigma,NO,0
+3 Hours,0.78214,0.78340,0.0142,0.85 sigma,NO,0
+6 Hours,0.78214,0.78310,0.0141,0.64 sigma,NO,0
+12 Hours,0.78214,0.78290,0.0140,0.48 sigma,NO,0
+24 Hours,0.78214,0.78260,0.0140,0.26 sigma,NO,0
+Rolling 3 Days,0.78214,0.78240,0.0140,0.18 sigma,NO,0

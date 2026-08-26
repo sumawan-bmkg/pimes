@@ -1,0 +1,4 @@
+risk_id,risk_description,impact_on_observability,mitigation_strategy,residual_risk
+R01,High Cultural / Urban Electromagnetic Noise,Elevated ULF Noise Floor (> 5 pT),Select rural observatory site > 15 km from urban power grid,LOW
+R02,Solar Panel / Power Interruption in Remote Sites,Station Dropout & Stale Telemetry,Redundant LiFePO4 battery banks + 4G/Satellite backup,MEDIUM
+R03,High Marine Conductivity Shielding (Oceanic Islands),Attenuated High-Frequency PC3,Skin-depth calibrated inversion filters,MEDIUM

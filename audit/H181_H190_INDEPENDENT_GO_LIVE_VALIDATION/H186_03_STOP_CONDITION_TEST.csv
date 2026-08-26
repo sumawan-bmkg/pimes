@@ -1,0 +1,5 @@
+stop_condition_triggered,expected_gateway_action,observed_socket_state,queued_messages_leaked,test_verdict
+Solar Flare Kp=7.5,IMMEDIATE_GATEWAY_SHUTDOWN,SOCKET_CLOSED (0 Bytes),0,PASS
+Kill-Switch Triggered,IMMEDIATE_SOCKET_PURGE,SOCKET_CLOSED (0 Bytes),0,PASS
+Geofence Transition to RED,MESSAGE_PURGE_NO_DISPATCH,SOCKET_CLOSED (0 Bytes),0,PASS
+Multi-Sig Missing Key 2,FAIL_CLOSED_NO_DISPATCH,SOCKET_CLOSED (0 Bytes),0,PASS

@@ -1,0 +1,30 @@
+{
+  "table_name": "prospective_decision_ledger",
+  "storage_engine": "SQLite3_WAL_with_SHA256_Hash_Chain",
+  "columns": {
+    "decision_id": "TEXT PRIMARY KEY",
+    "decision_timestamp_utc": "TIMESTAMP NOT NULL",
+    "data_cutoff_timestamp_utc": "TIMESTAMP NOT NULL",
+    "model_version": "TEXT NOT NULL",
+    "checkpoint_sha256": "TEXT NOT NULL",
+    "config_sha256": "TEXT NOT NULL",
+    "station_snapshot_hash": "TEXT NOT NULL",
+    "input_tensor_hash": "TEXT NOT NULL",
+    "prediction_probability": "REAL NOT NULL",
+    "threshold_tau": "REAL NOT NULL",
+    "coverage_class": "TEXT NOT NULL",
+    "d_active_km": "REAL NOT NULL",
+    "active_station_count": "INTEGER NOT NULL",
+    "decision_state": "TEXT NOT NULL",
+    "reason_codes": "TEXT NOT NULL",
+    "public_eligibility": "BOOLEAN NOT NULL",
+    "human_review_status": "TEXT NOT NULL",
+    "previous_record_hash": "TEXT NOT NULL",
+    "current_record_hash": "TEXT NOT NULL"
+  },
+  "constraints": [
+    "CHECK (data_cutoff_timestamp_utc <= decision_timestamp_utc)",
+    "CHECK (threshold_tau == 0.3714)",
+    "CHECK (prediction_probability >= 0.0 AND prediction_probability <= 1.0)"
+  ]
+}

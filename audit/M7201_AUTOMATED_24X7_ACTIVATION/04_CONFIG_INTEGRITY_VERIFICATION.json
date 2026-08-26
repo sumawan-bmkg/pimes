@@ -1,0 +1,13 @@
+{
+  "verification_timestamp_utc": "2026-08-24T10:01:40.729359+00:00",
+  "tau_global_locked_value": 0.3714,
+  "tau_global_sha256": "ae938072da29a2c05da01afda474959d6497c3fd0a081adc2de7bf89867c0fc4",
+  "geofence_amber_radius_km": 250.0,
+  "geofence_green_radius_km": 200.0,
+  "space_weather_dst_threshold_nt": -50.0,
+  "space_weather_kp_threshold": 4.0,
+  "noise_floor_ceiling_nt": 0.01,
+  "clock_offset_ceiling_ms": 5.0,
+  "station_network_roster": "24 Canonical Physical Stations (ALR..SBG)",
+  "config_integrity_verdict": "CONFIG_IMMUTABLE_LOCKED"
+}

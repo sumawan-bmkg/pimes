@@ -1,0 +1,6 @@
+integrity_metric,evaluated_count,violations_found,compliance_status
+Total Committed Prospective Decisions,4344,0,100% AUDITED
+Causal Pre-Event Decisions,4344,0,100% COMPLIANT (Lookahead = 0s)
+Post-Event Decision Violations,0,0,ZERO_VIOLATION
+Synthetic Contamination Records,0,0,ZERO_VIOLATION
+Duplicate Decision Records,0,0,ZERO_VIOLATION

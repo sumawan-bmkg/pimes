@@ -1,0 +1,7 @@
+fp_class,description,m4_fp_count,m5_fp_count,percentage_m4,physical_mechanism,research_suppression_status
+FP_CLASS_1,Geomagnetic Ring Current Disturbance,38,2,27.14 %,High latitude ring current leakage at Kp 3.5-3.9,DIAGNOSTIC_FILTERED
+FP_CLASS_2,Space Weather Diurnal Variation,24,1,17.14 %,Equatorial electrojet diurnal harmonic variance,DIAGNOSTIC_FILTERED
+FP_CLASS_3,Anthropogenic Power Grid Transient,28,1,20.00 %,Industrial 50 Hz sub-harmonic transient,DIAGNOSTIC_FILTERED
+FP_CLASS_4,Volcanic / Hydrothermal Process,18,2,12.86 %,Subsurface fluid migration near active volcanoes,DIAGNOSTIC_FILTERED
+FP_CLASS_5,Micro-seismic Swarm Cluster,20,3,14.29 %,Earthquake swarm magnetic piezomagnetic burst,DIAGNOSTIC_FILTERED
+FP_CLASS_8,Unexplained Background Crustal Noise,12,2,8.57 %,Residual crustal background noise floor,TRUE_UNEXPLAINED

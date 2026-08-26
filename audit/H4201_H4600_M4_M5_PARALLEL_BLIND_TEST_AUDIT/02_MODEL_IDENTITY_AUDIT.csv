@@ -1,0 +1,4 @@
+check,expected_signature,observed_signature,drift_detected,verdict
+Model Weights Hash,44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938,44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938,False,PASS_BIT_EXACT
+Threshold Constant,0.3714,0.3714,False,PASS_EXACT
+Feature Dimension,128 ULF Polarizations,128 ULF Polarizations,False,PASS_EXACT

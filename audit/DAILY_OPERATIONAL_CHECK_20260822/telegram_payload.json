@@ -1,0 +1,7 @@
+{
+  "channel": "@BMKG_PIMES_EOC_CLOSED",
+  "status": "PENDING_CONFIGURATION (Bot Token Pending)",
+  "message_markdown": "\ud83d\udfe2 *PIMES V9.5-R DAILY REPORT*\n\ud83d\udcc5 *Tanggal:* `2026-08-22` | *Run:* `RUN-20260822-0005`\n\ud83d\udcca *Status:* `NO_WARNING`\n\ud83d\udccc *Klasifikasi:* `ROUTINE_MONITORING`\n\n\u2705 *Kondisi Normal:* Seluruh 24 stasiun tenang nominal.\n\n\ud83d\udee1\ufe0f *Public Egress:* `0 BYTES (HARD-BLOCKED)`\n\ud83d\udd12 *Diseminasi:* Internal Closed-Loop Only\n\u26a0\ufe0f *Catatan:* Produk penelitian pilot internal, bukan prediksi pasti gempa.",
+  "deduplication_fingerprint": "f7060063c22e536e",
+  "generated_at": "2026-08-25T10:17:28.776043+00:00"
+}

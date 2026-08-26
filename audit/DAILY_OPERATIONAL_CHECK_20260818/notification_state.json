@@ -1,0 +1,7 @@
+{
+  "fingerprint": "7665a28bafdf74bc",
+  "email_status": "PENDING_CONFIGURATION (SMTP Disabled by Policy)",
+  "telegram_status": "PENDING_CONFIGURATION (Bot Token Pending)",
+  "deduplication_suppression": "ACTIVE",
+  "last_dispatched_at": null
+}

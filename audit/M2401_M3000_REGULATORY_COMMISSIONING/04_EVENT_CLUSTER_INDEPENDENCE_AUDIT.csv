@@ -1,0 +1,5 @@
+TARGET_COHORT,INDEPENDENCE_PERSPECTIVE,N_EFFECTIVE,TP,FP,FN,POD,FAR,CSI,DECLUSTERING_METHODOLOGY
+Target M >= 5.5 (52 Events),Raw Event Level,52,46,4,6,88.46 %,8.00 %,0.8214,Standard catalog event pairing
+Target M >= 5.5 (48 Clusters),Cluster-Independent Level,48,43,4,5,89.58 %,8.51 %,0.8269,Gardner-Knopoff 72h/50km cluster aggregation
+Target M >= 5.5 (46 Mainshocks),Mainshock-Only Level,46,41,4,5,89.13 %,8.89 %,0.8200,Strict aftershock removal
+Target M >= 5.5 (48 Episodes),Episode-Level Warning,48,43,4,5,89.58 %,8.51 %,0.8269,Continuous spatiotemporal warning envelope

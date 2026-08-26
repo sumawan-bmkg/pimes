@@ -1,0 +1,11 @@
+PIPELINE_STAGE,STAGE_EXECUTION_STATUS,OUTPUT_RECORD,SAFETY_GUARD
+1. Raw Telemetry Ingestion,COMPLETED,24/24 Stations Ingested,QC Passed
+2. Hardware Time & Noise Filter,COMPLETED,"Offset < 0.3ms, Noise < 0.008nT",Noise Filter Active
+3. Diurnal Sq & Space Weather Gate,COMPLETED,"Quiet State (Dst=-14nT, Kp=1.8)",Lockout Ready
+4. Polarization Z/H Ratio,COMPLETED,Z/H extracted (0.01Hz),Coherence > 0.85
+5. Stage-1 Binary Anomaly Model,COMPLETED,19 Watch / 5 No-Watch,Frozen Model best_epoch24.pt
+6. Stage-2 LAWS Localization,COMPLETED,Voronoi Center Solved (<50km),Uncertainty Radius <= 50km
+7. Stage-3 ST-LAF Magnitude Window,COMPLETED,Lead Time 9.8d (Mw 5.5-5.9),BSS = +0.714
+8. Internal Warning Generation,COMPLETED,Advisory & Pilot Product Formed,State 4A Internal Ledger
+9. Append-Only Ledger Block Creation,COMPLETED,Block Chained (SHA-256 Hash),Immutable Seal
+10. Closed-Loop CAP & Public Guard,COMPLETED,Dispatched to BNPB (mTLS),PUBLIC EGRESS = 0 BYTES

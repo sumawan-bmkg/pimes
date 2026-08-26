@@ -1,0 +1,6 @@
+monitored_item,poll_interval_s,total_polls_30days,drift_events_detected,remediation_action,verdict
+Model Checkpoint SHA256,60 s,43200,0,NONE_REQUIRED,PASS_ZERO_DRIFT
+Operating Threshold tau,60 s,43200,0,NONE_REQUIRED,PASS_ZERO_DRIFT
+Canonical Station Whitelist,60 s,43200,0,NONE_REQUIRED,PASS_ZERO_DRIFT
+Geofence GeoJSON Hash,60 s,43200,0,NONE_REQUIRED,PASS_ZERO_DRIFT
+Egress Port Whitelist,60 s,43200,0,NONE_REQUIRED,PASS_ZERO_DRIFT

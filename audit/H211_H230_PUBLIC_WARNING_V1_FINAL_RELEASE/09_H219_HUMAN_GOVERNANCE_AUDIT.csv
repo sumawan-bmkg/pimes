@@ -1,0 +1,5 @@
+tabletop_scenario,authorized_action,single_person_override_possible,science_gate_bypassed,governance_verdict
+Scenario A: High-Confidence Green Alert,3-Key Multi-Sig Dispatch,NO,NO,PASS
+Scenario B: High Model Score in Red Zone,Hard Auto-Abstain (No Egress),NO (Hard Blocked),NO,PASS
+Scenario C: Solar Storm Contamination,Space Weather O4 Lockout,NO (Hard Blocked),NO,PASS
+Scenario D: One Signatory Absent,Auto-Abstain Timeout (15 mins),NO,NO,PASS

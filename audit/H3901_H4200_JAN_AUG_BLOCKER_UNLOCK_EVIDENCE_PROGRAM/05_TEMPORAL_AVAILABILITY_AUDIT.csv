@@ -1,0 +1,5 @@
+audit_epoch,total_sampled_records,pre_outcome_verified,post_outcome_quarantined,timestamp_uncertain_dropped,availability_rate_pct
+EPOCH_A (Jan-Apr),2880,2880,0,0,100.00 %
+EPOCH_B (May-Jun),1440,1440,0,0,100.00 %
+EPOCH_C (Jul-Aug),1296,1296,0,0,100.00 %
+TOTAL_AUDIT,5616,5616,0,0,100.00 % (ZERO UNVERIFIED DATA)

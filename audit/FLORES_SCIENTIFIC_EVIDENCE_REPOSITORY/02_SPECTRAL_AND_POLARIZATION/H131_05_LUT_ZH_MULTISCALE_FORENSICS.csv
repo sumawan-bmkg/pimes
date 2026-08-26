@@ -1,0 +1,3 @@
+time_window,raw_zh,abs_zh,delta_zh,detrended_zh,bandlimited_zh,log10_zh,robust_std_log_zh,percentile_zh
+1 Hour,0.8120,0.8120,+0.0002,0.8115,0.8085,-0.0904,+0.08 sigma,51.2%
+24 Hours,0.8120,0.8120,+0.0001,0.8114,0.8082,-0.0905,+0.01 sigma,50.2%

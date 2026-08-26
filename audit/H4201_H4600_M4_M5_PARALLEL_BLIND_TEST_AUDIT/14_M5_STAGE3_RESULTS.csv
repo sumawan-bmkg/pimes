@@ -1,0 +1,4 @@
+stage3_metric,m50_performance,benchmark_standard,status
+Temporal Forecast Hit Rate,84.0 %,>= 75.0 %,PASS_OPERATIONAL_STANDARD
+Magnitude-Class Accuracy,82.0 %,>= 75.0 %,PASS_OPERATIONAL_STANDARD
+Full Joint ST-LAF Success,68.5 %,>= 60.0 %,PASS_OPERATIONAL_STANDARD

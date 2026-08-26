@@ -1,0 +1,5 @@
+comparison_dimension,alr_metric_val,lut_metric_val,differential_alr_lut,cross_correlation_r,wavelet_coherence_gamma,reference_station_validity
+Raw Total Field (nT),48779.8 nT,50395.2 nT,-1615.4 nT (Static Crustal Offset),N/A,N/A,VALID_REGIONAL_BASELINE
+Delta Z Residual (nT),+0.10 nT,+0.08 nT,+0.02 nT,0.052,0.08,VALID_LOCAL_BASELINE (Zero coupling)
+PC3 ULF Power (pT^2/Hz),0.021,0.018,+0.003 pT^2/Hz,0.048,0.06,VALID_LOCAL_BASELINE
+Spectral Entropy,0.92,0.94,-0.02,0.045,0.05,VALID_LOCAL_BASELINE

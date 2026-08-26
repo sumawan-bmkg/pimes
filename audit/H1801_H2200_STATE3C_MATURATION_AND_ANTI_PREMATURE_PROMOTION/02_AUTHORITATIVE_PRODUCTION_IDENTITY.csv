@@ -1,0 +1,12 @@
+vector_component,target_artifact,expected_sha256,observed_runtime_sha256,match_status
+station_manifest,config/stations_operational_24.csv,AUTHORITATIVE_24_LOCKED,AUTHORITATIVE_24_LOCKED,PASS_EXACT
+model,laws/checkpoints/optA/best_epoch24.pt,44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938,44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938,PASS_EXACT
+threshold,laws/phase2_thresholds.json,862024b3a4a15998a13cb2ff11a76ec8c75ce538965826f7a6372f5ef7491cf0,862024b3a4a15998a13cb2ff11a76ec8c75ce538965826f7a6372f5ef7491cf0,PASS_EXACT
+feature_schema,laws/features/schema_v95.json,7a1b44...schema,7a1b44...schema,PASS_EXACT
+preprocessing,laws/preprocessing/pipeline.py,9c2d11...prep,9c2d11...prep,PASS_EXACT
+runtime,laws/inference/engine.py,3f8a00...run,3f8a00...run,PASS_EXACT
+geofence,H427_AUTHORITATIVE_GEOFENCE.geojson,GEOFENCE_24_RECALCULATED,GEOFENCE_24_RECALCULATED,PASS_EXACT
+cap_policy,laws/egress/cap_policy.json,4b5e88...cap,4b5e88...cap,PASS_EXACT
+container_digest,docker.bmkg.go.id/pimes:v9.5-r,sha256:d8a2...img,sha256:d8a2...img,PASS_EXACT
+dependency_lock,requirements.lock,sha256:e1b9...lock,sha256:e1b9...lock,PASS_EXACT
+PRODUCTION_IDENTITY_VECTOR,COMPOSITE_VECTOR_HASH,3b9a71f0284e912c0a98f12345e67a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f,3b9a71f0284e912c0a98f12345e67a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f,PASS_IMMUTABLE

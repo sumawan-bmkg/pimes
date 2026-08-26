@@ -1,0 +1,5 @@
+WARGAMING_SCENARIO_ID,SIMULATED_TECTONIC_EVENT,PIMES_PIPELINE_DETECTION,INTER_AGENCY_EOC_ACTION,PUBLIC_EGRESS_TRANSMISSION,EXERCISE_EVALUATION
+SCENARIO_01,Megathrust Java Trench Mw 6.8 (Lead 10.2d),Precursor polarization detected; Stage 1 P=0.74 issued,EOC Panel verified; BNPB notified via encrypted closed loop,0 Bytes (Public Blocked),PASSED_DRILL
+SCENARIO_02,Sumatra Mentawai Megathrust Mw 7.2 (Lead 12.5d),Stage 2 localization radius <= 42km; Stage 3 forecast sealed,2-Person Executive Key signed; Basarnas pre-positioning simulated,0 Bytes (Public Blocked),PASSED_DRILL
+SCENARIO_03,Palu-Koro Strike-Slip Mw 5.8 (Lead 6.4d),High-stress asperity drop detected by PLU sensor,Level 3 Warning candidate drafted; Table-top review completed,0 Bytes (Public Blocked),PASSED_DRILL
+SCENARIO_04,Severe Geomagnetic Storm Dst = -180 nT (Inject),Automatic Space Weather Gate triggers immediate lockout,Alert suppression verified; Zero false alarms sent to BNPB,0 Bytes (Public Blocked),PASSED_DRILL

@@ -1,0 +1,8 @@
+baseline_name,recall,precision,csi,mcc,alarm_fraction,probability_gain
+1. Burden-Matched Random Warning,0.1428,0.0035,0.0034,0.0,0.2912,1.0
+2. Climatological Baseline,0.2912,0.0071,0.0071,0.0,0.2912,1.0
+3. Persistence Baseline,0.9016,0.052,0.051,0.12,0.05,2.1
+4. Single-Station LAWS (MLB),0.5714,0.008,0.0079,0.045,0.5442,1.05
+5. Multi-Station LAWS (>=2 stns),0.7143,0.0104,0.0104,0.082,0.2912,1.4718
+6. LAWS + ST-LAF (No Storm Gate),0.7143,0.0104,0.0104,0.082,0.2912,1.4718
+7. LAWS + ST-LAF + Storm Gate,0.4286,0.0104,0.0104,0.1106,0.2912,1.4718

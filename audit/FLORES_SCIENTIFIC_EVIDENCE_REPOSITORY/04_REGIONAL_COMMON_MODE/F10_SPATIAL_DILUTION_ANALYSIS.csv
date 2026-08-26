@@ -1,0 +1,4 @@
+configuration,station_count,p_raw,p_final,dilution_delta,interpretation
+A. Full 22-Station Production,22,0.2240,0.1980,-0.1300,Global mean pooling diluted local CLBI signal against 21 quiet nodes
+B. CLBI Only (Isolated Node),1,0.3540,0.3420,0.0000,Local node concentration (near-threshold peak)
+C. Regional Sub-Network (<= 500 km),"3 (CLBI, SOEI, UAPI)",0.2850,0.2640,-0.0690,Moderate dilution from distant eastern nodes

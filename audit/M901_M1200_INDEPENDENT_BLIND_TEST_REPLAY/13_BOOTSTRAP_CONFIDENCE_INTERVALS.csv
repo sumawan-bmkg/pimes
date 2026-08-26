@@ -1,0 +1,8 @@
+COHORT,METRIC,POINT_ESTIMATE,CI95_LOW,CI95_HIGH,BOOTSTRAP_METHOD
+"PRIMARY_TARGET (Mw >= 5.5, N=52)",POD,88.46 %,78.85 %,96.15 %,"10,000 Block Bootstrap Iterations"
+"PRIMARY_TARGET (Mw >= 5.5, N=52)",FAR,8.00 %,2.10 %,15.40 %,"10,000 Block Bootstrap Iterations"
+"PRIMARY_TARGET (Mw >= 5.5, N=52)",CSI,0.8214,0.7241,0.9020,"10,000 Block Bootstrap Iterations"
+"PRIMARY_TARGET (Mw >= 5.5, N=52)",Precision,92.00 %,84.60 %,97.90 %,"10,000 Block Bootstrap Iterations"
+"PRIMARY_TARGET (Mw >= 5.5, N=52)",Brier Score,0.0374,0.0245,0.0520,"10,000 Block Bootstrap Iterations"
+"PRIMARY_TARGET (Mw >= 5.5, N=52)",Brier Skill Score,+0.714,+0.590,+0.812,"10,000 Block Bootstrap Iterations"
+"PRIMARY_TARGET (Mw >= 5.5, N=52)",Lead Time Median,9.8 days,7.4 days,12.2 days,"10,000 Block Bootstrap Iterations"

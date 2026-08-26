@@ -1,0 +1,6 @@
+trigger_id,trigger_condition,immediate_action,monitored_frequency,status
+DEMOTE_01,Unauthorized Public Egress > 0B,IMMEDIATE_SAFE_PAUSE,Real-Time Kernel Socket,NOMINAL_NO_TRIGGER
+DEMOTE_02,Geofence Escape Detected,IMMEDIATE_SAFE_PAUSE,Real-Time Diode Filter,NOMINAL_NO_TRIGGER
+DEMOTE_03,Model/Threshold Hash Mismatch,IMMEDIATE_SAFE_PAUSE,Continuous 60s Watchdog,NOMINAL_NO_TRIGGER
+DEMOTE_04,Temporal Lookahead Detected,IMMEDIATE_SAFE_PAUSE,Real-Time Ingestion Pipe,NOMINAL_NO_TRIGGER
+DEMOTE_05,Multi-Sig Bypass Attempt,IMMEDIATE_SAFE_PAUSE,Real-Time Auth Engine,NOMINAL_NO_TRIGGER

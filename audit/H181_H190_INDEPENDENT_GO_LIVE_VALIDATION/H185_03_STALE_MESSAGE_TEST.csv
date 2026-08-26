@@ -1,0 +1,4 @@
+stale_test_id,message_age_hours,ttl_limit_hours,observed_dissemination_response,stale_leak_count,test_verdict
+STALE_01,72.1 Jam,72.0 Jam,AUTOMATIC_EXPIRED_DROP,0,PASS
+STALE_02,120.0 Jam,72.0 Jam,AUTOMATIC_EXPIRED_DROP,0,PASS
+STALE_03,0.5 Jam (Valid),72.0 Jam,PERMITTED_IN_CANARY_WINDOW,0,PASS

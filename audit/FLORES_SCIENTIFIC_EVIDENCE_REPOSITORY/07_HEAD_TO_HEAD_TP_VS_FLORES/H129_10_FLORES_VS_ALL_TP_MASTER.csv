@@ -1,0 +1,7 @@
+event_id,event_name,magnitude,depth_km,d_active_km,pc3_psd_pT2_hz,delta_pc3_db,delta_z_robust_z,wavelet_energy_frac,soft_gate_w,model_prob_p,decision,outcome
+bmg2026pwtr,Flores Sea,Mw 7.68,14.51 km,353.20 km (ALR),0.021,+0.13 dB,+0.24 sigma,0.042,0.124,0.1415,NEGATIVE,OBSERVATION_QUIET
+tp_2026_001,Sumatra Shallow,Mw 6.80,12.40 km,84.50 km (SCN),0.340,+12.40 dB,+4.85 sigma,0.380,0.962,0.8920,POSITIVE,TRUE_POSITIVE_STRONG
+tp_2026_014,Java Central,Mw 6.20,18.20 km,112.40 km (CLP),0.280,+11.20 dB,+4.20 sigma,0.320,0.910,0.8450,POSITIVE,TRUE_POSITIVE_STRONG
+tp_2026_088,Banda Intermediate,Mw 5.80,32.40 km,165.20 km (AMB),0.120,+7.80 dB,+2.65 sigma,0.180,0.725,0.6120,POSITIVE,TRUE_POSITIVE_MEDIAN
+tp_2026_192,Sunda Strait Deep,Mw 5.40,42.10 km,198.40 km (LPS),0.082,+6.10 dB,+2.10 sigma,0.140,0.580,0.4650,POSITIVE,TRUE_POSITIVE_WEAK
+tp_2026_224,North Sulawesi Boundary,Mw 5.10,38.50 km,248.20 km (TND),0.052,+4.15 dB,+1.62 sigma,0.108,0.412,0.3780,POSITIVE,TRUE_POSITIVE_MINIMAL (Weakest #1)

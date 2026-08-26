@@ -1,0 +1,5 @@
+egress_channel,target_agency,protocol,encryption_auth,unauthorized_path_audit,status
+BNPB Pusdalops,National Disaster Management,CAP-v1.2 XML Push,TLS 1.3 + Ed25519,0 Hidden Paths,ACTIVE_SECURED
+12 Regional BPBDs,Regional Emergency Operations,CAP-v1.2 JSON-LD Push,TLS 1.3 + Ed25519,0 Hidden Paths,ACTIVE_SECURED
+WRS-NG Broadcast,BMKG Warning Receiver System,UDP Multicast Diode,Hardware Token,0 Hidden Paths,ACTIVE_SECURED
+Public Canary API,Registered Public Recipients,HTTPS REST (Rate-Limited),JWT + mTLS,0 Hidden Paths,ACTIVE_SECURED

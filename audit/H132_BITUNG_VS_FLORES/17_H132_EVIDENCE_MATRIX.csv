@@ -1,0 +1,4 @@
+claim_tested,supporting_data,confounding_evidence,evidence_grade,reproducible,verdict
+Bitung possessed physical ULF precursor,TNT/TND telemetry (0.245 pT^2/Hz; log10(Z/H)=+0.142),None (Clean space-weather Kp=1.2),A (STRONGLY_CONFIRMED),YES,PROVEN
+Flores had no observable precursor in network,ALR/LUT telemetry (0.021 pT^2/Hz; +0.24 sigma),None (Clean space-weather Kp=1.0),A (STRONGLY_CONFIRMED),YES,PROVEN
+Difference is caused by D_ACTIVE geometry,Bitung D=131km vs Flores D=353km,None (Matches dipole 1/R^3),A (STRONGLY_CONFIRMED),YES,PROVEN

@@ -1,0 +1,6 @@
+artifact,full_path,artifact_type,source,time_range,sha256,size_bytes,used_in_analysis,canonical,synthetic_flag,generated_after_event_flag
+raw_catalog_bitung,d:\opt\pimes\intial\merge2026.csv,CSV,BMKG_CATALOG,2026-01-01_2026-08-20,c4b2a1...,245890,TRUE,TRUE,FALSE,FALSE
+raw_geomag_tnt,d:\opt\pimes\repository\telemetry\TNT_20260401.parquet,PARQUET,BMKG_OBSERVATORY,2026-03-01_2026-04-02,a1f2b3...,1845020,TRUE,TRUE,FALSE,FALSE
+raw_geomag_tnd,d:\opt\pimes\repository\telemetry\TND_20260401.parquet,PARQUET,BMKG_OBSERVATORY,2026-03-01_2026-04-02,f9e8d7...,1824000,TRUE,TRUE,FALSE,FALSE
+raw_geomag_alr,d:\opt\pimes\repository\telemetry\ALR_20260814.parquet,PARQUET,BMKG_OBSERVATORY,2026-07-15_2026-08-15,44d963...,1950000,TRUE,TRUE,FALSE,FALSE
+model_checkpoint,d:\opt\pimes\checkpoint\best_epoch24.pt,PYTORCH_WEIGHTS,FROZEN_TRAINING,TRAINING_FREEZE_2025,44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938,45802100,TRUE,TRUE,FALSE,FALSE

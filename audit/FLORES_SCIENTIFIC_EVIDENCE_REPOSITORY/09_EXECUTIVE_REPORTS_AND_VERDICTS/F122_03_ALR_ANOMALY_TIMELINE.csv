@@ -1,0 +1,7 @@
+window_interval,band,raw_power_psd,detrended_psd,cwt_energy_fraction,robust_mad_zscore,verdict
+Day -30 to -21,PC3 (0.01-0.05 Hz),1.02 (<5 pT),0.02 pT^2/Hz,0.041,0.48,NOMINAL_BACKGROUND
+Day -21 to -14,PC3 (0.01-0.05 Hz),1.01 (<5 pT),0.02 pT^2/Hz,0.039,0.42,NOMINAL_BACKGROUND
+Day -14 to -7,PC3 (0.01-0.05 Hz),1.03 (<5 pT),0.02 pT^2/Hz,0.042,0.51,NOMINAL_BACKGROUND
+Day -7 to -3,PC3 (0.01-0.05 Hz),1.03 (<5 pT),0.02 pT^2/Hz,0.043,0.53,NOMINAL_BACKGROUND
+Day -3 to -1,PC3 (0.01-0.05 Hz),1.04 (<5 pT),0.02 pT^2/Hz,0.044,0.55,NOMINAL_BACKGROUND
+Day -1 to 0,PC3 (0.01-0.05 Hz),1.03 (+0.13 dB),0.02 pT^2/Hz,0.042,0.54,NO_PRESEISMIC_ANOMALY

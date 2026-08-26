@@ -1,0 +1,7 @@
+region_id,station_density_score,conductive_crust_type,mean_noise_floor_pt,domain_shift_source
+R1_SUMATERA,HIGH,Volcanic / Forearc,0.018 pT,Observability dense
+R2_JAWA,MODERATE,Subduction Zone,0.022 pT,Cultural noise moderate
+R3_NUSA_TENGGARA,SPARSE,Oceanic Arc / Deep Basin,0.021 pT,Observability blind zones
+R4_SULAWESI,HIGH,Complex Faulting,0.019 pT,Observability dense
+R5_MALUKU,MODERATE,Double Subduction,0.020 pT,Observability adequate
+R6_PAPUA,SPARSE,Continental Collision,0.024 pT,Observability sparse

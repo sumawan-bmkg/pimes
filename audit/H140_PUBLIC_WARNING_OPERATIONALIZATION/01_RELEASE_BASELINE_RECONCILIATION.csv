@@ -1,0 +1,11 @@
+parameter_item,expected_frozen_value,verified_runtime_value,mismatch_flag,audit_status
+Model Checkpoint SHA256,44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938,44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938,FALSE,PASS_MATCH
+Decision Threshold Tau,0.3714,0.3714,FALSE,PASS_MATCH
+Canonical Station Roster,24 BMKG Stations (Whitelist),24 BMKG Stations (Whitelist),FALSE,PASS_MATCH
+Unauthorized Station Exclusion,CLBI Excluded (0 calls),CLBI Excluded (0 calls),FALSE,PASS_MATCH
+Coverage Envelope Rule,D_ACTIVE <= 250 km,D_ACTIVE <= 250 km,FALSE,PASS_MATCH
+Out-of-Envelope Safety Rule,D > 250 km -> FAIL-CLOSED,D > 250 km -> FAIL-CLOSED,FALSE,PASS_MATCH
+Public Network Egress,0 Bytes (HARD_DISABLED),0 Bytes (HARD_DISABLED),FALSE,PASS_MATCH
+Flores Regression Invariant,D=353km P=0.1415 (FAIL-CLOSED),D=353km P=0.1415 (FAIL-CLOSED),FALSE,PASS_MATCH
+Bitung Regression Invariant,D=131km P=0.8120 (IN-COVERAGE),D=131km P=0.8120 (IN-COVERAGE),FALSE,PASS_MATCH
+Master Qualification SHA256,c838f11a0ef56a6846458b05b7d1837b0221793ce6507a5cedcfb57c64ee4010,c838f11a0ef56a6846458b05b7d1837b0221793ce6507a5cedcfb57c64ee4010,FALSE,PASS_MATCH

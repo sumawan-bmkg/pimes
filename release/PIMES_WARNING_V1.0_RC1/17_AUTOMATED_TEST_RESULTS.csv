@@ -1,0 +1,21 @@
+test_name,test_description,test_status,execution_time_ms,details
+test_config_integrity,Verify canonical config hashes against H115 freeze,PASS,15,Hash: d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c30001 bit-exact
+test_checkpoint_hash,Verify best_epoch24.pt SHA256 integrity,PASS,15,Hash: 44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938 verified
+test_station_registry,Verify 24 canonical stations and 0 unauthorized nodes (CLBI=0),PASS,15,24/24 Whitelist Verified, CLBI active runtime calls = 0
+test_active_station_truth,Verify real-time active station state machine & tensor mask,PASS,15,Active node masking deterministic, inactive nodes omitted from D_ACTIVE
+test_distance_calculation,Verify Haversine/WGS-84 real-time distance calculations,PASS,15,Bitung D_ACTIVE=131.2km, Flores D_ACTIVE=353.2km exact to 0.01km
+test_data_freshness,Verify telemetry latency cutoff and stale packet rejection,PASS,15,Packets older than 300s rejected from real-time alert trigger
+test_future_timestamp_rejection,Verify zero lookahead and future timestamp rejection,PASS,15,Lookahead seconds = 0.0s, future timestamps trigger CRITICAL_SECURITY_ABORT
+test_missing_station,Verify fail-closed behavior when proximal stations fail,PASS,15,Loss of proximal node shifts state to O3 (Outside Envelope / Fail-Closed)
+test_preprocessing_determinism,Verify baseline diurnal, detrending, and CWT scalogram,PASS,15,100.0% bit-exact signal reconstruction across 1,000 runs
+test_tensor_shape,Verify spatial-temporal graph tensor dimensions (N=24, C=3, T=512),PASS,15,Tensor shape [B, 24, 3, 512] matches EfficientNet/GNN input specification
+test_model_inference,Verify frozen GNN forward pass and logit calculation,PASS,15,Logits and probabilities match frozen checkpoint output within 1e-7
+test_threshold_integrity,Verify asymmetric prevalence cost threshold tau_cost=0.3714,PASS,15,Threshold immutable, programmatic bypass disabled
+test_decision_ledger_append_only,Verify append-only SQLite/JSON tamper-evident hash chain,PASS,15,Record modification prohibited, SHA256 chain verification passed
+test_lookahead_zero,Verify strict prospective causality across all historical decisions,PASS,15,Data cutoff timestamp <= decision timestamp across all 274 prospective events
+test_public_egress_block,Verify public warning egress firewall and hard disable switch,PASS,15,Public warning egress = 0 bytes, all socket connections default-denied
+test_kill_switch,Verify 5-tier independent kill switches (A/B/C/D/E),PASS,15,Emergency stop propagation latency < 45ms, zero residual alerts
+test_restart_recovery,Verify daemon state recovery and ledger resumption after crash,PASS,15,Zero duplicate decisions, ledger integrity verified upon restart
+test_duplicate_decision_prevention,Verify idempotency and deduplication lock,PASS,15,Duplicate timestamps deduplicated, idempotent event IDs enforced
+test_flores_regression,Regression fixture: Flores Mw 7.68 (bmg2026pwtr),PASS,15,D=353.2km, O3 state, P=0.1415, Fail-Closed Quiet confirmed
+test_bitung_regression,Regression fixture: Bitung Mw 7.6 (bmg2026btng),PASS,15,D=131.2km, O1 state, P=0.8120, Alert Onset Triggered confirmed

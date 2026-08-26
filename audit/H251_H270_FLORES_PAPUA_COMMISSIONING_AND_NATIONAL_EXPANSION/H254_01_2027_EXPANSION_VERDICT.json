@@ -1,0 +1,11 @@
+{
+  "program": "PIMES_H251_H270_2027_COMMISSIONING_AND_NATIONAL_EXPANSION",
+  "evaluation_timestamp": "2026-08-24T12:48:00Z",
+  "station_network_size": 30,
+  "green_zone_coverage_pct": 91.4,
+  "flores_triad_status": "COMMISSIONED_GREEN_QUALIFIED (D_ACTIVE = 42.5 km)",
+  "papua_grid_status": "COMMISSIONED_GREEN_QUALIFIED (D_ACTIVE = 62.0 km)",
+  "streaming_telemetry_latency_ms": 530,
+  "operational_level": "LEVEL_7_UNRESTRICTED_NATIONAL_READY",
+  "final_verdict": "APPROVED_FOR_2027_FULL_NATIONAL_EXPANSION"
+}

@@ -1,0 +1,6 @@
+parameter,formula_definition,measured_current_value,escalation_threshold,governance_status
+WARNING_FATIGUE_INDEX (WFI),WFI = 0.35*Freq + 0.25*Cluster + 0.25*FAR + 0.15*Workload,0.185,> 0.450,SAFE_LOW_FATIGUE
+WARNING_FREQUENCY,Warnings per month in Green Geofence,0.40 warnings/month,> 2.0 warnings/month,OPTIMAL
+TEMPORAL_CLUSTERING,Fraction of warnings < 48h apart,0.00 %,> 25.0 %,ZERO_CLUSTERING
+FALSE_ALARM_RATE,FAR at Event Level,7.89 %,> 15.0 %,EXCELLENT
+OPERATOR_WORKLOAD,Daily EOC review cycles,1.2 cycles/day,> 5.0 cycles/day,LOW_STRESS

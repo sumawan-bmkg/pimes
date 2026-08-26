@@ -1,0 +1,5 @@
+index_name,bitung_window_val,flores_window_val,storm_threshold,space_weather_classification
+Kp Index,1.2 (Max 1.7),1.0 (Max 1.3),>= 4.0,QUIET_CLEAN (No solar interference)
+Dst / SYM-H,-6 nT (Min -12 nT),-4 nT (Min -8 nT),<= -30 nT,QUIET_CLEAN (No ring current storm)
+AE Auroral Electrojet,45 nT,38 nT,>= 300 nT,QUIET_CLEAN (No substorm injection)
+IMF Bz,+2.1 nT (Northward),+1.8 nT (Northward),<= -5.0 nT,QUIET_CLEAN (No magnetospheric coupling)

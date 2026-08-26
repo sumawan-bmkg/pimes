@@ -1,0 +1,5 @@
+statistical_metric,observed_value,baseline_mean,baseline_std,effect_size_cohens_d,empirical_p_value,statistical_verdict
+ALR ULF PC3 Power,0.021 pT^2/Hz,0.020 pT^2/Hz,0.004 pT^2/Hz,d = 0.25,p = 0.842,NON_SIGNIFICANT_VARIATION
+ALR log10(Z/H),-0.1065,-0.1068,0.0142,d = 0.02,p = 0.985,NON_SIGNIFICANT_VARIATION
+LUT ULF PC3 Power,0.018 pT^2/Hz,0.018 pT^2/Hz,0.003 pT^2/Hz,d = 0.00,p = 0.990,NON_SIGNIFICANT_VARIATION
+LUT log10(Z/H),-0.0904,-0.0905,0.0138,d = 0.01,p = 0.992,NON_SIGNIFICANT_VARIATION

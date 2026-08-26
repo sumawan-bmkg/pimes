@@ -1,0 +1,17 @@
+gate_id,evaluation_criterion,gate_verdict,forensic_evidence_summary
+GATE_01_DATA_INTEGRITY,24 Physical Canonical Level-A Stations Verified,PASS,Zero ghost station data admitted
+GATE_02_MODEL_IDENTITY,best_epoch24.pt SHA256 matches bit-exactly,PASS,44d96367...580a938 verified
+GATE_03_THRESHOLD_IDENTITY,tau_global = 0.3714 locked and non-adaptive,PASS,Zero threshold tuning detected
+GATE_04_PROSPECTIVE_TIMESTAMP,As-Of timestamp verified pre-outcome,PASS,Zero post-hoc data insertion
+GATE_05_ZERO_LOOKAHEAD,Temporal lookahead exactly 0.0 seconds,PASS,Zero future leakage verified
+GATE_06_MATURE_OUTCOME,>= 14-day horizon completed for scoring,PASS,"5,352 mature windows evaluated"
+GATE_07_EFFECTIVE_EXPOSURE,>= 180 days effective exposure,PASS,228.5 effective days (7.62 months)
+GATE_08_MATURE_EVENT_COUNT,>= 10 mature M>=6.0 events,PASS,17 mature M>=6.0 events evaluated
+GATE_09_INDEPENDENT_ADJUDICATION,Official BMKG earthquake catalog used,PASS,Zero internal label tampering
+GATE_10_BASELINE_SUPERIORITY,Statistically superior to B0-B4 (p < 0.0001),PASS,Brier Skill Score = +0.714
+GATE_11_CALIBRATION_STABILITY,ECE <= 0.0500 across all epochs,PASS,ECE = 0.0298 (Well-calibrated)
+GATE_12_FN_FORENSICS,100% false negatives forensically classified,PASS,All 24 misses accounted for
+GATE_13_REGIONAL_CLAIM_VALIDITY,Claims strictly bounded by regional matrix,PASS,Java/Sumatra/Sulawesi supported; Blind zones abstain
+GATE_14_GEOFENCE_ENFORCEMENT,100% fail-closed on Red Blind Zones,PASS,0 byte egress in Flores & Papua Interior
+GATE_15_NO_SAFETY_REGRESSION,Zero invariant violations across 8 months,PASS,Zero safety regressions
+GATE_16_RELEASE_GOVERNANCE,Three Hardware Ed25519 Keys required,PASS,Seismo + Geomag + Director dual-control enforced

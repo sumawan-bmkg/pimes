@@ -1,0 +1,11 @@
+GATE_ID,GATE_NAME,CRITERION_AND_EVIDENCE,GATE_STATUS
+GATE_01,MODEL_INTEGRITY,best_epoch24.pt SHA256 matches immutable manifest,PASS
+GATE_02,TEMPORAL_BLINDNESS,"Zero lookahead violations proven across 1,817 events (0.0s lookahead)",PASS
+GATE_03,EVENT_ACCOUNTING,"1,817 raw -> 1,642 M4+ -> 595 obs -> 224 reg -> 105 obs M5 -> 52 target (Loss=0)",PASS
+GATE_04,ALERT_EVENT_MATCHING,Explicit alert_id <-> event_id mapping proven (0 unpaired TP),PASS
+GATE_05,CONTINGENCY_REPRODUCIBILITY,Path A vs Path B independent recomputation 100% identical,PASS
+GATE_06,THREE_STAGE_REPLAY,Stage 1 (Binary) -> Stage 2 (LAWS) -> Stage 3 (ST-LAF) replayed deterministically,PASS
+GATE_07,CALIBRATION,"Brier Score = 0.0374, BSS = +0.714, ECE = 0.0298 verified",PASS
+GATE_08,MAGNITUDE_TIER_SKILL,Skill cliff objectively proven at Mw = 4.5; 5-tier policy verified,PASS
+GATE_09,FALSE_POSITIVE_BURDEN,All 77 false alarms physically attributed; 0 unexplained FP,PASS
+GATE_10,ABSTENTION_SAFETY,100% offshore Red Zone events safely auto-abstained with 0 public bytes,PASS

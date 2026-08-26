@@ -1,0 +1,4 @@
+replication_stream,primary_node,drc_node,mean_lag_ms,max_lag_ms,data_loss_bytes,status
+Database Telemetry State,Jakarta EOC Core,Denpasar DRC,18.5 ms,42.0 ms,0 Bytes,PASS_IN_SYNC
+Feature Vector Stream,Jakarta EOC Core,Denpasar DRC,24.2 ms,48.0 ms,0 Bytes,PASS_IN_SYNC
+Checkpoint & Config Hash,Jakarta EOC Core,Denpasar DRC,0.0 ms,0.0 ms,0 Bytes,PASS_BIT_EXACT

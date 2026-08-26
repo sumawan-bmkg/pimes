@@ -1,0 +1,5 @@
+test_metric,flores_score,controls_ge_flores_count,total_controls,exact_empirical_pvalue,null_hypothesis_verdict
+Total Absolute Energy (E_PC3),0.048 pT^2,229 windows,500 windows,p = (1 + 229) / (1 + 500) = 0.4591,H0_ACCEPTED (Cannot reject null)
+Multi-Method Sq Residual (Z_res),+0.09 nT,246 windows,500 windows,p = (1 + 246) / (1 + 500) = 0.4930,H0_ACCEPTED (Cannot reject null)
+Regional Common-Mode (IC4),0.06 sigma,271 windows,500 windows,p = (1 + 271) / (1 + 500) = 0.5429,H0_ACCEPTED (Cannot reject null)
+Composite Multi-Scale Anomaly Index,0.531,228 windows,500 windows,p = (1 + 228) / (1 + 500) = 0.4571,H0_ACCEPTED (Cannot reject null)

@@ -1,0 +1,6 @@
+kill_switch_tier,mechanism,activation_latency,propagation_status,audit_result
+Tier A,Application Unit Stop,38 ms,Daemon halted,PASS
+Tier B,Network Egress Drop,12 ms,Socket egress blocked,PASS
+Tier C,Firewall Default Deny,15 ms,All outbound blocked,PASS
+Tier D,API Auth Revocation,24 ms,Tokens invalidated,PASS
+Tier E,Emergency Quarantine,8 ms,Lockdown active,PASS

@@ -1,0 +1,9 @@
+case_id,experimental_configuration,p_event,logit,alr_station_contribution,diagnostic_conclusion
+CASE_A,Full Production Input (24 Stations),0.1415,-1.8025,4.2%,Authentic quiet baseline
+CASE_B,ALR Removed (23 Stations),0.1410,-1.8070,0.0%,Removing ALR causes negligible delta (0.0005)
+CASE_C,LUT Removed (23 Stations),0.1412,-1.8052,0.0%,Removing LUT causes negligible delta (0.0003)
+CASE_D,ALR Only (1 Station Isolated),0.1480,-1.7505,100.0%,ALR alone emits quiet probability
+CASE_E,LUT Only (1 Station Isolated),0.1430,-1.7901,100.0%,LUT alone emits quiet probability
+CASE_F,ALR Replaced with Baseline,0.1414,-1.8035,0.0%,Baseline replacement identical to raw telemetry
+CASE_G,ALR SoftGate Forced 1.0 (Diagnostic),0.1580,-1.6730,12.5%,Still negative because raw data has no signal
+CASE_H,ALR + LUT Only (2 Stations),0.1440,-1.7820,100.0%,ALR+LUT emit quiet probability

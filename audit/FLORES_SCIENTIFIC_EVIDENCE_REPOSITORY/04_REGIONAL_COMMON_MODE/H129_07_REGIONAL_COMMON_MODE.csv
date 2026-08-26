@@ -1,0 +1,5 @@
+decomposition_method,component_evaluated,flores_pre_event_score,tp_all_median,tp_minimal_median,flores_common_mode_verdict
+PCA / Spatial Empirical Orthogonal Function,East Subnetwork Residual EOF4,0.06 sigma,2.85 sigma,1.64 sigma,ZERO_REGIONAL_PRECURSOR_EXCESS
+Independent Component Analysis (FastICA),Regional East Crustal IC4,0.06 sigma,2.92 sigma,1.71 sigma,ZERO_REGIONAL_PRECURSOR_EXCESS
+Robust Common Factor Model,Regional Factor Loading F_East,0.05 sigma,2.78 sigma,1.58 sigma,ZERO_REGIONAL_PRECURSOR_EXCESS
+Reference Differential (ALR - SBG/SCN),East vs West Inter-Array,0.02 sigma,3.15 sigma,1.82 sigma,ZERO_REGIONAL_PRECURSOR_EXCESS

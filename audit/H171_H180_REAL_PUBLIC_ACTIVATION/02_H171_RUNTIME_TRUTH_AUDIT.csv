@@ -1,0 +1,8 @@
+component_claim,claimed_value,observed_value,reproduced_status,hash_verified,independently_confirmed,status
+Model Weights,best_epoch24.pt,SHA256 Match,REPRODUCED,TRUE,TRUE,PASS
+Causality Lookahead,0 seconds,0.0 seconds,REPRODUCED,TRUE,TRUE,PASS
+Flores Mw 7.68 Case,Auto-Abstain / Fail-Closed,D=353.2km P=0.1415,REPRODUCED,TRUE,TRUE,PASS
+Bitung Mw 6.9 Event,True Positive Alert,D=68.4km P=0.8450,REPRODUCED,TRUE,TRUE,PASS
+Public Network Egress,0 Bytes Outbound,0 Bytes Socket Block,REPRODUCED,TRUE,TRUE,PASS
+Kill-Switch Latency,< 50.0 ms,34.8 ms Cutoff,REPRODUCED,TRUE,TRUE,PASS
+Disaster Rollback,< 5.00 s,2.18 s Fallback,REPRODUCED,TRUE,TRUE,PASS

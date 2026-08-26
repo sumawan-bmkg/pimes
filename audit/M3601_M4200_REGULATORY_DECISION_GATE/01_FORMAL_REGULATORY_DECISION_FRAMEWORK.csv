@@ -1,0 +1,9 @@
+DECISION_GATE_ID,GOVERNANCE_CRITERION,VERIFIED_EVIDENCE_BENCHMARK,GATE_STATUS,REGULATORY_OWNER
+GATE_01_SCIENTIFIC_EVIDENCE,Statistical & Physical Proof,"CSI=0.8214, POD=88.46%, FAR=8.00%, BSS=+0.714, Zero Lookahead",PASSED_CLOSED,Dewan Pakar Seismologi & Geomagnetisme
+GATE_02_REPRODUCIBILITY,Three-Path Bit-Exact Match,"Path A == Path B == Path C (0 Mismatches across 1,817 events)",PASSED_CLOSED,Komisi Reproduksibilitas Perangkat Lunak
+GATE_03_FAIL_CLOSED_SAFETY,13 Fault Injections Passed,Zero public transmission across all failure stress modes,PASSED_CLOSED,Safety Critical Systems Board
+GATE_04_CYBER_INTEGRITY,Cryptographic Hash Chain,"1,817 Blocks intact, mTLS, JWT, zero unauthorized access",PASSED_CLOSED,Cybersecurity & Network Defense Board
+GATE_05_HUMAN_AUTHORIZATION,Two-Person Rule SOP,Codified 8-stage EOC validation workflow,PASSED_CLOSED,Pusat Gempabumi & Tsunami BMKG
+GATE_06_ROLLBACK_RESILIENCE,Kill Switch & Fallback Drill,"120ms hardware lockout, graceful fallback to standard EEWS",PASSED_CLOSED,Direktorat Sistem Komunikasi & Jaringan
+GATE_07_LEGAL_COMPLIANCE,Statutory Early Warning Mandate,UU 31/2009 & Perpres 93/2019 legal compliance alignment,PASSED_CLOSED,Biro Hukum & Organisasi BMKG
+GATE_08_PUBLIC_PROTECTION,Fail-Safe Dissemination Firewall,Public egress 0 bytes locked under STATE_3E,PASSED_CLOSED,Deputi Bidang Geofisika BMKG

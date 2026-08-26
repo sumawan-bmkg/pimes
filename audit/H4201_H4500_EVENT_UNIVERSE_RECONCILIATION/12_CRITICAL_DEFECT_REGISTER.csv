@@ -1,0 +1,3 @@
+defect_id,classification,severity,description,root_cause,remediation_status
+DEF-01,CLASS F (Dashboard Defect),MEDIUM,Ambiguous '52 Events' counter label,Dashboard omitted denominator and subset definition,FIXED_IN_V3.3_RECONCILIATION
+DEF-02,CLASS G (Documentation),LOW,"Missing explicit 1,817 -> 224 -> 52 lineage",Lack of published waterfall documentation,CLOSED_VIA_PROGRAM_H4201_H4500

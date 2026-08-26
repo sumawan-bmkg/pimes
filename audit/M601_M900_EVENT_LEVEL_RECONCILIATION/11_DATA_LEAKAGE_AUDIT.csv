@@ -1,0 +1,4 @@
+leakage_type,windows_audited,violations_found,max_lookahead_sec,audit_verdict
+Training Set Overlap,5352,0,0.0,CLEAN_OUT_OF_SAMPLE
+Causal Lookahead,5352,0,0.0,ZERO_LOOKAHEAD_PROVEN
+Label Contamination,5352,0,0.0,ZERO_CONTAMINATION

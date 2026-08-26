@@ -1,0 +1,12 @@
+{
+  "subject": "[PIMES-DAILY][2026-08-15][SAFE_ABSTAIN] Daily Operational Intelligence Report",
+  "sender": "pimes-operations@bmkg.go.id",
+  "recipients": [
+    "eoc-director@bmkg.go.id",
+    "pusdalops@bnpb.go.id",
+    "command@basarnas.go.id"
+  ],
+  "status": "PENDING_CONFIGURATION (SMTP Disabled by Policy)",
+  "body_plain": "================================================================================\nBADAN METEOROLOGI, KLIMATOLOGI, DAN GEOFISIKA (BMKG)\nPIMES / EEWS V9.5-R \u2014 DAILY OPERATIONAL INTELLIGENCE REPORT\n================================================================================\nTanggal           : 2026-08-15\nRun ID            : RUN-20260815-0005\nStatus Laporan    : SAFE_ABSTAIN\nTerminologi Resmi : NOMINAL\nKesehatan Sistem  : HEALTHY (24/24 Stasiun Online, 10/10 Tahap QC Pass)\nStatus Keamanan   : PASS (Frozen Model SHA-256 Bit-Exact, Egress = 0 Bytes)\nData Provenance   : LIVE_PRODUCTION_POC_COLLECTOR\n\n1. EXECUTIVE SUMMARY\n- Tanggal Siklus  : 2026-08-15 (00:05:00 UTC)\n- Keputusan Final : SAFE_ABSTAIN_ACTIVATED\n- Egress Publik   : 0 BYTES (HARD-BLOCKED)\n\n2. FINAL DECISION & WARNING PRODUCT\n- Warning ID      : None\n- Status Internal : SAFETY_LOCKOUT\n- Wilayah Target  : Abstained\n- Estimasi Besaran: N/A\n- Lead Time       : 0.0 Hari (N/A)\n- Probabilitas    : None (Ambang tau = 0.3714)\n- Stasiun Pemicu  : N/A\n\n3. 24-STATION HEALTH & TELEMETRY\n- Stasiun Online  : 24 / 24 Stasiun Fisik Kanonikal (100.0%)\n- Rata-rata QC    : 99.98% Completeness | Max Clock Drift: 0.28 ms (< 5.0ms)\n\n4. EXCEPTION INTELLIGENCE\n- Anomali Hari Ini: Safety Invariant Lockout Triggered: Geomagnetic Kp=6.8 Storm Lockout\n- Dampak Operasi  : Autonomous warning generation suppressed; system switched to fail-closed safe mode\n- Aksi Mitigasi   : Hold warning dissemination until solar storm index subsides (Kp < 5.0) or clock drift recalibrates (< 5.0ms)\n\n5. 7-DAY ROLLING TREND\n- Ketersediaan 7H : 100.0%\n- Total Watch 7H  : 0 Kejadian\n- Transisi Status : NO_WARNING -> SAFE_ABSTAIN\n\n6. AUDIT & SAFETY INVARIANTS\n- Model Checkpoint: best_epoch24.pt (44d96367b36b2af8...)\n- Otorisasi       : 2-Person Rule Quorum Confirmed\n- Status Delivery : INTERNAL CLOSED-LOOP ONLY (mTLS Pusdalops BNPB / Basarnas)\n\nDISCLAIMER: Sistem beralih ke mode aman fail-closed untuk mencegah diseminasi yang tidak valid.\n================================================================================",
+  "generated_at": "2026-08-26T09:49:18.282083+00:00"
+}

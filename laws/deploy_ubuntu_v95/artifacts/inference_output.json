@@ -1,0 +1,118 @@
+{
+  "n_samples": 800,
+  "n_alerts": 15,
+  "tau_active": 0.18625419510596977,
+  "latency_ms": 1.05,
+  "latency_budget_ms": 120,
+  "latency_ok": true,
+  "alerts": [
+    {
+      "sample_index": 3,
+      "probability": 0.251196,
+      "confidence": 0.0798,
+      "threshold": 0.18625419510596977,
+      "alert": "HAZARD"
+    },
+    {
+      "sample_index": 86,
+      "probability": 0.223274,
+      "confidence": 0.0455,
+      "threshold": 0.18625419510596977,
+      "alert": "HAZARD"
+    },
+    {
+      "sample_index": 148,
+      "probability": 0.19647,
+      "confidence": 0.0126,
+      "threshold": 0.18625419510596977,
+      "alert": "HAZARD"
+    },
+    {
+      "sample_index": 177,
+      "probability": 0.217329,
+      "confidence": 0.0382,
+      "threshold": 0.18625419510596977,
+      "alert": "HAZARD"
+    },
+    {
+      "sample_index": 221,
+      "probability": 0.24671,
+      "confidence": 0.0743,
+      "threshold": 0.18625419510596977,
+      "alert": "HAZARD"
+    },
+    {
+      "sample_index": 264,
+      "probability": 0.194902,
+      "confidence": 0.0106,
+      "threshold": 0.18625419510596977,
+      "alert": "HAZARD"
+    },
+    {
+      "sample_index": 271,
+      "probability": 0.206398,
+      "confidence": 0.0248,
+      "threshold": 0.18625419510596977,
+      "alert": "HAZARD"
+    },
+    {
+      "sample_index": 395,
+      "probability": 0.255937,
+      "confidence": 0.0856,
+      "threshold": 0.18625419510596977,
+      "alert": "HAZARD"
+    },
+    {
+      "sample_index": 492,
+      "probability": 0.254815,
+      "confidence": 0.0843,
+      "threshold": 0.18625419510596977,
+      "alert": "HAZARD"
+    },
+    {
+      "sample_index": 640,
+      "probability": 0.230307,
+      "confidence": 0.0541,
+      "threshold": 0.18625419510596977,
+      "alert": "HAZARD"
+    },
+    {
+      "sample_index": 650,
+      "probability": 0.248857,
+      "confidence": 0.0769,
+      "threshold": 0.18625419510596977,
+      "alert": "HAZARD"
+    },
+    {
+      "sample_index": 713,
+      "probability": 0.219857,
+      "confidence": 0.0413,
+      "threshold": 0.18625419510596977,
+      "alert": "HAZARD"
+    },
+    {
+      "sample_index": 714,
+      "probability": 0.224941,
+      "confidence": 0.0475,
+      "threshold": 0.18625419510596977,
+      "alert": "HAZARD"
+    },
+    {
+      "sample_index": 736,
+      "probability": 0.194077,
+      "confidence": 0.0096,
+      "threshold": 0.18625419510596977,
+      "alert": "HAZARD"
+    },
+    {
+      "sample_index": 773,
+      "probability": 0.196089,
+      "confidence": 0.0121,
+      "threshold": 0.18625419510596977,
+      "alert": "HAZARD"
+    }
+  ],
+  "auroc_raw": 0.8123142250530786,
+  "auroc_calibrated": 0.8123142250530786,
+  "auroc_invariant": true
+}

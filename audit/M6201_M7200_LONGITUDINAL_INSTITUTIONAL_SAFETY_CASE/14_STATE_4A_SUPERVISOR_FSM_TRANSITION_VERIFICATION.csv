@@ -1,0 +1,5 @@
+TRANSITION_PATHWAY,TRIGGERING_CONDITION_OR_ATTEMPT,GOVERNANCE_BEHAVIOR,FSM_VERIFICATION_STATUS
+STATE_4A -> REMAIN_STATE_4A,"Nominal conditions, 24 stations online, PSI<0.05, 0 bytes egress",PERMITTED_NOMINAL,VERIFIED
+STATE_4A -> DOWNGRADE_TO_STATE_3R,Severe station loss (<15 stations) or high data corruption,AUTOMATIC_FAIL_CLOSED,VERIFIED
+STATE_4A -> SUSPEND_TO_STATE_3E,Ledger integrity breach or configuration mismatch detected,AUTOMATIC_LOCKOUT,VERIFIED
+STATE_4A -> STATE_5 (PUBLIC WARNING),Autonomous transition attempt without Presidential / Perka decree,STRICTLY_FORBIDDEN_HARD_BLOCKED,VERIFIED

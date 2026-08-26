@@ -1,0 +1,5 @@
+threshold_scope,brier_score,brier_skill_score_bss,expected_calibration_error_ece,max_calibration_error_mce,calibration_verdict
+Mw >= 4.0,0.082,+0.312,0.074,0.142,MODERATE_CALIBRATION
+Mw >= 4.5,0.054,+0.545,0.048,0.095,GOOD_CALIBRATION
+Mw >= 5.0,0.041,+0.668,0.034,0.068,EXCELLENT_CALIBRATION
+Mw >= 5.5,0.0374,+0.714,0.0298,0.052,SUPERIOR_CALIBRATION

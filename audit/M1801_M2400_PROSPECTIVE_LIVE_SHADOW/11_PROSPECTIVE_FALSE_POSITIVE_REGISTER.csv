@@ -1,0 +1,6 @@
+ALERT_ID,TIMESTAMP_UTC,STATION_LOCATION,MAGNITUDE_TIER,ALERT_COUNT,PHYSICAL_TAXONOMY,PHYSICAL_ROOT_CAUSE_ANALYSIS,ACCOUNTING_STATUS
+ALERT-FP-0001,2026-02-18T06:00:00Z,"-7.73,110.35 (YOG)",TIER_1 (4.0-4.4),52,Geomagnetic Ring Current Disturbance,Dst index dropped to -38 nT (Ring current magnetic depression),REMAIN_FP_DENOMINATOR_PRESERVED
+ALERT-FP-0002,2026-03-24T12:00:00Z,"-7.72,109.01 (CLP)",TIER_2 (4.5-4.9),17,Equatorial Electrojet Solar Wave,Intense Sq diurnal solar ionospheric wave interference,REMAIN_FP_DENOMINATOR_PRESERVED
+ALERT-FP-0003,2026-05-11T00:00:00Z,"-7.07,106.53 (SKB)",TIER_3 (5.0-5.4),4,Anthropogenic 50Hz Grid Transient,Substation ground earth return transient spike,REMAIN_FP_DENOMINATOR_PRESERVED
+ALERT-FP-0004,2026-07-08T18:00:00Z,"-7.70,112.63 (TRT)",TIER_4 (5.5-5.9),3,Magmatic Fluid Hydrothermal Migration,Volcanic hydrothermal pressure buildup beneath Mount Bromo,REMAIN_FP_DENOMINATOR_PRESERVED
+ALERT-FP-0005,2026-08-14T03:00:00Z,"-8.22,116.41 (LUT)",TIER_5 (M >= 6.0),1,Deep Subduction Noise Transient,Lombok intra-plate slow slip transient without seismic rupture,REMAIN_FP_DENOMINATOR_PRESERVED

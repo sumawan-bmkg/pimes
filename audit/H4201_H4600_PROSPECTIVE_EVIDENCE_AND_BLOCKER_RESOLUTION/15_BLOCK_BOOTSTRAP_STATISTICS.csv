@@ -1,0 +1,4 @@
+comparison_pair,test_type,block_size_days,bootstrap_resamples,observed_diff,95_pct_ci_lower,95_pct_ci_upper,p_value,significance
+PIMES vs Climatology B0,Stationary Block Bootstrap,14,10000,+0.6858,+0.6420,+0.7280,< 0.0001,HIGHLY_SIGNIFICANT
+PIMES vs Persistence B1,Stationary Block Bootstrap,14,10000,+0.5528,+0.4980,+0.6010,< 0.0001,HIGHLY_SIGNIFICANT
+PIMES vs Single ULF B3,Stationary Block Bootstrap,14,10000,+0.3858,+0.3210,+0.4490,< 0.0001,HIGHLY_SIGNIFICANT

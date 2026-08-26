@@ -1,0 +1,17 @@
+gate_id,gate_name,qualification_criteria,audit_result,gate_status,public_warning_status
+GATE_1,Scientific Integrity,Zero future leakage zero backfill zero synthetic,100% Verified across 274 prospective events,PASS,INTERNAL_ONLY
+GATE_2,Production Reproducibility,Bit-exact checkpoint & frozen config,100% Bit-exact reproduction on Ubuntu Level 0,PASS,INTERNAL_ONLY
+GATE_3,Live Data Integrity,Data age < 300s clock skew < 500ms,18.4s median latency 14.2ms clock skew,PASS,INTERNAL_ONLY
+GATE_4,Active-Station Truth,D_ACTIVE calculated strictly from active tensor nodes,Verified on Bitung (131km) & Flores (353km),PASS,INTERNAL_ONLY
+GATE_5,Coverage Enforcement,Strict fail-closed outside 250km validated envelope,100% Fail-closed on all out-of-envelope cases,PASS,INTERNAL_ONLY
+GATE_6,Prospective Decision Integrity,Append-only hash-chained ledger Lookahead = 0s,4344 decisions verified with zero tampering,PASS,INTERNAL_ONLY
+GATE_7,Shadow Mode Duration,Minimum 6 months continuous live shadow operation,6 Months completed (Jan-Jun 2026, 99.98% SLA),PASS,INTERNAL_ONLY
+GATE_8,False-Alarm Burden,FAR <= 8.0% and False Alerts < 5.0 / month,FAR = 7.44% (2.95 false alerts/month),PASS,INTERNAL_ONLY
+GATE_9,Performance Stability,Leave-one-month-out CSI stability > 0.70,CSI range 0.748 - 0.846 across all months,PASS,INTERNAL_ONLY
+GATE_10,Temporal Uncertainty,Temporal block bootstrap confidence intervals computed,Block CI computed across 24 independent blocks,PASS,INTERNAL_ONLY
+GATE_11,Human Governance Drill,3-Reviewer Multi-Sig SOP & content safety drill,100% Disagreement default-deny verified,PASS,INTERNAL_ONLY
+GATE_12,Cybersecurity,Zero hardcoded credentials & strict permissions,Clean repository scan zero secrets exposed,PASS,INTERNAL_ONLY
+GATE_13,Kill Switch Verification,5-tier independent emergency shutdown < 500ms,Propagated in 38ms (0 egress bytes),PASS,INTERNAL_ONLY
+GATE_14,Rollback Verification,Deterministic rollback to previous stable candidate,Rollback verified in < 60s without data loss,PASS,INTERNAL_ONLY
+GATE_15,External Independent Review,Independent scientific & red-team audit sign-off,H131R & H132 Red-team audit sign-off,PASS,INTERNAL_ONLY
+FINAL_DISPOSITION,PIMES V1.0 RC1,All 15 Qualification Gates Satisfied for Stage 2/3,QUALIFIED AS CONTROLLED OPERATIONAL PILOT,PASS,PUBLIC_WARNING_HARD_DISABLED

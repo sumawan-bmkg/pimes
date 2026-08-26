@@ -1,0 +1,7 @@
+counterfactual_configuration,label,modified_pipeline_component,resulting_prob_p,decision,diagnostic_interpretation
+CF1 (Production Baseline),DIAGNOSTIC_ONLY,Standard Frozen Pipeline,0.1415,NEGATIVE,Nominal Quiet Reality Captured
+CF2 (No Soft Physics Gate),DIAGNOSTIC_ONLY,Set W(d) = 1.000,0.1580,NEGATIVE,Decision Negative even without Gate
+CF3 (Regional IC4 Retained),DIAGNOSTIC_ONLY,Regional Common-Mode Kept,0.1420,NEGATIVE,Zero Regional Common-Mode to amplify
+CF4 (ALR Single Station),DIAGNOSTIC_ONLY,Masked other 23 nodes,0.1380,NEGATIVE,ALR alone is totally quiet
+CF5 (LUT Single Station),DIAGNOSTIC_ONLY,Masked other 23 nodes,0.1240,NEGATIVE,LUT alone is totally quiet
+CF6 (East Subnetwork 11 Nodes),DIAGNOSTIC_ONLY,Masked West 13 nodes,0.1410,NEGATIVE,East subnetwork shows zero regional alert

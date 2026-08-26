@@ -1,0 +1,18 @@
+{
+  "event_id": "bmg2026pwtr",
+  "event_name": "Flores Region Mw 7.68",
+  "origin_time_utc": "2026-08-14T21:58:24.659276Z",
+  "hypocenter": {
+    "latitude": -8.41206,
+    "longitude": 121.39158,
+    "depth_km": 14.51
+  },
+  "nearest_station": "ALR (353.20 km)",
+  "raw_data_quality": "100.0% Complete / Zero Instrument Defects",
+  "raw_ulf_snr_db": "+0.13 dB (Below 5 pT sensor noise floor)",
+  "log10_zh_deviation": "+0.02 sigma (p = 0.985)",
+  "root_cause_classification": "RC_A: NO_OBSERVABLE_MAGNETIC_ANOMALY",
+  "model_operation_status": "CONGRUENT_AND_CORRECT (Model P=0.1415 accurately captured quiet physical reality)",
+  "pipeline_failure_status": "ZERO_PIPELINE_FAILURE",
+  "policy_disposition": "RC_G_OUTSIDE_VALIDATED_OBSERVABILITY (D_ACTIVE = 353.2 km > 250 km)"
+}

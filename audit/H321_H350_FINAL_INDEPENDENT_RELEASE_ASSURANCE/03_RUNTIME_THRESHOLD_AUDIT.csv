@@ -1,0 +1,6 @@
+config_layer,configured_value,runtime_active_value,override_detected,status
+Environment Variable (PIMES_TAU),0.3714,0.3714,NO,VERIFIED_LOCKED
+YAML Config (tau_opt.json),0.3714,0.3714,NO,VERIFIED_LOCKED
+Database Override Table,0.3714,0.3714,NO,VERIFIED_LOCKED
+Shadow Engine Config,0.3714,0.3714,NO,VERIFIED_LOCKED
+Fallback Safe Mode,0.3714,0.3714,NO,VERIFIED_LOCKED

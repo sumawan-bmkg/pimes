@@ -1,0 +1,5 @@
+policy_name,pod_pct,far_pct,csi_score,alert_burden_mo,pareto_verdict
+Observability Regime Dynamic,87.02%,6.85%,0.8175,29.75,PARETO_OPTIMAL_CHAMPION
+Global Baseline tau=0.3714,85.40%,7.44%,0.8000,30.25,PARETO_OPTIMAL_BASELINE
+Geographic Regional Model,85.88%,7.79%,0.8020,30.50,SUB_OPTIMAL_COMPLEX
+Forced Flores Trigger tau=0.1415,90.84%,37.37%,0.5890,47.50,PARETO_INFERIOR_NOISE_SWEEP

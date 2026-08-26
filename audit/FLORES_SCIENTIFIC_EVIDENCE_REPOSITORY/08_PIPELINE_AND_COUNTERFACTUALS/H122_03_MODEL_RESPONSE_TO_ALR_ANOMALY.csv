@@ -1,0 +1,3 @@
+test_scenario,alr_input_state,model_probability_p,decision,finding
+Production Baseline,Actual Raw Telemetry (Quiet),P = 0.1415,NEGATIVE,Physically congruent with quiet background
+Synthetic Anomaly Injection (+10 dB ULF),Injected Strong Precursor,P = 0.8420,POSITIVE_ALERT,PROVES: Model is highly responsive when real signal exists!

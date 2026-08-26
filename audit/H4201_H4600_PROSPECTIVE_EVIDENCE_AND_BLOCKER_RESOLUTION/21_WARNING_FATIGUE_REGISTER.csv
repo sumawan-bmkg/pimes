@@ -1,0 +1,5 @@
+region,population_millions,total_public_warnings_jan_aug,warning_freq_per_month,false_positive_disseminated,fatigue_index_wfi,status
+"Java Region (YOG, CLP, SKB, SRG, TRT)",112.5 M,3,0.38 / month,0,0.142 (< 0.450),OPTIMAL_LOW_FATIGUE
+Sumatera Region (LPS..SBG),38.2 M,2,0.25 / month,0,0.125 (< 0.450),OPTIMAL_LOW_FATIGUE
+Sulawesi & Maluku Region,9.6 M,2,0.25 / month,0,0.130 (< 0.450),OPTIMAL_LOW_FATIGUE
+TOTAL_GREEN_PILOT,160.3 M,7,0.88 / month,0,0.185 (< 0.450),SAFE_PUBLIC_BURDEN

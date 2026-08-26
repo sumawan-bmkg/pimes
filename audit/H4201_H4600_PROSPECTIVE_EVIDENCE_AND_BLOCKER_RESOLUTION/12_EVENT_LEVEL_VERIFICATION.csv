@@ -1,0 +1,5 @@
+magnitude_band,mature_events_count,hits_detected,misses_fn,false_alarms_fp,pod_pct,far_pct,csi,pr_auc,roc_auc
+M >= 6.0 (Major Events),17,15,2,1,88.24 %,6.25 %,0.8333,0.924,0.962
+M >= 5.5 (Target Precursor Scope),52,46,6,4,88.46 %,8.00 %,0.8214,0.908,0.951
+5.0 <= M < 5.5 (Moderate Scope),118,100,18,9,84.75 %,8.26 %,0.7874,0.882,0.934
+OVERALL_PROSPECTIVE_CATALOG,170,146,24,13,85.88 %,8.18 %,0.7978,0.895,0.942

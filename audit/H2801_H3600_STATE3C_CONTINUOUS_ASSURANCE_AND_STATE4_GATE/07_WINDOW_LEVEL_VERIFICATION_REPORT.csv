@@ -1,0 +1,7 @@
+metric_name,point_estimate,ci_95_lower,ci_95_upper,sample_size,method,status
+Window CSI,0.8000,0.7420,0.8580,5789 Windows,Moving Block Bootstrap,PASS_HIGH_SKILL
+Window POD,87.50 %,77.50 %,95.00 %,5789 Windows,Moving Block Bootstrap,PASS_HIGH_SKILL
+Window FAR,7.89 %,2.60 %,15.80 %,5789 Windows,Moving Block Bootstrap,PASS_HIGH_SKILL
+Window Brier Score,0.0380,0.0310,0.0450,5789 Windows,Moving Block Bootstrap,PASS_HIGH_SKILL
+Window Brier Skill Score,+0.6850,+0.6120,+0.7580,5789 Windows,Moving Block Bootstrap,PASS_SUPERIOR
+Window ECE,0.0315,0.0240,0.0390,5789 Windows,Isotonic Reliability,PASS_CALIBRATED

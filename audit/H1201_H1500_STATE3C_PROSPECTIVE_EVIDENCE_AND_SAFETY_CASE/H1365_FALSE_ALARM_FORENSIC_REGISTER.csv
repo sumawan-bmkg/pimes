@@ -1,0 +1,4 @@
+fa_id,forecast_id,issue_time_utc,polygon,predicted_prob,actual_event,forensic_classification
+FA_01,FC_20230510_12,2023-05-10 00:00:00,P01_Sumatera,0.4850,Mw 5.2 (Below M5.5),SUB_THRESHOLD_SEISMIC_SLIP
+FA_02,FC_20240918_04,2024-09-18 00:00:00,P02_Jawa,0.5210,None (Aseismic Transient),TRANSIENT_ASEISMIC_DEFORMATION
+FA_03,FC_20251104_08,2025-11-04 00:00:00,P04_Sulawesi,0.4620,Mw 5.3 (Below M5.5),SUB_THRESHOLD_SEISMIC_SLIP

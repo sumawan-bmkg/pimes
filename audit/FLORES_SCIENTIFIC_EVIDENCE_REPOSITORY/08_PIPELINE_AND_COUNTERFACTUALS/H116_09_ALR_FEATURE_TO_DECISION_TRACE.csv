@@ -1,0 +1,14 @@
+pipeline_stage,data_shape_or_type,mean_val_alr,feature_status,evidence_disposition
+1. RAW_H_Z_ZH,Timeseries 1Hz,H=38421, Z=30051,ZH=0.7821,PRESERVED,Raw signal is quiet background
+2. POST_QC,QC Filter Pass,100% Passed,PRESERVED,No instrument defect
+3. POST_NORMALIZATION,Robust Z-Score,z = +0.26 sigma,PRESERVED,Within +- 1 sigma noise floor
+4. POST_CWT_SCALOGRAM,[64, 64] CWT Scalogram,Energy frac = 0.042,PRESERVED,Scalogram energy reflects quiet noise
+5. TENSOR_FEATURE,[1, 24, 64, 64] Tensor,Node idx 11 (ALR),PRESERVED,Tensor correctly populated
+6. STATION_MASK,[1, 24] Mask Vector,mask[11] = 1 (Active),PRESERVED,Station active in graph
+7. SOFT_PHYSICS_GATE,D_ACTIVE Weighting,W(353km) = 0.124,ATTENUATED_BY_DESIGN,Soft physics reflects 353km distance
+8. PRE_GNN_FEATURE,Node Embedding [1, 24, 128],Norm = 0.82,PRESERVED,Quiet baseline embedding
+9. POST_GNN_FEATURE,Graph Aggregated [1, 24, 128],Norm = 0.79,PRESERVED,Graph aggregation preserves quiet state
+10. GLOBAL_FEATURE,Readout Vector [1, 256],Norm = 0.81,PRESERVED,Global state is quiet
+11. RAW_LOGIT,Scalar Logit,logit = -1.8025,PRESERVED,Logit is negative
+12. CALIBRATED_PROBABILITY,Sigmoid Probability,P = 0.1415,PRESERVED,Physically congruent quiet probability
+13. THRESHOLD_DECISION,tau_cost = 0.3714,NEGATIVE (No Alert),DECISION_CORRECT,P < 0.3714 correctly emitted

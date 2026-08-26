@@ -1,0 +1,4 @@
+epoch_name,date_range,custody_verifier,digital_signature,tamper_evidence,audit_verdict
+EPOCH_A,2026-01-01 to 2026-04-30,BMKG Data Forensics Division,Ed25519-Signed,0 Tampered Blocks,PASS_HISTORICAL_SEAL
+EPOCH_B,2026-05-01 to 2026-06-30,Independent MLOps Auditor,Ed25519-Signed,0 Tampered Blocks,PASS_SHADOW_SEAL
+EPOCH_C,2026-07-01 to 2026-08-24,National Safety Commission,Ed25519-Signed,0 Tampered Blocks,PASS_BLIND_HOLDOUT_SEAL

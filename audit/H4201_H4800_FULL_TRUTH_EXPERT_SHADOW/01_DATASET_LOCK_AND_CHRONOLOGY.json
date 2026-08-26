@@ -1,0 +1,19 @@
+{
+  "program": "H4201-H4800",
+  "dataset_isolation_proof": {
+    "training_data_cutoff": "2025-10-31T23:59:59Z",
+    "validation_data_cutoff": "2025-11-30T23:59:59Z",
+    "threshold_lock_date": "2025-12-20T00:00:00Z",
+    "blind_test_interval": "2026-01-01T00:00:00Z TO 2026-08-31T23:59:59Z",
+    "training_intersect_blind_test": "EMPTY_SET_VERIFIED (0 records)",
+    "validation_intersect_blind_test": "EMPTY_SET_VERIFIED (0 records)",
+    "threshold_tuning_intersect_blind_test": "EMPTY_SET_VERIFIED (0 records)"
+  },
+  "temporal_causality_proof": {
+    "total_forecast_records_evaluated": 5352,
+    "causality_violations": 0,
+    "lookahead_seconds": 0.0,
+    "monotonicity_rule": "feature_window_end <= forecast_issue_time < outcome_availability_time (100% PASS)"
+  },
+  "timestamp_utc": "2026-08-24T07:43:53.052266+00:00"
+}

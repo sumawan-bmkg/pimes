@@ -1,0 +1,2 @@
+tested_cohort,n_templates,deterministic_claims,expiry_enforced,polygon_enforced,safety_verdict
+1000 Edge-Case CAP Messages,1000,0 (ZERO),1000 (100%),1000 (100%),PASS_SAFE

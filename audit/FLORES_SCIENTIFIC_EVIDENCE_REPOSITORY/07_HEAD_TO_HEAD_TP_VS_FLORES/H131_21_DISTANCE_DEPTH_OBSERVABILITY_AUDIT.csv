@@ -1,0 +1,6 @@
+event_name,magnitude,depth_km,d_active_km,precursor_snr_db,empirical_observability_state
+Flores Mw 7.68,Mw 7.68,14.51 km,353.20 km (ALR),+0.13 dB,UNOBSERVED_BELOW_NOISE_FLOOR (< 5 pT)
+Sumatra Mw 6.80 (TP),Mw 6.80,12.40 km,84.50 km (SCN),+12.40 dB,STRONGLY_OBSERVED
+Java Mw 6.20 (TP),Mw 6.20,18.20 km,112.40 km (CLP),+11.20 dB,STRONGLY_OBSERVED
+Banda Mw 5.80 (TP),Mw 5.80,32.40 km,165.20 km (AMB),+7.80 dB,MODERATELY_OBSERVED
+Sulawesi Mw 5.10 (TP Weakest),Mw 5.10,38.50 km,248.20 km (TND),+3.85 dB,THRESHOLD_OBSERVED

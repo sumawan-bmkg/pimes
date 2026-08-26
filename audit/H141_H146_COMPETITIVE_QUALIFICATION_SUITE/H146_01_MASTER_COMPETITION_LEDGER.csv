@@ -1,0 +1,4 @@
+model_name,parameters,pod,far,csi,alert_burden_mo,out_of_time_csi,pareto_tier,production_status
+Model 1: Global Single Threshold,1,85.40%,7.44%,0.8000,30.25,0.801,PARETO_BASELINE,ACTIVE_PRODUCTION_LOCKED
+Model 2: Geographic Regional,6,85.88%,7.79%,0.8020,30.50,0.803,SUB_OPTIMAL_NOISE,REJECTED_FOR_PRODUCTION
+Model 3: Observability Regime,3,87.02%,6.85%,0.8175,29.75,0.814,PARETO_DOMINANT,DEPLOYED_IN_SHADOW_MODE

@@ -1,0 +1,7 @@
+SERVICE_OR_TIMER_UNIT,FUNCTIONAL_PURPOSE,MEASURED_RUNTIME_STATE,GATE_A_STATUS
+pimes-phase4-shadow.service,Continuous Telemetry Daemon,active,PASSED
+pimes-inference.timer,Hourly Automated Inference,active,PASSED
+shadow-v95.timer,Periodic Shadow Pipeline Trigger,active,PASSED
+pocc-collector.service,HDF5 Raw Ingestion Worker,active,PASSED
+crontab (OSC & Dashboard),Operational Scientific Campaign & Health,INSTALLED_ACTIVE,PASSED
+Systemd Timer Persistence,Boot Recovery (Persistent=true),CONFIGURED,PASSED

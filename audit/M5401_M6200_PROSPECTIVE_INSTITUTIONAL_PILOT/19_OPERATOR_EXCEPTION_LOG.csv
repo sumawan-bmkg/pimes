@@ -1,0 +1,5 @@
+EXCEPTION_ID,EXCEPTION_CATEGORY,MEASURED_OCCURRENCE,RESOLUTION_STATUS
+EXC_01,Missed Review Audit,0 Missed Reviews Detected,PASSED
+EXC_02,Delayed Review Audit (> 20 min),0 Delayed Reviews Detected,PASSED
+EXC_03,Conflicting Expert Assessment,2 Cases resolved via consensus protocol within 4.2 min,PASSED
+EXC_04,CAP Institutional Delivery Failure,0 Delivery Failures (100% ACK received),PASSED

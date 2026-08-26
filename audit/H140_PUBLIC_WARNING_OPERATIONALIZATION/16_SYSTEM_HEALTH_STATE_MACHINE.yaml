@@ -1,0 +1,13 @@
+health_states:
+  HEALTHY:
+    condition: All 24 stations online, latency < 300s, zero drift
+    action: Normal Internal Duty Operation
+  DEGRADED:
+    condition: 1-3 non-critical stations offline, latency 300-600s
+    action: Internal Alert Only with Yellow Warning Flag
+  UNTRUSTED:
+    condition: Proximal cluster offline, clock drift > 500ms, or Kp > 4.0
+    action: Suspend Decision Authority, Log Anomaly
+  FAILED:
+    condition: Database crash, config corruption, or kill switch active
+    action: Emergency Fail-Closed, Public Egress Hard Block

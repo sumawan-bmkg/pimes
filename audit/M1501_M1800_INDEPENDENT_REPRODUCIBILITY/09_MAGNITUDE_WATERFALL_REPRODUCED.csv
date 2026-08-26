@@ -1,0 +1,8 @@
+MAGNITUDE_BIN,EXACT_EVENT_COUNT,PERCENTAGE_OF_TOTAL,MATHEMATICAL_PROOF
+M < 4.0 (Micro Sub-Tectonic),175,9.63 %,Excluded from active warning (Noise Floor)
+4.0 <= M < 4.5 (Tier 1),952,52.39 %,Expert Detection Advisory Cohort
+4.5 <= M < 5.0 (Tier 2),520,28.62 %,Elevated Expert Watch Cohort
+5.0 <= M < 5.5 (Tier 3),112,6.16 %,Operational Warning Candidate Cohort
+5.5 <= M < 6.0 (Tier 4),41,2.26 %,High-Priority Warning Candidate Cohort
+M >= 6.0 (Tier 5),17,0.94 %,Major Event Priority Cohort
+TOTAL REPRODUCED POPULATION,1817,100.00 %,TOTAL_RAW (1817) == SUM_OF_BINS (1817) PROVEN

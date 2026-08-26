@@ -1,0 +1,5 @@
+PROCEDURE_ID,ROLLBACK_MECHANISM,TRIGGER_METHOD,RESPONSE_TIME_BENCHMARK,FAIL_SAFE_EFFECT,RECOVERY_ASSURANCE
+PROC_01,Hardware Dissemination Kill-Switch,Physical optical air-gap / relay disconnect on dissemination NIC,< 120 ms,Immediate physical 0-byte lockout,ZERO_DATA_LEAKAGE
+PROC_02,Software Service Freeze & Safe Stop,Systemd freeze signal; in-memory state serialized to disk; P=0 returned,< 500 ms,Clean process termination without data corruption,GRACEFUL_SAFE_STOP
+PROC_03,Fallback to Conventional EEWS (SeisComP),Automatic routing of seismic alerting to existing SeisComP3 pipeline,< 1.0 s,Zero disruption to standard post-origin EEWS alerts,CONTINUOUS_SERVICE
+PROC_04,Post-Incident Forensic Quarantine,"Automatic snapshot of all logs, telemetry, and model weights to secure vault",< 2.0 s,Forensic chain-of-custody preserved for independent inquiry,AUDITABLE_FORENSIC

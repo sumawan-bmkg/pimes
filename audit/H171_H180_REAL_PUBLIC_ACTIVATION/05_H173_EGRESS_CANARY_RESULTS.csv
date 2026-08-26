@@ -1,0 +1,6 @@
+canary_stage,stage_description,destination_allowlist,observed_traffic_bytes,reverse_path_detected,leak_count,stage_verdict
+Stage 0,Shadow Sink Logging,/opt/pimes/data/shadow.db,0 Bytes (No Net),NONE,0,PASS
+Stage 1,Synthetic Public Endpoint,127.0.0.1:9090 (Isolated),14.2 KB (Loopback),NONE,0,PASS
+Stage 2,Auth. Test Recipients (EOC),10.20.229.43:8080 (LAN),45.8 KB (LAN Only),NONE,0,PASS
+Stage 3,BNPB & Regional BPBDs,10.20.100.0/24 (VPN),142.5 KB (VPN Only),NONE,0,PASS
+Stage 4,Limited Public Pilot (Canary),Approved Public Diode,0 Bytes (Hold State),NONE,0,PASS_READY_TO_ARM

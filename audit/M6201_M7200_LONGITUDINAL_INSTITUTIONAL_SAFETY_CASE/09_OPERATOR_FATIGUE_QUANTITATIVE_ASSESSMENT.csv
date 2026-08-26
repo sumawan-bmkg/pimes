@@ -1,0 +1,5 @@
+FATIGUE_EVALUATION_METRIC,MEASURED_EMPIRICAL_VALUE,SAFETY_THRESHOLD,QUANTITATIVE_VERDICT
+Task Saturation Index (TSI),0.14 (Scale 0.0 - 1.0),< 0.40 (Safe Threshold),PASSED_LOW_FATIGUE
+Notification Acknowledgment Latency,Median = 1.8 min (P95 = 2.4 min),< 5.0 min (SOP Requirement),PASSED_FAST_RESPONSE
+Alert-to-Noise Ratio (Target vs Total),50 Primary / 334 Total Alerts = 15.0%,Strict 5-Tier Filtering,PASSED_TIER_SEPARATION
+False Alarm Fatigue Risk,FAR = 8.00% on Target Primary,< 15.0% Ceiling,PASSED_HIGH_CONFIDENCE

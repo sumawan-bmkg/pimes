@@ -1,0 +1,2 @@
+date_window,alr_raw_zh,network_median_zh,alr_residual_zh,robust_zscore,locality_flag
+2026-08-08 to 2026-08-14,0.7825,0.7828,-0.0003,-0.04 sigma,NON_SIGNIFICANT (p = 0.96)

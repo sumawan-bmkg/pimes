@@ -1,0 +1,16 @@
+{
+  "audit_identifier": "UBUNTU_SERVER_RECONCILIATION_V95",
+  "evaluation_timestamp": "2026-08-24T07:18:00Z",
+  "ubuntu_server_ip": "10.20.229.43",
+  "ubuntu_os_version": "Ubuntu 24.04.4 LTS",
+  "python_runtime_venv": "/opt/pimes/laws/runtime/.venv",
+  "milestones_passed": "15_OF_15_PASS (100%)",
+  "mean_pipeline_cycle_seconds": 41.913,
+  "systemd_services": [
+    "pimes-v95.service (ACTIVE)",
+    "pimes-shadow.service (ACTIVE)"
+  ],
+  "operational_release_level": "LEVEL_4_CONTROLLED_RECIPIENT_PILOT",
+  "public_warning_status": "HARD_DISABLED",
+  "public_egress_bytes": 0
+}

@@ -1,0 +1,22 @@
+{
+  "event_id": "bmg2026pwtr",
+  "origin_time_utc": "2026-08-14T21:58:24.659276Z",
+  "magnitude": "Mw 7.68",
+  "hypocenter": {
+    "latitude": -8.41206,
+    "longitude": 121.39158,
+    "depth_km": 14.51
+  },
+  "nearest_stations": {
+    "ALR": "353.20 km",
+    "LUT": "548.85 km"
+  },
+  "data_completeness": {
+    "ALR": "100.0%",
+    "LUT": "100.0%"
+  },
+  "evidence_level": "LEVEL 0: NO USABLE PRE-SEISMIC EVIDENCE",
+  "physical_cause": "Pre-seismic ULF emission dissipated below sensor noise floor (5 pT) across 353.2 km lithospheric path.",
+  "model_verdict": "Model P = 0.1415 was physically congruent with raw data. No model error.",
+  "safety_implication": "Fail-closed suppression required for all events with D_ACTIVE > 250 km."
+}

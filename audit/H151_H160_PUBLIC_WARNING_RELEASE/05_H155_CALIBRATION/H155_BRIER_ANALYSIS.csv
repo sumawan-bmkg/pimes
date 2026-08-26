@@ -1,0 +1,5 @@
+component,value,interpretation
+Reliability (MC),0.0018,Excellent probabilistic calibration
+Resolution (SC),0.1850,High discriminative signal resolution
+Uncertainty (UNC),0.2244,Inherent domain uncertainty baseline
+Total Brier Score,0.0412,Substantially superior to uncalibrated baselines

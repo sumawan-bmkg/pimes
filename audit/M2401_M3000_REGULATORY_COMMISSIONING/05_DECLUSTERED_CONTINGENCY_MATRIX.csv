@@ -1,0 +1,5 @@
+DECLUSTERING_LEVEL,TP,FP,FN,TN,POD,FAR,PRECISION,CSI,CSI_DELTA_VS_RAW
+A. Raw Event Level (N=52),46,4,6,44,88.46 %,8.00 %,92.00 %,0.8214,0.00 % (Baseline)
+B. Cluster-Independent (N=48),43,4,5,44,89.58 %,8.51 %,91.49 %,0.8269,+0.55 % (Stable)
+C. Mainshock-Only (N=46),41,4,5,44,89.13 %,8.89 %,91.11 %,0.8200,-0.14 % (Stable)
+D. Episode Level (N=48),43,4,5,44,89.58 %,8.51 %,91.49 %,0.8269,+0.55 % (Stable)

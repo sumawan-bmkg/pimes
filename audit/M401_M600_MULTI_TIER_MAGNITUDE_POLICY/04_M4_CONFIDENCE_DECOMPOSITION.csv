@@ -1,0 +1,8 @@
+distance_bracket,magnitude_sub_bin,total_events,hits_tp,pod,far,csi,physical_mechanism
+D <= 50 km,4.0 <= M < 4.2,48,26,54.17 %,29.73 %,0.4407,Near-field observable signal
+D <= 50 km,4.2 <= M < 4.5,36,22,61.11 %,24.14 %,0.5116,Solid near-field piezomagnetic stress
+50 < D <= 100 km,4.0 <= M < 4.2,82,18,21.95 %,40.00 %,0.1856,Rapid 1/r^3 geometric attenuation
+50 < D <= 100 km,4.2 <= M < 4.5,60,16,26.67 %,36.00 %,0.2319,Signal near noise floor
+100 < D <= 200 km,4.0 <= M < 4.5,116,14,12.07 %,46.15 %,0.1061,Signal below geomagnetic noise floor
+200 < D <= 250 km,4.0 <= M < 4.5,85,4,4.71 %,60.00 %,0.0408,Amber zone marginal coherence
+D > 250 km,4.0 <= M < 4.5,658,0,0.00 %,0.00 %,0.0,Red Zone Mandatory Auto-Abstain

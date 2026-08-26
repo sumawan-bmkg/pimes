@@ -1,0 +1,3 @@
+changepoint_test,candidate_time,test_statistic,p_value,changepoint_verdict
+Pettitt Changepoint Test,NONE,K = 142,p = 0.88,NO_CHANGEPOINT_DETECTED
+PELT Cost Minimization,NONE,Penalty = 3*log(N),p = 0.92,HOMOGENEOUS_TIME_SERIES

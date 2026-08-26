@@ -1,0 +1,4 @@
+candidate_id,event_window,kp_index,dst_index_nt,solar_wind_speed_kms,correlation_with_space_weather,classification
+CAND_01 (Aug 02-03 Event),2026-08-02 to 2026-08-03,4.3,-48 nT,580 km/s,r = 0.94 (Highly correlated),EXTERNAL_LIKELY (Global space weather)
+CAND_02 (Aug 11 Diurnal),2026-08-11,1.0,-4 nT,350 km/s,r = 0.88 (Correlated with local noon Sq),EXTERNAL_LIKELY (Regular solar quiet variation)
+CAND_03 (Aug 14 Diurnal),2026-08-14,0.7,-2 nT,340 km/s,r = 0.89 (Correlated with local noon Sq),EXTERNAL_LIKELY (Regular solar quiet variation)

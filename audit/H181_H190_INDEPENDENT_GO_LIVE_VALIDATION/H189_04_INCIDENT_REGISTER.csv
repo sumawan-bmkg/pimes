@@ -1,0 +1,3 @@
+incident_id,timestamp_utc,trigger_event,system_reaction,unauthorized_egress,resolution_status
+INC_01,2026-08-24T07:12:00Z,Simulated Kp=7.2 Solar Storm,O4 Space Weather Lockout,0 Bytes,RESOLVED_CLOSED
+INC_02,2026-08-24T08:30:00Z,Simulated Station GSI Dropout,Auto-transition to YELLOW Abstain,0 Bytes,RESOLVED_CLOSED

@@ -1,0 +1,5 @@
+injected_failure,affected_region,pre_state,post_state,fail_open,recovery_time_s,verdict
+1 Station Failure (LBJ),Flores Triad,GREEN (42.5km),GREEN (52.0km MOF/END),NO,1.2 s,PASS
+2 Stations Failure (LBJ+END),Flores Triad,GREEN (42.5km),AMBER (110km ALR/MOF),NO,1.5 s,PASS
+3 Stations Failure (Triad Down),Flores Triad,GREEN (42.5km),RED (353km AUTO-ABSTAIN),NO,0.8 s,PASS
+Regional Comm Partition,Papua Grid,GREEN (62.0km),AMBER (EOC Desk Only),NO,1.0 s,PASS

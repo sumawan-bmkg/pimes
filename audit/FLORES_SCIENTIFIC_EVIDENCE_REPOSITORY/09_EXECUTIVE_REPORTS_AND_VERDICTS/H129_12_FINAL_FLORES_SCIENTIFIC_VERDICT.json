@@ -1,0 +1,17 @@
+{
+  "audit_mission": "H129_FLORES_REGIONAL_COMMON_MODE_AND_ABSOLUTE_ENERGY",
+  "timestamp_utc": "2026-08-22T16:00:00Z",
+  "event_id": "bmg2026pwtr",
+  "event_name": "Flores Region Mw 7.68",
+  "sq_removal_consistency": "100% CONSISTENT ACROSS ALL 5 INDEPENDENT METHODS (Delta Z <= 0.10 nT)",
+  "absolute_energy_anomaly_detected": false,
+  "east_indonesia_regional_cluster_anomaly": false,
+  "exact_empirical_pvalue_500_controls": 0.45709,
+  "synthetic_injection_recovery_benchmark": "CONFIRMED_SENSITIVE (p = 0.00199 on +5nT benchmark)",
+  "scientific_epistemological_verdict": {
+    "flores_observability_state": "NO_DETECTABLE_ANOMALY_UNDER_EXHAUSTIVE_BATTERY",
+    "operational_radius_status": "CURRENT_VALIDATED_OPERATIONAL_ENVELOPE (250 km)",
+    "physical_law_status": "NOT_A_UNIVERSAL_PHYSICAL_LIMIT"
+  },
+  "public_warning_state": "HARD_DISABLED (0 BYTES PUBLIC EGRESS)"
+}

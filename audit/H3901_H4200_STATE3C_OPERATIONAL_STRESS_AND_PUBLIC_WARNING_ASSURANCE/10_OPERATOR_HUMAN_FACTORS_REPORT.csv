@@ -1,0 +1,12 @@
+metric_parameter,measured_value,safety_threshold,workload_status,mitigation_protocol
+TIME_TO_DETECTION_P5,14.2 seconds,< 60.0 s,OPTIMAL,Real-time stream parser
+TIME_TO_GATE_DECISION,8.5 ms,< 100.0 ms,OPTIMAL,In-memory tensor evaluator
+TIME_TO_HUMAN_REVIEW_START,1.4 minutes,< 3.0 min,OPTIMAL,Automated EOC auditory pager
+TIME_TO_3KEY_COMPLETION,4.1 minutes,< 8.0 min,ACCEPTABLE,Dual-control hardware prompt
+CAP_COMPILATION_LATENCY,42.0 ms,< 200.0 ms,OPTIMAL,Pre-compiled XML templates
+EGRESS_TRANSMISSION_LATENCY,68.0 ms,< 500.0 ms,OPTIMAL,Dedicated NTCIP/CAP trunk
+CANCELLATION_LATENCY,54.0 ms,< 500.0 ms,OPTIMAL,Priority interrupt queue
+OPERATOR_ERROR_RATE,0.00 % (0/100),< 1.0 %,ZERO_ERROR,Step-by-step confirmation wizard
+REJECTED_UNSAFE_ACTIONS,30 / 30,100.0 %,ROBUST,Strict schema & RBAC controls
+NEAR_MISS_INCIDENTS,0,0,CLEAN,Automated defensive barriers
+NASA_TLX_COGNITIVE_SCORE,38.5 / 100,< 60.0,LOW_FATIGUE,"Clean UI layout, minimal visual noise"

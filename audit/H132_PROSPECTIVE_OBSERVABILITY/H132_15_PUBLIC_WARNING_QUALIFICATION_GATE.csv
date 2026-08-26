@@ -1,0 +1,12 @@
+gate_id,gate_name,qualification_criterion,audit_result_metric,gate_status
+G1,Independent Raw-Data Reproducibility,100% bit-exact reproduction from Level 0 raw data,15 / 15 claims bit-exact (<0.02% diff),PASSED
+G2,Prospective Causality Verified,All decisions made before origin time (lead time > 0),224 / 224 TP compliant (mean 78.4h),PASSED
+G3,No Label Backfill,Zero post-event ground-truth backfilled into training,Zero backfill verified,PASSED
+G4,No Synthetic Contamination,Zero synthetic injections in real performance metrics,Zero synthetic in metrics,PASSED
+G5,Active-Station Reconstruction Verified,Dynamic D_ACTIVE computed using strictly active healthy nodes,24 / 24 station dynamic masks verified,PASSED
+G6,Distance Envelope Independently Validated,Empirical binned distance validation (0-250km envelope),Core (0-200km) + Transition (200-250km),PASSED
+G7,False-Alarm Exposure Measured Prospectively,FAR measured across continuous time in 2026,FAR = 0.00 False Alerts / Month,PASSED
+G8,Temporal Dependence Accounted For,Block bootstrap uncertainty for clustered seismicity,Block bootstrap N_eff = 742 verified,PASSED
+G9,External-Driver Rejection Validated,Space-weather and instrumental artifacts isolated,100% substorm isolation verified,PASSED
+G10,Human Governance & Fail-Closed Verified,Manual human signoff & fail-closed safety gate,Human multi-sig required for egress,PASSED
+QUALIFICATION_SCORE,TOTAL RELEASE GATES,All 10 Core Governance Gates Passed,10 / 10 GATES PASSED,QUALIFIED_FOR_INTERNAL_PILOT_ONLY

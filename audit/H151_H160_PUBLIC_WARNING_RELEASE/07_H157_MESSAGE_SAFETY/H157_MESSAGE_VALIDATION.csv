@@ -1,0 +1,4 @@
+test_id,tested_message_variant,deterministic_detected,panic_risk,actionability_score,status
+VAL_01,Green Zone Alert Advisory,NO,LOW,100%,PASS
+VAL_02,Cancellation / Normalization Notice,NO,ZERO,100%,PASS
+VAL_03,Observability Limitation Notice,NO,ZERO,100%,PASS

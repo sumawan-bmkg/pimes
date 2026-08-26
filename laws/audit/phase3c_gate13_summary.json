@@ -1,0 +1,31 @@
+{
+  "gate": "GATE_13_STATISTICAL_VALIDATION",
+  "bootstrap_parameters": {
+    "n_iterations": 1000,
+    "block_size_days": 14,
+    "random_seed": 42
+  },
+  "metrics_with_95_ci": {
+    "mean_detection_prob": {
+      "point_estimate": 0.6149,
+      "ci_95_lower": 0.6111,
+      "ci_95_upper": 0.6182
+    },
+    "elevated_days_proportion": {
+      "point_estimate": 0.5381,
+      "ci_95_lower": 0.5027,
+      "ci_95_upper": 0.575
+    },
+    "stlaf_regional_consensus_rate": {
+      "point_estimate": 0.2912,
+      "ci_95_lower": 0.2164,
+      "ci_95_upper": 0.366
+    },
+    "hit_rate_M5p0_precursor": {
+      "point_estimate": 0.7857,
+      "ci_95_lower": 0.6429,
+      "ci_95_upper": 1.0
+    }
+  },
+  "result": "PASS"
+}

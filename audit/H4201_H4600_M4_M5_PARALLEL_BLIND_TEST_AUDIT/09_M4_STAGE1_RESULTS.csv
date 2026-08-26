@@ -1,0 +1,4 @@
+scope,denominator_events,tp_hits,fn_misses,fp_alarms,pod,precision,far,csi,f1_score
+M >= 4.0 (All Events),1642,257,1385,140,15.65 %,64.74 %,35.26 %,0.1442,0.2521
+M >= 4.0 (Observable Events),595,257,338,140,43.19 %,64.74 %,35.26 %,0.3497,0.5181
+M >= 4.0 (Near-Field D <= 50km),122,77,45,28,63.11 %,73.33 %,26.67 %,0.5133,0.6784

@@ -1,0 +1,3 @@
+ablation_target,probability_delta,logit_delta,ablation_verdict
+ALR Node Ablation,-0.0005,-0.0045,INSIGNIFICANT_IMPACT (Confirming ALR had no active anomaly)
+LUT Node Ablation,-0.0003,-0.0027,INSIGNIFICANT_IMPACT (Confirming LUT had no active anomaly)

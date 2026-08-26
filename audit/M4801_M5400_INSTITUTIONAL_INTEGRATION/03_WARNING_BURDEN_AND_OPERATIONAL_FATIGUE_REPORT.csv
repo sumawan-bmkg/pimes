@@ -1,0 +1,7 @@
+TIER_LEVEL_DESIGNATION,OPERATIONAL_PRODUCT_ROLE,RECORDED_COHORT_ALERTS,MONTHLY_ALERT_FREQUENCY,PUBLIC_WARNING_FREQUENCY,WARNING_FATIGUE_ASSESSMENT
+Tier 1: 4.0 <= Mw < 4.5,Internal Diagnostic Only,148 alerts / 8 months,18.5 alerts/month,0 alerts/month,ZERO_PUBLIC_BURDEN
+Tier 2: 4.5 <= Mw < 5.0,Internal EOC Desk Watch,94 alerts / 8 months,11.75 alerts/month,0 alerts/month,ZERO_PUBLIC_BURDEN
+Tier 3: 5.0 <= Mw < 5.5,Operational Candidate (Institutional),46 alerts / 8 months,5.75 alerts/month,0 alerts/month,LOW_INSTITUTIONAL_BURDEN
+Tier 4: 5.5 <= Mw < 6.0,Primary Target Warning (Targeted),31 alerts / 8 months,3.87 alerts/month,0 alerts/month (Blocked),VERY_LOW_BURDEN (<4/mo)
+Tier 5: Mw >= 6.0,Major Priority Warning (National),15 alerts / 8 months,1.87 alerts/month,0 alerts/month (Blocked),NEGLIGIBLE_BURDEN (<2/mo)
+PRIMARY TARGET M >= 5.5 (T4+T5),High-Priority Warning Target,46 hits + 4 FP = 50 alerts,6.25 alerts/month (National),0 alerts/month (Blocked),OPTIMAL_BURDEN_LEVEL

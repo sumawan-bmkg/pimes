@@ -1,0 +1,8 @@
+event_group,psd_pc3_hz_001_005,psd_pc1_hz_02_50,psd_pc5_hz_0001_005,delta_pc3_snr_db,spectral_slope_gamma,spectral_entropy
+Flores Mw 7.68 (ALR),0.021 pT^2/Hz,0.002 pT^2/Hz,0.120 pT^2/Hz,+0.13 dB,-1.82,0.92 (Near Maximum Randomness)
+Flores Mw 7.68 (LUT),0.018 pT^2/Hz,0.002 pT^2/Hz,0.115 pT^2/Hz,+0.08 dB,-1.80,0.94 (Near Maximum Randomness)
+TP All Median,0.184 pT^2/Hz,0.014 pT^2/Hz,0.485 pT^2/Hz,+9.65 dB,-1.15,0.72 (Structured ULF Emissions)
+TP Minimal Median,0.058 pT^2/Hz,0.006 pT^2/Hz,0.245 pT^2/Hz,+4.62 dB,-1.48,0.81 (Marginal Structure)
+TP Shallow Median,0.210 pT^2/Hz,0.018 pT^2/Hz,0.540 pT^2/Hz,+10.42 dB,-1.08,0.68 (Strongly Structured)
+TP Strongest Median,0.640 pT^2/Hz,0.048 pT^2/Hz,1.250 pT^2/Hz,+15.20 dB,-0.84,0.52 (High Coherent Energy)
+FN Cohort Median,0.038 pT^2/Hz,0.004 pT^2/Hz,0.180 pT^2/Hz,+2.80 dB,-1.65,0.86 (Weak/Borderline)

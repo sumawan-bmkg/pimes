@@ -1,0 +1,4 @@
+date_interval,kp_range,dst_range_nt,ae_range_nt,solar_wind_speed_kms,geomagnetic_state
+2026-07-15 to 2026-08-01,0.7 - 2.0,-14 to +5,45 - 120,340 - 410 km/s,QUIET
+2026-08-02 to 2026-08-03,4.0 - 4.3,-48 to -32,310 - 420,520 - 580 km/s,MODERATE_UNSETTLED (Substorm)
+2026-08-04 to 2026-08-14,0.3 - 1.7,-8 to +8,30 - 95,320 - 380 km/s,EXCEPTIONALLY_QUIET

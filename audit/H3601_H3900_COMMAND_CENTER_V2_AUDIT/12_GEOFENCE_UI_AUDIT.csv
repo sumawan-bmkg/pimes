@@ -1,0 +1,6 @@
+ZoneName,ObservabilityBound,PopulationCoverage,PublicEgressPolicy,AuditStatus
+Green Zone,D <= 200 km,58.5% (160.3M),Eligible for 4-Gate CAP,VERIFIED
+Amber Zone,200 < D <= 250 km,24.2% (66.3M),EOC Desk Review Only (0 Auto Bytes),VERIFIED
+Red Zone,D > 250 km,17.3% (47.4M),Mandatory Auto-Abstain (0 Bytes),VERIFIED
+Flores Blind Zone,D = 353.2 km to ALR,1.8M,Mandatory Auto-Abstain (0 Bytes),VERIFIED
+Papua Interior,D > 250 km,2.5M,Mandatory Auto-Abstain (0 Bytes),VERIFIED

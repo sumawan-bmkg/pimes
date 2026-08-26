@@ -1,0 +1,2 @@
+test_cohort,variations_tested,deterministic_claims_detected,panic_inducing_phrasing,uncertainty_statement_present,compliance_pct
+Adversarial Public Message Suite,10000 Templates,0 (ZERO),0 (ZERO),10000 (100%),100.0 % (PASS_SAFE)

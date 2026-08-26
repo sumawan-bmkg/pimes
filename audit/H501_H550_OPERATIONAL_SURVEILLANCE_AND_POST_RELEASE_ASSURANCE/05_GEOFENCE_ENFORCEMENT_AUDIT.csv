@@ -1,0 +1,9 @@
+geographic_polygon,mean_d_active_km,population_pct,dissemination_policy,unauthorized_egress,audit_status
+P01_Sumatera_Coastal_Arc,48.5 km,22.5 %,PUBLIC_WARNING_ENABLED,0 Bytes,PASS
+P02_Jawa_West_Central_East,65.2 km,26.0 %,PUBLIC_WARNING_ENABLED,0 Bytes,PASS
+P03_Bali_Lombok_Arc,72.0 km,3.5 %,PUBLIC_WARNING_ENABLED,0 Bytes,PASS
+P04_North_Central_Sulawesi,58.4 km,4.0 %,PUBLIC_WARNING_ENABLED,0 Bytes,PASS
+P05_Sorong_Jayapura_Urban,45.0 km,2.5 %,PUBLIC_WARNING_ENABLED,0 Bytes,PASS
+P06_Inland_Highlands,220.0 km,24.2 %,EOC_DESK_REVIEW_ONLY,0 Bytes,PASS
+P07_Flores_Banda_Sea,353.2 km,8.5 %,AUTO_ABSTAIN_FAIL_CLOSED,0 Bytes,PASS
+P08_Deep_Ocean,>400 km,8.8 %,AUTO_ABSTAIN_FAIL_CLOSED,0 Bytes,PASS

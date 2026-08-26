@@ -1,0 +1,6 @@
+component,expected_specification,live_runtime_state,sha256_match,symlink_status,audit_verdict
+Physical Station Inventory,AUTHORITATIVE_24_STATIONS_MASTER.csv,config/stations_operational_24.csv,AUTHORITATIVE_24_LOCKED,0 Symlinks,PASS_VERIFIED
+Model Checkpoint,laws/checkpoints/optA/best_epoch24.pt,laws/checkpoints/optA/best_epoch24.pt,44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938,0 Symlinks,PASS_VERIFIED
+Operating Threshold,tau_global = 0.3714,tau_global = 0.3714,862024b3a4a15998a13cb2ff11a76ec8c75ce538965826f7a6372f5ef7491cf0,0 Overrides,PASS_VERIFIED
+Geofence Definition,58.5% Green | 24.2% Amber | 17.3% Red,Live Recalculated 24 Stns,GEOFENCE_24_STATIONS_RECALCULATED,0 Contamination,PASS_VERIFIED
+CAP Egress Gateways,CAP-v1.2 XML One-Way Diode,CAP-v1.2 XML One-Way Diode,CAP_V12_EGRESS_VERIFIED,0 Leak Endpoints,PASS_VERIFIED

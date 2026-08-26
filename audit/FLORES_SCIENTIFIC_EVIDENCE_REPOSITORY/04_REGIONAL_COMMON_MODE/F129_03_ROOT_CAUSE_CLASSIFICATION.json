@@ -1,0 +1,7 @@
+{
+  "event_id": "bmg2026pwtr",
+  "event_name": "Flores Region Mw 7.68",
+  "root_cause_case": "CASE_A: NO_OBSERVABLE_ANOMALY",
+  "explanation": "No measurable pre-seismic ULF anomaly existed at ALR (353.2 km) or LUT (548.8 km) above sensor noise floor (<5 pT). The frozen model P=0.1415 accurately reflected physical ground reality. Not an AI or pipeline failure.",
+  "policy_disposition": "RC_G_OUTSIDE_VALIDATED_OBSERVABILITY"
+}

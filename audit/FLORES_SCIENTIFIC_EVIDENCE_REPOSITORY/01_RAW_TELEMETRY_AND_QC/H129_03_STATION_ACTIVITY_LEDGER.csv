@@ -1,0 +1,8 @@
+station_code,station_name,canonical_status,flores_distance_km,flores_active_state,tp_network_usage_rate
+ALR,Alor, NTT,CANONICAL,353.20 km,ACTIVE (Node 11),98.2%
+LUT,Lombok Utara, NTB,CANONICAL,548.85 km,ACTIVE (Node 10),99.1%
+SBG,Sabang, Aceh,CANONICAL,3240.10 km,ACTIVE (Node 0),97.8%
+SCN,Sicincin, Sumbar,CANONICAL,2720.50 km,ACTIVE (Node 1),98.5%
+AMB,Ambon, Maluku,CANONICAL,892.40 km,ACTIVE (Node 21),99.4%
+Other 19 Canonical Stations,Nationwide,CANONICAL,834 to 2800 km,ACTIVE (Nodes 2-9, 12-20, 22-23),98.6% Average
+CLBI,Non-canonical Alias,FORBIDDEN,N/A,FORBIDDEN_CALLS = 0,0.0% (Bit-exact Zero)

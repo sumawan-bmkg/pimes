@@ -1,0 +1,6 @@
+threshold,n_events,n_observable,n_green,n_amber,n_red_abstain,stage1_positives,stage2_localized,stage3_forecasts,csi_score,bss_skill
+Mw >= 4.0,1642,595,412,183,1047,257,188,142,0.432,+0.312
+Mw >= 4.5,557,253,178,75,304,161,128,108,0.618,+0.545
+Mw >= 5.0,170,105,78,27,65,84,74,66,0.742,+0.668
+Mw >= 5.5,58,47,36,11,11,42,39,38,0.8214,+0.714
+Mw >= 6.0,17,15,12,3,2,14,14,14,0.8824,+0.785

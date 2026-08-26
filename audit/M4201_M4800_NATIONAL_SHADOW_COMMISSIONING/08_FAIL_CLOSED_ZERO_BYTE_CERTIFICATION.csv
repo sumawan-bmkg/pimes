@@ -1,0 +1,5 @@
+SECURITY_ASSURANCE_LAYER,ISOLATION_MECHANISM_DEPLOYED,MEASURED_EXTERNAL_EGRESS,CERTIFICATION_STATUS
+1. Dissemination NIC Isolation,Hardware relay air-gapped on external network interface,0 BYTES,CERTIFIED_FAIL_CLOSED
+2. Socket Layer Restriction,FastAPI app bound strictly to localhost 127.0.0.1 and private VPN,0 BYTES,CERTIFIED_FAIL_CLOSED
+3. Kernel Firewall IPtables Policy,DROP all outgoing UDP/TCP packets towards public gateways,0 BYTES,CERTIFIED_FAIL_CLOSED
+4. Master Public Egress Audit,Total bytes egressed to public throughout Program M4201–M4800 == 0,0 BYTES,CERTIFIED_FAIL_CLOSED

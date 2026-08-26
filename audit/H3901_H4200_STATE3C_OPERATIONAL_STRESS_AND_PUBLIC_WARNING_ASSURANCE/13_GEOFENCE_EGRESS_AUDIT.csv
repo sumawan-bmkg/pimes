@@ -1,0 +1,4 @@
+geofence_category,distance_definition,population_coverage_pct,operational_policy,public_egress_permitted,safety_action
+GREEN_ZONE,D <= 200 km,58.5 % (160.3 M),Limited Public Pilot Eligible,YES (Subject to 3-Key),AUTHORIZED_PILOT
+AMBER_ZONE,200 km < D <= 250 km,24.2 % (66.3 M),EOC Desk Review Only,NO (Zero Auto-Egress),INTERNAL_RESEARCH_HOLD
+RED_ZONE,D > 250 km,17.3 % (47.4 M),Mandatory Blind Zone Auto-Abstain,NO (0 Bytes Egress),AUTO_ABSTAIN_FAIL_CLOSED

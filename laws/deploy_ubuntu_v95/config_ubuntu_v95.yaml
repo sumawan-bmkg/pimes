@@ -1,0 +1,74 @@
+# ============================================================
+# V9.5 EEWS Post-Processing — Ubuntu Production Configuration
+# ============================================================
+# Pipeline: Raw Logits → Calibration → Threshold Gate → Alert
+# Literature: Guo et al. (2017), Platt (1999), Zadrozny & Elkan (2002)
+# Deployment: Ubuntu Linux — /opt/eews_v95/
+
+# ── Server paths ──────────────────────────────────────────────
+paths:
+  model_dir:        "/opt/eews_v95/model"
+  artifacts_dir:    "/opt/eews_v95/artifacts"
+  logs_dir:         "/var/log/eews_v95"
+  plots_dir:        "/opt/eews_v95/artifacts/plots"
+  logits_file:      "/opt/eews_v95/artifacts/logits_validation.npz"
+
+  # Frozen model checkpoints
+  v95_checkpoint:   "/opt/eews_v95/model/v95_pimes_champion.pth"
+  v8_checkpoint:    "/opt/eews_v95/model/v8_supcon_best.pth"
+  priors_dir:       "/opt/eews_v95/model/priors/priors"
+
+  # Output artifacts
+  calibrator_pkl:   "/opt/eews_v95/artifacts/calibrator_v95.pkl"
+  tau_json:         "/opt/eews_v95/artifacts/tau_opt.json"
+  report_json:      "/opt/eews_v95/artifacts/report_before_after.json"
+  plots_png:        "/opt/eews_v95/artifacts/plots/calibration_thresholds_v95.png"
+
+# ── Calibration method ────────────────────────────────────────
+# Options: "temperature_scaling" | "platt" | "isotonic" | "hybrid"
+# hybrid = T-scaling first → residual Platt on T-scaled probs
+method: "hybrid"
+
+# ── Temperature Scaling (Guo et al., 2017) ───────────────────
+temperature:
+  initial: 0.25               # initial T (raw logits ≈ 0.003)
+  bounds: [0.05, 0.8]         # grid search + L-BFGS bounds
+  nll_minimizer: "lbfgs"      # L-BFGS preferred over grid
+
+# ── Platt Scaling (Platt, 1999) ──────────────────────────────
+platt:
+  C: 100000.0                 # high C ≈ unregularized
+  solver: "lbfgs"
+  max_iter: 10000
+
+# ── Isotonic Regression (Zadrozny & Elkan, 2002) ─────────────
+isotonic:
+  out_of_bounds: "clip"
+  min_samples: 500            # min val samples for isotonic fit
+
+# ── Threshold Optimization ───────────────────────────────────
+threshold:
+  target_metric: "f1_score"   # "f1_score" | "youdens_j"
+  tau_fallback: 0.002         # default when val set too small
+  search_min: 0.0001
+  search_max: 0.999
+
+# ── Operational constraints ───────────────────────────────────
+server:
+  host: "0.0.0.0"
+  port: 8200
+  max_latency_ms: 120         # hard constraint
+  num_workers: 1
+
+# ── Model params (frozen, read-only) ─────────────────────────
+model:
+  num_stations: 23
+  prior_dim: 360
+  img_feat_dim: 512
+  device: "cpu"                # or "cuda" if GPU available
+
+# ── Evaluation ───────────────────────────────────────────────
+eval:
+  reliability_bins: 10
+  blind_test_stations: ["ALR", "SCN", "GTO", "SRG", "YOG"]
+  blind_test_ratio: 0.20

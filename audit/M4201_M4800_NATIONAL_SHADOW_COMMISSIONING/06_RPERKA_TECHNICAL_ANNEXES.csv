@@ -1,0 +1,5 @@
+ANNEX_ID,TECHNICAL_ANNEX_TITLE,REGULATORY_STANDARD_SPECIFICATION,CODIFICATION_STATUS
+LAMPIRAN_I,Spesifikasi 24 Stasiun Magnetometer Kanonikal,"Sensor Fluxgate 3-Komponen, noise < 0.01 nT/sqrt(Hz)",LEGAL_ANNEX_SEALED
+LAMPIRAN_II,"Formulasi Matematis Indeks Kinerja (CSI, POD, FAR, BSS)",CSI minimum >= 0.70 pada batas bawah CI 95%,LEGAL_ANNEX_SEALED
+LAMPIRAN_III,Format Pesan Protokol Peringatan Umum (CAP V1.2 Precursor Profile),XML format dengan enkripsi digital SHA-256 BMKG,LEGAL_ANNEX_SEALED
+LAMPIRAN_IV,Standar Prosedur Operasional (SOP) Validasi Meja EOC BMKG,8-tahap verifikasi manusia sebelum aktivasi diseminasi,LEGAL_ANNEX_SEALED

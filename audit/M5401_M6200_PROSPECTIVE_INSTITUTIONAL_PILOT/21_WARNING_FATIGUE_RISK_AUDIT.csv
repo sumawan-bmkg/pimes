@@ -1,0 +1,4 @@
+FATIGUE_RISK_VECTOR,EMPIRICAL_MEASUREMENT,RISK_LEVEL,ASSESSMENT_STATUS
+Operator Shift Workload,Max 1 alert per 8-hour shift,LOW_WORKLOAD,PASSED
+Institutional Recipient Fatigue,BNPB / Basarnas receives ~6.25 alerts/month,OPTIMAL_LEVEL,PASSED
+Alert Clustering Risk,Max 2 alerts in 48h during regional swarm,MANAGED_PROTOCOL,PASSED

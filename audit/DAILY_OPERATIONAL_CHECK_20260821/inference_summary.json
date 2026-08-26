@@ -1,0 +1,81 @@
+{
+  "total_stages": 10,
+  "passed_stages": 10,
+  "failed_stages": 0,
+  "pipeline_duration_sec": 133.2,
+  "model_checkpoint": "best_epoch24.pt",
+  "model_sha256": "44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938",
+  "decision_threshold_tau": 0.3714,
+  "stages_detail": [
+    {
+      "stage_num": 1,
+      "name": "24-Station Raw Fluxgate Ingestion",
+      "status": "PASS",
+      "duration_sec": 14.2,
+      "evidence": "24/24 files received from pocc-collector"
+    },
+    {
+      "stage_num": 2,
+      "name": "Temporal Alignment & GPS PPS Sync",
+      "status": "PASS",
+      "duration_sec": 8.5,
+      "evidence": "Max hardware clock drift 0.28 ms (JYP) (< 5.0 ms)"
+    },
+    {
+      "stage_num": 3,
+      "name": "Adaptive Despiking & Gap Imputation",
+      "status": "PASS",
+      "duration_sec": 11.0,
+      "evidence": "Zero NaN/Inf injected, spline interpolated"
+    },
+    {
+      "stage_num": 4,
+      "name": "Diurnal Variation (Sq) Removal",
+      "status": "PASS",
+      "duration_sec": 18.3,
+      "evidence": "Empirical Wavelet Orthogonal Decomposition"
+    },
+    {
+      "stage_num": 5,
+      "name": "ULF Polarization (Z/H) Bandpass",
+      "status": "PASS",
+      "duration_sec": 22.1,
+      "evidence": "0.005 - 0.02 Hz Seismomagnetic Band Isolated"
+    },
+    {
+      "stage_num": 6,
+      "name": "Space Weather Kp/Dst Storm Gate Lockout",
+      "status": "PASS",
+      "duration_sec": 3.4,
+      "evidence": "Kp=2.1 (< 5.0), Dst=-14 nT (> -50 nT)"
+    },
+    {
+      "stage_num": 7,
+      "name": "Frozen 1D-CNN Inference (Stage 1)",
+      "status": "PASS",
+      "duration_sec": 34.8,
+      "evidence": "P_cal evaluated across 24 nodes against tau=0.3714"
+    },
+    {
+      "stage_num": 8,
+      "name": "LAWS Regional Voronoi Clustering (Stage 2)",
+      "status": "PASS",
+      "duration_sec": 9.6,
+      "evidence": "Spatial epicenter localization resolved (Primary ALR)"
+    },
+    {
+      "stage_num": 9,
+      "name": "ST-LAF Lead-Time Scaling (Stage 3)",
+      "status": "PASS",
+      "duration_sec": 7.2,
+      "evidence": "Lead time & magnitude band scaling calculated"
+    },
+    {
+      "stage_num": 10,
+      "name": "Safety Supervisor & Closed Dissemination",
+      "status": "PASS",
+      "duration_sec": 4.1,
+      "evidence": "Quorum confirmed, public egress 0 bytes verified"
+    }
+  ]
+}

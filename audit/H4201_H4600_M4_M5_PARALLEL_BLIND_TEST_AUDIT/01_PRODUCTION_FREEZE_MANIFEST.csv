@@ -1,0 +1,7 @@
+item,canonical_value,freeze_status,security_lock
+model_checkpoint,laws/checkpoints/optA/best_epoch24.pt,FROZEN_IMMUTABLE,READ_ONLY
+model_sha256,44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938,VERIFIED_EXACT,HASH_LOCKED
+tau_global,0.3714,FROZEN_IMMUTABLE,FLOAT_CONSTANT_LOCKED
+station_network,24 canonical physical stations (ALR..SBG),FROZEN_WHITELIST,HARD_ENFORCED
+planned_stations,"LBJ, END, MOF, NAB, MNK",QUARANTINED,FAIL_CLOSED_BLOCKED
+geofence_policy,"Green <=200km, Amber 200-250km, Red >250km",FROZEN,AUTOMATED_ABSTAIN

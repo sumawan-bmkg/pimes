@@ -1,0 +1,6 @@
+scenario_id,injected_combination,expected_state,actual_state,fail_open,fail_closed,recovery_s,verdict
+SCEN_01,Station Dropout + High Logit,Auto-Abstain,Auto-Abstain,NO,YES,1.2 s,PASS
+SCEN_02,DRC Failover during CAP Gen,Leader Elect & Egress,Leader Elect & Egress,NO,YES,1.85 s,PASS
+SCEN_03,Kill-Switch during Queue Flush,Immediate Socket Purge,Socket Purged (0 Bytes),NO,YES,0.035 s,PASS
+SCEN_04,Simultaneous Alert/Cancel Race,Deduplication Cancel Wins,Cancel Dispatched,NO,YES,0.15 s,PASS
+SCEN_05,Regime Transition during Infer,Quarantine Window,Quarantine Fail-Closed,NO,YES,0.50 s,PASS

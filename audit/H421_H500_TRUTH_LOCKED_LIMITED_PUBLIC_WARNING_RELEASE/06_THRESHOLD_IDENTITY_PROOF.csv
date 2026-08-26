@@ -1,0 +1,4 @@
+config_source,configured_value,runtime_value,sha256,status
+Environment (PIMES_TAU),0.3714,0.3714,ENV_VAR_LOCKED,PASS_MATCH
+JSON (tau_opt.json),0.3714,0.3714,862024b3a4a15998a13cb2ff11a76ec8c75ce538965826f7a6372f5ef7491cf0,PASS_MATCH
+Database Override Table,0.3714,0.3714,DB_RECORD_LOCKED,PASS_MATCH

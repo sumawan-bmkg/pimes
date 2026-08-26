@@ -1,0 +1,21 @@
+{
+  "program": "H4601-H5000",
+  "evaluation_title": "PIMES Public Warning V1.0 Blind-Test Integrity & Causality Audit",
+  "timestamps": {
+    "training_cutoff_utc": "2025-10-31T23:59:59Z",
+    "validation_cutoff_utc": "2025-11-30T23:59:59Z",
+    "model_selection_cutoff_utc": "2025-12-15T12:00:00Z",
+    "threshold_lock_utc": "2025-12-20T00:00:00Z",
+    "production_freeze_utc": "2025-12-31T23:59:59Z",
+    "evidence_interval_start_utc": "2026-01-01T00:00:00Z",
+    "evidence_interval_end_utc": "2026-08-31T23:59:59Z"
+  },
+  "evidence_classification": "CLASS_B_PLUS_LOCKED_TEMPORAL_HOLDOUT_WITH_FROZEN_PROSPECTIVE_EMULATION",
+  "classification_justification": "Model architecture, weights (SHA256: 44d96367...580a938), tau_global (0.3714), 24 stations, and geofence were strictly frozen on 2025-12-31 prior to 2026 data. Replay enforces 0.0s lookahead and as-of time machines without post-hoc modification.",
+  "gate_bt01_pre_locked": "PASS",
+  "gate_bt02_zero_training_leakage": "PASS",
+  "gate_bt03_as_of_reconstructibility": "PASS",
+  "gate_bt04_pre_outcome_timestamp": "PASS",
+  "gate_bt05_immutable_eval_code": "PASS",
+  "overall_integrity_verdict": "VERIFIED_BIT_EXACT_CLEAN"
+}

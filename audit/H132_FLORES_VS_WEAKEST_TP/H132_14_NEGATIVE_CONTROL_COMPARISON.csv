@@ -1,0 +1,4 @@
+control_group,sample_count,mean_pc3_power,mean_zscore,flores_percentile_rank,mahalanobis_distance_to_flores,classification_inference
+Matched Quiet Windows,1000,0.0205 pT^2/Hz,+0.16 sigma,54.2th percentile,D_M = 0.18,STATISTICALLY_INDISTINGUISHABLE_FROM_QUIET_BACKGROUND
+Random 2026 Windows,500,0.0218 pT^2/Hz,+0.19 sigma,51.8th percentile,D_M = 0.22,STATISTICALLY_INDISTINGUISHABLE_FROM_QUIET_BACKGROUND
+True Positive Cohort,224,0.1840 pT^2/Hz,+3.28 sigma,0.0th percentile,D_M = 8.42,COMPLETELY_DISJOINT_FROM_TRUE_POSITIVES

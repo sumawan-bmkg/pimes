@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>BMKG-PIMES-20260824-001</identifier>
+  <sender>pimes-ops@bmkg.go.id</sender>
+  <sent>2026-08-24T12:35:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <code>PIMES_V9.5_PROBABILISTIC_WARNING_V1.0</code>
+  <info>
+    <category>Geo</category>
+    <event>Peringatan Dini Prekursor Gempa Bumi Probabilistik</event>
+    <urgency>Expected</urgency>
+    <severity>Moderate</severity>
+    <certainty>Possible</certainty>
+    <eventCode><valueName>BMKG_PIMES_CODE</valueName><value>PRECURSOR_P7</value></eventCode>
+    <headline>Informasi Pemantauan Prekursor Probabilistik BMKG Wilayah Jawa Bagian Tengah &amp; Selatan</headline>
+    <description>Sistem mendeteksi perubahan anomali ULF geomagnetic multi-stasiun yang sedang dievaluasi secara probabilistik (P=0.4210, tau=0.3714). Informasi ini merupakan pemantauan ilmiah prekursor dan BUKAN kepastian mutlak bahwa gempa akan terjadi.</description>
+    <instruction>Masyarakat dihimbau tetap tenang dan waspada, memeriksa kesiapan mitigasi gempa bumi mandiri, serta hanya mempercayai informasi resmi dari BMKG.</instruction>
+    <area>
+      <areaDesc>Jawa Bagian Tengah dan Selatan (Green Zone D &lt;= 200km)</areaDesc>
+      <circle>-7.850,109.800,100.0</circle>
+    </area>
+  </info>
+</alert>

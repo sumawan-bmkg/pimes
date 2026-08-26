@@ -1,0 +1,4 @@
+message_id,protocol,xml_schema_valid,geojson_polygon_valid,ed25519_signature_valid,delivery_latency_ms,status
+MSG_CAP_01,CAP-v1.2 XML,YES,YES,YES,42.5 ms,PASS_DISSEMINATED
+MSG_CAP_02,JSON-LD GeoJSON,YES,YES,YES,44.1 ms,PASS_DISSEMINATED
+MSG_CAP_03,CAP-v1.2 XML,YES,YES,YES,41.8 ms,PASS_DISSEMINATED

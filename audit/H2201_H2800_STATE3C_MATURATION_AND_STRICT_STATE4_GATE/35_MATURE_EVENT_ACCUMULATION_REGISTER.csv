@@ -1,0 +1,2 @@
+event_parameter,required_mature_events,accumulated_mature_events,accumulation_pct,status
+Mature Events Gate,50 Events,40 Events,80.00 %,ACCUMULATING_UNCOMPLETED

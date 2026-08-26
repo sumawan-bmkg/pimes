@@ -1,0 +1,26 @@
+{
+  "program": "PIMES_H211_H230_FINAL_RELEASE_CERTIFICATION",
+  "evaluation_timestamp": "2026-08-24T12:28:00Z",
+  "final_status": "GO_LIMITED_GEOFENCED_PUBLIC_PILOT",
+  "final_release_level": "LEVEL_6_LIVE_LIMITED_PUBLIC_PILOT",
+  "final_release_class": "CLASS_A_LIMITED_PUBLIC_PILOT",
+  "allowed_geofence": [
+    "Sumatera Barat & Selatan (D_ACTIVE <= 200 km)",
+    "Jawa Barat & Tengah (D_ACTIVE <= 200 km)",
+    "Sulawesi Utara & Tengah (D_ACTIVE <= 200 km)",
+    "Bali-Lombok Forearc (D_ACTIVE <= 200 km)"
+  ],
+  "amber_zones_restricted": [
+    "Maluku Complex (200 < D <= 250 km) -> HITL / EOC DESK ONLY",
+    "Papua Transition Zone -> HITL / EOC DESK ONLY"
+  ],
+  "red_zones_abstain": [
+    "Flores / NTT Backarc (D_ACTIVE = 353.2 km > 250 km) -> HARD FAIL-CLOSED AUTO-ABSTAIN",
+    "Papua Central Range & Deep Ocean -> HARD FAIL-CLOSED AUTO-ABSTAIN"
+  ],
+  "public_egress_status": "ARMED_FOR_STAGE_4_CANARY_GREEN_ZONES_ONLY",
+  "critical_blockers_remaining": 0,
+  "major_residual_risks": "CONTROLLED (All 15 Chaos Vectors Fail-Closed)",
+  "exact_threshold_policy": "KEEP_0.3714 (LOCKED BASELINE)",
+  "next_action": "EXECUTE_PHASE_1B_LIMITED_PUBLIC_PILOT_UNDER_3_KEY_MULTISIG"
+}

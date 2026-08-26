@@ -1,0 +1,5 @@
+stage,alr_feature_value,lineage_preservation,loss_detected
+Raw Magnetogram,log10(Z/H) = -0.1065,100% PRESERVED,FALSE
+Preprocessing & Filtering,log10(Z/H) = -0.1065,100% PRESERVED,FALSE
+CWT Scalogram Generation,Energy fraction = 0.042,100% PRESERVED,FALSE
+Tensor Insertion Node 11,Tensor feature active,100% PRESERVED,FALSE

@@ -1,0 +1,2 @@
+date_range,station,instrument_status,data_replacement_applied,suspicious_interpolation,qc_verdict
+2026-07-15 to 2026-08-14,ALR & LUT,100% NOMINAL,NONE,NONE,ZERO_INSTRUMENTAL_DEFECTS

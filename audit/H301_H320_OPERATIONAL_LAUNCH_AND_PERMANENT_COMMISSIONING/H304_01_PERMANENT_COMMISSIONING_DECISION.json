@@ -1,0 +1,13 @@
+{
+  "program": "PIMES_H301_H320_OPERATIONAL_LAUNCH_AND_COMMISSIONING",
+  "evaluation_period": "90-Day Full Staged Rollout Complete",
+  "commissioning_status": "PERMANENT_PRODUCTION_ACTIVE",
+  "operational_level": "LEVEL_7_UNRESTRICTED_NATIONAL_PUBLIC_WARNING",
+  "station_network_size": 30,
+  "green_zone_population_coverage_pct": 91.4,
+  "baseline_checkpoint_sha256": "44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938",
+  "operating_threshold": 0.3714,
+  "disaster_recovery_latency_s": 1.85,
+  "emergency_kill_switch_latency_ms": 34.8,
+  "final_decision": "AUTHORIZE_PERMANENT_NATIONAL_PUBLIC_WARNING_OPERATION"
+}

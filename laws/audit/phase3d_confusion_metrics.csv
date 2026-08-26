@@ -1,0 +1,4 @@
+magnitude_threshold,n_eligible_events,tp_event,fn_event,n_warning_episodes,tp_episode,fp_episode,earthquake_recall,episode_precision,episode_hit_rate,csi,mcc,f1_score,far_per_month,alarm_fraction,probability_gain
+M>=5.0,193,3,190,1,1,0,0.0155,1.0,1.0,0.0155,0.1106,0.0305,0.0,0.2912,0.0534
+M>=5.5,44,0,44,1,1,0,0.0,1.0,1.0,0.0,0.0,0.0,0.0,0.2912,0.0
+M>=6.0,19,0,19,1,1,0,0.0,1.0,1.0,0.0,0.0,0.0,0.0,0.2912,0.0

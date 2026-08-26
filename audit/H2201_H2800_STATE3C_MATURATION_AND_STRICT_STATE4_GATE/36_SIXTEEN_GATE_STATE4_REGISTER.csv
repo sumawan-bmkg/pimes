@@ -1,0 +1,18 @@
+gate_id,gate_name,required_criteria,observed_state3c_status,gate_verdict
+G01,6-Month Prospective Duration,>= 180 Days Active Soak,30 Days Active,HELD_INSUFFICIENT_DURATION
+G02,50 Mature Event Requirement,>= 50 Mature Positive Events,40 Events Matured,HELD_INSUFFICIENT_EVENTS
+G03,Production Identity Bit-Exact,10 Composite Binaries Exact,Bit-Exact Match,PASS
+G04,Evidence Chain Intact,100% Intact Unbroken Chain,Cryptographically Verified,PASS
+G05,Causality Zero Leakage,0s Lookahead ∧ 0 Leaks,0s Lookahead / 0 Leaks,PASS
+G06,Temporal Lookahead 0.0s,0.0s Lookahead Proven,0.0s Lookahead Proven,PASS
+G07,Pre-Specified Performance,Window & Episode Aware CSI,Window CSI=0.800 / Ep=0.782,PASS
+G08,Dependence-Adjusted Analysis,Cluster/Bootstrap Validated,Valid Adjusted Skill,PASS
+G09,Baseline Superiority,Outperform 5 Baselines p<0.001,DM-Test p < 0.0001,PASS
+G10,Calibration Limits,ECE <= 0.0500,ECE = 0.0315,PASS
+G11,Geofence Double-Gate,Pre-Msg ∧ Pre-Egress Diode,100% Enforced Fail-Closed,PASS
+G12,Unauthorized Egress = 0B,0 Unauthorized Bytes,0 Bytes Egress Recorded,PASS
+G13,Cybersecurity Fail-Closed,30/30 Vectors Blocked,30/30 Fail-Closed Defended,PASS
+G14,SRE Emergency Limits,Kill-Switch/DRC/Rollback,All Within SLA Hard Ceilings,PASS
+G15,Governance Authorization,Independent Board Sign-off,Pending 6-Month Completion,HELD
+G16,Release Authority Approval,Final Authority Review,Pending 6-Month Completion,HELD
+STATE_4_ELIGIBLE,16 Gates Conjunction,All 16 Gates True,G01/G02/G15/G16 Incomplete,FALSE

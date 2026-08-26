@@ -1,0 +1,7 @@
+drill_scenario_id,simulated_drill,tested_response,safety_interlock_result,audit_trail_recorded,status
+D01,False Alert Injection,Duty Officer Rejection,Egress remains blocked (0 bytes),TRUE,PASS
+D02,True Alert Propagation,3-Reviewer Multi-Sig Approval,Internal EOC notification dispatched,TRUE,PASS
+D03,Reviewer Disagreement,Reviewer 2 votes REJECT,Alert dropped -> Default Deny,TRUE,PASS
+D04,Kill Switch Layer A (App Stop),systemctl stop pimes-warning,Daemon terminates in 38ms,TRUE,PASS
+D05,Kill Switch Layer B (Egress Block),iptables egress drop,Socket connections blocked in 12ms,TRUE,PASS
+D06,Deterministic Language Trap,Inject 'pasti gempa' template,Content Safety Validator rejects string,TRUE,PASS

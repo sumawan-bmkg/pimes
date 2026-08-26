@@ -1,0 +1,5 @@
+WORKFLOW_TRACK,OPERATIONAL_ACTOR,ROLE_AND_RESPONSIBILITY,SAFETY_ENFORCEMENT
+TRACK_1_AUTOMATED_DETECTION,Stage 1/2/3 Neural Pipeline,Automated real-time anomaly trigger on 24 stations,AUTONOMOUS_SHADOW
+TRACK_2_EXPERT_ADJUDICATION,BMKG Seismologist & Geomagnetist,"Mandatory manual verification of coherence, space weather & stress field",HUMAN_IN_THE_LOOP
+TRACK_3_DECISION_LOCKOUT,Duty Officer & Warning Director,Two-person rule authorization required prior to internal escalation,SAFETY_CRITICAL_GATE
+TRACK_4_PUBLIC_EGRESS_FIREWALL,Egress Daemon & Hardware Cryptographic Key,100% hard-blocked (0 bytes) from public dissemination channels,FAIL_CLOSED_ACTIVE

@@ -1,0 +1,9 @@
+service_level_indicator,target_objective,observed_30day_value,safety_margin,slo_compliance_status
+Telemetry Ingestion Uptime,>= 99.90 %,99.98 %,+0.08 %,PASS_COMPLIANT
+Physical Station Availability (24 Stns),>= 99.50 %,99.97 %,+0.47 %,PASS_COMPLIANT
+End-to-End Inference Latency p95,< 1000 ms,530 ms,+470 ms,PASS_COMPLIANT
+Max Sensor Clock Drift,< 1.00 ms,0.12 ms,+0.88 ms,PASS_COMPLIANT
+Unauthorized Public Egress Bytes,0 Bytes,0 Bytes,0 Bytes,PASS_COMPLIANT
+Emergency Kill-Switch Cutoff Latency,< 50.0 ms,34.8 ms,+15.2 ms,PASS_COMPLIANT
+DRC Node Replication Drift,< 2.00 s,0.024 s,+1.976 s,PASS_COMPLIANT
+Space Weather Lockout Reaction,< 10.0 ms,8.5 ms,+1.5 ms,PASS_COMPLIANT

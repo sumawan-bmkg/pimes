@@ -1,0 +1,4 @@
+path,sha256
+/opt/pimes/data/raw/ALR/2026/07/ALR_202607.sec,a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f60101
+/opt/pimes/data/raw/LUT/2026/07/LUT_202607.sec,b1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f60201
+/opt/pimes/checkpoints/best_epoch24.pt,44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938

@@ -1,0 +1,8 @@
+indicator,flores_value,weakest_tp_20_mean,weakest_tp_20_min,is_flores_below_weakest_tp,ratio_flores_to_weakest_tp
+Absolute Delta Z Peak,3.2 nT,9.8 nT,7.4 nT,YES (Flores is 2.3x lower),0.43x
+Robust Z-score Delta Z,+0.24 sigma,+1.65 sigma,+1.42 sigma,YES (Flores is 6.9x lower),0.15x
+PC3 PSD Power,0.021 pT^2/Hz,0.058 pT^2/Hz,0.048 pT^2/Hz,YES (Flores is 2.8x lower),0.36x
+Delta PC3 over Baseline,+0.13 dB,+4.62 dB,+3.85 dB,YES (Flores is 35x lower in linear power),0.03x
+Wavelet Coherence H-Z,0.08,0.48,0.41,YES (Flores has zero coherence),0.17x
+Precursor Persistence,0.0 hours,18.5 hours,12.0 hours,YES (Flores has 0 persistent hours),0.00x
+Model Probability P,0.1415,0.3920,0.3725,YES (Flores is below tau_cost = 0.3714),0.36x

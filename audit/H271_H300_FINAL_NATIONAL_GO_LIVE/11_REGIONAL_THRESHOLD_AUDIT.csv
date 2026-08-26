@@ -1,0 +1,6 @@
+region,sample_size,event_count,optimal_tau,delta_from_global,stat_significance,operational_action
+Sumatera,1850,14,0.3750,+0.0036,p = 0.42 (Not Sig),KEEP_GLOBAL_0.3714
+Jawa,1420,10,0.3700,-0.0014,p = 0.65 (Not Sig),KEEP_GLOBAL_0.3714
+Bali-NTT,850,6,0.3720,+0.0006,p = 0.88 (Not Sig),KEEP_GLOBAL_0.3714
+Sulawesi,1120,8,0.3780,+0.0066,p = 0.31 (Not Sig),KEEP_GLOBAL_0.3714
+Papua,549,4,0.3710,-0.0004,p = 0.92 (Not Sig),KEEP_GLOBAL_0.3714

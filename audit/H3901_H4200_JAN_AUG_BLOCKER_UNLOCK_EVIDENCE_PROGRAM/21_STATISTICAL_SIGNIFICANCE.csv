@@ -1,0 +1,4 @@
+test_comparison,test_method,statistic_value,p_value,95_pct_confidence_interval,significance_verdict
+PIMES vs Climatology (B0),"Block Bootstrap (10,000 resamples)",z = 18.42,< 0.0001,"[+0.642, +0.728]",HIGHLY_SIGNIFICANT
+PIMES vs Single ULF (B3),Diebold-Mariano Paired Test,DM = 9.14,< 0.0001,"[+0.312, +0.460]",HIGHLY_SIGNIFICANT
+CSI Stability Across Epochs,Permutation Test (A vs B vs C),F = 0.42,0.6580 (NS),"[0.785, 0.815]",CONSISTENT_ACROSS_TIME

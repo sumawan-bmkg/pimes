@@ -1,0 +1,7 @@
+territory_cluster,stations_active,min_d_active_km,mean_d_active_km,population_covered_pct,geofence_status
+Sumatera Grid,9 Stns,24.5 km,45.2 km,94.5 %,GREEN_QUALIFIED
+Jawa-Bali Grid,5 Stns,32.0 km,68.1 km,98.2 %,GREEN_QUALIFIED
+Sulawesi Grid,5 Stns,28.5 km,54.8 km,92.0 %,GREEN_QUALIFIED
+Flores/NTT Grid,4 Stns,18.2 km,42.5 km,88.5 %,GREEN_QUALIFIED (2027 UPGRADED)
+Papua Grid,3 Stns,35.0 km,62.0 %,84.0 %,GREEN_QUALIFIED (2027 UPGRADED)
+Maluku Complex,4 Stns,48.0 km,95.0 %,78.0 %,AMBER_HITL_EOC_DESK

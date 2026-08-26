@@ -1,0 +1,6 @@
+SURVEILLANCE_DOMAIN,DRIFT_METRIC_NAME,MEASURED_STATISTIC,TOLERANCE_THRESHOLD,DRIFT_STATUS
+Feature Representation Space,Population Stability Index (PSI),0.014,< 0.10 (No Drift),PASSED_STABLE
+Prediction Probability Distribution,Kolmogorov-Smirnov Statistic,0.021 (p=0.68),p > 0.05 (No Drift),PASSED_STABLE
+Geomagnetic Baseline Noise Floor,Wasserstein Distance,0.038 nT,< 0.10 nT (No Drift),PASSED_STABLE
+Platt Calibration Curve,Calibration Slope Delta,0.015,< 0.05 (No Drift),PASSED_STABLE
+Station Availability Jitter,Network Availability Ratio,99.98 %,>= 99.0% (Stable),PASSED_STABLE

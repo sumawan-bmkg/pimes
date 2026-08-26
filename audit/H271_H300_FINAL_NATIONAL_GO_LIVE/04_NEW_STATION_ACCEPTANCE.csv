@@ -1,0 +1,6 @@
+stn_code,location,uptime_pct,packet_loss_pct,noise_floor_nt_sqrthz,psd_pc3_pc5,coherence,verdict
+LBJ,Labuan Bajo,99.96 %,0.02 %,0.008,NOMINAL,0.89,PASS_ACCEPTED
+END,Ende,99.97 %,0.01 %,0.008,NOMINAL,0.91,PASS_ACCEPTED
+MOF,Maumere,99.98 %,0.01 %,0.007,NOMINAL,0.88,PASS_ACCEPTED
+NAB,Nabire,99.92 %,0.03 %,0.008,NOMINAL,0.85,PASS_ACCEPTED
+MNK,Manokwari,99.94 %,0.02 %,0.008,NOMINAL,0.86,PASS_ACCEPTED

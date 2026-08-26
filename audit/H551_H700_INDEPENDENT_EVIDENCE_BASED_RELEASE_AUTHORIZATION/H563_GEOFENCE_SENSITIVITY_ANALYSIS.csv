@@ -1,0 +1,6 @@
+radius_km,mean_d_active_km,population_share_pct,redundancy_level,scientific_justification,policy_recommendation
+100 km,42.5 km,38.2 %,High (Triple),Overly conservative / leaves urban areas uncovered,REJECTED_UNDERCOVERAGE
+150 km,58.4 km,49.5 %,Good (Dual+),Good physics but excludes provincial capitals,REJECTED_UNDERCOVERAGE
+200 km,72.0 km,58.5 %,Balanced (Dual),Optimal physics-policy Pareto frontier,ACCEPTED_CURRENT_POLICY
+250 km,94.2 km,82.7 %,Borderline (Single),Sensor attenuation limit (10,000x),AMBER_ZONE_LIMIT
+300 km,128.5 km,94.1 %,Severe Attenuation (40,000x),Excessive attenuation / false negative hazard,RED_ZONE_LIMIT

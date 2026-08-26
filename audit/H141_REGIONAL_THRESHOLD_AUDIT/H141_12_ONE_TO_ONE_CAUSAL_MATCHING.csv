@@ -1,0 +1,3 @@
+alert_id,event_id,lead_time_h,matching_status,causality_check
+ALT_20260330_TNT_01,bmg2026btng (Bitung),72.0 h,MATCHED_TP,PASS (Lookahead=0s)
+ALT_20260814_ALR_42,bmg2026pwtr (Flores),N/A,ABSTAIN_FAIL_CLOSED,PASS (Outside coverage)

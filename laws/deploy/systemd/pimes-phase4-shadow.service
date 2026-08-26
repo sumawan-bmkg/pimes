@@ -1,0 +1,50 @@
+# /etc/systemd/system/pimes-phase4-shadow.service
+# PHASE 4.1 — Prospective Shadow Telemetry Daemon (systemd hardened)
+#
+# Deploy steps:
+#   sudo cp deploy/systemd/pimes-phase4-shadow.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now pimes-phase4-shadow.service
+
+[Unit]
+Description=MAGNITU Phase 4 Prospective Shadow Telemetry Daemon (PUBLIC_WARNING=HARD_DISABLED)
+Documentation=file:///opt/pimes/laws/deploy/PHASE4_MLOPS_RUNBOOK.md
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Non-root service account - MUST be created:
+#   sudo useradd --system --home /opt/pimes --shell /usr/sbin/nologin laws
+User=laws
+Group=laws
+
+WorkingDirectory=/opt/pimes/laws
+ExecStart=/opt/pimes/laws/venv/bin/python /opt/pimes/laws/audit/phase4_shadow_telemetry_daemon.py
+Restart=on-failure
+RestartSec=10
+TimeoutStartSec=120
+TimeoutStopSec=30
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/opt/pimes/laws/data
+PrivateDevices=true
+
+# Environment (secrets loaded from /etc/pimes/phase4.env - permissions 0600 root:laws)
+EnvironmentFile=/etc/pimes/phase4.env
+Environment=PHASE4_MODE=PROSPECTIVE_SHADOW
+Environment=PUBLIC_WARNING_STATE=DISABLED
+
+# Resource limits
+LimitNOFILE=65536
+
+# Logging (journald)
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

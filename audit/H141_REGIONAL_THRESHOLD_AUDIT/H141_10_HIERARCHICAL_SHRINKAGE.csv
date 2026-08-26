@@ -1,0 +1,7 @@
+region_id,raw_opt_tau,shrinkage_weight,shrunk_tau,justification
+R1_SUMATERA,0.3680,0.78,0.3687,Adequate evidence allows mild local adjustment
+R2_JAWA,0.3720,0.62,0.3718,Moderate sample size shrinks close to global
+R3_NUSA_TENGGARA,0.3650,0.32,0.3714,Small sample size completely regularized to global
+R4_SULAWESI,0.3690,0.68,0.3698,Adequate evidence allows mild local adjustment
+R5_MALUKU,0.3700,0.58,0.3706,Moderate sample size shrinks close to global
+R6_PAPUA,0.3750,0.18,0.3714,Sparse sample size completely regularized to global

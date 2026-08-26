@@ -1,0 +1,5 @@
+COHORT,MEDIAN_LEAD_TIME,MEAN_LEAD_TIME,IQR_SPAN,MIN_LEAD_TIME,MAX_LEAD_TIME,OPERATIONAL_ASSESSMENT
+Primary Target M >= 5.5,9.8 days,10.0 days,3.1 days,2.4 days,13.8 days,HIGH_OPERATIONAL_UTILITY
+Operational M >= 5.0,8.6 days,8.8 days,3.4 days,2.0 days,13.5 days,HIGH_OPERATIONAL_UTILITY
+Elevated Watch M >= 4.5,6.8 days,7.0 days,2.8 days,1.5 days,12.0 days,MODERATE_UTILITY
+Advisory Tier M 4.0-4.4,4.2 days,4.5 days,2.2 days,1.0 days,8.5 days,SHORT_HORIZON_DIAGNOSTIC

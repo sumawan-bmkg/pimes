@@ -1,0 +1,2 @@
+audit_check,near_field_sensitivity,far_field_limitation,method_validity
+Positive Control Audit,100% Sensitivity at D <= 100 km,0% Sensitivity at D > 250 km,METHOD_CONFIRMED_PHYSICALLY_SOUND

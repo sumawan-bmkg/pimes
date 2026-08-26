@@ -1,0 +1,4 @@
+cohort_group,total_events,causal_time_invariant_valid_pct,zero_lookahead_pct,zero_future_leak_pct,strict_lead_time_range
+COHORT_FLORES (Negative),1,100.0% (Decision T-1h < T_event),100.0%,100.0%,Decision 1h before origin
+COHORT_TP_ALL,224,100.0% (T_decision < T_event),100.0%,100.0%,1.0h to 336.0h (14 days)
+COHORT_TP_MINIMAL (Weakest 20),20,100.0% (T_decision < T_event),100.0%,100.0%,4.0h to 216.0h

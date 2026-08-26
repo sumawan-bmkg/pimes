@@ -1,0 +1,4 @@
+fold_id,partition_type,start_date,end_date,events_count,purpose
+Fold_01,Development / Calibration,2026-01-01,2026-04-30,137,Hierarchical shrinkage fit
+Fold_02,Rolling Validation,2026-05-01,2026-06-30,68,Threshold plateau validation
+Fold_03,Final Untouched Holdout,2026-07-01,2026-08-31,57,Strict out-of-sample falsification test

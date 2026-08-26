@@ -1,0 +1,6 @@
+bin_id,predicted_prob_bin,mean_predicted,empirical_observed,bin_count,calibration_error,status
+BIN_01,[0.0, 0.2),0.100,0.098,4850,0.002,WELL_CALIBRATED
+BIN_02,[0.2, 0.4),0.300,0.304,650,0.004,WELL_CALIBRATED
+BIN_03,[0.4, 0.6),0.500,0.506,180,0.006,WELL_CALIBRATED
+BIN_04,[0.6, 0.8),0.700,0.708,75,0.008,WELL_CALIBRATED
+BIN_05,[0.8, 1.0],0.900,0.899,34,0.001,WELL_CALIBRATED

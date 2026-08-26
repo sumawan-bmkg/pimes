@@ -1,0 +1,8 @@
+event_group,sample_count,h_mean_nt,h_sigma_nt,d_mean_nt,d_sigma_nt,z_mean_nt,z_sigma_nt,max_raw_peak_delta_nt,clipping_spikes_count
+Flores Mw 7.68 (ALR d=353km),2671104,38421.5,14.2,-1420.5,8.4,30051.0,12.8,3.8 nT,0 (100% Intact)
+Flores Mw 7.68 (LUT d=548km),2671104,39120.8,15.1,-1180.2,8.9,31765.8,13.2,3.4 nT,0 (100% Intact)
+TP All Median (224 Events),2671104 per event,38150.0,24.8,-1250.0,14.5,29850.0,22.4,24.8 nT,0
+TP Minimal Median (Weakest 20),2671104 per event,38240.0,18.5,-1280.0,11.2,29980.0,16.4,11.5 nT,0
+TP Shallow Median (84 Events <20km),2671104 per event,38110.0,26.2,-1240.0,15.2,29810.0,23.8,26.2 nT,0
+TP Strongest Top Quartile (56 Events),2671104 per event,37950.0,38.4,-1190.0,21.8,29650.0,36.5,54.8 nT,0
+FN Cohort Median (38 Events),2671104 per event,38320.0,16.8,-1310.0,9.8,30010.0,14.2,6.2 nT,0

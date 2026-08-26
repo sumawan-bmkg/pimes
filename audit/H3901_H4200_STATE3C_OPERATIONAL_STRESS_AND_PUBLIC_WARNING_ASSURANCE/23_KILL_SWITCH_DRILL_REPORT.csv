@@ -1,0 +1,5 @@
+drill_step,action_performed,sla_target,measured_execution_time,hardware_state,verdict
+STEP_1_TRIGGER,Physical GPIO button / Secured API Call,< 50 ms,12.4 ms,PULSE_SENT,PASS
+STEP_2_DISSEMINATION_CUT,Disseminator socket immediately severed,< 50 ms,14.2 ms,SOCKET_CLOSED,PASS
+STEP_3_DATABASE_LOCK,Set `SYSTEM_HALTED` bit in DB & Redis,< 100 ms,8.2 ms,MUTEX_LOCKED,PASS
+OVERALL_KILL_SWITCH_SLA,Total E2E Disarmament Time,< 100 ms,34.8 ms,FULLY_DISARMED,PASS_100_PCT

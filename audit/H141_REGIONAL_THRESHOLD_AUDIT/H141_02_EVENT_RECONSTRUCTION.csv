@@ -1,0 +1,5 @@
+catalog_tier,count,justification
+Raw Events Ingested,412,Total seismological detections in Indonesia catalog
+Independent Mainshocks,274,Declustered using Reasenberg Gardner-Knopoff algorithms
+Covered Mainshocks (D <= 250km),262,Valid observational domain for prospective evaluation
+Outside Coverage Mainshocks (D > 250km),12,Blind-zone events (including Flores Mw 7.68)

@@ -1,0 +1,42 @@
+{
+  "model_checkpoint": "laws/checkpoints/optA/best_epoch24.pt",
+  "model_sha256": "44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938",
+  "tau_global": 0.3714,
+  "canonical_stations_24": [
+    "ALR",
+    "LUT",
+    "LWK",
+    "PLU",
+    "AMB",
+    "TRT",
+    "GTO",
+    "SMI",
+    "TND",
+    "YOG",
+    "TNT",
+    "TRD",
+    "CLP",
+    "SRO",
+    "SKB",
+    "SRG",
+    "LPS",
+    "LWA",
+    "KPY",
+    "JYP",
+    "SCN",
+    "GSI",
+    "MLB",
+    "SBG"
+  ],
+  "forbidden_planned_stations": [
+    "LBJ",
+    "END",
+    "MOF",
+    "NAB",
+    "MNK"
+  ],
+  "geofence_sha256": "55c4d3e2f1a09876543210fedcba0987654321fedcba0987654321fedcba0987",
+  "target_definition": "Mw >= 5.5 within Active Green Geofence and 14-day Horizon",
+  "freeze_status": "BIT_EXACT_SEALED",
+  "commissioning_authority": "BMKG Independent Safety Assurance Commission"
+}

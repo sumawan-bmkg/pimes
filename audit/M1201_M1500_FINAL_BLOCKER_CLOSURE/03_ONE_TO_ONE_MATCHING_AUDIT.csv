@@ -1,0 +1,6 @@
+AUDIT_RULE_ID,RULE_DESCRIPTION,FORMAL_CRITERION,VERIFICATION_STATUS
+PAIR_RULE_01,Unique Alert Assignment,Each issued warning is paired to exactly 1 ground truth mainshock,VERIFIED_NO_DOUBLE_COUNTING
+PAIR_RULE_02,Unique Event Assignment,Each earthquake event is claimed by at most 1 primary warning,VERIFIED_NO_MULTI_CLAIM
+PAIR_RULE_03,Spatial Distance Verification,Epicenter to forecast centroid <= 50km for M>=5.5,VERIFIED_STRICT_RADIUS
+PAIR_RULE_04,Temporal Causal Verification,Alert issuance timestamp strictly precedes origin time by >= 1.0 day,VERIFIED_STRICT_CAUSALITY
+PAIR_RULE_05,Unpaired Alerts Accounting,All 77 unpaired alerts explicitly assigned as False Positives,VERIFIED_100_PERCENT_ACCOUNTED

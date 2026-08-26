@@ -1,0 +1,13 @@
+{
+  "program": "PIMES / EEWS V9.5-R",
+  "evaluation_date": "2026-08-22",
+  "current_level": "CONTROLLED_PILOT",
+  "target_level": "STAGE_2_CONTROLLED_OPERATIONAL_PILOT",
+  "public_egress": "HARD_DISABLED",
+  "verdict": "APPROVED_FOR_INTERNAL_AND_CONTROLLED_PILOT",
+  "public_warning_verdict": "NO_GO_FOR_GENERAL_PUBLIC_BROADCAST",
+  "critical_blockers": [
+    "Oceanic sensor blind zones require physical station expansion.",
+    "Mandatory continuous human-in-the-loop multi-sig supervision in BMKG EOC."
+  ]
+}

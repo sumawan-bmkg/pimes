@@ -1,0 +1,27 @@
+policy_name: H142_HIERARCHICAL_REGIONAL_SHRINKAGE_POLICY
+version: 1.0.0-candidate
+status: SHADOW_MODE_ONLY (NOT_DEPLOYED_TO_PRODUCTION)
+global_baseline_tau: 0.3714
+regions:
+  R1_SUMATERA:
+    tau_shrunk: 0.3687
+    status: CANDIDATE_FOR_SHADOW
+  R2_JAWA:
+    tau_shrunk: 0.3718
+    status: CANDIDATE_FOR_SHADOW
+  R3_NUSA_TENGGARA:
+    tau_shrunk: 0.3714
+    status: LOCKED_TO_GLOBAL
+  R4_SULAWESI:
+    tau_shrunk: 0.3698
+    status: CANDIDATE_FOR_SHADOW
+  R5_MALUKU:
+    tau_shrunk: 0.3706
+    status: CANDIDATE_FOR_SHADOW
+  R6_PAPUA:
+    tau_shrunk: 0.3714
+    status: LOCKED_TO_GLOBAL
+safety_interlocks:
+  override_red_coverage_allowed: false
+  public_egress_enabled: false
+  human_multi_sig_required: true

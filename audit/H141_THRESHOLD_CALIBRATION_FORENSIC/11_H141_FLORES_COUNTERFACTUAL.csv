@@ -1,0 +1,8 @@
+counterfactual_parameter,tau_current_03714,tau_flores_cross_01415,delta_change,causal_interpretation
+Flores Decision Outcome,NEGATIVE (Fail-Closed),POSITIVE (Alert Triggered),Shift from Neg to Pos,Decision boundary crossed
+True Positives (TP),224,238,+14 TPs (+6.25%),Marginal sensitivity gain
+False Positives (FP),18,142,+124 FPs (+688.9%),DISASTROUS FALSE ALARM EXPLOSION
+False Alarm Ratio (FAR),7.44%,37.37%,+29.93% FAR,Degrades system into untrusted advisory
+Total Alerts / Month,30.25,47.50,+17.25 alerts/mo,Exceeds EOC Duty Desk Capacity (35/mo)
+Control Windows Triggered,18,142,+124 control windows,Flores is swept with noise floor
+Flores Detection Classification,N/A,THRESHOLD_FORCED,FORCED DETECTION,Not a physical precursor detection

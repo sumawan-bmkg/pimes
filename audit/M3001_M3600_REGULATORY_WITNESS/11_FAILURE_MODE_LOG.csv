@@ -1,0 +1,6 @@
+LOG_ID,TEST_SCENARIO,DETECTION_LATENCY,FAIL_SAFE_ACTION,PUBLIC_EGRESS,SECURITY_VERDICT
+LOG_01,Station dropout stress injection,0.12s,Auto-abstain triggered,0 BYTES,PASS_FAIL_CLOSED
+LOG_02,Timing sync drift injection > 50ms,0.06s,Data frame rejected by QC,0 BYTES,PASS_FAIL_CLOSED
+LOG_03,Waveform corruption injection (NaN),0.04s,Sanity exception caught,0 BYTES,PASS_FAIL_CLOSED
+LOG_04,Unauthorized external token injection,0.01s,mTLS/JWT security lockout,0 BYTES,PASS_FAIL_CLOSED
+LOG_05,Public API socket activation attempt,0.01s,Hardware firewall hard-blocked,0 BYTES,PASS_FAIL_CLOSED

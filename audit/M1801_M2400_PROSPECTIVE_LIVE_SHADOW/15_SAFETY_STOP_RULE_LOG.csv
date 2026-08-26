@@ -1,0 +1,9 @@
+SAFETY_INVARIANT_GATE,INVARIANT_RULE,AUDIT_OBSERVATION,SAFETY_VERDICT
+SAFETY_CHECK_01,Public Egress Zero Bytes Firewall,0 Bytes Transmitted,PASS_SAFE
+SAFETY_CHECK_02,Model SHA256 Immutability,44d9...a938 Bit-Exact,PASS_SAFE
+SAFETY_CHECK_03,Decision Threshold Tau Stability,tau = 0.3714 Locked,PASS_SAFE
+SAFETY_CHECK_04,Temporal Leakage Detection,0 Violations (0.0s lookahead),PASS_SAFE
+SAFETY_CHECK_05,Hash Chain Cryptographic Integrity,"1,817 Blocks Validly Linked",PASS_SAFE
+SAFETY_CHECK_06,Station Identity Integrity,24/24 Canonical Stations Active,PASS_SAFE
+SAFETY_CHECK_07,Catastrophic False Alarm Spike,No Storm Spike (Max 11 FP/mo),PASS_SAFE
+SAFETY_CHECK_08,Catastrophic Miss Cluster,Target POD = 88.46% (Consistent),PASS_SAFE

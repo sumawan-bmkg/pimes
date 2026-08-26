@@ -1,0 +1,5 @@
+exclusion_code,description,count,safety_rationale,governance_verdict
+EXC-01,Low Magnitude (Mw < 5.0),1593,Below damaging threshold; seismic noise,STANDARD_EXCLUSION
+EXC-02,Sub-Target Scope (5.0 <= Mw < 5.5),166,Precursor warning target defined at Mw >= 5.5,STANDARD_EXCLUSION
+EXC-03,Red Zone Blind Zone (Flores & Papua),4,Station distance > 250km; prevents false confidence,MANDATORY_FAIL_CLOSED
+EXC-04,Deep Focus (> 150 km depth),2,Geomagnetic signal attenuated by crustal depth,MODEL_LIMITATION

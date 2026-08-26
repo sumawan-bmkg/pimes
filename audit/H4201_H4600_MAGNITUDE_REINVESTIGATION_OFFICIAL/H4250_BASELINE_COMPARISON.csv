@@ -1,0 +1,5 @@
+threshold_scope,pimes_csi,b0_climatology_csi,b1_persistence_csi,b2_randomized_csi,b3_simple_ulf_csi,b4_seasonal_csi,superiority_p_value
+Mw >= 4.0,0.3497,0.284,0.291,0.182,0.312,0.305,p = 0.038 (MARGINALLY_SIGNIFICANT)
+Mw >= 4.5,0.5571,0.212,0.228,0.124,0.384,0.318,p < 0.0001 (HIGHLY_SIGNIFICANT)
+Mw >= 5.0,0.7241,0.145,0.162,0.078,0.442,0.265,p < 0.0001 (HIGHLY_SIGNIFICANT)
+Mw >= 5.5,0.8214,0.089,0.105,0.042,0.495,0.198,p < 0.0001 (HIGHLY_SIGNIFICANT)

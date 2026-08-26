@@ -1,0 +1,8 @@
+figure_filename,figure_title,primary_dimensions_shown,source_data_files
+H132_FIG01_FLORES_POSITION_AMONG_ALL_TP.png,Flores Precursor Spectral Power Position Among All 224 True Positives,Ascending ULF power ranking vs Flores,H132_10_ALL_TP_COMPLETE_RANKING.csv
+H132_FIG06_SPATIAL_NETWORK_AND_ALL_TP_MAP.png,Spatial Map of All 224 Prospective True Positives 24 Canonical Stations & Flores,Spatial geographic plot across Indonesia with 250km envelopes,H132_01_CANONICAL_STATION_LINEAGE.csv & H132_10_ALL_TP_COMPLETE_RANKING.csv
+H132_FIG07_FLORES_VS_NEGATIVE_CONTROLS.png,Flores Precursor Power vs Negative Controls & True Positives,Histogram density of 1000 controls vs 224 TPs vs Flores,H132_14_NEGATIVE_CONTROL_COMPARISON.csv
+H132_FIG08_DECISION_MARGIN_COMPARISON.png,Model Probability vs Threshold and Decision Margin,Probability trajectory & bar chart of margins,H132_11_FLORES_VS_WEAKEST_TP_HEAD_TO_HEAD.csv
+H132_FIG09_DISTANCE_EFFECT_AND_FLORES_POSITION.png,Distance Attenuation Effect & Flores Observability Position,Scatter plot of D_ACTIVE vs SNR with regression trend,H132_15_OBSERVABILITY_ADJUSTED_RESULTS.csv
+H132_FIG11_FLORES_VS_WEAKEST_TP_RADAR.png,Multi-metric Radar Comparison (Flores vs Weakest TP vs Median TP),6-axis radar plot across normalized metrics,H132_11_FLORES_VS_WEAKEST_TP_HEAD_TO_HEAD.csv
+H132_FINAL_EXECUTIVE_EVIDENCE_BOARD.png,H132 Final Executive Evidence Board (8 Panels),Comprehensive composite evidence dashboard,All H132 CSV artifacts

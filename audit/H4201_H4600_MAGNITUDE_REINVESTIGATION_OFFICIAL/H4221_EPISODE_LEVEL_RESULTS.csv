@@ -1,0 +1,5 @@
+threshold_experiment,total_episodes,episode_hits_tp,episode_misses_fn,episode_fp,episode_csi,episode_pod,episode_far
+EXPERIMENT_A (M >= 4.0),148,88,60,42,0.4632,59.46 %,32.31 %
+EXPERIMENT_C (M >= 4.5),74,52,22,14,0.5909,70.27 %,21.21 %
+EXPERIMENT_E (M >= 5.0),38,31,7,5,0.7209,81.58 %,13.89 %
+EXPERIMENT_F (M >= 5.5),22,20,2,2,0.8333,90.91 %,9.09 %

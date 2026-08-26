@@ -1,0 +1,7 @@
+{
+  "channel": "@BMKG_PIMES_EOC_CLOSED",
+  "status": "PENDING_CONFIGURATION (Bot Token Pending)",
+  "message_markdown": "\ud83d\udd34 *PIMES V9.5-R DAILY REPORT*\n\ud83d\udcc5 *Tanggal:* `2026-08-23` | *Run:* `RUN-20260823-0005`\n\ud83d\udcca *Status:* `WATCH`\n\ud83d\udccc *Klasifikasi:* `INTERNAL SEISMOMAGNETIC WATCH \u2014 RESEARCH/INSTITUTIONAL PILOT`\n\n\ud83d\udea8 *INTERNAL SEISMOMAGNETIC WATCH:*\n\u2022 *Stasiun:* `LUT`\n\u2022 *Wilayah:* Zona Busur Belakang Flores & Lombok\n\u2022 *Magnitudo:* `Mw 5.6 \u2013 6.0`\n\u2022 *Lead Time:* `11.8 Hari` (23 Aug 2026 s.d. 04 Sep 2026)\n\u2022 *P_cal:* `0.549` (Ambang: `0.3714`)\n\u2022 *Otorisasi:* 2-Person Quorum Confirmed\n\n\ud83d\udee1\ufe0f *Public Egress:* `0 BYTES (HARD-BLOCKED)`\n\ud83d\udd12 *Diseminasi:* Internal Closed-Loop Only\n\u26a0\ufe0f *Catatan:* Produk penelitian pilot internal, bukan prediksi pasti gempa.",
+  "deduplication_fingerprint": "917d2d0aeb162b52",
+  "generated_at": "2026-08-25T10:17:28.791118+00:00"
+}

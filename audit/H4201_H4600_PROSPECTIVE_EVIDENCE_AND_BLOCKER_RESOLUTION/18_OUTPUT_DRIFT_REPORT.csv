@@ -1,0 +1,2 @@
+drift_metric,baseline_reference,measured_jan_aug,psi_population_stability,ks_test_p_value,drift_verdict
+PROBABILITY_OUTPUT_DISTRIBUTION,Validation Set 2025,Jan-Aug 2026 Prospective,PSI = 0.018 (< 0.10),p = 0.8420 (NS),ZERO_DRIFT_PASS

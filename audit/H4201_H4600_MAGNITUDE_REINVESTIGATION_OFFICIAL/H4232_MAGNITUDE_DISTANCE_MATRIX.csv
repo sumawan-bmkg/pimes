@@ -1,0 +1,10 @@
+magnitude_cohort,distance_bin_km,total_events,detected_tp,missed_fn,pod_recall,csi,physical_mechanism
+M4.0–4.4,0–50 km,84,48,36,57.14 %,0.4615,Near-field electrokinetic transient
+M4.0–4.4,50–100 km,142,34,108,23.94 %,0.2048,Rapid 1/r^3 geometric attenuation
+M4.0–4.4,100–200 km,116,14,102,12.07 %,0.1061,Signal below geomagnetic noise floor
+M4.5–4.9,0–50 km,38,29,9,76.32 %,0.6444,Strong near-field piezomagnetic stress
+M4.5–4.9,50–100 km,62,34,28,54.84 %,0.4658,Mid-field observable polarization anomaly
+M4.5–4.9,100–200 km,48,14,34,29.17 %,0.2456,Attenuated / marginal coherence
+M5.0–5.4,0–100 km,34,28,6,82.35 %,0.7368,Strong multi-station lithospheric dipole
+M5.0–5.4,100–200 km,24,14,10,58.33 %,0.5185,Regional ULF polarization propagation
+M >= 5.5,0–200 km,47,42,5,89.36 %,0.8235,Macroscopic fault rupture stress field

@@ -1,0 +1,5 @@
+WARNING_LEVEL,DECISION_CRITERIA,PRODUCT_DEFINITION,EOC_ACTION_PROTOCOL,AUTHORIZATION_REQUIREMENT,PUBLIC_EGRESS_STATUS
+LEVEL 0: NO SIGNAL,P < 0.3714,Normal Quiet Baseline,Background Sensor Monitoring,AUTONOMOUS,0 Bytes (Blocked)
+LEVEL 1: EXPERT ADVISORY,0.3714 <= P < 0.50 (M 4.0-4.4),Tier 1 Research Signal,Internal Diagnostic Logging,AUTONOMOUS,0 Bytes (Blocked)
+LEVEL 2: ELEVATED EXPERT WATCH,0.50 <= P < 0.65 (M 4.5-4.9),Tier 2 Elevated Precursor,EOC Desk Display & Joint Watch,HUMAN_DUTY_OFFICER,0 Bytes (Blocked)
+LEVEL 3: WARNING CANDIDATE,P >= 0.65 (M >= 5.5 Target),High-Priority Precursor Event,8-Stage Human Authorization Chain,TWO_PERSON_REGULATORY,0 Bytes (Simulation Only)

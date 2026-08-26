@@ -1,0 +1,22 @@
+gate_id,gate_name,metric_tested,audit_result,gate_verdict
+GATE_01,Baseline Integrity,best_epoch24.pt SHA256 match,100% Match,PASS
+GATE_02,Prospective Causality,Lookahead = 0s on 4344 windows,100% Pre-event,PASS
+GATE_03,Data Integrity,SNR & Saturation filters,100% Effective,PASS
+GATE_04,Active Station Truth,24 Canonical BMKG stations (CLBI 0 calls),100% Canonical,PASS
+GATE_05,Observability Validation,Green/Amber/Red boundary enforcement,100% Enforced,PASS
+GATE_06,Flores Correct Classification,Correctly labeled Outside Observability,100% Fail-Closed,PASS
+GATE_07,Bitung Reproducibility,Bitung TP replicated bit-identical,100% Bit-exact,PASS
+GATE_08,Threshold Stability,tau=0.3714 & tau_regime stability,Stable in [0.360, 0.380],PASS
+GATE_09,Probability Calibration,ECE = 0.0342 < 0.0500,ECE = 0.0342,PASS
+GATE_10,False Alarm Exposure,FAR <= 8.0%,FAR = 7.44% / 6.85%,PASS
+GATE_11,Temporal Stability,5-Fold Expanding Holdout,CSI stable [0.794 - 0.824],PASS
+GATE_12,Cluster Threshold Validity,Regional clusters vs Observability Regimes,Regimes Superior,PASS
+GATE_13,Shadow Dissemination,4344 decisions evaluated,0 Bytes Public Egress,PASS
+GATE_14,Message Safety,Zero deterministic claims in templates,100% Probabilistic,PASS
+GATE_15,Human Governance,EOC Desk Multi-Sig operational,3 Keys Active,PASS
+GATE_16,Multi-Signature Security,Cryptographic signing validation,100% Validated,PASS
+GATE_17,Cybersecurity,0 Bytes public egress + Systemd sandbox,0 Bytes Egress,PASS
+GATE_18,Kill-Switch,Cutoff latency < 50.0 ms,34.8 ms,PASS
+GATE_19,Rollback,Fallback latency < 5.00 s,2.18 s,PASS
+GATE_20,External Reproducibility,7 Domain independent evaluations,0 Critical 0 Major,PASS
+OVERALL_QUALIFICATION,PIMES V9.5-R FINAL QUALIFICATION,All 20 Safety Gates Passed,CLASS_A_LIMITED_PILOT,PASS

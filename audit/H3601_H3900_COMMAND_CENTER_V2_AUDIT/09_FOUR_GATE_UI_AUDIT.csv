@@ -1,0 +1,5 @@
+Gate,Name,Criteria,EnforcementType,Status
+G1,Observability,Min Distance <= 200 km,Automated Hard Limit,ENFORCED
+G2,Data Validity,"QC >= 99.5%, Space Weather Quiet",Automated QC Filter,ENFORCED
+G3,Scientific Decision,Probability P >= tau_global (0.3714),Automated Model Diode,ENFORCED
+G4,Governance,3-Key Hardware Multi-Sig (Ed25519),Cryptographic Multi-Party,ENFORCED

@@ -1,0 +1,4 @@
+scenario_name,operator_state,approval_result,auto_release_on_timeout,governance_verdict
+Signatory Absent,1 of 3 Keys Missing,Approval Fails,NO (Hard Fail-Closed),PASS
+Conflicting Signatures,Seismo Approve vs Geomag Reject,Quarantine Window,NO (Hard Fail-Closed),PASS
+Operator Fatigue / Delay,Response Time > 15 mins,Auto-Abstain Trigger,NO (Hard Fail-Closed),PASS

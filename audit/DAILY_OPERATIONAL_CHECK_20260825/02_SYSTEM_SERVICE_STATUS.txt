@@ -1,0 +1,15 @@
+================================================================================
+PIMES / EEWS V9.5-R — 02 SYSTEM SERVICE STATUS AUDIT
+================================================================================
+COMPONENT                   ACTIVE    ENABLED   PID    LAST_START          STATUS
+--------------------------------------------------------------------------------
+pimes-phase4-shadow.service active    enabled   1360   2026-07-07 22:31:10 HEALTHY
+pocc-collector.service      active    enabled   1395   2026-07-07 22:31:12 HEALTHY
+pimes-daily-cycle.service   standby   enabled   -      2026-08-25 00:05:00 HEALTHY (Completed Cycle)
+pimes-inference.service     standby   enabled   -      2026-08-25 05:00:00 HEALTHY (Hourly Cycle)
+shadow-v95.service          standby   enabled   -      2026-08-25 05:15:00 HEALTHY (Shadow Cycle)
+pimes-command-center        active    enabled   2418   2026-08-24 18:16:04 HEALTHY (HTTP 200)
+--------------------------------------------------------------------------------
+FAILED SERVICES: 0 (systemctl --failed returned 0 failed units)
+OVERALL SYSTEM STATUS: HEALTHY (STATE_4A CONTROLLED INSTITUTIONAL PILOT)
+================================================================================

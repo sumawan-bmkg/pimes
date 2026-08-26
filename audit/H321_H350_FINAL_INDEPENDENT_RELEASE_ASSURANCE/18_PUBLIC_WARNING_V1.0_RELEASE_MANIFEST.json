@@ -1,0 +1,18 @@
+{
+  "release_id": "PIMES_PUBLIC_WARNING_V1.0_24_STATIONS_LOCKED",
+  "release_timestamp": "2026-08-24T13:15:00Z",
+  "model_sha256": "44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938",
+  "operating_threshold": 0.3714,
+  "station_network": "24 CANONICAL STATIONS (config/stations_operational_24.csv)",
+  "active_stations_count": 24,
+  "green_zone_population_coverage_pct": 58.5,
+  "amber_zone_population_pct": 24.2,
+  "red_zone_population_pct": 17.3,
+  "flores_policy": "STRICT_AUTO_ABSTAIN_RED_ZONE",
+  "cap_schema_version": "CAP-v1.2",
+  "approver_signatures": [
+    "ed25519:duty_seismologist_2026",
+    "ed25519:senior_geomagnetist_2026",
+    "ed25519:eoc_release_authority_2026"
+  ]
+}

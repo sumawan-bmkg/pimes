@@ -1,0 +1,10 @@
+{
+  "audit_suite": "H142_H145_REGIONAL_QUALIFICATION_ROADMAP",
+  "evaluation_timestamp": "2026-08-22T17:40:00Z",
+  "production_decision_threshold": 0.3714,
+  "production_threshold_status": "FROZEN_GLOBAL_BASELINE_LOCKED",
+  "hierarchical_shadow_status": "QUALIFIED_AND_DEPLOYED_IN_SHADOW_MODE",
+  "flores_case_handling": "FAIL_CLOSED_OUTSIDE_COVERAGE (O3 Gate Active)",
+  "public_warning_status": "HARD_DISABLED",
+  "public_egress_bytes": 0
+}

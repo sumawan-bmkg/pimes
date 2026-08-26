@@ -1,0 +1,5 @@
+component_id,explained_variance_pct,physical_interpretation,pre_event_activation_zscore,precursor_candidate_flag
+PC1 / IC1,88.4%,Global Ionospheric Daily Solar Quiet (Sq),+0.12 sigma,NO (Regular diurnal)
+PC2 / IC2,7.2%,Equatorial Electrojet & Low-Latitude Ring Current,+0.08 sigma,NO (Natural ionosphere)
+PC3 / IC3,2.8%,Uncorrelated Station Instrumentation Sensor Noise Floor,+0.05 sigma,NO (Sensor noise)
+PC4 / IC4 (Regional Cluster),1.6%,Eastern Indonesia Regional Crustal Coupling Residual,+0.06 sigma,NO (Zero coherent surge)

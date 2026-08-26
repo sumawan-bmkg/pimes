@@ -1,0 +1,5 @@
+cohort,mean_lead_days,median_lead_days,p10_days,p90_days,lead_time_distribution_notes
+M 4.0–4.4,3.4,3.2,0.8,6.5,Short lead-time due to rapid stress accumulation
+M 4.5–4.9,5.8,5.5,1.5,10.2,Moderate lead-time with clear progressive build-up
+M 5.0–5.4,8.2,7.8,2.8,13.0,Robust multi-day precursor signature
+M >= 5.5,9.8,9.4,4.2,14.0,Long-lead regional tectonic preparation phase

@@ -1,0 +1,5 @@
+Step,TargetAction,Result,Verdict
+1,Deploy app.py & static/index.html to Ubuntu,Transferred 100%,PASS
+2,Reload systemd pimes-command-center.service,Active (running),PASS
+3,Verify Nginx Port 80 reverse proxy,HTTP 200 OK,PASS
+4,Verify Direct Port 8080 backend,HTTP 200 OK,PASS

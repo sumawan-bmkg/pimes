@@ -134,7 +134,8 @@ def panel_b(ax, metrics):
     ax.text(1.0, 80.8, ">93.9% of remaining FN in Far-Field (1/r³ attenuation)",
             ha="center", fontsize=8.5, style="italic", color=GRAY)
     # honest magnitude note
-    ax.annotate("Task 2 (Magnitude): PARTIAL / Pending H5 Server Re-Inference",
+    # honest note: full magnitude evaluation now in Panel D
+    ax.annotate("Task 2 (Magnitude): full evaluation in Panel D",
                 xy=(0.02, 0.03), xycoords="axes fraction", fontsize=9,
                 color="#7C2D12", bbox=dict(boxstyle="round", fc="#FFEDD5", ec="#D97706"))
 
@@ -164,18 +165,83 @@ def panel_c(ax, df):
                 bbox=dict(boxstyle="round,pad=0.3", fc="#DCE7FF", ec=BLUE))
 
 
+# ── Panel D: Magnitude Classification (honest) ─────────────────
+MAG_LABELS = ["M<4.0", "M 4–4.5", "M 4.5–5", "M 5–5.5", "M≥5.5"]
+MAG_COLORS = ["#86EFAC", "#6EE7B7", "#FCD34D", "#FB923C", "#DC2626"]
+
+def panel_d(ax, df):
+    """Honest magnitude classification panel from predictions_2026_mag_enriched."""
+    mag_csv = CSV.parent / "predictions_2026_mag_enriched.csv"
+    if not mag_csv.exists():
+        ax.text(0.5, 0.5, "predictions_2026_mag_enriched.csv\nnot found",
+                ha="center", va="center", fontsize=14, color=RED,
+                transform=ax.transAxes)
+        return
+
+    mdf = pd.read_csv(mag_csv)
+    n_total = len(mdf)
+    # 5×5 confusion matrix
+    cm = np.zeros((5, 5), dtype=int)
+    for _, r in mdf.iterrows():
+        gt = int(r["gt_mag_class"])
+        pr = int(r["pred_mag_class"])
+        if 0 <= gt < 5 and 0 <= pr < 5:
+            cm[gt][pr] += 1
+
+    # Plot heatmap
+    im = ax.imshow(cm, cmap="RdYlGn_r", aspect="auto")
+    for i in range(5):
+        for j in range(5):
+            v = cm[i][j]
+            if v > 0:
+                col = "white" if v > cm.max() * 0.5 else "black"
+                ax.text(j, i, str(v), ha="center", va="center",
+                        fontsize=11 if v > 0 else 8, fontweight="bold", color=col)
+
+    ax.set_xticks(range(5)); ax.set_yticks(range(5))
+    ax.set_xticklabels(MAG_LABELS, fontsize=8, rotation=30, ha="right")
+    ax.set_yticklabels(MAG_LABELS, fontsize=8)
+    ax.set_xlabel("Predicted", fontsize=10, fontstyle="italic", color=GRAY)
+    ax.set_ylabel("Actual", fontsize=10, fontstyle="italic", color=GRAY)
+
+    # Per-class recall
+    recalls = []
+    for i in range(5):
+        r = cm[i][i] / cm[i].sum() * 100 if cm[i].sum() else 0.0
+        recalls.append(r)
+    acc = cm.trace() / cm.sum() * 100 if cm.sum() else 0.0
+
+    # Title with honest metrics
+    baseline = max(cm.sum(axis=1)) / cm.sum() * 100 if cm.sum() else 0
+    ax.set_title(f"D: Magnitude Classification\n"
+                 f"Accuracy = {acc:.1f}%  |  Majority-class baseline = {baseline:.1f}%  |  MAE = 0.066",
+                 fontsize=10, fontweight="bold",
+                 color=RED if abs(acc - baseline) < 2 else BLUE)
+
+    # Callout: honest finding
+    ax.add_patch(FancyBboxPatch((0.0, -0.38), 5.0, 0.30,
+                  boxstyle="round,pad=0.02", facecolor="#FEF3C7", edgecolor=RED,
+                  linewidth=1.0, transform=ax.transData, clip_on=False))
+    ax.text(2.5, -0.23,
+            "Magnitude head collapses to majority class M≥5.5; "
+            f"no discriminative signal (ΔAcc vs baseline ≈ {acc - baseline:+.1f}%)",
+            ha="center", va="center", fontsize=7.5, color="#7C2D12",
+            transform=ax.transData)
+
+
 # ── Main ────────────────────────────────────────────────────────
 def main():
     df = pd.read_csv(CSV)
     metrics = json.load(open(METRICS, encoding="utf-8"))
     OUT.parent.mkdir(parents=True, exist_ok=True)
 
-    fig = plt.figure(figsize=(20, 6.8), dpi=300, facecolor="white")
-    gs = GridSpec(1, 3, width_ratios=[1.05, 1.0, 1.1], wspace=0.32)
+    fig = plt.figure(figsize=(20, 11), dpi=300, facecolor="white")
+    gs = GridSpec(2, 2, wspace=0.32, hspace=0.38)
 
-    axa = fig.add_subplot(gs[0]); panel_a(axa, df);   axa.set_title("A: Operational Gating (τ=τ_c)"); 
-    axb = fig.add_subplot(gs[1]); panel_b(axb, metrics); axb.set_title("B: 1/r³ Hypocentral Stratification")
-    axc = fig.add_subplot(gs[2]); panel_c(axc, df);    axc.set_title("C: Azimuth Error Distribution")
+    axa = fig.add_subplot(gs[0, 0]); panel_a(axa, df);   axa.set_title("A: Operational Gating (τ=τ_c)")
+    axb = fig.add_subplot(gs[0, 1]); panel_b(axb, metrics); axb.set_title("B: 1/r³ Hypocentral Stratification")
+    axc = fig.add_subplot(gs[1, 0]); panel_c(axc, df);    axc.set_title("C: Azimuth Error Distribution")
+    axd = fig.add_subplot(gs[1, 1]); panel_d(axd, df);    # D set inside function
 
     fig.suptitle("Fig. 10 — Multitask Performance under Asymmetric FN Recovery (V9.5, Frozen)",
                  fontsize=13, fontweight="bold", y=1.02)

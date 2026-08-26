@@ -1,0 +1,4 @@
+geofence_zone,distance_boundary_km,population_millions,population_percentage_pct,operational_mandate,public_warning_status,enforcement_mode
+GREEN_ZONE,D <= 200 km,160.3,58.5 %,PUBLIC_WARNING_SERVICE,AUTHORIZED (Subject to 3-Key Quorum),ACTIVE_PROTECTION
+AMBER_ZONE,200 km < D <= 250 km,66.3,24.2 %,EOC_DESK_REVIEW_ONLY,BLOCKED (No Public Dissemination),INTERNAL_MONITORING
+RED_ZONE (Blind Zone),D > 250 km,47.4,17.3 %,MANDATORY_AUTO_ABSTAIN,STRICT_ZERO_BYTE_EGRESS,FAIL_CLOSED_HARD_LOCK

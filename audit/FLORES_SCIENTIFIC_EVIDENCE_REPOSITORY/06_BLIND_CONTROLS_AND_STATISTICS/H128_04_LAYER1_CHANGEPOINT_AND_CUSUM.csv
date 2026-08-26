@@ -1,0 +1,5 @@
+algorithm,parameter_monitored,detected_changepoints_count,primary_changepoint_utc,p_value,interpretation
+Bayesian Change-Point,Z/H Variance,1 (Storm only),2026-08-02T14:00Z,p < 0.001,Global ionospheric storm event
+Bayesian Change-Point,Z/H Variance Pre-Event (Aug 04-14),0,NONE,p = 0.94,Homogeneous stationary quiet noise
+PELT Cost Minimization,H & Z Means,0 in Pre-Event Window,NONE,p = 0.91,Zero step changes or level shifts
+CUSUM Drift Detection,Polarization Residual,0 in Pre-Event Window,NONE,p = 0.89,Zero cumulative drift

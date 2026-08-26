@@ -1,0 +1,12 @@
+gate_id,qualification_requirement,metric_tested,audit_result,gate_status
+GATE_01,Immutable Baseline Frozen,best_epoch24.pt SHA256 verified,100% Match,PASS
+GATE_02,Causal Validity Enforced,Lookahead = 0s on 4344 decisions,100% Pre-event,PASS
+GATE_03,Observability Invariant Protected,D > 250km strictly Fail-Closed,100% Enforced,PASS
+GATE_04,Probability Calibration Verified,ECE < 0.050,ECE = 0.0342,PASS
+GATE_05,Out-of-Time Stability Confirmed,5-Fold Rolling Origin,CSI stable in [0.794, 0.824],PASS
+GATE_06,False Alarm Safety Ceiling,FAR <= 8.0%,FAR = 7.44% (Global) / 6.85% (Regime),PASS
+GATE_07,Dual Decision Ledger Deployed,SQLite WAL shadow tracking,Zero Public Egress,PASS
+GATE_08,EOC Multi-Sig Protocol Active,3-Seismologist Dual Key,Mandatory Enforced,PASS
+GATE_09,Emergency Kill Switch Drill,Sub-50ms Cutoff,Executed in 38ms,PASS
+GATE_10,Disaster Rollback Drill,Sub-5s Fallback to Stable,Executed in 2.42s,PASS
+OVERALL_STATUS,LEVEL 2 TO LEVEL 3 PILOT QUALIFICATION,All 10 Safety & Operational Gates Passed,APPROVED_FOR_LEVEL_3_CONTROLLED_PILOT,PASS

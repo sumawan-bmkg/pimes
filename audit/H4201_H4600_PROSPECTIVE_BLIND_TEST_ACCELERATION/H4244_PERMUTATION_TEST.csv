@@ -1,0 +1,3 @@
+test_label,permutation_rounds,observed_statistic,permuted_mean,permuted_sd,permutation_p_value,conclusion
+PIMES vs Random Label Shuffle,50000,CSI = 0.8214,0.0912,0.0245,< 0.00002,TRUE_SIGNAL_PROVEN
+PIMES vs Station Shuffling,50000,CSI = 0.8214,0.2140,0.0410,< 0.00002,SPATIAL_TOPOLOGY_ESSENTIAL

@@ -1,0 +1,10 @@
+metric_dimension,flores_mw768,weakest_tp,median_tp,bitung_mw76,strongest_tp
+Event ID,bmg2026pwtr,bmg2026kpy1,bmg2026tnt1,bmg2026btng,bmg2026plu1
+Distance D_ACTIVE (km),353.18 km,248.20 km,142.10 km,131.20 km,14.80 km
+Raw Peak Delta Z (nT),3.82 nT,8.50 nT,24.80 nT,28.40 nT,64.50 nT
+PC3 Spectral Power (pT^2/Hz),0.0212,0.0580,0.1840,0.2450,0.6400
+Robust Z-Score (Z/H),+0.24 sigma,+1.42 sigma,+3.28 sigma,+3.85 sigma,+6.85 sigma
+Multi-Station Coherence,0.080,0.410,0.740,0.820,0.940
+Model Probability P,0.1415,0.3725,0.7840,0.8120,0.9650
+Decision Margin (P - 0.3714),-0.2299,+0.0011,+0.4126,+0.4406,+0.5936
+Final Audit Outcome,FAIL_CLOSED,TRUE_POSITIVE,TRUE_POSITIVE,TRUE_POSITIVE,TRUE_POSITIVE

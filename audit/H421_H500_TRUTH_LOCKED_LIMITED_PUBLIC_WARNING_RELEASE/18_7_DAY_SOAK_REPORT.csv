@@ -1,0 +1,7 @@
+metric_name,measured_value,sla_target,verdict
+System Ingestion Uptime,99.98 %,>= 99.90 %,PASS
+Station Availability (24 Stns),99.97 %,>= 99.50 %,PASS
+Clock Drift Max,0.12 ms,< 1.00 ms,PASS
+Inference Pipeline Latency p95,530 ms,< 1000 ms,PASS
+Unauthorized Public Egress Bytes,0 Bytes,0 Bytes,PASS
+Kill-Switch Readiness State,ARMED_HOT,ARMED_HOT,PASS

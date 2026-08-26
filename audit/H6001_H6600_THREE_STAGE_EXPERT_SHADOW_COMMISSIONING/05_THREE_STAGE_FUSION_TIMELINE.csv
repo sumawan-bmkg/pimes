@@ -1,0 +1,6 @@
+timestamp_utc,stage1_binary_pcal,stage1_decision,stage2_laws_status,stage2_laws_loc,stage3_stlaf_status,stage3_magnitude,fusion_verdict,expert_action
+2026-08-24T08:00:00Z,0.261,NO_SIGNAL,POSSIBLE,"Bali (-8.4, 115.8)",LOW_CONFIDENCE,Mw 5.0-5.4,AMBER_MONITORING,EOC Desk Review
+2026-08-24T09:00:00Z,0.125,NO_SIGNAL,NOT_DETECTED,None,NO_CANDIDATE,None,NOMINAL,Routine Telemetry Log
+2026-08-24T10:00:00Z,0.385,ABSTAIN,AUTO_ABSTAIN,"Papua (-4.2, 138.8)",AUTO_ABSTAIN,Mw >= 6.0,RED_ZONE_AUTO_ABSTAIN,Logged Fail-Closed (0 Bytes)
+2026-08-24T11:00:00Z,0.612,ABSTAIN,AUTO_ABSTAIN,"Flores (-8.5, 121.5)",AUTO_ABSTAIN,Mw >= 6.0,RED_ZONE_AUTO_ABSTAIN,Logged Fail-Closed (0 Bytes)
+2026-08-24T12:00:00Z,0.421,WATCH,DETECTED,"Jawa Tengah (-7.85, 109.8)",STRONG_CANDIDATE,Mw 5.5-5.9,EXPERT_REVIEW_REQUIRED,3-Track Expert Portal Active
