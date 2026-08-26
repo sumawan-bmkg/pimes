@@ -258,6 +258,16 @@ def build_daily_report(
 
     # Save to SQLite DB
     save_daily_report(report_dict, warnings_list, stations_data_for_db)
+    # Write report JSON to file for email attachment
+    import os
+    reports_dir = os.path.join(os.path.dirname(__file__), "reports")
+    os.makedirs(reports_dir, exist_ok=True)
+    report_file_path = os.path.join(reports_dir, f"daily_report_{date_str}.json")
+    with open(report_file_path, "w", encoding="utf-8") as f:
+        json.dump(report_dict, f, indent=2)
+    # Send email with the report attached
+    from runtime.verification.email_sender import send_daily_report
+    send_daily_report(report_file_path, "ntb197803@gmail.com")
     return report_dict
 
 def seed_all_historical_reports():
