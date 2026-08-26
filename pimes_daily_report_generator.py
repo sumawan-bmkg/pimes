@@ -268,6 +268,13 @@ def build_daily_report(
     # Send email with the report attached
     from runtime.verification.email_sender import send_daily_report
     send_daily_report(report_file_path, "ntb197803@gmail.com")
+    # Telegram notification
+    from runtime.verification.telegram_sender import send_telegram_message
+    tg_msg = f"*PIMES Daily Report*\nReport ID: `{report_id}`\nDate: `{date_str}`\nOverall Status: *{overall_status}*"
+    if warnings_list:
+        w = warnings_list[0]
+        tg_msg += f"\nWarning ID: `{w.get('warning_id','')}`\nLevel: *{w.get('warning_level','')}*"
+    send_telegram_message(tg_msg)
     return report_dict
 
 def seed_all_historical_reports():
