@@ -1,0 +1,42 @@
+{
+  "mode": "SYNTHETIC_UNIT_SELF_TEST_ONLY_NO_POCC_WRITES",
+  "static_fallback_guard_blocked_2_7_neg12": true,
+  "regime_counts": {
+    "quiet": 3,
+    "moderate": 4,
+    "storm": 33
+  },
+  "coi_valid_fraction": 0.1641,
+  "loco_split_train_test": [
+    3,
+    2
+  ],
+  "penalty_loss_range": [
+    0.1108,
+    0.6271
+  ],
+  "metrics_statistical": {
+    "mmd_rbf": 0.00266,
+    "wasserstein_zh_ratio": 0.005176,
+    "acf_lag1_ref_H": 0.6143,
+    "cross_corr_HD_ref_mean": -0.1452,
+    "tstr_status": "PENDING_CALIBRATED_REAL_HOLDOUT"
+  },
+  "metrics_physical_ulf": {
+    "zh_ratio_ref_median": 0.5444,
+    "zh_ratio_cand_median": 0.5373,
+    "axial_R_bipodal_unit": 0.9986,
+    "circular_err_359_1": 2.0,
+    "axial_err_0_180": 0.0
+  },
+  "metrics_storm_invariance": {
+    "false_alarm_rate_quiet_thr065": 0.0,
+    "false_alarm_rate_storm_thr065": 0.0
+  },
+  "metrics_imbalance_calibration": {
+    "rare_class_count": 10,
+    "pr_auc_synthetic_unit": 1.0,
+    "brier_score_synthetic_unit": 0.045,
+    "ece_synthetic_unit": 0.2089
+  }
+}

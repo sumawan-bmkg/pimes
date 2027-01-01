@@ -1,0 +1,308 @@
+{
+  "snapshot": {
+    "timestamp_utc": "2026-12-30T00:06:26Z",
+    "host": "bmkg@precursor (10.20.229.43)",
+    "postgres": "PostgreSQL 16.16",
+    "database": "pocc",
+    "bmkg_earthquakes": 2209,
+    "bmkg_pre_dec": 2147,
+    "bmkg_dec": 62,
+    "warnings": 81,
+    "wrn_hist_20260901_0901001": 0,
+    "events": 4253,
+    "case_analysis": 94,
+    "wgtm_total": 34778,
+    "wgtm_matched": 129,
+    "wgtm_matched_unique_eq": 14,
+    "wgtm_pending": 16738,
+    "wgtm_pending_unique_warn": 62,
+    "wgtm_unmatched": 17911,
+    "wgtm_unmatched_unique_warn": 11,
+    "wgtm_incoming_fk": 0,
+    "wgtm_dependent_views": 0,
+    "geomag_daily_rows": 0,
+    "waveform_1hz_tables": 0,
+    "ulf_geomag_cols_in_events_or_warnings": 0,
+    "cluster_b1b078_zero_peak": 3,
+    "cluster_d3750a_zero_peak": 3,
+    "pred_azimuth_nonzero_pct": 1.56,
+    "static_cosmic_fallback": [
+      2.7,
+      -12.0
+    ]
+  },
+  "correlations": [
+    {
+      "subset": "Raw MATCHED (n=129)",
+      "metric": "mag_vs_lead_h",
+      "n": 129,
+      "rho": "+0.628583",
+      "p_rho": "<0.000001",
+      "tau_b": "+0.589756",
+      "p_tau": "<0.000001",
+      "status": "TEMUAN/ANOMALI: klaster 2 gempa"
+    },
+    {
+      "subset": "Raw MATCHED (n=129)",
+      "metric": "mag_vs_dist_km",
+      "n": 129,
+      "rho": "-0.535621",
+      "p_rho": "<0.000001",
+      "tau_b": "-0.511318",
+      "p_tau": "<0.000001",
+      "status": "TEMUAN/ANOMALI: klaster 2 gempa"
+    },
+    {
+      "subset": "Raw MATCHED (n=129)",
+      "metric": "mag_vs_warn_prob",
+      "n": 129,
+      "rho": "-0.102183",
+      "p_rho": "0.249196",
+      "tau_b": "-0.080694",
+      "p_tau": "0.251561",
+      "status": "Tidak signifikan"
+    },
+    {
+      "subset": "Raw MATCHED (n=129)",
+      "metric": "mag_vs_e_fused_prob",
+      "n": 123,
+      "rho": "+0.014001",
+      "p_rho": "0.877847",
+      "tau_b": "+0.013287",
+      "p_tau": "0.853653",
+      "status": "Tidak signifikan (6 NULL)"
+    },
+    {
+      "subset": "Raw MATCHED (n=129)",
+      "metric": "mag_vs_e_peak_prob",
+      "n": 129,
+      "rho": "-0.121906",
+      "p_rho": "0.168745",
+      "tau_b": "-0.096399",
+      "p_tau": "0.170677",
+      "status": "Tidak signifikan (6 nilai 0.0)"
+    },
+    {
+      "subset": "Dedup Earliest (n=14)",
+      "metric": "mag_vs_lead_h",
+      "n": 14,
+      "rho": "+0.092614",
+      "p_rho": "0.752840",
+      "tau_b": "+0.067049",
+      "p_tau": "0.741433",
+      "status": "Tidak signifikan"
+    },
+    {
+      "subset": "Dedup Earliest (n=14)",
+      "metric": "mag_vs_dist_km",
+      "n": 14,
+      "rho": "+0.297686",
+      "p_rho": "0.301291",
+      "tau_b": "+0.223495",
+      "p_tau": "0.271396",
+      "status": "Tidak signifikan"
+    },
+    {
+      "subset": "Dedup Earliest (n=14)",
+      "metric": "mag_vs_warn_prob",
+      "n": 14,
+      "rho": "-0.044594",
+      "p_rho": "0.879681",
+      "tau_b": "0.000000",
+      "p_tau": "1.000000",
+      "status": "Tidak signifikan"
+    },
+    {
+      "subset": "Dedup Earliest (n=14)",
+      "metric": "mag_vs_e_fused_prob",
+      "n": 12,
+      "rho": "-0.446018",
+      "p_rho": "0.146136",
+      "tau_b": "-0.317460",
+      "p_tau": "0.163618",
+      "status": "Tidak signifikan (2 NULL)"
+    },
+    {
+      "subset": "Dedup Earliest (n=14)",
+      "metric": "mag_vs_e_peak_prob",
+      "n": 14,
+      "rho": "-0.534369",
+      "p_rho": "0.049007*",
+      "tau_b": "-0.365720",
+      "p_tau": "0.076402",
+      "status": "TEMUAN/ANOMALI: dipicu 0.0"
+    },
+    {
+      "subset": "LOCO drop d3750a (n=73)",
+      "metric": "mag_vs_lead_h",
+      "n": 73,
+      "rho": "-0.184731",
+      "p_rho": "0.117677",
+      "tau_b": "-0.140783",
+      "p_tau": "0.180799",
+      "status": "Tidak signifikan"
+    },
+    {
+      "subset": "LOCO drop d3750a (n=73)",
+      "metric": "mag_vs_dist_km",
+      "n": 73,
+      "rho": "+0.545705",
+      "p_rho": "0.000001*",
+      "tau_b": "+0.507871",
+      "p_tau": "0.000002*",
+      "status": "TEMUAN/ANOMALI: arah berbalik"
+    },
+    {
+      "subset": "LOCO drop both (n=17)",
+      "metric": "mag_vs_lead_h",
+      "n": 17,
+      "rho": "+0.008680",
+      "p_rho": "0.973624",
+      "tau_b": "-0.007732",
+      "p_tau": "0.966658",
+      "status": "Tidak signifikan"
+    },
+    {
+      "subset": "LOCO drop both (n=17)",
+      "metric": "mag_vs_dist_km",
+      "n": 17,
+      "rho": "+0.483901",
+      "p_rho": "0.049051*",
+      "tau_b": "+0.349215",
+      "p_tau": "0.059770",
+      "status": "Marginal (pseudoreplikasi kecil)"
+    },
+    {
+      "subset": "LOCO drop both (n=17)",
+      "metric": "mag_vs_warn_prob",
+      "n": 17,
+      "rho": "-0.363820",
+      "p_rho": "0.151128",
+      "tau_b": "-0.258985",
+      "p_tau": "0.166180",
+      "status": "Tidak signifikan"
+    },
+    {
+      "subset": "LOCO drop both (n=12 uniq)",
+      "metric": "mag_vs_lead_h",
+      "n": 12,
+      "rho": "+0.147629",
+      "p_rho": "0.647046",
+      "tau_b": "+0.108556",
+      "p_tau": "0.628791",
+      "status": "Tidak signifikan"
+    },
+    {
+      "subset": "LOCO drop both (n=12 uniq)",
+      "metric": "mag_vs_dist_km",
+      "n": 12,
+      "rho": "+0.400709",
+      "p_rho": "0.196750",
+      "tau_b": "+0.294653",
+      "p_tau": "0.189464",
+      "status": "Tidak signifikan"
+    },
+    {
+      "subset": "LOCO drop both (n=12 uniq)",
+      "metric": "mag_vs_warn_prob",
+      "n": 12,
+      "rho": "-0.307965",
+      "p_rho": "0.330138",
+      "tau_b": "-0.190476",
+      "p_tau": "0.403266",
+      "status": "Tidak signifikan"
+    }
+  ],
+  "mann_whitney_u": [
+    {
+      "subset": "Raw MATCHED (M≥5 vs M<5)",
+      "metric": "lead_h",
+      "n1": 115,
+      "n2": 14,
+      "u": "707.0",
+      "p": "0.426334",
+      "status": "Tidak signifikan"
+    },
+    {
+      "subset": "Raw MATCHED (M≥5 vs M<5)",
+      "metric": "dist_km",
+      "n1": 115,
+      "n2": 14,
+      "u": "874.0",
+      "p": "0.570625",
+      "status": "Tidak signifikan"
+    },
+    {
+      "subset": "Raw MATCHED (M≥5 vs M<5)",
+      "metric": "warn_prob",
+      "n1": 115,
+      "n2": 14,
+      "u": "613.5",
+      "p": "0.147113",
+      "status": "Tidak signifikan"
+    },
+    {
+      "subset": "Raw MATCHED (M≥5 vs M<5)",
+      "metric": "e_fused_prob",
+      "n1": 109,
+      "n2": 14,
+      "u": "863.5",
+      "p": "0.424553",
+      "status": "Tidak signifikan"
+    },
+    {
+      "subset": "Raw MATCHED (M≥5 vs M<5)",
+      "metric": "e_peak_prob",
+      "n1": 115,
+      "n2": 14,
+      "u": "545.5",
+      "p": "0.049308*",
+      "status": "TEMUAN/ANOMALI: 6 nilai 0.0"
+    },
+    {
+      "subset": "Dedup n=14 (M≥5 vs M<5)",
+      "metric": "lead_h",
+      "n1": 3,
+      "n2": 11,
+      "u": "20.0",
+      "p": "0.659341",
+      "status": "Tidak signifikan"
+    },
+    {
+      "subset": "Dedup n=14 (M≥5 vs M<5)",
+      "metric": "dist_km",
+      "n1": 3,
+      "n2": 11,
+      "u": "18.0",
+      "p": "0.884615",
+      "status": "Tidak signifikan"
+    },
+    {
+      "subset": "Dedup n=14 (M≥5 vs M<5)",
+      "metric": "warn_prob",
+      "n1": 3,
+      "n2": 11,
+      "u": "20.5",
+      "p": "0.581607",
+      "status": "Tidak signifikan"
+    },
+    {
+      "subset": "Dedup n=14 (M≥5 vs M<5)",
+      "metric": "e_fused_prob",
+      "n1": 1,
+      "n2": 11,
+      "u": "2.0",
+      "p": "0.381471",
+      "status": "Tidak signifikan (2 NULL)"
+    },
+    {
+      "subset": "Dedup n=14 (M≥5 vs M<5)",
+      "metric": "e_peak_prob",
+      "n1": 3,
+      "n2": 11,
+      "u": "2.0",
+      "p": "0.028389*",
+      "status": "TEMUAN/ANOMALI: artifak 0.0"
+    }
+  ]
+}

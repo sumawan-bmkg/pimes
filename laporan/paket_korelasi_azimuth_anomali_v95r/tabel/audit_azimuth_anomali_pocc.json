@@ -1,0 +1,165 @@
+{
+  "timestamp_utc": "2026-12-30T00:09:43Z",
+  "host": "bmkg@precursor (10.20.229.43)",
+  "postgres": "PostgreSQL 16.16",
+  "guardrails": {
+    "m0_quorum_threshold": 4,
+    "parse_mode": "HTML",
+    "wrn_hist_20260901_0901001": 0
+  },
+  "unit_tests_angle": [
+    {
+      "case": "Identik (45° vs 45°)",
+      "pred_deg": 45.0,
+      "true_deg": 45.0,
+      "linear_err": 0.0,
+      "circular_err": 0.0,
+      "axial_err": 0.0,
+      "status": "PASS"
+    },
+    {
+      "case": "Wrap-around (359° vs 1°)",
+      "pred_deg": 359.0,
+      "true_deg": 1.0,
+      "linear_err": 358.0,
+      "circular_err": 2.0,
+      "axial_err": 2.0,
+      "status": "PASS"
+    },
+    {
+      "case": "Ortogonal (0° vs 90°)",
+      "pred_deg": 0.0,
+      "true_deg": 90.0,
+      "linear_err": 90.0,
+      "circular_err": 90.0,
+      "axial_err": 90.0,
+      "status": "PASS"
+    },
+    {
+      "case": "Ambiguitas 180° (0° vs 180°)",
+      "pred_deg": 0.0,
+      "true_deg": 180.0,
+      "linear_err": 180.0,
+      "circular_err": 180.0,
+      "axial_err": 0.0,
+      "status": "PASS"
+    },
+    {
+      "case": "Miring (30° vs 200°)",
+      "pred_deg": 30.0,
+      "true_deg": 200.0,
+      "linear_err": 170.0,
+      "circular_err": 170.0,
+      "axial_err": 10.0,
+      "status": "PASS"
+    },
+    {
+      "case": "Batas 360° (360° vs 10°)",
+      "pred_deg": 360.0,
+      "true_deg": 10.0,
+      "linear_err": 350.0,
+      "circular_err": 10.0,
+      "axial_err": 10.0,
+      "status": "PASS"
+    }
+  ],
+  "unit_tests_circular_metrics": {
+    "jammalamadaka_sarma_aligned_synthetic": 0.999921,
+    "jammalamadaka_sarma_flipped180_synthetic": 1.0,
+    "resultant_R_vector_bipodal_15_195_18_198": 0.0,
+    "resultant_R_axial_bipodal_15_195_18_198": 0.99863
+  },
+  "empirical_correlation_status": "BELUM TERVERIFIKASI / PERLU TINDAKAN MANUAL (0 pasangan azimuth-anomali terkalibrasi penuh)",
+  "column_audit": [
+    {
+      "table_column": "predictions.azimuth",
+      "total_rows": 222645,
+      "non_null": 222645,
+      "non_zero": 3472,
+      "distinct": 3069,
+      "range_or_val": "0–124.75015°",
+      "status": "TEMUAN/ANOMALI: 98,44% bernilai 0 (+24 nol live)"
+    },
+    {
+      "table_column": "anomaly_registry.dca_direction_deg",
+      "total_rows": 12506,
+      "non_null": 1,
+      "non_zero": 1,
+      "distinct": 1,
+      "range_or_val": "142.5°",
+      "status": "TEMUAN/ANOMALI: hanya 1 baris terisi"
+    },
+    {
+      "table_column": "anomaly_registry.dca_epicenter_angular_error_deg",
+      "total_rows": 12506,
+      "non_null": 1,
+      "non_zero": 1,
+      "distinct": 1,
+      "range_or_val": "68.42°",
+      "status": "TEMUAN/ANOMALI: hanya 1 baris terisi"
+    },
+    {
+      "table_column": "anomaly_registry.dca_consensus_r",
+      "total_rows": 12506,
+      "non_null": 1,
+      "non_zero": 1,
+      "distinct": 1,
+      "range_or_val": "0.78",
+      "status": "TEMUAN/ANOMALI: hanya 1 baris terisi"
+    },
+    {
+      "table_column": "oaf_evidence.dca_direction",
+      "total_rows": 1501,
+      "non_null": 1501,
+      "non_zero": 1501,
+      "distinct": 1,
+      "range_or_val": "\"NE\"",
+      "status": "TEMUAN/ANOMALI: konstan / placeholder"
+    },
+    {
+      "table_column": "oaf_evidence.dca_consensus",
+      "total_rows": 1501,
+      "non_null": 1501,
+      "non_zero": 1501,
+      "distinct": 1,
+      "range_or_val": "0.72",
+      "status": "TEMUAN/ANOMALI: konstan / placeholder"
+    },
+    {
+      "table_column": "case_analysis_station.bearing_deg",
+      "total_rows": 165,
+      "non_null": 165,
+      "non_zero": 165,
+      "distinct": 165,
+      "range_or_val": "geometris",
+      "status": "FAKTA TERVERIFIKASI: bearing referensi stasiun–episenter"
+    },
+    {
+      "table_column": "case_analysis_station.dca_direction",
+      "total_rows": 165,
+      "non_null": 25,
+      "non_zero": 25,
+      "distinct": 1,
+      "range_or_val": "konstan",
+      "status": "TEMUAN/ANOMALI: hanya 1 nilai unik"
+    },
+    {
+      "table_column": "public.waveform_1hz_tables",
+      "total_rows": 0,
+      "non_null": 0,
+      "non_zero": 0,
+      "distinct": 0,
+      "range_or_val": "—",
+      "status": "BELUM TERVERIFIKASI: 0 tabel waveform 1 Hz"
+    },
+    {
+      "table_column": "public.geomagnetic_space_weather_daily",
+      "total_rows": 0,
+      "non_null": 0,
+      "non_zero": 0,
+      "distinct": 0,
+      "range_or_val": "—",
+      "status": "TEMUAN/ANOMALI: 0 baris (fallback statis 2.7, -12.0)"
+    }
+  ]
+}

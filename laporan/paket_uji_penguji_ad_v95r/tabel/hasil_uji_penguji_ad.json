@@ -1,0 +1,396 @@
+{
+  "snapshot": {
+    "timestamp_utc": "2026-12-29T23:47:57Z",
+    "host": "bmkg@precursor (10.20.229.43)",
+    "postgres_version": "PostgreSQL 16.16",
+    "bmkg_earthquakes": 2209,
+    "bmkg_pre_dec": 2147,
+    "bmkg_dec": 62,
+    "warnings": 81,
+    "wrn_hist_20260901_0901001": 0,
+    "events": 4253,
+    "case_analysis": 94,
+    "wgtm_total": 34778,
+    "wgtm_matched": 129,
+    "wgtm_matched_unique_eq": 14,
+    "wgtm_pending": 16738,
+    "wgtm_pending_unique_warn": 62,
+    "wgtm_unmatched": 17911,
+    "wgtm_unmatched_unique_warn": 11,
+    "wgtm_unmatched_growth_note": "+11 baris dalam ~8 menit (17.900 -> 17.911) akibat timer & NULL != NULL",
+    "wgtm_incoming_fk": 0,
+    "wgtm_dependent_views": 0,
+    "geomag_daily_rows": 0,
+    "waveform_1hz_tables": 0,
+    "pred_azimuth_total": 222621,
+    "pred_azimuth_nonzero": 3472,
+    "anom_dca_dir_nonnull": 1,
+    "oaf_dca_dir_distinct": 1,
+    "crnn_active_count_remote": 0,
+    "crnn_all_count_remote": 0,
+    "crnn_code_count_local": 0
+  },
+  "task_a_unit_tests": [
+    {
+      "case": "Identik (45° vs 45°)",
+      "pred": 45.0,
+      "true": 45.0,
+      "circular_error_deg": 0.0,
+      "axial_error_deg": 0.0,
+      "pass": true
+    },
+    {
+      "case": "Wrap-around (359° vs 1°)",
+      "pred": 359.0,
+      "true": 1.0,
+      "circular_error_deg": 2.0,
+      "axial_error_deg": 2.0,
+      "pass": true
+    },
+    {
+      "case": "Ortogonal (0° vs 90°)",
+      "pred": 0.0,
+      "true": 90.0,
+      "circular_error_deg": 90.0,
+      "axial_error_deg": 90.0,
+      "pass": true
+    },
+    {
+      "case": "Berlawanan / Ambiguitas 180° (0° vs 180°)",
+      "pred": 0.0,
+      "true": 180.0,
+      "circular_error_deg": 180.0,
+      "axial_error_deg": 0.0,
+      "pass": true
+    },
+    {
+      "case": "Miring (30° vs 200°)",
+      "pred": 30.0,
+      "true": 200.0,
+      "circular_error_deg": 170.0,
+      "axial_error_deg": 10.0,
+      "pass": true
+    },
+    {
+      "case": "Batas 360° (360° vs 10°)",
+      "pred": 360.0,
+      "true": 10.0,
+      "circular_error_deg": 10.0,
+      "axial_error_deg": 10.0,
+      "pass": true
+    }
+  ],
+  "task_a_resultant_R": [
+    {
+      "case": "Selaras penuh [90, 90, 90, 90]",
+      "angles": [
+        90,
+        90,
+        90,
+        90
+      ],
+      "R": 1.0,
+      "pass": true
+    },
+    {
+      "case": "Koheren tinggi [80, 88, 92, 100]",
+      "angles": [
+        80,
+        88,
+        92,
+        100
+      ],
+      "R": 0.992099,
+      "pass": true
+    },
+    {
+      "case": "Sebaran sedang [30, 75, 110, 150]",
+      "angles": [
+        30,
+        75,
+        110,
+        150
+      ],
+      "R": 0.726702,
+      "pass": true
+    },
+    {
+      "case": "Saling meniadakan [0, 90, 180, 270]",
+      "angles": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "R": 0.0,
+      "pass": true
+    }
+  ],
+  "task_b_geomag_tests": [
+    {
+      "name": "Tenang",
+      "kp": 1.0,
+      "dst": -5.0,
+      "l_gap": 0.0,
+      "flag": "SIMULASI_UNIT",
+      "kp_norm": 0.1111,
+      "dst_norm": 0.02,
+      "l_geomag": 0.0656,
+      "l_total_ep0": 0.45,
+      "l_total_ep5": 0.4598,
+      "l_total_ep10": 0.4697
+    },
+    {
+      "name": "Fallback Statis*",
+      "kp": 2.7,
+      "dst": -12.0,
+      "l_gap": 0.0,
+      "flag": "TEMUAN/ANOMALI: statis",
+      "kp_norm": 0.3,
+      "dst_norm": 0.048,
+      "l_geomag": 0.174,
+      "l_total_ep0": 0.45,
+      "l_total_ep5": 0.4761,
+      "l_total_ep10": 0.5022
+    },
+    {
+      "name": "Moderat",
+      "kp": 4.0,
+      "dst": -50.0,
+      "l_gap": 0.0,
+      "flag": "SIMULASI_UNIT",
+      "kp_norm": 0.4444,
+      "dst_norm": 0.2,
+      "l_geomag": 0.3222,
+      "l_total_ep0": 0.45,
+      "l_total_ep5": 0.4983,
+      "l_total_ep10": 0.5467
+    },
+    {
+      "name": "Badai",
+      "kp": 8.0,
+      "dst": -200.0,
+      "l_gap": 0.0,
+      "flag": "SIMULASI_UNIT",
+      "kp_norm": 0.8889,
+      "dst_norm": 0.8,
+      "l_geomag": 0.8444,
+      "l_total_ep0": 0.45,
+      "l_total_ep5": 0.5767,
+      "l_total_ep10": 0.7033
+    },
+    {
+      "name": "Ekstrem (Clamped)",
+      "kp": 10.5,
+      "dst": -320.0,
+      "l_gap": 0.0,
+      "flag": "UJI_BATAS_CLAMP",
+      "kp_norm": 1.0,
+      "dst_norm": 1.0,
+      "l_geomag": 1.0,
+      "l_total_ep0": 0.45,
+      "l_total_ep5": 0.6,
+      "l_total_ep10": 0.75
+    }
+  ],
+  "task_d_magnitude": {
+    "cluster_zero_peak_check": {
+      "BMKG-20261206060318-b1b078": 3,
+      "BMKG-20261209180121-d3750a": 3
+    },
+    "rows": [
+      {
+        "subset": "Raw MATCHED (n=129)",
+        "metric": "mag_vs_lead_h",
+        "n": 129,
+        "rho": 0.628583,
+        "p_rho": 0.0,
+        "tau_b": 0.589756,
+        "p_tau": 0.0
+      },
+      {
+        "subset": "Raw MATCHED (n=129)",
+        "metric": "mag_vs_dist_km",
+        "n": 129,
+        "rho": -0.535621,
+        "p_rho": 0.0,
+        "tau_b": -0.511318,
+        "p_tau": 0.0
+      },
+      {
+        "subset": "Raw MATCHED (n=129)",
+        "metric": "mag_vs_warn_prob",
+        "n": 129,
+        "rho": -0.102183,
+        "p_rho": 0.249196,
+        "tau_b": -0.080694,
+        "p_tau": 0.251561
+      },
+      {
+        "subset": "Raw MATCHED (n=129)",
+        "metric": "mag_vs_e_fused_prob",
+        "n": 123,
+        "rho": 0.014001,
+        "p_rho": 0.877847,
+        "tau_b": 0.013287,
+        "p_tau": 0.853653
+      },
+      {
+        "subset": "Raw MATCHED (n=129)",
+        "metric": "mag_vs_e_peak_prob",
+        "n": 129,
+        "rho": -0.121906,
+        "p_rho": 0.168745,
+        "tau_b": -0.096399,
+        "p_tau": 0.170677
+      },
+      {
+        "subset": "Dedup Earliest (n=14)",
+        "metric": "mag_vs_lead_h",
+        "n": 14,
+        "rho": 0.092614,
+        "p_rho": 0.75284,
+        "tau_b": 0.067049,
+        "p_tau": 0.741433
+      },
+      {
+        "subset": "Dedup Earliest (n=14)",
+        "metric": "mag_vs_dist_km",
+        "n": 14,
+        "rho": 0.297686,
+        "p_rho": 0.301291,
+        "tau_b": 0.223495,
+        "p_tau": 0.271396
+      },
+      {
+        "subset": "Dedup Earliest (n=14)",
+        "metric": "mag_vs_warn_prob",
+        "n": 14,
+        "rho": -0.044594,
+        "p_rho": 0.879681,
+        "tau_b": 0.0,
+        "p_tau": 1.0
+      },
+      {
+        "subset": "Dedup Earliest (n=14)",
+        "metric": "mag_vs_e_fused_prob",
+        "n": 12,
+        "rho": -0.446018,
+        "p_rho": 0.146136,
+        "tau_b": -0.31746,
+        "p_tau": 0.163618
+      },
+      {
+        "subset": "Dedup Earliest (n=14)",
+        "metric": "mag_vs_e_peak_prob",
+        "n": 14,
+        "rho": -0.534369,
+        "p_rho": 0.049007,
+        "tau_b": -0.36572,
+        "p_tau": 0.076402
+      },
+      {
+        "subset": "LOCO drop d3750a (n=73)",
+        "metric": "mag_vs_lead_h",
+        "n": 73,
+        "rho": -0.184731,
+        "p_rho": 0.117677,
+        "tau_b": -0.140783,
+        "p_tau": 0.180799
+      },
+      {
+        "subset": "LOCO drop both (n=17 rows)",
+        "metric": "mag_vs_lead_h",
+        "n": 17,
+        "rho": 0.00868,
+        "p_rho": 0.973624,
+        "tau_b": -0.007732,
+        "p_tau": 0.966658
+      },
+      {
+        "subset": "LOCO drop both (n=17 rows)",
+        "metric": "mag_vs_dist_km",
+        "n": 17,
+        "rho": 0.483901,
+        "p_rho": 0.049051,
+        "tau_b": 0.349215,
+        "p_tau": 0.05977
+      },
+      {
+        "subset": "LOCO drop both (n=17 rows)",
+        "metric": "mag_vs_warn_prob",
+        "n": 17,
+        "rho": -0.36382,
+        "p_rho": 0.151128,
+        "tau_b": -0.258985,
+        "p_tau": 0.16618
+      },
+      {
+        "subset": "LOCO drop both (n=17 rows)",
+        "metric": "mag_vs_e_fused_prob",
+        "n": 17,
+        "rho": -0.348894,
+        "p_rho": 0.169894,
+        "tau_b": -0.258985,
+        "p_tau": 0.16618
+      },
+      {
+        "subset": "LOCO drop both (n=12 uniq)",
+        "metric": "mag_vs_lead_h",
+        "n": 12,
+        "rho": 0.147629,
+        "p_rho": 0.647046,
+        "tau_b": 0.108556,
+        "p_tau": 0.628791
+      },
+      {
+        "subset": "LOCO drop both (n=12 uniq)",
+        "metric": "mag_vs_dist_km",
+        "n": 12,
+        "rho": 0.400709,
+        "p_rho": 0.19675,
+        "tau_b": 0.294653,
+        "p_tau": 0.189464
+      },
+      {
+        "subset": "LOCO drop both (n=12 uniq)",
+        "metric": "mag_vs_warn_prob",
+        "n": 12,
+        "rho": -0.307965,
+        "p_rho": 0.330138,
+        "tau_b": -0.190476,
+        "p_tau": 0.403266
+      },
+      {
+        "subset": "LOCO drop both (n=12 uniq)",
+        "metric": "mag_vs_e_fused_prob",
+        "n": 12,
+        "rho": -0.446018,
+        "p_rho": 0.146136,
+        "tau_b": -0.31746,
+        "p_tau": 0.163618
+      }
+    ],
+    "mwu_dedup14_ge5_vs_lt5": {
+      "warn_prob": {
+        "n1": 3,
+        "n2": 11,
+        "u": 20.5,
+        "p": 0.581607
+      },
+      "e_fused_prob": {
+        "n1": 1,
+        "n2": 11,
+        "u": 2.0,
+        "p": 0.381471
+      },
+      "e_peak_prob": {
+        "n1": 3,
+        "n2": 11,
+        "u": 2.0,
+        "p": 0.028389,
+        "note": "TEMUAN/ANOMALI: dipicu 0.0 pada 2 klaster M>=5"
+      }
+    }
+  }
+}

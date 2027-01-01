@@ -1,0 +1,11 @@
+table_column,total_rows,non_null,non_zero,distinct,range_or_val,status
+predictions.azimuth,222645,222645,3472,3069,0–124.75015°,"TEMUAN/ANOMALI: 98,44% bernilai 0 (+24 nol live)"
+anomaly_registry.dca_direction_deg,12506,1,1,1,142.5°,TEMUAN/ANOMALI: hanya 1 baris terisi
+anomaly_registry.dca_epicenter_angular_error_deg,12506,1,1,1,68.42°,TEMUAN/ANOMALI: hanya 1 baris terisi
+anomaly_registry.dca_consensus_r,12506,1,1,1,0.78,TEMUAN/ANOMALI: hanya 1 baris terisi
+oaf_evidence.dca_direction,1501,1501,1501,1,"""NE""",TEMUAN/ANOMALI: konstan / placeholder
+oaf_evidence.dca_consensus,1501,1501,1501,1,0.72,TEMUAN/ANOMALI: konstan / placeholder
+case_analysis_station.bearing_deg,165,165,165,165,geometris,FAKTA TERVERIFIKASI: bearing referensi stasiun–episenter
+case_analysis_station.dca_direction,165,25,25,1,konstan,TEMUAN/ANOMALI: hanya 1 nilai unik
+public.waveform_1hz_tables,0,0,0,0,—,BELUM TERVERIFIKASI: 0 tabel waveform 1 Hz
+public.geomagnetic_space_weather_daily,0,0,0,0,—,"TEMUAN/ANOMALI: 0 baris (fallback statis 2.7, -12.0)"

@@ -1,0 +1,12 @@
+=== VERIFIKASI GUARDRAIL DIAGRAM BLOK PIMES V9.5-R ===
+timestamp_utc: 2026-12-30T01:38:41Z
+host: bmkg@precursor (10.20.229.43) | PostgreSQL 16.16 | db: pocc
+notification_dispatcher.py:48: payload = {"chat_id": channel_id, "text": tg_text, "parse_mode": "HTML"}
+case_analysis_engine.py:18: M0_QUORUM_THRESHOLD = 4
+spatiotemporal_coherence.py:25: M0_QUORUM_THRESHOLD = 4
+laws_stlaf_production_runner.py:89-91: return 2.7, -12.0 [TEMUAN/ANOMALI: statis]
+wrn_hist: 0 | warnings: 81 | events: 4253 | case_analysis: 94 | bmkg_earthquakes: 2209
+wgtm_total: 34811 | matched: 129 (14 uniq eq) | pending: 16738 | unmatched: 17944 (+44 sejak 34.767)
+wgtm_fk: 0 | wgtm_views: 0 | geomag_rows: 0 | waveform_1hz: 0
+pred_total: 222753 | pred_az_nz: 3472 (1.56%) | CRNN_ALL: 0
+SECRET_LEAK_HITS: 0

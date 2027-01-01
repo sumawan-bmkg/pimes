@@ -1,0 +1,8 @@
+section,label,metric_1,metric_2,metric_3
+COI,win=128s,strict=0.1641,reflect_eff=0.6309,maxP=45.25s
+COI,win=256s,strict=0.3975,reflect_eff=0.9907,maxP=90.51s
+COI,win=512s,strict=0.6941,reflect_eff=1.0,maxP=181.02s
+COI,win=1024s,strict=0.847,reflect_eff=1.0,maxP=362.04s
+CAL,uncalibrated,pr_auc=1.0,brier=0.0443,ece=0.2078
+CAL,temperature_scaling,pr_auc=1.0,brier=0.0,ece=0.0
+CAL,platt_scaling,pr_auc=1.0,brier=0.0,ece=0.0

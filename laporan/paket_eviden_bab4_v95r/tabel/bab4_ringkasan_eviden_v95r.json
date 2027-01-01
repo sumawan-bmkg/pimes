@@ -1,0 +1,275 @@
+{
+  "audit_timestamp_utc": "2026-12-29T23:36:38Z",
+  "host": "bmkg@precursor (10.20.229.43)",
+  "postgres_version": "PostgreSQL 16.16",
+  "database": "pocc",
+  "mode": "READ_ONLY",
+  "guardrails": {
+    "m0_quorum_threshold": 4,
+    "notification_dispatcher_line48": "payload = {\"chat_id\": channel_id, \"text\": tg_text, \"parse_mode\": \"HTML\"}",
+    "wrn_hist_20260901_0901001_count": 0
+  },
+  "snapshot_reconciliation": {
+    "bmkg_earthquakes_pre_20261201": 2147,
+    "bmkg_earthquakes_from_20261201": 62,
+    "bmkg_earthquakes_total": 2209,
+    "matched_pre_dec_rows": 17,
+    "matched_pre_dec_unique_eq": 12,
+    "matched_20261206_cluster_b1b078_rows": 56,
+    "matched_20261210_cluster_d3750a_rows": 56,
+    "matched_total_rows": 129,
+    "matched_total_unique_eq": 14
+  },
+  "wgtm_stratification": {
+    "total_rows": 34767,
+    "matched_rows": 129,
+    "matched_unique_eq": 14,
+    "pending_rows": 16738,
+    "pending_unique_warning_id": 62,
+    "unmatched_rows": 17900,
+    "unmatched_unique_warning_id": 11,
+    "incoming_foreign_keys": 0,
+    "dependent_views": 0
+  },
+  "anomalies": {
+    "dominant_clusters_zero_peak_prob_rows": {
+      "BMKG-20261206060318-b1b078": {
+        "rows": 56,
+        "e_peak_zero": 3,
+        "e_fused_range": [
+          0.644,
+          0.6499
+        ],
+        "w_prob_range": [
+          0.644,
+          0.7725
+        ]
+      },
+      "BMKG-20261209180121-d3750a": {
+        "rows": 56,
+        "e_peak_zero": 3,
+        "e_fused_range": [
+          0.644,
+          0.6499
+        ],
+        "w_prob_range": [
+          0.644,
+          0.7725
+        ]
+      }
+    },
+    "geomagnetic_space_weather_daily_rows": 0,
+    "get_latest_cosmic_indices_static_return": [
+      2.7,
+      -12.0
+    ],
+    "get_latest_cosmic_indices_location": "/opt/pimes/laws/runtime/laws_stlaf_production_runner.py:89-91",
+    "crnn_active_files_outside_archive": 0
+  },
+  "prior_reports_sha256": {
+    "04_revisi_bab4_pimes_v95r_dan_rencana_migrasi.md": "061c7f07ba361a2df7fd8c9863e880d28add19351d2951d27dfd49dffba36c51",
+    "05_rekonsiliasi_loco_dan_pre_migration_p0_p2.md": "50a0ce200dfb9c1d01aa07b264b88c8aca8c4234e12a5acaf0674811da9e6aaf"
+  },
+  "correlations": [
+    {
+      "subset": "Raw MATCHED",
+      "n": 129,
+      "pair": "mag_vs_lead_h",
+      "rho": 0.628583,
+      "p_rho": 0.0,
+      "tau_b": 0.589756,
+      "p_tau": 0.0,
+      "status": "TEMUAN/ANOMALI: artifak klaster 2 gempa (112/129)"
+    },
+    {
+      "subset": "Raw MATCHED",
+      "n": 129,
+      "pair": "mag_vs_dist_km",
+      "rho": -0.535621,
+      "p_rho": 0.0,
+      "tau_b": -0.511318,
+      "p_tau": 0.0,
+      "status": "TEMUAN/ANOMALI: artifak klaster 2 gempa (112/129)"
+    },
+    {
+      "subset": "Raw MATCHED",
+      "n": 129,
+      "pair": "mag_vs_warn_prob",
+      "rho": -0.102183,
+      "p_rho": 0.249196,
+      "tau_b": -0.080694,
+      "p_tau": 0.251561,
+      "status": "Tidak signifikan"
+    },
+    {
+      "subset": "Raw MATCHED",
+      "n": 129,
+      "pair": "mag_vs_e_peak_prob",
+      "rho": -0.121906,
+      "p_rho": 0.168745,
+      "tau_b": -0.096399,
+      "p_tau": 0.170677,
+      "status": "Tidak signifikan"
+    },
+    {
+      "subset": "Dedup Earliest",
+      "n": 14,
+      "pair": "mag_vs_lead_h",
+      "rho": 0.092614,
+      "p_rho": 0.75284,
+      "tau_b": 0.067049,
+      "p_tau": 0.741433,
+      "status": "Tidak signifikan"
+    },
+    {
+      "subset": "Dedup Earliest",
+      "n": 14,
+      "pair": "mag_vs_dist_km",
+      "rho": 0.297686,
+      "p_rho": 0.301291,
+      "tau_b": 0.223495,
+      "p_tau": 0.271396,
+      "status": "Tidak signifikan"
+    },
+    {
+      "subset": "Dedup Earliest",
+      "n": 14,
+      "pair": "mag_vs_warn_prob",
+      "rho": -0.044594,
+      "p_rho": 0.879681,
+      "tau_b": 0.0,
+      "p_tau": 1.0,
+      "status": "Tidak signifikan"
+    },
+    {
+      "subset": "Dedup Earliest",
+      "n": 14,
+      "pair": "mag_vs_e_peak_prob",
+      "rho": -0.534369,
+      "p_rho": 0.049007,
+      "tau_b": -0.36572,
+      "p_tau": 0.076402,
+      "status": "TEMUAN/ANOMALI: dipicu 0.0 pada 2 klaster M>=5"
+    },
+    {
+      "subset": "Dedup Median",
+      "n": 14,
+      "pair": "mag_vs_lead_h",
+      "rho": -0.178612,
+      "p_rho": 0.541239,
+      "tau_b": -0.089398,
+      "p_tau": 0.65998,
+      "status": "Tidak signifikan"
+    },
+    {
+      "subset": "Dedup Median",
+      "n": 14,
+      "pair": "mag_vs_dist_km",
+      "rho": 0.2602,
+      "p_rho": 0.368959,
+      "tau_b": 0.178796,
+      "p_tau": 0.378923,
+      "status": "Tidak signifikan"
+    },
+    {
+      "subset": "Dedup Median",
+      "n": 14,
+      "pair": "mag_vs_warn_prob",
+      "rho": -0.274945,
+      "p_rho": 0.341428,
+      "tau_b": -0.18286,
+      "p_tau": 0.375629,
+      "status": "Tidak signifikan"
+    },
+    {
+      "subset": "LOCO drop b1b078 (rows)",
+      "n": 73,
+      "pair": "mag_vs_lead_h",
+      "rho": 0.164686,
+      "p_rho": 0.163827,
+      "tau_b": 0.144238,
+      "p_tau": 0.170331,
+      "status": "Tidak signifikan"
+    },
+    {
+      "subset": "LOCO drop b1b078 (rows)",
+      "n": 73,
+      "pair": "mag_vs_dist_km",
+      "rho": -0.015019,
+      "p_rho": 0.899638,
+      "tau_b": -0.010176,
+      "p_tau": 0.923675,
+      "status": "Tidak signifikan"
+    },
+    {
+      "subset": "LOCO drop d3750a (rows)",
+      "n": 73,
+      "pair": "mag_vs_lead_h",
+      "rho": -0.184731,
+      "p_rho": 0.117677,
+      "tau_b": -0.140783,
+      "p_tau": 0.180799,
+      "status": "Tidak signifikan"
+    },
+    {
+      "subset": "LOCO drop d3750a (rows)",
+      "n": 73,
+      "pair": "mag_vs_dist_km",
+      "rho": 0.545705,
+      "p_rho": 1e-06,
+      "tau_b": 0.507871,
+      "p_tau": 2e-06,
+      "status": "TEMUAN/ANOMALI: arah berbalik dari -0.536 ke +0.546"
+    },
+    {
+      "subset": "LOCO drop both (rows)",
+      "n": 17,
+      "pair": "mag_vs_lead_h",
+      "rho": 0.00868,
+      "p_rho": 0.973624,
+      "tau_b": -0.007732,
+      "p_tau": 0.966658,
+      "status": "Tidak signifikan"
+    },
+    {
+      "subset": "LOCO drop both (rows)",
+      "n": 17,
+      "pair": "mag_vs_dist_km",
+      "rho": 0.483901,
+      "p_rho": 0.049051,
+      "tau_b": 0.349215,
+      "p_tau": 0.05977,
+      "status": "Marginal (pseudoreplikasi sisa 3 klaster kecil)"
+    },
+    {
+      "subset": "LOCO drop both (unique)",
+      "n": 12,
+      "pair": "mag_vs_lead_h",
+      "rho": 0.147629,
+      "p_rho": 0.647046,
+      "tau_b": 0.108556,
+      "p_tau": 0.628791,
+      "status": "Tidak signifikan"
+    },
+    {
+      "subset": "LOCO drop both (unique)",
+      "n": 12,
+      "pair": "mag_vs_dist_km",
+      "rho": 0.400709,
+      "p_rho": 0.19675,
+      "tau_b": 0.294653,
+      "p_tau": 0.189464,
+      "status": "Tidak signifikan"
+    },
+    {
+      "subset": "LOCO drop both (unique)",
+      "n": 12,
+      "pair": "mag_vs_warn_prob",
+      "rho": -0.307965,
+      "p_rho": 0.330138,
+      "tau_b": -0.190476,
+      "p_tau": 0.403266,
+      "status": "Tidak signifikan"
+    }
+  ]
+}

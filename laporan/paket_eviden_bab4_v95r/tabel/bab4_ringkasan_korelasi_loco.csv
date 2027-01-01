@@ -1,0 +1,21 @@
+subset,n,pair,rho,p_rho,tau_b,p_tau,status
+Raw MATCHED,129,mag_vs_lead_h,0.628583,0.0,0.589756,0.0,TEMUAN/ANOMALI: artifak klaster 2 gempa (112/129)
+Raw MATCHED,129,mag_vs_dist_km,-0.535621,0.0,-0.511318,0.0,TEMUAN/ANOMALI: artifak klaster 2 gempa (112/129)
+Raw MATCHED,129,mag_vs_warn_prob,-0.102183,0.249196,-0.080694,0.251561,Tidak signifikan
+Raw MATCHED,129,mag_vs_e_peak_prob,-0.121906,0.168745,-0.096399,0.170677,Tidak signifikan
+Dedup Earliest,14,mag_vs_lead_h,0.092614,0.75284,0.067049,0.741433,Tidak signifikan
+Dedup Earliest,14,mag_vs_dist_km,0.297686,0.301291,0.223495,0.271396,Tidak signifikan
+Dedup Earliest,14,mag_vs_warn_prob,-0.044594,0.879681,0.0,1.0,Tidak signifikan
+Dedup Earliest,14,mag_vs_e_peak_prob,-0.534369,0.049007,-0.36572,0.076402,TEMUAN/ANOMALI: dipicu 0.0 pada 2 klaster M>=5
+Dedup Median,14,mag_vs_lead_h,-0.178612,0.541239,-0.089398,0.65998,Tidak signifikan
+Dedup Median,14,mag_vs_dist_km,0.2602,0.368959,0.178796,0.378923,Tidak signifikan
+Dedup Median,14,mag_vs_warn_prob,-0.274945,0.341428,-0.18286,0.375629,Tidak signifikan
+LOCO drop b1b078 (rows),73,mag_vs_lead_h,0.164686,0.163827,0.144238,0.170331,Tidak signifikan
+LOCO drop b1b078 (rows),73,mag_vs_dist_km,-0.015019,0.899638,-0.010176,0.923675,Tidak signifikan
+LOCO drop d3750a (rows),73,mag_vs_lead_h,-0.184731,0.117677,-0.140783,0.180799,Tidak signifikan
+LOCO drop d3750a (rows),73,mag_vs_dist_km,0.545705,1e-06,0.507871,2e-06,TEMUAN/ANOMALI: arah berbalik dari -0.536 ke +0.546
+LOCO drop both (rows),17,mag_vs_lead_h,0.00868,0.973624,-0.007732,0.966658,Tidak signifikan
+LOCO drop both (rows),17,mag_vs_dist_km,0.483901,0.049051,0.349215,0.05977,Marginal (pseudoreplikasi sisa 3 klaster kecil)
+LOCO drop both (unique),12,mag_vs_lead_h,0.147629,0.647046,0.108556,0.628791,Tidak signifikan
+LOCO drop both (unique),12,mag_vs_dist_km,0.400709,0.19675,0.294653,0.189464,Tidak signifikan
+LOCO drop both (unique),12,mag_vs_warn_prob,-0.307965,0.330138,-0.190476,0.403266,Tidak signifikan

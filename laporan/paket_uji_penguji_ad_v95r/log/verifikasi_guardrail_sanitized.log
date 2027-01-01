@@ -1,0 +1,18 @@
+=== VERIFIKASI GUARDRAIL SANITIZED (NO SECRETS) ===
+timestamp_utc: 2026-12-29T23:47:57Z
+host: bmkg@precursor (10.20.229.43)
+postgres: PostgreSQL 16.16
+notification_dispatcher.py:48: payload = {"chat_id": channel_id, "text": tg_text, "parse_mode": "HTML"}
+case_analysis_engine.py:18: M0_QUORUM_THRESHOLD = 4
+spatiotemporal_coherence.py:25: M0_QUORUM_THRESHOLD = 4
+laws_stlaf_production_runner.py:89-91: return 2.7, -12.0 [TEMUAN/ANOMALI: statis]
+wrn_hist_20260901_0901001_count: 0
+warnings: 81 | events: 4253 | case_analysis: 94 | bmkg_earthquakes: 2209
+wgtm_total: 34778 | matched: 129 (14 unique eq) | pending: 16738 (62 unique warn) | unmatched: 17911 (11 unique warn)
+wgtm_incoming_fk: 0 | wgtm_dependent_views: 0
+geomagnetic_space_weather_daily_rows: 0 | waveform_1hz_tables: 0
+pred_azimuth_total: 222621 | pred_azimuth_nonzero: 3472 (1.56%)
+CRNN_ACTIVE_COUNT: 0 | CRNN_ALL_COUNT: 0 | LOCAL_CRNN_CODE_COUNT: 0
+SECRET_LEAK_HITS: 0
+TASK_A_UNIT_ASSERTIONS: PASS (all circular [0,180], axial [0,90], R [0,1])
+TASK_B_UNIT_ASSERTIONS: PASS (all Kp_norm/Dst_norm clamped [0,1])
