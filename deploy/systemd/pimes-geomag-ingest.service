@@ -1,0 +1,23 @@
+[Unit]
+Description=PIMES V9.5-R NOAA SWPC (Kp & Kyoto Dst) Geomag Daily Ingest
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=bmkg
+Group=bmkg
+WorkingDirectory=/opt/pimes/laws/runtime
+Environment=PGPASSFILE=/home/bmkg/.pgpass
+Environment=PGHOST=127.0.0.1
+Environment=PGPORT=5432
+Environment=PGDATABASE=pocc
+Environment=PGUSER=bmkg
+ExecStart=/opt/pimes/laws/runtime/.venv/bin/python /opt/pimes/laws/runtime/ingest_noaa_geomag.py --apply --limit-days 14 --timeout 15 --check-gfz
+Nice=10
+TimeoutStartSec=120
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

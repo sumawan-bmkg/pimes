@@ -1,0 +1,11 @@
+[Unit]
+Description=PIMES V9.5-R NOAA SWPC Geomag Daily Ingest Timer (REVIEW FIRST - DO NOT AUTO-ENABLE)
+
+[Timer]
+OnCalendar=00/6:15:00
+RandomizedDelaySec=120
+Persistent=true
+Unit=pimes-geomag-ingest.service
+
+[Install]
+WantedBy=timers.target
