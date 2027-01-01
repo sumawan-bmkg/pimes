@@ -48,3 +48,30 @@
 | Tabel / CSV | [tabel/events_summary_by_state.csv](./tabel/events_summary_by_state.csv) | 273 | `8fb525ecd79f29e8849d5c0bb021e8d975d5b963d1213ebfbcb40b86a73c5298` | VERIFIED_NONEMPTY |
 | Tabel / CSV | [tabel/spatiotemporal_case_samples.csv](./tabel/spatiotemporal_case_samples.csv) | 1474 | `22cea4e849d2fb227271d15fff0b79bb41b0283629cbe3c6c62d842983ab0f79` | VERIFIED_NONEMPTY |
 | Tabel / CSV | [tabel/warnings_summary_by_level_state.csv](./tabel/warnings_summary_by_level_state.csv) | 297 | `24765ee7f1cc990afce9e49379662895323eb518a1eff0d25defd97339324e9b` | VERIFIED_NONEMPTY |
+
+---
+
+## Sinkronisasi Rilis GitHub, Profil `v1.0`/`v2.0`, & Remediasi WGTM (`2027-01-01`)
+
+- **Base HEAD `main`:** `d9d38223f5092a331fb84a60854a9675007136dd` (`https://github.com/sumawan-bmkg/pimes.git`)
+- **Tag Rilis Terverifikasi (`[FAKTA TERVERIFIKASI]`):**
+  - `v9.5-r-sidang-20270101` (`5e39ff72a4dd87ada6b173ddb71f1820a5e236fa`)
+  - `v1.0-peak-0.75` (`5a010385b7a031edd1c3ec37e8c3c6c89c8d7674`) — `config/releases/v1.0.yaml` (`peak_threshold: 0.75`, SHA-256: `50341506bb27505e9227b1f32cdecd92778f6a19a1e9786d9a33ca1e131db154`)
+  - `v2.0-peak-0.60` (`382ceae78ec934f952797905f1bb8ac634009548`) — `config/releases/v2.0.yaml` (`peak_threshold: 0.60`, SHA-256: `0d00e4cd2eac153ad0c216b95161fd531c6404e391775b57a19b967f8ef679e4`)
+- **Cabang Backup Terenkripsi:**
+  - `backup/encrypted-v95r-20270101T081945Z` (`6abb68b2043c0da30830363b10e6ad8a86464174`) — utuh, tidak ditimpa.
+  - `backup/encrypted-v1-v2-20270101` — bundel profil `v1.0`/`v2.0` & manifes terenkripsi AES-256-CBC PBKDF2 (*keyfile* di luar Git).
+- **Guardrail Aktif (`[FAKTA TERVERIFIKASI]`):**
+  - `M0_QUORUM_THRESHOLD = 4` (`case_analysis_engine.py:18`, `spatiotemporal_coherence.py:25`)
+  - `notification_dispatcher.py:48`: `payload = {"chat_id": channel_id, "text": tg_text, "parse_mode": "HTML"}`
+  - `warnings = 81`, `WRN_HIST_20260901_0901001 = 0`, `CRNN_ACTIVE_COUNT = 0`.
+- **Remediasi `public.warning_ground_truth_matches` (`2027-01-01T09:26:40Z`, `[FAKTA TERVERIFIKASI]`):**
+  - `36.043` → `201` baris (`35.842` baris duplikat `bmkg_event_id IS NULL` dihapus; `MATCHED = 129 / 14` unik utuh, `PENDING = 61`, `UNMATCHED = 11`).
+  - Constraint baru: `UNIQUE NULLS NOT DISTINCT (warning_id, bmkg_event_id)` (kompatibel `ON CONFLICT` di `pimes_ground_truth_engine.py:291`).
+  - Pre-dump SHA-256: `35d2209b079949ca24bec5b026059f00c91994cc3cb2c9f8c54fcc82ceec8899` (`740.760` B); Post-dump SHA-256: `ef02d4ce0e0b240c81dc8e17d6b091135003104ccf93ddd8874d44c6c646f6d0` (`21.281` B).
+- **Item Terbuka (`[BELUM TERVERIFIKASI / PERLU TINDAKAN MANUAL]`):**
+  - Pantau 1 siklus `pimes-ground-truth.timer` berikutnya untuk memastikan tidak ada pertumbuhan duplikat `NULL`.
+  - `geomag_rows = 0` (fallback statis `(2.7, -12.0)` masih di `laws_stlaf_production_runner.py:89–91`).
+  - `waveform_1hz = 0` & kalibrasi orientasi H/D/Z untuk korelasi sirkular azimuth.
+  - `6` baris `events.peak_probability = 0.0` (`3` di `b1b078`, `3` di `d3750a`).
+  - Evaluasi TSTR & kalibrasi probabilitas pada *holdout* riil terkalibrasi.
