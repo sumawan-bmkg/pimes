@@ -51,3 +51,37 @@
 - [ ] Backup `pg_dump` + SHA-256 WGTM, deduplikasi `PENDING`/`UNMATCHED`, dan penerapan `UNIQUE NULLS NOT DISTINCT` / indeks parsial `WHERE bmkg_event_id IS NULL` (PostgreSQL `16.16`).
 - [ ] Aktivasi *ingest* `public.geomagnetic_space_weather_daily` (`0` baris) & arsip *waveform* 1 Hz sebelum mencabut fallback statis `(2.7, -12.0)`.
 - [ ] Pengisian ulang aman `62` berkas rahasia saat *cutover* dan evaluasi TSTR pada *holdout* riil.
+
+---
+
+## 6. Verifikasi Data Terbaru & Efektivitas Remediasi WGTM (`2027-01-01T09:31:34Z`)
+
+**Host / Engine:** `bmkg@precursor` (`10.20.229.43`), `PostgreSQL 16.16`, DB `pocc`  
+**Sinkronisasi Terkendali:** `pimes_ground_truth_engine.py` → **`GT_SYNC_EXIT_CODE = 0`** (`Retrieved=31, Inserted=0, Deduplicated=31`, evaluasi `81` peringatan selesai), `SCRATCH_REMAINING = 0`.
+
+### 6.1 Rekap `COUNT(*)` & `MAX(ts)` Pasca-Update (`[FAKTA TERVERIFIKASI]`)
+
+| Tabel | `COUNT(*)` | `MAX(ts)` | Status |
+|---|---:|---|---|
+| `public.bmkg_earthquakes` | `2.213` | `2026-12-31 18:37:02+07` | PASS |
+| `public.events` | `4.253` | `2026-12-08 22:24:22+07` | PASS |
+| `public.warnings` | `81` | `2026-11-30 15:00:12.034202+07` | PASS (`WRN_HIST_20260901_0901001 = 0`) |
+| `public.case_analysis` | `94` | `2026-12-01` | PASS |
+| `public.warning_ground_truth_matches` | **`201`** | `2027-01-01 16:31:36.996399+07` | PASS (`MATCHED = 129 / 14` unik, `PENDING = 61`, `UNMATCHED = 11`, `remaining_null_dupes = 0`, `incoming_fk = 0`, `dependent_views = 0`) |
+| `public.predictions` | `226.887` | `2027-01-01 16:30:28.37534+07` | PASS |
+| `public.geomagnetic_space_weather_daily` | `0` | — | BLOCKED (`[TEMUAN/ANOMALI]`) |
+
+### 6.2 Rekonsiliasi Angka Historis vs. Snapshot `2027-01-01T09:31:34Z`
+- **`[FAKTA TERVERIFIKASI]`** `public.warning_ground_truth_matches` sebelumnya membengkak dari `34.767` → `34.822` → `36.032` → `36.043` akibat kebocoran `NULL != NULL` pada `UNIQUE (warning_id, bmkg_event_id)`. Pasca-remediasi backup-first (`2027-01-01T09:26:40Z`), `35.842` baris duplikat `NULL` dihapus dan diganti constraint **`UNIQUE NULLS NOT DISTINCT (warning_id, bmkg_event_id)`** (`unique_warning_bmkg_event`), sehingga total kini stabil di **`201` baris** dengan `remaining_null_dupes = 0` meski `pimes_ground_truth_engine.py` dijalankan ulang.
+- **`[FAKTA TERVERIFIKASI]`** `public.bmkg_earthquakes` tumbuh normal dari `2.209` (snapshot Bab IV) → `2.213` (snapshot `2027-01-01`).
+
+### 6.3 Status `systemd`, Ruang Disk & Guardrail (`[FAKTA TERVERIFIKASI]`)
+- **Layanan & Disk:** `6` layanan aktif (`pimes-api`, `pimes-dashboard`, `pimes-phase4-shadow`, `pimes-runtime`, `pimes-telegram-worker`, `pimes-web`), `FAILED_SERVICES = 0`, `13` timer aktif, `/dev/sda2` `244G/492G` (`53%`, sisa **`223G`**).
+- **Guardrail Inti:** `M0_QUORUM_THRESHOLD = 4` (`case_analysis_engine.py:18`, `spatiotemporal_coherence.py:25`), `notification_dispatcher.py:48` tetap `parse_mode: "HTML"`, `WRN_HIST_20260901_0901001 = 0`, `CRNN_ACTIVE_COUNT = 0`.
+- **Referensi Profil & Tag Tetap Utuh:** `v9.5-r-sidang-20270101`, `v1.0-peak-0.75` (`peak_threshold: 0.75`), `v2.0-peak-0.60` (`peak_threshold: 0.60`), serta cabang backup `backup/encrypted-v95r-20270101T081945Z` dan `backup/encrypted-v1-v2-20270101`.
+
+### 6.4 Anomali `BLOCKED` & Item Terbuka (`[TEMUAN/ANOMALI]` / `[BELUM TERVERIFIKASI / PERLU TINDAKAN MANUAL]`)
+- `[TEMUAN/ANOMALI]` `geomag_rows = 0` (fallback statis `(2.7, -12.0)` tetap di `laws_stlaf_production_runner.py:89–91`).
+- `[TEMUAN/ANOMALI]` `waveform_1hz = 0` tabel di skema `public`.
+- `[TEMUAN/ANOMALI]` `6` baris `events.peak_probability = 0.0` (`3` pada `b1b078`, `3` pada `d3750a`).
+- `[BELUM TERVERIFIKASI / PERLU TINDAKAN MANUAL]` Aktivasi *ingest* cuaca antariksa & *waveform* 1 Hz, perbaikan *writer* `events.peak_probability`, kalibrasi orientasi H/D/Z, serta evaluasi TSTR pada *holdout* riil.
