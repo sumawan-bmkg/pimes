@@ -1,0 +1,17 @@
+# PIMES V9.5-R Release Profile: v1.0 (peak_threshold = 0.75)
+# Non-secret configuration profile for release tracking and sandbox evaluation.
+
+release_profile: "v1.0"
+tag_reference: "v1.0-peak-0.75"
+peak_threshold: 0.75
+
+# Locked Core Guardrails (DO NOT MODIFY)
+m0_quorum_threshold: 4          # quorum >= 4 active stations required
+telegram_parse_mode: "HTML"     # notification_dispatcher.py:48 (never MarkdownV2)
+wrn_hist_20260901_0901001_allowed: false
+crnn_bridge_authority: "NONE"   # CRNN_ACTIVE_COUNT = 0, non-authoritative
+
+notes:
+  - "peak_threshold berlaku di level profil rilis/sandbox dan TIDAK menurunkan guardrail kuorum (M0_QUORUM_THRESHOLD = 4)."
+  - "Profil ini TIDAK memperbaiki 6 baris anomali events.peak_probability = 0.0 pada klaster b1b078 & d3750a di DB pocc."
+  - "Cabang backup/encrypted-v95r-20270101T081945Z tetap utuh dan tidak ditimpa."
