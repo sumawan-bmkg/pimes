@@ -1,0 +1,23 @@
+# PIMES V9.5-R runtime.yaml Template (ZERO SECRETS)
+# Copy to `/opt/pimes/laws/runtime/config/runtime.yaml` (chmod 600) on the target host
+# and fill credential fields from your offline vault / password manager.
+
+database:
+  host: "127.0.0.1"
+  port: 5432
+  dbname: "pocc"
+  user: "bmkg"
+  pgpass_file: "/home/bmkg/.pgpass"
+
+guardrails:
+  m0_quorum_threshold: 4          # DO NOT LOWER below 4
+  telegram_parse_mode: "HTML"     # DO NOT CHANGE to MarkdownV2
+
+telegram:
+  bot_token: "REPLACE_WITH_BOT_TOKEN"
+  channel_id: "REPLACE_WITH_CHANNEL_ID"
+
+paths:
+  base_dir: "/opt/pimes"
+  data_dir: "/opt/pimes/data"
+  logs_dir: "/opt/pimes/logs"

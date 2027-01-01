@@ -1,0 +1,19 @@
+# Rencana Transfer Off-Host /opt/pimes/data (READ-ONLY INVENTORY)
+generated_utc: 2027-01-01T08:54:16Z
+total_size: 170G
+
+## Top-level subdirectories:
+169G	/opt/pimes/data/raw
+1.1G	/opt/pimes/data/backfill_2026_oct_nov
+2.2M	/opt/pimes/data/cosmic_features_v3.csv
+12K	/opt/pimes/data/scalogram
+12K	/opt/pimes/data/processed
+12K	/opt/pimes/data/predictions
+4.0K	/opt/pimes/data/tensors
+4.0K	/opt/pimes/data/maps
+4.0K	/opt/pimes/data/archive
+
+## Rekomendasi perintah transfer LAN/off-peak (read-only dari sumber):
+rsync -avh --partial --progress --info=stats2 bmkg@10.20.229.43:/opt/pimes/data/ /mnt/offhost_backup/pimes_data/
+rsync -avh --partial --progress bmkg@10.20.229.43:/opt/pimes/venv/ /mnt/offhost_backup/pimes_venv/
+scp bmkg@10.20.229.43:/tmp/pimes_backup_dl_20270101T081945Z/opt_pimes_remote_code.tar.zst /mnt/offhost_backup/
