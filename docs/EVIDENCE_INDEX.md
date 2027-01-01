@@ -10,12 +10,14 @@
 
 | Berkas | SHA-256 | Peran |
 |---|---|---|
-| `README.md` | `a5239659b54d573e3b8020803abc44558073a473bc911e32aa83ae9c3eff2607` | Ringkasan sidang & *audit-ready*, pemisahan tegas sintetis vs. operasional |
+| `README.md` | `07d2ee8d4c60e2be83ed017c096e6733ff76f7c724972820ffb263e493385a59` | Ringkasan sidang & *audit-ready*, pemisahan tegas sintetis vs. operasional |
 | `docs/graphical_abstract_pimes_v95r_300dpi.png` | `994380a9830f0d5e55b54ff3b06dcee6df121d3663c5d7087ad19be1c1f03a1d` | Graphical Abstract 4-tahap horizontal (300 DPI) |
 | `.github/CODEOWNERS` | *(terlacak di `main`)* | Pemilik ulasan & tata kelola repositori (`@sumawan-bmkg`) |
 | `RESTORE_RUNBOOK.md` | *(terlacak di `main`)* | Panduan *restore* PostgreSQL `16.16` & cek guardrail |
 | `BACKUP_AND_DRYRUN_STATUS.md` | *(terlacak di `main`)* | Bukti *dry-run restore* `15` detik (`38` tabel dasar, `16` view, exit code `0`) |
 | `config/runtime.yaml.example` | *(terlacak di `main`)* | Template konfigurasi tanpa secret (`m0_quorum_threshold: 4`, `telegram_parse_mode: "HTML"`) |
+| `config/releases/v1.0.yaml` | `50341506bb27505e9227b1f32cdecd92778f6a19a1e9786d9a33ca1e131db154` | Profil rilis `v1.0` (`peak_threshold: 0.75`, tag `v1.0-peak-0.75`; kuorum tetap `4`) |
+| `config/releases/v2.0.yaml` | `0d00e4cd2eac153ad0c216b95161fd531c6404e391775b57a19b967f8ef679e4` | Profil rilis `v2.0` (`peak_threshold: 0.60`, tag `v2.0-peak-0.60`; kuorum tetap `4`) |
 | `scripts/restore_secrets_template_check.py` | *(terlacak di `main`)* | Validator kelengkapan `62` berkas rahasia karantina tanpa mencetak secret |
 | `large_assets_meta/` | `SHA256SUMS_LARGE_ASSETS.txt` (`61` hash) | Inventaris `90` berkas bobot model, `venv_inventory.txt` (`5.0G`), `data_170g_transfer_plan.txt` (`170G`) |
 

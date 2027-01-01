@@ -45,6 +45,7 @@
 | **Branch Backup Terenkripsi** | `backup/encrypted-v95r-20270101T081945Z` (`6abb68b2043c0da30830363b10e6ad8a86464174`) | Dump DB `pocc` + workspace lokal terenkripsi AES-256-CBC PBKDF2 (`200.000` iterasi, 2 bagian ≤30 MiB, SHA-256 gabungan `a3f906ef...`). *Keyfile* disimpan offline di luar Git |
 | **Dry-Run Restore PG `16.16`** | `BACKUP_AND_DRYRUN_STATUS.md` | `pg_restore --no-owner --no-acl --exit-on-error`: exit code `0`, `15` detik, `38` tabel dasar & `16` view (`100%` paritas) |
 | **Inventaris Aset Besar** | `large_assets_meta/` | `SHA256SUMS_LARGE_ASSETS.txt` (`61` SHA-256), `model_weights_inventory.txt` (`90` berkas), `venv_inventory.txt` (`5.0G`), `data_170g_transfer_plan.txt` (`170G`) |
+| **Profil Rilis `v1.0` & `v2.0`** | `config/releases/v1.0.yaml`, `config/releases/v2.0.yaml` | `v1.0` (`peak_threshold = 0.75`, tag `v1.0-peak-0.75`) & `v2.0` (`peak_threshold = 0.60`, tag `v2.0-peak-0.60`); guardrail kuorum tetap `4` & cabang `backup/encrypted-v95r-20270101T081945Z` tidak diubah |
 | **Indeks Eviden Terpusat** | `docs/EVIDENCE_INDEX.md` | Pemetaan lengkap SHA-256, paket disertasi, branch terenkripsi, & tag `v9.5-r-sidang-20270101` |
 | **Template & Validator Cutover** | `scripts/restore_secrets_template_check.py`, `config/runtime.yaml.example`, `.env.example`, `RESTORE_RUNBOOK.md` | Validasi kelengkapan `62` berkas sensitif di `system_files/EXCLUDED_BY_SECRET_SCAN.txt` tanpa mencetak secret |
 
