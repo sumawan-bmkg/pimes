@@ -109,3 +109,28 @@
 ### 7.4 Guardrail & Item Terbuka (`[BELUM TERVERIFIKASI / PERLU TINDAKAN MANUAL]`)
 - `[FAKTA TERVERIFIKASI]` `M0_QUORUM_THRESHOLD = 4` (`case_analysis_engine.py:18`, `spatiotemporal_coherence.py:25`), `notification_dispatcher.py:48` tetap `parse_mode: "HTML"`, `WRN_HIST_20260901_0901001 = 0`, `CRNN_ACTIVE = 0`, `warnings = 81`.
 - `[BELUM TERVERIFIKASI / PERLU TINDAKAN MANUAL]` `geomag_rows = 0` (fallback `(2.7, -12.0)` di `laws_stlaf_production_runner.py:89–91` dipertahankan), `waveform_1hz = 0`, serta identifikasi skrip asal penyisipan `2026-11-29 11:14:39.006439+07` karena retensi `journalctl` baru dimulai `2026-12-19 15:22:47 WIB`.
+
+---
+
+## 8. Audit Geomag Ingest (`2027-01-01T09:43:38Z`) & Format Biner `*.KPY` / `*.gz` (`2027-01-01T09:46:16Z`)
+
+**Host / Path:** `bmkg@precursor`, `/opt/pimes/data/raw` (`0` akses/mutasi DB `pocc`, `0` perubahan kode produksi, `0` modifikasi data mentah, `SCRATCH_REMAINING = 0`).
+
+### 8.1 Status Ingest `public.geomagnetic_space_weather_daily` (`2027-01-01T09:43:38Z`)
+- `[TEMUAN/ANOMALI]` **`SCHEMA_ONLY` + `MISSING_JOB`:** `public.geomagnetic_space_weather_daily` (`0` baris, `17` kolom, `2` constraint, `3` indeks) merupakan satu-satunya tabel geomag/cuaca antariksa di seluruh skema DB `pocc`. Tidak ada timer `systemd` (dari `13` timer aktif) maupun `crontab` khusus yang menulis ke tabel ini.
+- `[FAKTA TERVERIFIKASI]` **Uji konektivitas egress (`HEAD --max-time 5`):** `https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json` → **`HTTP 200`**, `https://services.swpc.noaa.gov/products/kyoto-dst.json` → **`HTTP 200`**, sedangkan `https://kp.gfz-potsdam.de/app/json/` → **`000ERR`** (`UPSTREAM_UNAVAILABLE`).
+- `[FAKTA TERVERIFIKASI]` Fallback statis `(2.7, -12.0)` pada `laws/runtime/laws_stlaf_production_runner.py:89–91` tetap dipertahankan hingga pipeline *ingest* aktif terverifikasi.
+
+### 8.2 Inventarisasi & Struktur Biner `*.KPY` / `*.gz` (`2027-01-01T09:46:16Z`)
+- `[FAKTA TERVERIFIKASI]` **`61` subdirektori stasiun** di `/opt/pimes/data/raw`: teratas berdasarkan ukuran adalah `YOG` (`30G`), `LWA` (`22G`), `MLB` (`21G`), `SMG` (`18G`), `KPY` (`16G`), `GSI` (`15G`), `SBG` (`8.9G`), `ALR` (`4.2G`), `GTO` (`3.7G`), dan `TRD` (`3.6G`).
+- `[FAKTA TERVERIFIKASI]` **`.kpy`:** **`28.798`** berkas (`15.811 GiB`, `mtime` `2026-07-17T05:51:48Z` s.d. `2027-01-01T06:38:18Z`), termasuk `5` berkas `S*.KPY` (`S260906.KPY`–`S261229.KPY`) dan `26.957` berkas `F*.KPY` di `Nowrec/` (`F20081204.KPY`–`F24011500.KPY`).
+- `[FAKTA TERVERIFIKASI]` **`.gz`:** **`731`** berkas (`mtime` `2025-11-03T08:33:16Z` s.d. `2027-01-01T06:36:43Z`), didominasi `730` berkas `S*.ALR.gz` di `ALR/SData/*/` (`S250101.ALR.gz`–`S261231.ALR.gz`). Ekstensi dominan lain: `.yog` (`63.609`), `.mlb` (`49.296`), `.smg` (`44.491`), `.lwa` (`42.969`), `.gsi` (`26.546`), `.sbg` (`14.451`).
+- `[FAKTA TERVERIFIKASI]` **Format biner & estimasi laju cuplik (bukan MiniSEED/SAC):**
+  - `KPY/S261229.KPY` (`1.473.123` B, header `0TIR`) dan `ALR/SData/2612/S261231.ALR.gz` (`415.730` B terkompresi / **`1.473.123` B** dekompresi, header `0ALR`) mengikuti rumus **`3 + 1.440 × 1.023`** B → konsisten dengan **`1 Hz` harian** (`86.400` sampel/hari).
+  - `KPY/Nowrec/F20081204.KPY` (`576.004` B = **`4 + 36.000 × 16`** B) mengarah ke rekaman biner **`10 Hz` per jam**.
+- `[TEMUAN/ANOMALI]` Sampel `KPY/S261229.KPY` dipenuhi byte *sentinel* `0x7fff`/`0x7fffff` pada awal dan akhir berkas, sedangkan `KPY/Nowrec/F24011500.KPY` berukuran **`0` byte** (kosong/korup).
+
+### 8.3 Kesenjangan Parser, Kalibrasi & Guardrail
+- `[TEMUAN/ANOMALI]` `/opt/pimes/laws/runtime/core/parser.py:4` baru mengimplementasikan `CSVParser` (komentar: *"Future parsers for NetCDF/miniseed/binary can be added here"*), sehingga arsip biner `S*`/`F*` belum ter-ingest ke `pocc`.
+- `[FAKTA TERVERIFIKASI]` Koordinat `KPY` (`-3.67999, 102.582`) terverifikasi di `laws/runtime/laws_stlaf_production_runner.py:58`. Guardrail inti terjaga: `M0_QUORUM_THRESHOLD = 4`, `notification_dispatcher.py:48` `parse_mode: "HTML"`, `WRN_HIST_20260901_0901001 = 0`, `CRNN_ACTIVE = 0`, serta cabang `backup/encrypted-v95r-20270101T081945Z`, `backup/encrypted-v1-v2-20270101`, dan `mirror/deployprecursor-main-20270101` utuh.
+- `[BELUM TERVERIFIKASI / PERLU TINDAKAN MANUAL]` Pemetaan byte kanal H/D/Z atau X/Y/Z, faktor skala *counts → nT*, kalibrasi/orientasi & *baseline removal* (`processors.py:96` masih stub), persentase *missing/sentinel* menyeluruh per stasiun, aktivasi timer *ingest* NOAA SWPC (`Kp`/`Dst`), serta konektivitas `kp.gfz-potsdam.de` (`000ERR`).
