@@ -23,6 +23,8 @@ logs/
 *.dump
 *.bak
 *.enc
+*.tar
+*.tar.gz
 *.tar.zst
 *.pem
 *.key
