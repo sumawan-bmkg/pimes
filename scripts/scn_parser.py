@@ -12,6 +12,9 @@ logger = logging.getLogger(__name__)
 # STATION BASELINES
 # ============================================================
 
+# [BELUM TERVERIFIKASI / PERLU TINDAKAN MANUAL]
+# STATION_BASELINES di bawah ini bersifat statis/legacy dan belum diverifikasi
+# terhadap lembar kalibrasi/orientasi H/D/Z resmi BMKG.
 STATION_BASELINES = {
     'GTO': {'H': 40000, 'Z': 30000},
     'GSI': {'H': 40000, 'Z': 30000},
@@ -40,6 +43,12 @@ STATION_BASELINES = {
 }
 
 
+# Expected binary archive sizes observed on precursor:/opt/pimes/data/raw
+EXPECTED_DAILY_1HZ_SIZE = 1473123   # 3 + 1440 * 1023 bytes (0TIR / 0ALR)
+KNOWN_HOURLY_10HZ_SIZE = 576004     # 4 + 36000 * 16 bytes (Nowrec/F*)
+INT16_SENTINELS = (32767, -32768)   # 0x7fff / -0x8000 missing-data markers
+
+
 class SCNParser:
 
     def __init__(self):
@@ -50,7 +59,13 @@ class SCNParser:
     # ============================================================
 
     def parse_scn_file(self, filepath, station):
+        """Parse daily 1 Hz binary magnetometer file (raw or .gz).
 
+        [BELUM TERVERIFIKASI / PERLU TINDAKAN MANUAL]
+        Framing blok menit 1.023 byte (header 3 B + 1.440 x 1.023 B) serta
+        faktor skala resmi counts -> nT / orientasi H/D/Z belum dikonfirmasi
+        oleh dokumen resmi instrumen/BMKG.
+        """
         num_seconds = 86400
 
         nan_result = {
@@ -58,6 +73,11 @@ class SCNParser:
             "D": np.full(num_seconds, np.nan, dtype=np.float32),
             "Z": np.full(num_seconds, np.nan, dtype=np.float32),
         }
+
+        # Normalize pathlib.Path (or os.PathLike) to str before .endswith(".gz")
+        filepath = os.fspath(filepath) if not isinstance(filepath, str) else filepath
+        if not isinstance(filepath, str):
+            filepath = str(filepath)
 
         if not os.path.exists(filepath):
 
@@ -74,7 +94,7 @@ class SCNParser:
             if filesize == 0:
 
                 logger.warning(
-                    f"Empty file: {filepath}"
+                    f"[QUARANTINE:EMPTY_FILE] Empty file (0 B): {filepath}"
                 )
 
                 return nan_result
@@ -105,12 +125,25 @@ class SCNParser:
 
                     binary_data = f.read()
 
-            if len(binary_data) == 0:
+            raw_len = len(binary_data)
+            if raw_len == 0:
 
                 logger.warning(
-                    f"No binary content: {filepath}"
+                    f"[QUARANTINE:EMPTY_PAYLOAD] No binary content after read: {filepath}"
                 )
 
+                return nan_result
+
+            if raw_len == KNOWN_HOURLY_10HZ_SIZE:
+                logger.warning(
+                    f"[QUARANTINE:UNSUPPORTED_10HZ_FORMAT] size={raw_len} B matches F* 10 Hz archive: {filepath}"
+                )
+                return nan_result
+
+            if raw_len != EXPECTED_DAILY_1HZ_SIZE:
+                logger.warning(
+                    f"[QUARANTINE:NON_STANDARD_SIZE] size={raw_len} B != expected {EXPECTED_DAILY_1HZ_SIZE} B: {filepath}"
+                )
                 return nan_result
 
             return self._parse_binary_data(
@@ -202,42 +235,18 @@ class SCNParser:
                 break
 
             try:
+                raw_h = struct.unpack("<h", record[0:2])[0]
+                raw_d = struct.unpack("<h", record[2:4])[0]
+                raw_z = struct.unpack("<h", record[4:6])[0]
 
-                h_dev = (
-                    struct.unpack(
-                        "<h",
-                        record[0:2]
-                    )[0]
-                    * 0.1
-                )
+                if raw_h not in INT16_SENTINELS:
+                    h_data[i] = baseline["H"] + (raw_h * 0.1)
 
-                d_dev = (
-                    struct.unpack(
-                        "<h",
-                        record[2:4]
-                    )[0]
-                    * 0.1
-                )
+                if raw_d not in INT16_SENTINELS:
+                    d_data[i] = raw_d * 0.1
 
-                z_dev = (
-                    struct.unpack(
-                        "<h",
-                        record[4:6]
-                    )[0]
-                    * 0.1
-                )
-
-                h_data[i] = (
-                    baseline["H"]
-                    + h_dev
-                )
-
-                d_data[i] = d_dev
-
-                z_data[i] = (
-                    baseline["Z"]
-                    + z_dev
-                )
+                if raw_z not in INT16_SENTINELS:
+                    z_data[i] = baseline["Z"] + (raw_z * 0.1)
 
             except Exception:
                 continue
