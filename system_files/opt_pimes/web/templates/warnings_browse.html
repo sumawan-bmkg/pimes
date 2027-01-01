@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% block title %}Warning Browse — Source-of-Truth{% endblock %}
+{% block head %}
+<style>
+  .browse-table { width:100%; border-collapse:collapse; font-size:0.82rem; }
+  .browse-table th { text-align:left; padding:0.5rem 0.6rem; border-bottom:2px solid var(--border); color:var(--fg3); font-weight:600; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.03em; }
+  .browse-table td { padding:0.5rem 0.6rem; border-bottom:1px solid var(--border); color:var(--fg); vertical-align:middle; }
+  .browse-table tr:hover { background:rgba(88,166,255,0.06); }
+  .level-badge { padding:2px 8px; border-radius:10px; font-size:0.7rem; font-weight:700; text-transform:uppercase; }
+  .level-badge.WARNING { background:rgba(210,153,34,0.2); color:#d29922; }
+  .level-badge.ALERT { background:rgba(248,81,73,0.2); color:#f85149; }
+  .level-badge.INFO { background:rgba(88,166,255,0.2); color:#58a6ff; }
+  .state-badge { padding:2px 6px; border-radius:4px; font-size:0.7rem; font-weight:600; }
+  .state-badge.UPDATED { background:rgba(63,185,80,0.15); color:#3fb950; }
+  .state-badge.ISSUED { background:rgba(88,166,255,0.15); color:#58a6ff; }
+  .state-badge.RETRACTED { background:rgba(110,118,129,0.2); color:#6e7681; }
+  .state-badge.EXPIRED { background:rgba(110,118,129,0.2); color:#6e7681; }
+  .station-chip { display:inline-block; padding:1px 5px; margin:1px; border-radius:3px; font-size:0.68rem; background:rgba(88,166,255,0.1); color:var(--blue); border:1px solid rgba(88,166,255,0.2); }
+  .pagination { display:flex; gap:0.3rem; align-items:center; margin-top:0.75rem; }
+  .pagination a, .pagination span { padding:0.3rem 0.6rem; border-radius:4px; font-size:0.75rem; text-decoration:none; color:var(--fg2); border:1px solid var(--border); }
+  .pagination a:hover { background:rgba(88,166,255,0.15); color:var(--blue); }
+  .pagination .active { background:rgba(88,166,255,0.2); color:var(--blue); font-weight:600; }
+  .filter-bar { display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:1rem; }
+  .filter-bar input, .filter-bar select { background:var(--bg2); color:var(--fg); border:1px solid var(--border); padding:0.35rem 0.6rem; border-radius:4px; font-size:0.8rem; }
+  .empty-state { text-align:center; padding:3rem; color:var(--fg3); }
+</style>
+{% endblock %}
+{% block content %}
+<div style="padding:1.5rem; max-width:1400px; margin:0 auto;">
+
+  <!-- Header -->
+  <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1rem; flex-wrap:wrap; gap:0.5rem;">
+    <div>
+      <h1 style="font-size:1.4rem; margin:0 0 0.2rem 0; font-weight:800; letter-spacing:-0.02em;">
+        ⚠️ WARNING BROWSE — SOURCE-OF-TRUTH
+      </h1>
+      <p style="color:var(--fg3); font-size:0.8rem; margin:0;">
+        pocc.warnings table • Server-side pagination • Semantic field labels
+      </p>
+    </div>
+    <div style="font-size:0.78rem; color:var(--fg2);">
+      Total: <strong style="color:var(--fg);">{{ browse.total }}</strong> warnings
+      &nbsp;|&nbsp; Page {{ browse.page }}/{{ browse.total_pages }}
+    </div>
+  </div>
+
+  <!-- Filter Bar -->
+  <form class="filter-bar" method="get" action="/verification/warnings">
+    <input type="text" name="search" placeholder="Search warning_id, event_id, state, reason..." value="{{ filters.search }}" style="flex:1; min-width:250px;">
+    <select name="level">
+      <option value="">All Levels</option>
+      <option value="WARNING" {% if filters.level == 'WARNING' %}selected{% endif %}>WARNING</option>
+      <option value="ALERT" {% if filters.level == 'ALERT' %}selected{% endif %}>ALERT</option>
+      <option value="INFO" {% if filters.level == 'INFO' %}selected{% endif %}>INFO</option>
+    </select>
+    <select name="state">
+      <option value="">All States</option>
+      <option value="UPDATED" {% if filters.state == 'UPDATED' %}selected{% endif %}>UPDATED</option>
+      <option value="ISSUED" {% if filters.state == 'ISSUED' %}selected{% endif %}>ISSUED</option>
+      <option value="RETRACTED" {% if filters.state == 'RETRACTED' %}selected{% endif %}>RETRACTED</option>
+      <option value="EXPIRED" {% if filters.state == 'EXPIRED' %}selected{% endif %}>EXPIRED</option>
+    </select>
+    <select name="sort">
+      <option value="newest" {% if filters.sort == 'newest' %}selected{% endif %}>Newest First</option>
+      <option value="oldest" {% if filters.sort == 'oldest' %}selected{% endif %}>Oldest First</option>
+    </select>
+    <button type="submit" class="btn btn-primary btn-sm" style="padding:0.35rem 0.8rem; font-size:0.8rem; cursor:pointer;">Filter</button>
+    <a href="/verification/warnings" style="padding:0.35rem 0.8rem; font-size:0.8rem; color:var(--fg3); border:1px solid var(--border); border-radius:4px; text-decoration:none;">Reset</a>
+  </form>
+
+  <!-- Table -->
+  {% if browse.warnings %}
+  <div style="overflow-x:auto; border:1px solid var(--border); border-radius:6px;">
+    <table class="browse-table">
+      <thead>
+        <tr>
+          <th>Warning ID</th>
+          <th>Event ID</th>
+          <th>Level</th>
+          <th>P<sub>peak</sub></th>
+          <th>State</th>
+          <th>Stations</th>
+          <th>Reason</th>
+          <th>Issued At</th>
+          <th>Verified At</th>
+          <th>Retracted At</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for w in browse.warnings %}
+        <tr>
+          <td style="font-family:monospace; font-size:0.78rem;">{{ w.warning_id }}</td>
+          <td style="font-family:monospace; font-size:0.78rem;">{{ w.event_id }}</td>
+          <td><span class="level-badge {{ w.level }}">{{ w.level }}</span></td>
+          <td style="font-weight:600;">{{ "%.4f"|format(w.probability) if w.probability else '—' }}</td>
+          <td><span class="state-badge {{ w.state }}">{{ w.state }}</span></td>
+          <td>
+            {% for s in w.stations %}<span class="station-chip">{{ s }}</span>{% endfor %}
+            {% if not w.stations %}—{% endif %}
+          </td>
+          <td style="max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--fg2);" title="{{ w.reason }}">{{ w.reason or '—' }}</td>
+          <td style="font-size:0.75rem; color:var(--fg2);">{{ w.issued_at or '—' }}</td>
+          <td style="font-size:0.75rem; color:var(--fg2);">{{ w.verified_at or '—' }}</td>
+          <td style="font-size:0.75rem; color:var(--fg2);">{{ w.retracted_at or '—' }}</td>
+          <td>
+            <a href="/verification/warning/{{ w.warning_id }}" style="color:var(--blue); text-decoration:none; font-size:0.78rem; font-weight:600;">Explore →</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  {% if browse.total_pages > 1 %}
+  <div class="pagination">
+    {% if browse.page > 1 %}
+    <a href="?page={{ browse.page - 1 }}&search={{ filters.search }}&level={{ filters.level }}&state={{ filters.state }}&sort={{ filters.sort }}">← Prev</a>
+    {% endif %}
+    {% for p in range(1, browse.total_pages + 1) %}
+      {% if p == browse.page %}
+        <span class="active">{{ p }}</span>
+      {% elif p <= 3 or p > browse.total_pages - 3 or (p >= browse.page - 1 and p <= browse.page + 1) %}
+        <a href="?page={{ p }}&search={{ filters.search }}&level={{ filters.level }}&state={{ filters.state }}&sort={{ filters.sort }}">{{ p }}</a>
+      {% elif p == 4 or p == browse.total_pages - 3 %}
+        <span style="color:var(--fg3);">…</span>
+      {% endif %}
+    {% endfor %}
+    {% if browse.page < browse.total_pages %}
+    <a href="?page={{ browse.page + 1 }}&search={{ filters.search }}&level={{ filters.level }}&state={{ filters.state }}&sort={{ filters.sort }}">Next →</a>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  {% else %}
+  <div class="empty-state" style="border:1px solid var(--border); border-radius:6px; margin-top:1rem;">
+    <div style="font-size:2rem; margin-bottom:0.5rem;">📭</div>
+    <div style="font-size:1rem; font-weight:600; margin-bottom:0.3rem;">No Warnings Found</div>
+    <div style="font-size:0.82rem;">No warnings match the current filters. Try adjusting your search criteria.</div>
+  </div>
+  {% endif %}
+
+  <!-- Source-of-Truth Legend -->
+  <div style="margin-top:1.5rem; padding:0.75rem 1rem; background:var(--bg2); border:1px solid var(--border); border-radius:6px; font-size:0.72rem; color:var(--fg3);">
+    <strong style="color:var(--fg2);">Source of Truth:</strong>
+    Table <code>pocc.warnings</code> (PostgreSQL 14)
+    &nbsp;|&nbsp; Columns: <code>warning_id, event_id, level, probability, state, stations (text[]), reason, issued_at, expired_at, verified_at, retracted_at</code>
+    &nbsp;|&nbsp; No hardcoded/mock data. All values from database.
+  </div>
+</div>
+{% endblock %}

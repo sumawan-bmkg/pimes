@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Data Quality Center{% endblock %}
+{% block content %}
+<div class="card-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+  <div>
+    <h1 style="font-size:1.4rem; margin:0 0 0.2rem 0;">DATA QUALITY CENTER</h1>
+    <p style="color:var(--fg3); font-size:0.8rem; margin:0;">Real-time geomagnetic raw 1-Hz SCN continuity & parser health across stations</p>
+  </div>
+  <button class="btn btn-primary" onclick="loadDataQuality()">Refresh Quality</button>
+</div>
+
+<div class="grid grid-3" style="margin-bottom:1.5rem;">
+  <div class="card"><div class="card-title">Active Stations</div><div class="card-value green" id="cntActive">—</div></div>
+  <div class="card"><div class="card-title">Degraded Stations</div><div class="card-value yellow" id="cntDegraded">—</div></div>
+  <div class="card"><div class="card-title">Offline Stations</div><div class="card-value red" id="cntOffline">—</div></div>
+</div>
+
+<div class="card">
+  <div class="card-header"><div class="card-title">Station Observational Continuity (1-Hz SCN Files)</div></div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Station</th>
+          <th>Status</th>
+          <th>Latest File</th>
+          <th>Size</th>
+          <th>Sample Count</th>
+          <th>Continuity</th>
+          <th>ST-LAF Prior</th>
+        </tr>
+      </thead>
+      <tbody id="dqTableBody">
+        <tr><td colspan="7" style="text-align:center; padding:1.5rem;">Scanning filesystem...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function loadDataQuality() {
+  try {
+    const res = await fetch('/api/data-quality/stations');
+    const d = await res.json();
+    document.getElementById('cntActive').textContent = d.active_stations || 0;
+    document.getElementById('cntDegraded').textContent = d.degraded_stations || 0;
+    document.getElementById('cntOffline').textContent = d.offline_stations || 0;
+
+    const tbody = document.getElementById('dqTableBody');
+    tbody.innerHTML = (d.stations || []).map(s => `
+      <tr>
+        <td><strong>${s.station}</strong></td>
+        <td><span class="badge badge-${s.status === 'HEALTHY' ? 'green' : s.status === 'DEGRADED' ? 'yellow' : 'red'}">${s.status}</span></td>
+        <td><code style="font-size:0.75rem;">${s.file_name || '—'}</code></td>
+        <td>${s.file_size_bytes ? (s.file_size_bytes/1024/1024).toFixed(2) + ' MB' : '0 B'}</td>
+        <td><strong>${s.sample_count ? s.sample_count.toLocaleString() : 0}</strong></td>
+        <td><span class="badge badge-${s.continuity === '100% COMPLETE' ? 'green' : 'yellow'}">${s.continuity}</span></td>
+        <td><span class="badge badge-blue">AVAILABLE (360°)</span></td>
+      </tr>
+    `).join('');
+  } catch(e) {
+    console.error(e);
+  }
+}
+window.onload = loadDataQuality;
+</script>
+{% endblock %}

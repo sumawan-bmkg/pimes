@@ -1,0 +1,473 @@
+{% extends "base.html" %}
+
+{% block title %}Help & Interpretation Center — PIMES V9.5-R{% endblock %}
+
+{% block head %}
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+  .help-hero { background: linear-gradient(135deg, #161b22 0%, #0d1117 100%); border: 1px solid var(--border); border-radius: 8px; padding: 2rem; margin-bottom: 2rem; }
+  .help-badge { display: inline-block; padding: 0.25rem 0.6rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; margin-right: 0.5rem; margin-bottom: 0.5rem; }
+  .badge-frozen { background: rgba(88,166,255,0.15); color: var(--blue); border: 1px solid rgba(88,166,255,0.3); }
+  .badge-authority { background: rgba(63,185,80,0.15); color: var(--green); border: 1px solid rgba(63,185,80,0.3); }
+  .badge-warning { background: rgba(210,153,34,0.15); color: var(--yellow); border: 1px solid rgba(210,153,34,0.3); }
+  .badge-boundary { background: rgba(248,81,73,0.15); color: var(--red); border: 1px solid rgba(248,81,73,0.3); }
+  
+  .quick-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+  .quick-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; padding: 1.25rem; transition: transform 0.2s, border-color 0.2s; text-decoration: none; color: var(--fg); display: block; }
+  .quick-card:hover { transform: translateY(-2px); border-color: var(--blue); }
+  .quick-card h4 { margin: 0 0 0.5rem 0; color: var(--blue); font-size: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+  .quick-card p { margin: 0; font-size: 0.85rem; color: var(--fg2); line-height: 1.4; }
+  
+  .section-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem; }
+  .section-header { display: flex; justify-content: space-between; align-items: center; cursor: pointer; user-select: none; }
+  .section-header h3 { margin: 0; font-size: 1.15rem; color: #f0f6fc; display: flex; align-items: center; gap: 0.6rem; }
+  .section-body { margin-top: 1.25rem; font-size: 0.9rem; line-height: 1.6; color: var(--fg); border-top: 1px solid var(--border); padding-top: 1.25rem; }
+  
+  .pipeline-flow { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: center; background: #090d13; padding: 1rem; border-radius: 6px; border: 1px solid var(--border); margin: 1rem 0; }
+  .flow-step { background: #161b22; border: 1px solid var(--border); padding: 0.5rem 0.75rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; text-align: center; }
+  .flow-arrow { color: var(--blue); font-weight: bold; }
+  
+  .boundary-box { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
+  .can-claim { background: rgba(63,185,80,0.08); border: 1px solid rgba(63,185,80,0.3); border-radius: 6px; padding: 1rem; }
+  .cannot-claim { background: rgba(248,81,73,0.08); border: 1px solid rgba(248,81,73,0.3); border-radius: 6px; padding: 1rem; }
+  .can-claim h4 { color: var(--green); margin-top: 0; }
+  .cannot-claim h4 { color: var(--red); margin-top: 0; }
+  .boundary-list { list-style: none; padding-left: 0; margin: 0; font-size: 0.85rem; }
+  .boundary-list li { margin-bottom: 0.4rem; display: flex; gap: 0.5rem; }
+  
+  .data-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin: 1rem 0; }
+  .data-table th, .data-table td { border: 1px solid var(--border); padding: 0.6rem 0.8rem; text-align: left; }
+  .data-table th { background: #0d1117; color: var(--fg2); }
+  .data-table tr:nth-child(even) { background: rgba(255,255,255,0.02); }
+  
+  .callout-rule { border-left: 4px solid var(--blue); background: rgba(88,166,255,0.08); padding: 0.8rem 1rem; margin: 0.75rem 0; border-radius: 0 4px 4px 0; }
+  .callout-rule strong { color: var(--blue); }
+  
+  .search-input { width: 100%; padding: 0.6rem 1rem; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; color: var(--fg); font-size: 0.9rem; margin-bottom: 1rem; }
+  .search-input:focus { outline: none; border-color: var(--blue); }
+  
+  .btn-action { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--blue); color: #0d1117; padding: 0.5rem 1rem; border-radius: 4px; font-weight: 600; text-decoration: none; font-size: 0.85rem; margin-top: 0.5rem; }
+  .btn-action:hover { background: #79b8ff; }
+  
+  @media (max-width: 768px) {
+    .boundary-box { grid-template-columns: 1fr; }
+    .pipeline-flow { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="help-hero">
+  <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.5rem;">
+    <span class="help-badge badge-frozen"><i class="fas fa-lock mr-1"></i> FROZEN SCIENTIFIC CORE</span>
+    <span class="help-badge badge-authority"><i class="fas fa-gavel mr-1"></i> SOLE AUTHORITY: M0</span>
+    <span class="help-badge badge-warning"><i class="fas fa-satellite mr-1"></i> GROUND TRUTH: POST-HOC</span>
+    <span class="help-badge badge-boundary"><i class="fas fa-shield-alt mr-1"></i> CLAIM BOUNDED</span>
+  </div>
+  <h1 style="font-size: 1.8rem; margin: 0.5rem 0; color: #f0f6fc;">PIMES V9.5-R HELP & INTERPRETATION CENTER</h1>
+  <p style="color: var(--fg2); font-size: 0.95rem; margin: 0 0 1rem 0; max-width: 900px;">
+    Panduan komprehensif membaca hasil analisis, status operasional, Anomaly ID, indikator multi-stasiun, keputusan M0, Ground Truth, dan evidence forensik PIMES V9.5-R.
+  </p>
+  
+  <div style="background: rgba(210,153,34,0.1); border: 1px solid rgba(210,153,34,0.3); padding: 0.75rem 1rem; border-radius: 6px; font-size: 0.85rem; color: #e3b341;">
+    <strong>PRINSIP DASAR:</strong> PIMES merupakan sistem pemantauan indikator anomali geomagnetik dan decision-support operasional. <em>PIMES tidak mengklaim prediksi gempa deterministik.</em>
+  </div>
+
+  <div class="quick-cards">
+    <a href="#quick-start" class="quick-card">
+      <h4><i class="fas fa-user-cog"></i> Operator Mode</h4>
+      <p>Panduan langkah demi langkah memantau status kesehatan sistem, membaca Anomaly Explorer, dan memverifikasi gate keputusan M0.</p>
+    </a>
+    <a href="#scientific-core" class="quick-card">
+      <h4><i class="fas fa-microscope"></i> Researcher Mode</h4>
+      <p>Penjelasan matematis LAWS 128D, ST-LAF, Directional Transfer Analysis (DCA), Bayesian prior KDE, dan evaluasi kalibrasi.</p>
+    </a>
+    <a href="#examiner-guide" class="quick-card">
+      <h4><i class="fas fa-graduation-cap"></i> Examiner / Auditor</h4>
+      <p>Prosedur audit forensik, verifikasi hash SHA256 frozen core, penelusuran reference case, dan batasan klaim untuk sidang disertasi.</p>
+    </a>
+  </div>
+</div>
+
+<!-- 5 LANGKAH MEMBACA PIMES -->
+<div class="section-card" id="quick-start">
+  <div class="section-header">
+    <h3><i class="fas fa-list-ol" style="color:var(--blue);"></i> 5 Langkah Membaca Hasil PIMES</h3>
+  </div>
+  <div class="section-body">
+    <div class="pipeline-flow">
+      <div class="flow-step"><i class="fas fa-heartbeat"></i> 1. System Health</div>
+      <div class="flow-arrow"><i class="fas fa-arrow-right"></i></div>
+      <div class="flow-step"><i class="fas fa-microchip"></i> 2. Anomaly Explorer</div>
+      <div class="flow-arrow"><i class="fas fa-arrow-right"></i></div>
+      <div class="flow-step"><i class="fas fa-bell"></i> 3. M0 (WATCH / Warning)</div>
+      <div class="flow-arrow"><i class="fas fa-arrow-right"></i></div>
+      <div class="flow-step"><i class="fas fa-fingerprint"></i> 4. Buka Anomaly ID</div>
+      <div class="flow-arrow"><i class="fas fa-arrow-right"></i></div>
+      <div class="flow-step"><i class="fas fa-satellite"></i> 5. Ground Truth & Evidence</div>
+    </div>
+    <ol style="padding-left: 1.2rem; margin-top: 1rem;">
+      <li style="margin-bottom: 0.5rem;"><strong>Periksa System Health:</strong> Pastikan pipeline harian berstatus PASS dan koneksi database PostgreSQL <code>pocc</code> aktif.</li>
+      <li style="margin-bottom: 0.5rem;"><strong>Buka Anomaly Explorer:</strong> Tinjau record anomali operasional yang terdaftar dalam Master Canonical Anomaly Registry.</li>
+      <li style="margin-bottom: 0.5rem;"><strong>Periksa Status Keputusan M0:</strong> Identifikasi apakah anomali berada dalam status pemantauan (<em>WATCH</em>) atau telah memenuhi seluruh gate operasional untuk <em>FORMAL WARNING</em>.</li>
+      <li style="margin-bottom: 0.5rem;"><strong>Buka Anomaly ID (<code>ANM-...</code>):</strong> Telusuri kontribusi multi-stasiun (ST-LAF), representasi laten LAWS, dan jejak tahapan (<em>stage trace</em>).</li>
+      <li style="margin-bottom: 0.5rem;"><strong>Tinjau Ground Truth & Evidence:</strong> Periksa korespondensi katalog gempa BMKG pasca-kejadian (<em>post-hoc</em>) dan paket verifikasi forensik terkait.</li>
+    </ol>
+  </div>
+</div>
+
+<!-- APA ITU PIMES & ANOMALY ID -->
+<div class="section-card">
+  <div class="section-header">
+    <h3><i class="fas fa-info-circle" style="color:var(--green);"></i> Apa itu PIMES & Anomaly ID?</h3>
+  </div>
+  <div class="section-body">
+    <p>
+      <strong>PIMES (Precursor Intelligence & Monitoring Expert System) V9.5-R</strong> adalah sistem pemantauan indikator anomali geomagnetik yang memproses observasi geomagnetik 1-Hz dari 13 stasiun fisik BMKG, membangun representasi laten melalui model LAWS, mengkuantifikasi anomali stasiun melalui ST-LAF, menggabungkan evidence multi-stasiun, dan menghasilkan keputusan operasional melalui M0.
+    </p>
+    <div class="callout-rule">
+      <strong>Prinsip Penting:</strong> PIMES bukan sistem prediksi gempa deterministik. PIMES menyediakan decision-support kuantitatif dan bukti multi-stasiun yang dapat diaudit secara forensik.
+    </div>
+    
+    <h4 style="margin-top:1.5rem; color:#f0f6fc;"><i class="fas fa-barcode"></i> Struktur Anomaly ID (<code>ANM-XXXXXXXXXX</code>)</h4>
+    <p>
+      Setiap analisis anomali operasional yang terekam dalam canonical registry memiliki pengenal unik berformat <code>ANM-bd794a2e9a</code>. Anomaly ID adalah kunci navigasi utama yang menghubungkan:
+    </p>
+    <ul>
+      <li><strong>Station Evidence:</strong> Nilai kuantifikasi ST-LAF per stasiun kontributor.</li>
+      <li><strong>Stage Trace:</strong> Rekam jejak eksekusi tahapan pipeline (QC &rarr; LAWS &rarr; ST-LAF &rarr; Fusion &rarr; M0).</li>
+      <li><strong>Event Linkage:</strong> Tautan opsional ke kluster fused event (<code>EVT-...</code>).</li>
+      <li><strong>Warning Linkage:</strong> Tautan opsional ke rekam formal warning M0 (<code>WRN-...</code>).</li>
+      <li><strong>Ground Truth Match:</strong> Tautan korespondensi gempa BMKG pasca-kejadian (<code>BMKG-...</code>).</li>
+    </ul>
+    <p style="color:var(--yellow); font-size:0.85rem;">
+      <i class="fas fa-exclamation-circle"></i> <em>Catatan:</em> Anomaly ID bukan ID gempa BMKG. Munculnya suatu Anomaly record tidak secara otomatis berarti terjadi gempa bumi atau diterbitkannya peringatan formal.
+    </p>
+  </div>
+</div>
+
+<!-- GLOSSARY STATUS OPERASIONAL -->
+<div class="section-card">
+  <div class="section-header">
+    <h3><i class="fas fa-table" style="color:var(--yellow);"></i> Memahami Status & Indikator Sistem</h3>
+  </div>
+  <div class="section-body">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Status / Indikator</th>
+          <th>Arti Operasional Sebenarnya</th>
+          <th>Bukan / Tidak Boleh Diartikan Sebagai</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong style="color:var(--red);">FORMAL WARNING</strong></td>
+          <td>Keputusan operasional M0 yang memenuhi seluruh gate konsensus multi-stasiun ($P_{	ext{peak}} \ge 0.75$, quorum $\ge 4$).</td>
+          <td>Bukan jaminan atau prediksi deterministik bahwa gempa bumi pasti terjadi.</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--yellow);">WATCH</strong></td>
+          <td>Status pemantauan operasional aktif saat evidence stasiun terdeteksi ($P_{	ext{fused}} \ge 0.20$).</td>
+          <td>Bukan peringatan formal dan bukan konfirmasi kejadian gempa bumi.</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--blue);">OAF (SHADOW)</strong></td>
+          <td>Sinyal analisis/pembanding counterfactual dengan Authority = 0 (tidak mengubah M0).</td>
+          <td>Bukan sistem peringatan produksi mandiri.</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--green);">GROUND TRUTH MATCH</strong></td>
+          <td>Korespondensi temporal dan spasial pasca-kejadian dengan katalog seismik BMKG.</td>
+          <td>Bukan bukti hubungan kausal mutlak prekursori geomagnetik.</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--fg3);">BINARY DETECTOR</strong></td>
+          <td>Status: <code>NOT_AVAILABLE_IN_PRODUCTION_DATASET</code>.</td>
+          <td>Bukan modul yang sengaja disembunyikan; diungkapkan secara transparan.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- METRIC & SCORE INTERPRETATION: P_FUSED, P_PEAK, QUORUM -->
+<div class="section-card">
+  <div class="section-header">
+    <h3><i class="fas fa-calculator" style="color:var(--blue);"></i> Interpretasi Skor Operasional ($P_{	ext{fused}}$, $P_{	ext{peak}}$, Quorum)</h3>
+  </div>
+  <div class="section-body">
+    <div class="callout-rule">
+      <strong>KONSTITUSI ILMIAH 1:</strong> Operational Score &ne; Calibrated Earthquake Probability. Nilai $P_{	ext{fused}} = 0.65$ atau $P_{	ext{peak}} = 0.75$ tidak boleh dikonversi menjadi probabilitas gempa 65% atau 75%.
+    </div>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 1rem;">
+      <div style="background:#0d1117; padding:1rem; border-radius:6px; border:1px solid var(--border);">
+        <h4 style="color:var(--blue); margin-top:0;">\(P_{	ext{fused}}\) (Fused Operational Score)</h4>
+        <p style="font-size:0.85rem; color:var(--fg2);">
+          Skor penggabungan spasial multi-stasiun yang mengukur konsistensi evidence di seluruh jaringan observasi. Kriteria monitoring operasional: \(P_{	ext{fused}} \ge 0.20\).
+        </p>
+      </div>
+      <div style="background:#0d1117; padding:1rem; border-radius:6px; border:1px solid var(--border);">
+        <h4 style="color:var(--red); margin-top:0;">\(P_{	ext{peak}}\) (Peak Operational Score)</h4>
+        <p style="font-size:0.85rem; color:var(--fg2);">
+          Nilai puncak evidence operasional pada kluster stasiun. Digunakan sebagai gate elevasi formal warning: \(P_{	ext{peak}} \ge 0.75\).
+        </p>
+      </div>
+      <div style="background:#0d1117; padding:1rem; border-radius:6px; border:1px solid var(--border);">
+        <h4 style="color:var(--green); margin-top:0;">Quorum (Contributing Stations)</h4>
+        <p style="font-size:0.85rem; color:var(--fg2);">
+          Jumlah stasiun observasi fisik independen yang memenuhi ambang batas aktivitas. Contoh: Quorum = 4 berarti 4 stasiun fisik terverifikasi berkontribusi pada evidence.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- METHODOLOGICAL FOUNDATION: LAWS, ST-LAF, DCA, BAYESIAN -->
+<div class="section-card" id="scientific-core">
+  <div class="section-header">
+    <h3><i class="fas fa-atom" style="color:var(--purple);"></i> Dasar Ilmiah: LAWS, ST-LAF, DCA & Bayesian Context</h3>
+  </div>
+  <div class="section-body">
+    <h4 style="color:#f0f6fc;"><i class="fas fa-brain"></i> 1. LAWS (Latent Anomaly Representation)</h4>
+    <p>
+      LAWS (<em>Latent Anomaly Representation Engine</em>) menggunakan arsitektur champion <code>laws-v9.5-champion</code> berbasis ONNX CPU untuk mengekstraksi tensor observasi geomagnetik \([1, 3, 128, 1440]\) menjadi representasi laten 128 dimensi yang ternormalisasi. LAWS tidak secara langsung mengeluarkan estimasi magnitudo atau koordinat episentrum gempa.
+    </p>
+    
+    <h4 style="color:#f0f6fc; margin-top:1.5rem;"><i class="fas fa-chart-bar"></i> 2. ST-LAF (Station Activity Index)</h4>
+    <p>
+      ST-LAF mengkuantifikasi variabilitas medan geomagnetik lokal pada stasiun observasi:
+    </p>
+    <div style="background:#0d1117; padding:0.75rem 1rem; border-radius:6px; font-family:monospace; margin:0.5rem 0;">
+      activity_raw = std(v) &times; 100<br>
+      activity_index = min(100, max(0, activity_raw &times; 2.5)) = std(v) &times; 250<br>
+      Ambang Batas Operasional Anomali: <strong>0.3714</strong>
+    </div>
+    
+    <h4 style="color:#f0f6fc; margin-top:1.5rem;"><i class="fas fa-compass"></i> 3. DCA (Directional / Transfer-Function Analysis)</h4>
+    <p>
+      DCA mengestimasi respons arah medan/induksi berdasarkan formulasi transfer function Hattori:
+    </p>
+    <div style="background:#0d1117; padding:0.75rem 1rem; border-radius:6px; margin:0.5rem 0;">
+      \[\Delta Z(\omega) = A(\omega)\Delta X(\omega) + B(\omega)\Delta Y(\omega)\]
+      \[\mathbf{m} = (\mathbf{G}^T\mathbf{G})^{-1}\mathbf{G}^Toldsymbol{\delta}\]
+      \[	ext{Amp} = \sqrt{A_r^2 + B_r^2}, \quad 	ext{Dir} = 	ext{atan2}(B_r, A_r)\]
+    </div>
+    <div class="callout-rule">
+      <strong>KONSTITUSI ILMIAH 2:</strong> DCA Direction &ne; Direct Epicenter Azimuth. Vektor DCA merepresentasikan arah respons konduktivitas/polarisasi lokal stasiun, bukan penunjuk arah episentrum gempa bumi.
+    </div>
+
+    <h4 style="color:#f0f6fc; margin-top:1.5rem;"><i class="fas fa-layer-group"></i> 4. Bayesian Spatial Context & Status Kalibrasi</h4>
+    <p>
+      Prior spasial <code>BMKG_SEISMICITY_KDE_V1</code> menggunakan 2D Gaussian KDE dengan configured bandwidth \(h = 0.75^\circ\). Skor spatial evidence (misalnya 0.9000) adalah prior-weighted evidence score.
+    </p>
+    <p>
+      <strong>Hasil Evaluasi Kalibrasi Probabilitas:</strong> Evaluasi pada kohor \(M \ge 4.5\), \(D \le 350	ext{ km}\), \(	au = 14	ext{ hari}\) (122 peluang prakiraan, 68 event positif) menghasilkan Brier Score 0.3433 dan NLL 1.0209 (Calibrated logistic: Brier 0.2449, NLL 0.6829, Brier Skill Score 0.0000 relatif terhadap baseline klimatologis). Status ilmiah resmi: <code>NOT_CALIBRATED</code>. Karena itu, spatial evidence tidak dioperasikan sebagai probabilitas terkalibrasi.
+    </p>
+  </div>
+</div>
+
+<!-- CANONICAL REFERENCE CASE STUDY -->
+<div class="section-card">
+  <div class="section-header">
+    <h3><i class="fas fa-file-alt" style="color:var(--green);"></i> Contoh Kasus Referensi: WRN-bd794a2e9a</h3>
+  </div>
+  <div class="section-body">
+    <p>Berikut adalah contoh pembacaan satu rekam formal warning historis dalam database produksi:</p>
+    <table class="data-table">
+      <tbody>
+        <tr><td><strong>Warning ID / Anomaly ID</strong></td><td><code>WRN-bd794a2e9a</code> / <code>ANM-bd794a2e9a</code></td></tr>
+        <tr><td><strong>Fused Event ID</strong></td><td><code>EVT-b449a8647b</code></td></tr>
+        <tr><td><strong>Skor Operasional M0</strong></td><td>\(P_{	ext{peak}} = 0.7500\), \(P_{	ext{fused}} = 0.6468\), Quorum = 4 (CLP, LPS, SKB, TRT)</td></tr>
+        <tr><td><strong>Waktu Lead Operasional</strong></td><td>9.38 jam sebelum kejadian</td></tr>
+        <tr><td><strong>Ground Truth BMKG Pasca-Kejadian</strong></td><td><code>BMKG-20260901105310-5b2331</code> (M4.30 Cianjur, Jabar)</td></tr>
+        <tr><td><strong>DCA Estimated Vector</strong></td><td>278.4&deg; (Non-direct pointing to epicenter)</td></tr>
+        <tr><td><strong>Kesimpulan Evaluasi Ilmiah</strong></td><td>
+          <span style="color:var(--green);">Operational Validity: PASS</span> | 
+          <span style="color:var(--green);">BMKG Correspondence: CONFIRMED</span> | 
+          <span style="color:var(--yellow);">Causal Precursor: NOT ESTABLISHED</span> | 
+          <span style="color:var(--red);">Deterministic Prediction: NOT SUPPORTED</span>
+        </td></tr>
+      </tbody>
+    </table>
+    <div class="callout-rule">
+      <strong>KONSTITUSI ILMIAH 3:</strong> Ground Truth Match &ne; Causal Precursor Proof. Korespondensi pasca-kejadian dengan satu kejadian gempa bumi tidak membuktikan hubungan sebab-akibat prekursori.
+    </div>
+  </div>
+</div>
+
+<!-- COMMON MISINTERPRETATIONS & CLAIM BOUNDARIES -->
+<div class="section-card">
+  <div class="section-header">
+    <h3><i class="fas fa-shield-alt" style="color:var(--red);"></i> Jangan Salah Membaca PIMES & Batasan Klaim</h3>
+  </div>
+  <div class="section-body">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Interpretasi Keliru (SALAH)</th>
+          <th>Interpretasi Ilmiah & Operasional yang Benar</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="color:var(--red);"><i class="fas fa-times mr-1"></i> "P_peak 0.75 = Peluang gempa 75%"</td>
+          <td style="color:var(--green);"><i class="fas fa-check mr-1"></i> \(P_{	ext{peak}} = 0.75\) adalah decision gate threshold operasional M0.</td>
+        </tr>
+        <tr>
+          <td style="color:var(--red);"><i class="fas fa-times mr-1"></i> "81 Anomaly = 81 Gempa yang diprediksi"</td>
+          <td style="color:var(--green);"><i class="fas fa-check mr-1"></i> Anomali adalah indikator fluktuasi geomagnetik, bukan kejadian gempa.</td>
+        </tr>
+        <tr>
+          <td style="color:var(--red);"><i class="fas fa-times mr-1"></i> "DCA 278&deg; = Episentrum berada di barat"</td>
+          <td style="color:var(--green);"><i class="fas fa-check mr-1"></i> DCA adalah estimasi arah induksi/polarisasi medan elektromagnetik stasiun.</td>
+        </tr>
+        <tr>
+          <td style="color:var(--red);"><i class="fas fa-times mr-1"></i> "Jangkauan &le; 250 km = Radius prediksi pasti"</td>
+          <td style="color:var(--green);"><i class="fas fa-check mr-1"></i> 250 km adalah batas kohor evaluasi observasional primer.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="boundary-box">
+      <div class="can-claim">
+        <h4><i class="fas fa-check-circle"></i> Yang DAPAT Diklaim PIMES</h4>
+        <ul class="boundary-list">
+          <li><i class="fas fa-check text-green"></i> Indikator anomali geomagnetik ULF (0.001&ndash;0.1 Hz)</li>
+          <li><i class="fas fa-check text-green"></i> Kuantifikasi aktivitas stasiun melalui ST-LAF</li>
+          <li><i class="fas fa-check text-green"></i> Fusi spasial evidence multi-stasiun</li>
+          <li><i class="fas fa-check text-green"></i> Sistem pendukung keputusan operasional (M0)</li>
+          <li><i class="fas fa-check text-green"></i> Korespondensi pasca-kejadian dengan data BMKG</li>
+          <li><i class="fas fa-check text-green"></i> Integritas pipeline dan audit forensik hash</li>
+        </ul>
+      </div>
+      <div class="cannot-claim">
+        <h4><i class="fas fa-times-circle"></i> Yang TIDAK DAPAT Diklaim PIMES</h4>
+        <ul class="boundary-list">
+          <li><i class="fas fa-times text-red"></i> Prediksi gempa bumi deterministik</li>
+          <li><i class="fas fa-times text-red"></i> Jaminan waktu, lokasi, atau terjadinya gempa</li>
+          <li><i class="fas fa-times text-red"></i> Probabilitas gempa bumi terkalibrasi dari \(P_{	ext{peak}}\)</li>
+          <li><i class="fas fa-times text-red"></i> Penentuan episentrum langsung melalui DCA</li>
+          <li><i class="fas fa-times text-red"></i> Prediksi magnitudo langsung pada LAWS champion</li>
+          <li><i class="fas fa-times text-red"></i> Bukti hubungan kausal prekursori dari satu kasus</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW TO USE EACH PUBLIC INTERFACE -->
+<div class="section-card">
+  <div class="section-header">
+    <h3><i class="fas fa-compass" style="color:var(--blue);"></i> Panduan Navigasi & Fitur Platform</h3>
+  </div>
+  <div class="section-body">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1rem;">
+      <div style="background:#0d1117; padding:1rem; border-radius:6px; border:1px solid var(--border);">
+        <h4 style="margin-top:0; color:var(--blue);"><i class="fas fa-bell"></i> Warning Center</h4>
+        <p style="font-size:0.85rem; color:var(--fg2);">Authoritative public record untuk melihat status keputusan M0, quorum stasiun, dan timeline warning resmi.</p>
+        <a href="/warning-center" class="btn-action"><i class="fas fa-external-link-alt"></i> Buka Warning Center</a>
+      </div>
+      <div style="background:#0d1117; padding:1rem; border-radius:6px; border:1px solid var(--border);">
+        <h4 style="margin-top:0; color:var(--green);"><i class="fas fa-microchip"></i> Anomaly Explorer</h4>
+        <p style="font-size:0.85rem; color:var(--fg2);">Jelajahi seluruh canonical anomaly records, filter berdasarkan jarak, stasiun kontributor, atau status M0.</p>
+        <a href="/anomalies" class="btn-action"><i class="fas fa-external-link-alt"></i> Buka Anomaly Explorer</a>
+      </div>
+      <div style="background:#0d1117; padding:1rem; border-radius:6px; border:1px solid var(--border);">
+        <h4 style="margin-top:0; color:var(--yellow);"><i class="fas fa-map-marked-alt"></i> Smart Map</h4>
+        <p style="font-size:0.85rem; color:var(--fg2);">Visualisasi geospasial 13 stasiun aktif, layer anomali, vektor DCA, dan konteks radius observasional.</p>
+        <a href="/smart-map" class="btn-action"><i class="fas fa-external-link-alt"></i> Buka Smart Map</a>
+      </div>
+      <div style="background:#0d1117; padding:1rem; border-radius:6px; border:1px solid var(--border);">
+        <h4 style="margin-top:0; color:var(--purple);"><i class="fas fa-shield-alt"></i> Audit & Evidence</h4>
+        <p style="font-size:0.85rem; color:var(--fg2);">Akses verifikasi hash kriptografi SHA256 frozen core, paket forensik, dan laporan integritas database.</p>
+        <a href="/audit" class="btn-action"><i class="fas fa-external-link-alt"></i> Buka Halaman Audit</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EXAMINER / DISSERTATION AUDIT GUIDE -->
+<div class="section-card" id="examiner-guide">
+  <div class="section-header">
+    <h3><i class="fas fa-graduation-cap" style="color:var(--yellow);"></i> Panduan Penguji Sidang Disertasi & Auditor Forensik</h3>
+  </div>
+  <div class="section-body">
+    <p>Untuk menelusuri reproduktibilitas ilmiah dan integritas forensik platform PIMES V9.5-R, ikuti urutan verifikasi berikut:</p>
+    <ol style="padding-left:1.2rem; font-size:0.9rem;">
+      <li style="margin-bottom:0.5rem;"><strong>Buka Scientific Method (<code>/scientific-method</code>):</strong> Periksa 20 bab metodologi, formulasi matematis, status uncalibrated spatial evidence, dan pemisahan kohor Stream A (1,817 benchmark) &ne; Stream B (501 anomaly registry) &ne; 699 forensic cohort.</li>
+      <li style="margin-bottom:0.5rem;"><strong>Buka Audit (<code>/audit</code>):</strong> Verifikasi bit-exact SHA256 hashes untuk <code>laws-v9.5-champion</code>, <code>station_activity.py</code>, priors, dan station registry.</li>
+      <li style="margin-bottom:0.5rem;"><strong>Buka Warning Center (<code>/warning-center</code>):</strong> Periksa rekam formal warning kanonikal <code>WRN-bd794a2e9a</code> beserta bukti konsensus 4 stasiun.</li>
+      <li style="margin-bottom:0.5rem;"><strong>Buka Anomaly Explorer (<code>/anomalies/ANM-bd794a2e9a</code>):</strong> Lakukan deep forensic trace dari raw station values hingga evaluasi gate M0.</li>
+      <li style="margin-bottom:0.5rem;"><strong>Verifikasi Zero Leakage & Zero DB Mutation:</strong> Buktikan bahwa data gempa BMKG tidak pernah masuk ke loop inferensi masa lalu (Look-ahead = PASS, GT Leakage = 0).</li>
+    </ol>
+  </div>
+</div>
+
+<!-- INTERACTIVE SEARCHABLE GLOSSARY & FAQ -->
+<div class="section-card">
+  <div class="section-header">
+    <h3><i class="fas fa-book" style="color:var(--green);"></i> Glosarium Istilah Ilmiah & FAQ</h3>
+  </div>
+  <div class="section-body">
+    <input type="text" id="glossarySearch" class="search-input" placeholder="Ketik kata kunci untuk mencari istilah atau pertanyaan (misal: LAWS, DCA, M0, Quorum, Probabilitas)..." onkeyup="filterGlossary()">
+    
+    <div id="glossaryList">
+      <div class="glossary-item" style="margin-bottom:1rem; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:0.5rem;">
+        <strong style="color:var(--blue);">Anomaly ID (<code>ANM-...</code>)</strong>
+        <p style="margin:0.2rem 0; font-size:0.85rem; color:var(--fg2);">Pengenal unik untuk setiap entitas anomali operasional yang terekam dalam canonical registry PIMES.</p>
+      </div>
+      <div class="glossary-item" style="margin-bottom:1rem; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:0.5rem;">
+        <strong style="color:var(--blue);">LAWS (Latent Anomaly Representation)</strong>
+        <p style="margin:0.2rem 0; font-size:0.85rem; color:var(--fg2);">Model neural network ONNX untuk mengekstrak embedding laten 128-D dari data geomagnetik 1-Hz multi-komponen.</p>
+      </div>
+      <div class="glossary-item" style="margin-bottom:1rem; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:0.5rem;">
+        <strong style="color:var(--blue);">ST-LAF (Station Activity Index)</strong>
+        <p style="margin:0.2rem 0; font-size:0.85rem; color:var(--fg2);">Indeks kuantifikasi anomali stasiun operasional (\(	ext{std}(v) 	imes 250\)) dengan ambang batas anomali 0.3714.</p>
+      </div>
+      <div class="glossary-item" style="margin-bottom:1rem; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:0.5rem;">
+        <strong style="color:var(--blue);">DCA (Directional / Transfer-Function Analysis)</strong>
+        <p style="margin:0.2rem 0; font-size:0.85rem; color:var(--fg2);">Metode estimasi vektor respon induksi elektromagnetik stasiun menggunakan matriks inversi transfer function.</p>
+      </div>
+      <div class="glossary-item" style="margin-bottom:1rem; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:0.5rem;">
+        <strong style="color:var(--blue);">M0 (Production Decision Authority)</strong>
+        <p style="margin:0.2rem 0; font-size:0.85rem; color:var(--fg2);">Otoritas tunggal dalam sistem PIMES yang menentukan status operasional WATCH atau FORMAL WARNING.</p>
+      </div>
+      <div class="glossary-item" style="margin-bottom:1rem; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:0.5rem;">
+        <strong style="color:var(--blue);">OAF (Operational / Analytical Forecast)</strong>
+        <p style="margin:0.2rem 0; font-size:0.85rem; color:var(--fg2);">Komponen analitis berstatus SHADOW_ONLY (Authority = 0) untuk analisis pembanding.</p>
+      </div>
+      <div class="glossary-item" style="margin-bottom:1rem; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:0.5rem;">
+        <strong style="color:var(--blue);">Ground Truth (BMKG)</strong>
+        <p style="margin:0.2rem 0; font-size:0.85rem; color:var(--fg2);">Data katalog gempabumi resmi BMKG yang digunakan secara post-hoc untuk evaluasi korespondensi kejadian.</p>
+      </div>
+      <div class="glossary-item" style="margin-bottom:1rem; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:0.5rem;">
+        <strong style="color:var(--blue);">FAQ: Apakah PIMES memprediksi gempa bumi secara pasti?</strong>
+        <p style="margin:0.2rem 0; font-size:0.85rem; color:var(--fg2);">Tidak. PIMES adalah sistem monitoring anomali geomagnetik dan decision-support, bukan sistem prediksi deterministik.</p>
+      </div>
+      <div class="glossary-item" style="margin-bottom:1rem; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:0.5rem;">
+        <strong style="color:var(--blue);">FAQ: Apakah P_peak 0.75 berarti peluang terjadinya gempa 75%?</strong>
+        <p style="margin:0.2rem 0; font-size:0.85rem; color:var(--fg2);">Tidak. 0.75 adalah threshold operasional M0 untuk memicu formal warning, bukan probabilitas terkalibrasi.</p>
+      </div>
+      <div class="glossary-item" style="margin-bottom:1rem; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:0.5rem;">
+        <strong style="color:var(--blue);">FAQ: Apakah arah DCA menunjuk ke pusat gempa?</strong>
+        <p style="margin:0.2rem 0; font-size:0.85rem; color:var(--fg2);">Tidak. Arah DCA adalah arah respon induksi elektromagnetik lokal di stasiun observasi.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function filterGlossary() {
+  const query = document.getElementById('glossarySearch').value.toLowerCase();
+  const items = document.querySelectorAll('.glossary-item');
+  items.forEach(item => {
+    const text = item.innerText.toLowerCase();
+    item.style.display = text.includes(query) ? 'block' : 'none';
+  });
+}
+</script>
+{% endblock %}

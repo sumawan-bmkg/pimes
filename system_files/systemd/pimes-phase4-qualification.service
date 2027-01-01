@@ -1,0 +1,20 @@
+[Unit]
+Description=MAGNITU Phase 4.2.3 Qualification Clock Evaluator (READ-ONLY, no T0 transition)
+Documentation=file:///opt/pimes/laws/docs/PHASE4_2_3_QUALIFICATION_GOVERNANCE.md
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=laws
+Group=laws
+WorkingDirectory=/opt/pimes/laws
+EnvironmentFile=/etc/pimes/phase4.env
+ExecStart=/opt/pimes/venv/bin/python3 /opt/pimes/laws/audit/phase4_2_3_qualification_audit.py
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/opt/pimes/laws/audit
+
+[Install]
+WantedBy=multi-user.target

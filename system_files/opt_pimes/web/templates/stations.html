@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Stations{% endblock %}
+{% block content %}
+<div class="disclaimer">{{ disclaimer }}</div>
+<h1 style="font-size:1.5rem;margin-bottom:1rem;">Station Overview</h1>
+<div id="stationTable" style="min-height:200px;">Loading…</div>
+<div class="data-source"><span>Source: Production PostgreSQL (pocc) — READ-ONLY</span><span id="stMeta"></span></div>
+{% endblock %}
+{% block scripts %}
+<script>
+async function loadStations(){
+  document.getElementById('stationTable').innerHTML=PIMES.loadingState();
+  const [stations,stats]=await Promise.all([PIMES.api('/api/stations'),PIMES.api('/api/statistics')]);
+  if(!stations||!stations.data){document.getElementById('stationTable').innerHTML=PIMES.emptyState('Unable to load stations.');return;}
+  if(!stations.data.length){document.getElementById('stationTable').innerHTML=PIMES.emptyState('No station data in production database.');return;}
+  // Build lookup for prediction stats
+  const pStats={};
+  if(stats&&stats.predictions_by_station){stats.predictions_by_station.forEach(s=>{pStats[s.station]={count:s.cnt,avg:s.avg_p,max:s.max_p};});}
+  let h='<div class="table-wrap"><table><thead><tr><th>Station</th><th>Name</th><th>Location</th><th>Lat</th><th>Lng</th><th>Predictions</th><th>Avg Probability</th><th>Max Probability</th></tr></thead><tbody>';
+  stations.data.forEach(s=>{
+    const ps=pStats[s.id]||pStats[s.station]||{};
+    h+='<tr><td><strong>'+(s.id||s.station)+'</strong></td>';
+    h+='<td>'+(s.name||'—')+'</td>';
+    h+='<td>'+(s.location||s.island||'—')+'</td>';
+    h+='<td>'+(s.lat!=null?s.lat:'—')+'</td>';
+    h+='<td>'+(s.lng!=null?s.lng:'—')+'</td>';
+    h+='<td>'+(ps.count!=null?ps.count:'—')+'</td>';
+    h+='<td>'+(ps.avg!=null?(ps.avg*100).toFixed(1)+'%':'—')+'</td>';
+    h+='<td>'+(ps.max!=null?PIMES.probBadge(ps.max):'—')+'</td></tr>';
+  });
+  h+='</tbody></table></div>';
+  document.getElementById('stationTable').innerHTML=h;
+  document.getElementById('stMeta').textContent='Stations: '+stations.data.length;
+}
+loadStations();
+</script>
+{% endblock %}

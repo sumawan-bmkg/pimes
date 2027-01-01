@@ -1,0 +1,10 @@
+[Unit]
+Description=PIMES V9.5-R Continuous Geomagnetic Evidence (CGE) Hourly Timer
+Documentation=https://pimes.online/cge
+
+[Timer]
+OnCalendar=*-*-* *:05:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Predictions{% endblock %}
+{% block content %}
+<div class="disclaimer">{{ disclaimer }}</div>
+<h1 style="font-size:1.5rem;margin-bottom:1rem;">Prediction Explorer</h1>
+
+<div class="filters">
+  <label>Station:</label><select id="fStation"><option value="">All</option></select>
+  <label>Model:</label><select id="fModel"><option value="">All</option></select>
+  <label>Min Prob:</label><input type="number" id="fMinP" step="0.01" min="0" max="1" placeholder="0.0">
+  <label>Max Prob:</label><input type="number" id="fMaxP" step="0.01" min="0" max="1" placeholder="1.0">
+  <label>From:</label><input type="date" id="fFrom">
+  <label>To:</label><input type="date" id="fTo">
+  <button class="btn-primary btn" onclick="loadPredictions(1)">Filter</button>
+  <button class="btn" onclick="resetFilters()">Reset</button>
+</div>
+
+<div id="predTable" style="min-height:200px;">Loading…</div>
+<div id="predPag" class="pagination"></div>
+
+<div class="data-source"><span>Source: Production PostgreSQL (pocc) — READ-ONLY</span><span id="predMeta"></span></div>
+{% endblock %}
+{% block scripts %}
+<script>
+let stations=[], models=[];
+async function loadFilters(){
+  const d = await PIMES.api('/api/stations');
+  if(d&&d.data){stations=d.data; const s=document.getElementById('fStation'); stations.forEach(x=>{const o=document.createElement('option');o.value=x.station;o.textContent=x.station+' ('+x.name+')';s.appendChild(o)});}
+  const stats=await PIMES.api('/api/statistics');
+  if(stats&&stats.predictions_by_model){models=stats.predictions_by_model; const m=document.getElementById('fModel'); models.forEach(x=>{const o=document.createElement('option');o.value=x.model_version;o.textContent=x.model_version+' ('+x.cnt+')';m.appendChild(o)});}
+}
+async function loadPredictions(page=1){
+  const s=document.getElementById('fStation').value;
+  const m=document.getElementById('fModel').value;
+  const mn=document.getElementById('fMinP').value;
+  const mx=document.getElementById('fMaxP').value;
+  const df=document.getElementById('fFrom').value;
+  const dt=document.getElementById('fTo').value;
+  let url='/api/predictions?page='+page+'&page_size=50';
+  if(s)url+='&station='+s; if(m)url+='&model='+m;
+  if(mn)url+='&min_p='+mn; if(mx)url+='&max_p='+mx;
+  if(df)url+='&date_from='+df; if(dt)url+='&date_to='+dt;
+  document.getElementById('predTable').innerHTML=PIMES.loadingState();
+  const data=await PIMES.api(url);
+  if(!data||!data.data){document.getElementById('predTable').innerHTML=PIMES.emptyState('Unable to retrieve predictions from production database.');return;}
+  if(!data.data.length){document.getElementById('predTable').innerHTML=PIMES.emptyState('No predictions match the current filters.');return;}
+  let h='<div class="table-wrap"><table><thead><tr><th>Prediction ID</th><th>Station</th><th>Timestamp</th><th>Probability</th><th>Confidence</th><th>Uncertainty</th><th>Magnitude</th><th>Azimuth</th><th>Model</th></tr></thead><tbody>';
+  data.data.forEach(p=>{
+    const pp=p.probability!=null?(p.probability*100).toFixed(1)+'%':'—';
+    h+='<tr><td title="'+p.prediction_uuid+'">'+PIMES.truncate(p.prediction_uuid,12)+'</td>';
+    h+='<td><strong>'+(p.station||'—')+'</strong></td>';
+    h+='<td>'+PIMES.formatDate(p.timestamp)+'</td>';
+    h+='<td>'+PIMES.probBadge(p.probability)+'</td>';
+    h+='<td>'+(p.confidence!=null?p.confidence:'—')+'</td>';
+    h+='<td>'+(p.uncertainty!=null?p.uncertainty:'—')+'</td>';
+    h+='<td>'+(p.magnitude!=null?p.magnitude:'—')+'</td>';
+    h+='<td>'+(p.azimuth!=null?p.azimuth:'—')+'</td>';
+    h+='<td><span class="badge badge-blue">'+(p.model_version||'—')+'</span></td></tr>';
+  });
+  h+='</tbody></table></div>';
+  document.getElementById('predTable').innerHTML=h;
+  PIMES.renderPagination('predPag',data,loadPredictions);
+  document.getElementById('predMeta').textContent='Records: '+data.total+' | Page: '+data.page+'/'+data.total_pages;
+}
+function resetFilters(){document.getElementById('fStation').value='';document.getElementById('fModel').value='';document.getElementById('fMinP').value='';document.getElementById('fMaxP').value='';document.getElementById('fFrom').value='';document.getElementById('fTo').value='';loadPredictions(1);}
+loadFilters();loadPredictions(1);
+</script>
+{% endblock %}

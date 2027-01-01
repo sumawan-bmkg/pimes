@@ -1,0 +1,20 @@
+[Unit]
+Description=PIMES V9.5-R Daily 20-Step Automated Pipeline Cycle (STATE_4A)
+After=network.target postgresql.service time-sync.target
+Wants=time-sync.target
+OnSuccess=pimes-daily-report.service
+
+[Service]
+EnvironmentFile=-/etc/pimes/secrets/pimes_secrets.env
+Type=oneshot
+User=bmkg
+WorkingDirectory=/opt/pimes/laws
+ExecStart=/opt/pimes/venv/bin/python /opt/pimes/laws/pimes_daily_orchestrator.py
+TimeoutStartSec=300s
+NoNewPrivileges=true
+PrivateTmp=true
+StandardOutput=append:/opt/pimes/laws/logs/daily_cycle.log
+StandardError=append:/opt/pimes/laws/logs/daily_cycle.log
+
+[Install]
+WantedBy=multi-user.target

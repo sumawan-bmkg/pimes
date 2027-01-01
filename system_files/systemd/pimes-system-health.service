@@ -1,0 +1,15 @@
+[Unit]
+Description=PIMES V9.5-R Automated System Health & Integrity Auditor (READ-ONLY)
+After=network.target postgresql.service pimes-web.service
+
+[Service]
+Type=oneshot
+User=bmkg
+Group=bmkg
+WorkingDirectory=/opt/pimes
+ExecStart=/opt/pimes/laws/runtime/.venv/bin/python /opt/pimes/pimes_system_health_check.py
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

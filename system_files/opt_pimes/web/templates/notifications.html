@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Notification Center{% endblock %}
+{% block content %}
+<div class="card-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+  <div>
+    <h1 style="font-size:1.4rem; margin:0 0 0.2rem 0;">NOTIFICATION CENTER</h1>
+    <p style="color:var(--fg3); font-size:0.8rem; margin:0;">Operational alert distribution & delivery history</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header"><div class="card-title">Notification History</div><span class="badge badge-green">LIVE</span></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Timestamp</th><th>Channel</th><th>Type</th><th>Summary</th><th>Delivery Status</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>2026-09-02 16:15:58</td>
+          <td><span class="badge badge-blue">INTERNAL / POSTGRES</span></td>
+          <td><span class="badge badge-green">CYCLE COMPLETE</span></td>
+          <td>RUN-20260902-091546-0233a9 processed 13 stations in 12.01s</td>
+          <td><span class="badge badge-green">DELIVERED</span></td>
+        </tr>
+        <tr>
+          <td>2026-09-02 16:08:03</td>
+          <td><span class="badge badge-blue">INTERNAL / POSTGRES</span></td>
+          <td><span class="badge badge-green">CYCLE COMPLETE</span></td>
+          <td>RUN-20260902-090751-462cf2 processed 13 stations in 12.35s</td>
+          <td><span class="badge badge-green">DELIVERED</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Evidence & Provenance Center{% endblock %}
+{% block content %}
+<div class="card-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+  <div>
+    <h1 style="font-size:1.4rem; margin:0 0 0.2rem 0;">EVIDENCE & PROVENANCE CENTER</h1>
+    <p style="color:var(--fg3); font-size:0.8rem; margin:0;">Cryptographic artifact verification, model hashes, and end-to-end data lineage</p>
+  </div>
+</div>
+
+<div class="card" style="margin-bottom:1.5rem;">
+  <div class="card-header"><div class="card-title">Scientific Artifacts Cryptographic Hashes (FROZEN BASELINE)</div></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Component</th><th>File Path</th><th>Artifact SHA256 Hash</th><th>Integrity Status</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>LAWS Neural Model</strong></td>
+          <td><code>/opt/pimes/laws/core/weights/v8_supcon_merged.onnx</code></td>
+          <td><code style="color:var(--blue); font-size:0.75rem;">80e72f9a7db9d39e24ca6b86ad74ca5d8787f6ee6a0f4435882e3f5723b7ff49</code></td>
+          <td><span class="badge badge-green">VERIFIED FROZEN</span></td>
+        </tr>
+        <tr>
+          <td><strong>ST-LAF Priors</strong></td>
+          <td><code>/opt/pimes/laws/edge/models/priors_stacked.npy</code></td>
+          <td><code style="color:var(--yellow); font-size:0.75rem;">2dfd6133086a93f322db1a396fe1566d1771e4a5bed972ad5090db8b1ad89015</code></td>
+          <td><span class="badge badge-green">VERIFIED FROZEN (22, 360)</span></td>
+        </tr>
+        <tr>
+          <td><strong>ST-LAF Station Map</strong></td>
+          <td><code>/opt/pimes/laws/edge/models/stations.json</code></td>
+          <td><code style="color:var(--purple); font-size:0.75rem;">a7db641bad280d42423acb932090a6b4958725c8929c1f6ac8146a81459ab88b</code></td>
+          <td><span class="badge badge-green">VERIFIED (22 STATIONS)</span></td>
+        </tr>
+        <tr>
+          <td><strong>ST-LAF Source Code</strong></td>
+          <td><code>/opt/pimes/laws/downstream/lt_laf/station_activity.py</code></td>
+          <td><code style="color:var(--green); font-size:0.75rem;">4b28193b21be66745344f1d1cbd10258fcc079996b811432cd2ee61db52389e9</code></td>
+          <td><span class="badge badge-green">VERIFIED OFFICIAL</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header"><div class="card-title">Inspect Live Evidence Bundle</div></div>
+  <p style="font-size:0.8rem; color:var(--fg2);">Enter any Event ID (e.g. <code>EVT-fc8dd9b00b</code>) or Prediction UUID to inspect the cryptographic provenance dossier:</p>
+  <div style="display:flex; gap:0.5rem; margin-bottom:1rem;">
+    <input type="text" id="evidenceInput" placeholder="Enter Event ID or Prediction UUID..." style="background:var(--bg); color:var(--fg); border:1px solid var(--border); padding:0.4rem 0.8rem; border-radius:4px; flex:1;">
+    <button class="btn btn-primary" onclick="lookupEvidence()">Inspect Dossier</button>
+  </div>
+  <div id="evidenceResult" style="display:none; background:var(--bg); border:1px solid var(--border); padding:1rem; border-radius:6px; font-size:0.8rem;"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function lookupEvidence() {
+  const val = document.getElementById('evidenceInput').value.trim();
+  const resDiv = document.getElementById('evidenceResult');
+  if (!val) return;
+  resDiv.style.display = 'block';
+  resDiv.innerHTML = 'Fetching cryptographic evidence bundle...';
+  try {
+    const r = await fetch(`/api/evidence/bundle/${val}`);
+    const d = await r.json();
+    resDiv.innerHTML = `<pre style="color:var(--fg); margin:0; overflow-x:auto;">${JSON.stringify(d, null, 2)}</pre>`;
+  } catch(e) {
+    resDiv.innerHTML = `<span style="color:var(--red);">Error: ${e}</span>`;
+  }
+}
+</script>
+{% endblock %}

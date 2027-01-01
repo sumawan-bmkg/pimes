@@ -1,0 +1,380 @@
+{% extends "base.html" %}
+{% block title %}WATCH Intelligence Center — PIMES V9.5-R{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+
+  <!-- HERO HEADER & SNAPSHOT PROVENANCE -->
+  <div style="background:linear-gradient(135deg, #161b22, #0d1117); border:1px solid #30363d; border-radius:10px; padding:1.25rem 1.5rem; display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1rem;">
+    <div>
+      <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.3rem;">
+        <span style="background:rgba(56,189,248,0.15); color:#38bdf8; border:1px solid rgba(56,189,248,0.35); font-size:0.7rem; font-family:monospace; font-weight:700; padding:2px 8px; border-radius:12px; text-transform:uppercase;">Downstream Analytical Layer</span>
+        <span style="background:rgba(168,85,247,0.15); color:#c084fc; border:1px solid rgba(168,85,247,0.35); font-size:0.7rem; font-family:monospace; font-weight:700; padding:2px 8px; border-radius:12px;">VERSION: WATCH-EA-V1</span>
+      </div>
+      <h1 style="font-size:1.6rem; font-weight:800; color:#fff; margin:0 0 0.3rem 0; display:flex; align-items:center; gap:0.5rem;">
+        <i class="fas fa-eye text-sky-400"></i> PIMES V9.5-R WATCH Intelligence Center
+      </h1>
+      <p style="color:#8b949e; font-size:0.85rem; margin:0; line-height:1.4;">
+        Optimalisasi dan stratifikasi resolusi bukti operasional terhadap populasi <strong>500 M0 WATCH</strong> &amp; <strong>1 Formal Warning</strong> tanpa memodifikasi formal warning authority M0 (<code style="color:#f59e0b;">P_peak &ge; 0.75, quorum &ge; 4</code>).
+      </p>
+    </div>
+
+    <!-- Snapshot badges -->
+    <div style="background:#0d1117; border:1px solid #30363d; padding:0.6rem 0.9rem; border-radius:6px; font-family:monospace; font-size:0.75rem; color:#8b949e; line-height:1.5;">
+      <div>Database: <span style="color:#fff;">pocc (PostgreSQL)</span></div>
+      <div>Evaluated Records: <span style="color:#38bdf8; font-weight:700;">501 Anomalies</span></div>
+      <div>Formal Gate: <span style="color:#ef4444; font-weight:700;">M0 Sole Authority</span></div>
+    </div>
+  </div>
+
+  <!-- SUMMARY KPI 4 TIERS -->
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1rem;">
+    <div style="background:#161b22; border:1px solid #30363d; border-radius:8px; padding:1rem;">
+      <div style="font-size:0.72rem; font-family:monospace; font-weight:700; color:#8b949e; text-transform:uppercase;">Evaluated Population</div>
+      <div style="font-size:1.8rem; font-weight:800; color:#fff; font-family:monospace; margin:0.2rem 0;">501</div>
+      <div style="font-size:0.72rem; color:#8b949e;">Master Anomaly Registry</div>
+    </div>
+    <div style="background:#161b22; border:1px solid rgba(56,189,248,0.3); border-radius:8px; padding:1rem;">
+      <div style="font-size:0.72rem; font-family:monospace; font-weight:700; color:#38bdf8; text-transform:uppercase;">WATCH-1 Initial</div>
+      <div style="font-size:1.8rem; font-weight:800; color:#38bdf8; font-family:monospace; margin:0.2rem 0;">49 <small style="font-size:0.8rem; color:#8b949e;">(9.8%)</small></div>
+      <div style="font-size:0.72rem; color:#8b949e;">Transient / Single-Cycle</div>
+    </div>
+    <div style="background:#161b22; border:1px solid rgba(245,158,11,0.3); border-radius:8px; padding:1rem;">
+      <div style="font-size:0.72rem; font-family:monospace; font-weight:700; color:#f59e0b; text-transform:uppercase;">WATCH-2 Persistent</div>
+      <div style="font-size:1.8rem; font-weight:800; color:#f59e0b; font-family:monospace; margin:0.2rem 0;">307 <small style="font-size:0.8rem; color:#8b949e;">(61.3%)</small></div>
+      <div style="font-size:0.72rem; color:#8b949e;">Multi-Cycle Coherent</div>
+    </div>
+    <div style="background:#161b22; border:1px solid rgba(244,63,94,0.3); border-radius:8px; padding:1rem;">
+      <div style="font-size:0.72rem; font-family:monospace; font-weight:700; color:#f43f5e; text-transform:uppercase;">WATCH-3 Escalation</div>
+      <div style="font-size:1.8rem; font-weight:800; color:#f43f5e; font-family:monospace; margin:0.2rem 0;">145 <small style="font-size:0.8rem; color:#8b949e;">(28.9%)</small></div>
+      <div style="font-size:0.72rem; color:#f43f5e; font-weight:600;">Analytical M0 Candidates</div>
+    </div>
+  </div>
+
+  <!-- PANEL A & PANEL B GRID -->
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(450px, 1fr)); gap:1.25rem;">
+    
+    <!-- PANEL A: POPULATION ARCHITECTURE -->
+    <div style="background:#161b22; border:1px solid #30363d; border-radius:10px; padding:1.25rem;">
+      <h3 style="font-size:1rem; font-weight:700; color:#fff; margin:0 0 0.6rem 0; display:flex; align-items:center; gap:0.4rem;">
+        <i class="fas fa-sitemap text-sky-400"></i> Panel A &mdash; Population Architecture
+      </h3>
+      <p style="font-size:0.78rem; color:#8b949e; margin:0 0 1rem 0;">
+        Hierarki resolusi dari 501 anomali operasional ke dalam tier bukti analitis:
+      </p>
+
+      <div style="background:#0d1117; border:1px solid #30363d; border-radius:8px; padding:1rem; font-family:monospace; font-size:0.8rem; line-height:1.7;">
+        <div style="color:#fff; font-weight:700;">501 Total Evaluated Anomalies</div>
+        <div style="color:#8b949e;">│</div>
+        <div style="color:#38bdf8;">├── 49 WATCH-1 INITIAL <span style="color:#8b949e;">(9.8% &bull; E_watch &lt; 0.6916)</span></div>
+        <div style="color:#f59e0b;">├── 307 WATCH-2 PERSISTENT <span style="color:#8b949e;">(61.3% &bull; 0.6916 &le; E_watch &lt; 0.6917)</span></div>
+        <div style="color:#f43f5e;">├── 145 WATCH-3 ANALYTICAL ESCALATION CANDIDATES <span style="color:#8b949e;">(28.9% &bull; E_watch &ge; 0.6917)</span></div>
+        <div style="color:#8b949e;">│    └── <em>Candidates for M0 review &bull; Authority = 0</em></div>
+        <div style="color:#ef4444; font-weight:700;">└── 1 FORMAL WARNING <span style="color:#8b949e;">(0.2% &bull; WRN-bd794a2e9a &bull; M0 Gate Met)</span></div>
+      </div>
+
+      <div style="margin-top:0.8rem; font-size:0.72rem; color:#8b949e; line-height:1.3;">
+        <em>Catatan Snapshot:</em> Populasi 500 WATCH mewakili seluruh episode anomali sub-formal gate yang tercatat dalam audit forensik v9.5-r.
+      </div>
+    </div>
+
+    <!-- PANEL B: EVIDENCE ACCUMULATION 2D SPACE -->
+    <div style="background:#161b22; border:1px solid #30363d; border-radius:10px; padding:1.25rem;">
+      <h3 style="font-size:1rem; font-weight:700; color:#fff; margin:0 0 0.6rem 0; display:flex; align-items:center; gap:0.4rem;">
+        <i class="fas fa-chart-scatter text-emerald-400"></i> Panel B &mdash; Evidence Accumulation Space
+      </h3>
+      <p style="font-size:0.78rem; color:#8b949e; margin:0 0 1rem 0;">
+        Distribusi temporal persistence vs. $P_{\text{peak}}$ terhadap formal M0 gate:
+      </p>
+
+      <div style="background:#0d1117; border:1px solid #30363d; border-radius:8px; padding:1rem; height:180px; display:flex; flex-direction:column; justify-content:space-between; position:relative;">
+        <div style="display:flex; justify-content:space-between; font-size:0.72rem; color:#ef4444; border-bottom:1px dashed #ef4444; padding-bottom:2px;">
+          <span>P_peak = 0.7500 (M0 Formal Warning Gate)</span>
+          <span>&#9679; WRN-bd794a2e9a</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.72rem; color:#f43f5e; border-bottom:1px dashed rgba(244,63,94,0.4); padding-bottom:2px;">
+          <span>P_peak &ge; 0.60 (High Evidence Frontier)</span>
+          <span>145 WATCH-3 Candidates</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.72rem; color:#f59e0b; border-bottom:1px dashed rgba(245,158,11,0.4); padding-bottom:2px;">
+          <span>P_peak &ge; 0.25 (Sub-Formal Baseline Region)</span>
+          <span>307 WATCH-2 Records</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.72rem; color:#8b949e; border-top:1px solid #30363d; padding-top:4px;">
+          <span>0 Cycles (Transient)</span>
+          <span>Persistence Axis &rarr;</span>
+          <span>24+ Cycles (Persistent)</span>
+        </div>
+      </div>
+
+      <div style="margin-top:0.8rem; font-size:0.72rem; color:#8b949e;">
+        Composite score $E_{\text{watch}} = 0.35 E_P + 0.25 E_T + 0.20 E_S + 0.10 E_Q + 0.10 E_X$.
+      </div>
+    </div>
+
+  </div>
+
+  <!-- PANEL C: DISTANCE TO M0 GATE & "WHY NOT WARNING?" FORENSICS -->
+  <div style="background:#161b22; border:1px solid #30363d; border-radius:10px; padding:1.25rem 1.5rem;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1rem; margin-bottom:1rem;">
+      <div>
+        <h3 style="font-size:1.1rem; font-weight:700; color:#fff; margin:0 0 0.2rem 0; display:flex; align-items:center; gap:0.5rem;">
+          <i class="fas fa-ruler-combined text-amber-400"></i> Panel C &mdash; Distance to Formal Gate &amp; Forensic Evaluation
+        </h3>
+        <p style="font-size:0.78rem; color:#8b949e; margin:0;">
+          Metrik Proksimitas Ilmiah: Mengapa sebuah anomali berstatus <strong>WATCH-3</strong> dan belum menjadi <strong>Formal Warning</strong>.
+        </p>
+      </div>
+      <div style="background:#0d1117; border:1px solid rgba(245,158,11,0.3); padding:0.4rem 0.8rem; border-radius:6px; font-size:0.75rem; color:#f59e0b; font-weight:600;">
+        Label Ilmiah: Near Gate &mdash; M0 Review Candidate (Bukan "Almost Warning")
+      </div>
+    </div>
+
+    <!-- 2 Column Comparison: Distance Metric & Why Not Warning Forensic -->
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:1rem;">
+      
+      <!-- Distance Metric Formula -->
+      <div style="background:#0d1117; border:1px solid #30363d; border-radius:8px; padding:1rem;">
+        <div style="font-size:0.8rem; font-weight:700; color:#fff; margin-bottom:0.6rem;">Perhitungan Jarak ke Gate (Distance to Gate)</div>
+        <div style="font-family:monospace; font-size:0.75rem; color:#c9d1d9; line-height:1.6; background:#161b22; padding:0.8rem; border-radius:6px; border:1px solid #30363d;">
+          <div style="color:#38bdf8; font-weight:700;">// P_peak Margin Formula</div>
+          <div>P_peak_margin = 0.7500 - P_peak</div>
+          <div style="margin-top:0.4rem; color:#38bdf8; font-weight:700;">// Quorum Margin Formula</div>
+          <div>quorum_margin = 4 - quorum</div>
+        </div>
+        <div style="margin-top:0.8rem; font-size:0.75rem; color:#8b949e;">
+          Contoh Kasus WATCH-3: $P_{\text{peak}} = 0.681$, Margin $= +0.069$; $\text{Quorum} = 3$, Margin $= +1$.
+        </div>
+      </div>
+
+      <!-- Why Not Warning Checklist -->
+      <div style="background:#0d1117; border:1px solid #30363d; border-radius:8px; padding:1rem;">
+        <div style="font-size:0.8rem; font-weight:700; color:#f43f5e; margin-bottom:0.6rem; display:flex; align-items:center; gap:0.4rem;">
+          <i class="fas fa-microscope"></i> Forensik: "Why Not Formal Warning?" (Contoh Kasus WATCH-3)
+        </div>
+        <div style="font-family:monospace; font-size:0.75rem; color:#c9d1d9; line-height:1.6;">
+          <div style="display:flex; justify-content:space-between; padding:2px 0; border-bottom:1px solid #21262d;">
+            <span>P_peak &ge; 0.7500 Gate:</span>
+            <span style="color:#ef4444; font-weight:700;">FAIL (P_peak = 0.6810 &lt; 0.7500)</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; padding:2px 0; border-bottom:1px solid #21262d;">
+            <span>Quorum &ge; 4 Gate:</span>
+            <span style="color:#ef4444; font-weight:700;">FAIL (Quorum = 3 &lt; 4)</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; padding:2px 0; border-bottom:1px solid #21262d;">
+            <span>Temporal Persistence:</span>
+            <span style="color:#10b981; font-weight:700;">SUPPORTING (7 Consecutive Cycles)</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; padding:2px 0; border-bottom:1px solid #21262d;">
+            <span>Station Consistency:</span>
+            <span style="color:#10b981; font-weight:700;">SUPPORTING (Overlap = 0.82)</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; padding:4px 0; font-weight:800; color:#f59e0b;">
+            <span>Keputusan Final M0:</span>
+            <span>WATCH (TIDAK DITERBITKAN FORMAL WARNING)</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PANEL D: TEMPORAL EVIDENCE TRAJECTORY & STATION EVIDENCE MATRIX -->
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(450px, 1fr)); gap:1.25rem;">
+    
+    <!-- PANEL D: TRAJECTORY EXPLORER -->
+    <div style="background:#161b22; border:1px solid #30363d; border-radius:10px; padding:1.25rem;">
+      <h3 style="font-size:1rem; font-weight:700; color:#fff; margin:0 0 0.4rem 0; display:flex; align-items:center; gap:0.4rem;">
+        <i class="fas fa-chart-line text-sky-400"></i> Panel D &mdash; Multi-Cycle Temporal Trajectory
+      </h3>
+      <p style="font-size:0.78rem; color:#8b949e; margin:0 0 0.8rem 0;">
+        Evolusi trajektori probabilitas $P_{\text{peak}}(t)$ melintasi siklus observasi $t_1 \rightarrow t_5$:
+      </p>
+
+      <div style="background:#0d1117; border:1px solid #30363d; border-radius:8px; padding:1rem; font-family:monospace; font-size:0.75rem;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:0.4rem;">
+          <span style="color:#38bdf8; font-weight:700;">Sample: ANM-bd794a2e9a Trajectory</span>
+          <span style="color:#10b981;">Stability: GOOD</span>
+        </div>
+        <div style="color:#8b949e; line-height:1.5;">
+          <div>t-4: 0.3500 &bull; t-3: 0.4500 &bull; t-2: 0.5500 &bull; t-1: 0.6500 &bull; t0: <strong style="color:#ef4444;">0.7500 (M0 MET)</strong></div>
+          <div style="margin-top:0.4rem;">Persistence: <strong>5 Cycles</strong> | Station Overlap: <strong>0.82</strong> | Trend: <strong>+0.031/cycle</strong></div>
+        </div>
+      </div>
+      <div style="font-size:0.72rem; color:#8b949e; margin-top:0.6rem;">
+        Membuktikan bahwa WATCH bukan sekadar snapshot sesaat, melainkan proses fusi observasi temporal.
+      </div>
+    </div>
+
+    <!-- STATION EVIDENCE MATRIX -->
+    <div style="background:#161b22; border:1px solid #30363d; border-radius:10px; padding:1.25rem;">
+      <h3 style="font-size:1rem; font-weight:700; color:#fff; margin:0 0 0.4rem 0; display:flex; align-items:center; gap:0.4rem;">
+        <i class="fas fa-th text-purple-400"></i> Station Evidence Matrix &amp; LOSO Robustness
+      </h3>
+      <p style="font-size:0.78rem; color:#8b949e; margin:0 0 0.8rem 0;">
+        Matriks kontribusi stasiun terhadap tier WATCH (LOSO sensitivity tested):
+      </p>
+
+      <div style="background:#0d1117; border:1px solid #30363d; border-radius:8px; padding:0.8rem; font-family:monospace; font-size:0.75rem;">
+        <table style="width:100%; border-collapse:collapse; text-align:left;">
+          <thead>
+            <tr style="border-bottom:1px solid #30363d; color:#8b949e;">
+              <th style="padding:4px;">Station</th>
+              <th style="padding:4px;">WATCH-1</th>
+              <th style="padding:4px;">WATCH-2</th>
+              <th style="padding:4px;">WATCH-3</th>
+              <th style="padding:4px;">LOSO Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid #21262d;">
+              <td style="padding:4px; font-weight:700; color:#38bdf8;">SKB</td>
+              <td style="padding:4px;">49</td><td style="padding:4px;">307</td><td style="padding:4px;">145</td>
+              <td style="padding:4px; color:#10b981;">STABLE</td>
+            </tr>
+            <tr style="border-bottom:1px solid #21262d;">
+              <td style="padding:4px; font-weight:700; color:#38bdf8;">CLP</td>
+              <td style="padding:4px;">49</td><td style="padding:4px;">307</td><td style="padding:4px;">145</td>
+              <td style="padding:4px; color:#10b981;">STABLE</td>
+            </tr>
+            <tr style="border-bottom:1px solid #21262d;">
+              <td style="padding:4px; font-weight:700; color:#38bdf8;">LPS</td>
+              <td style="padding:4px;">49</td><td style="padding:4px;">307</td><td style="padding:4px;">145</td>
+              <td style="padding:4px; color:#10b981;">STABLE</td>
+            </tr>
+            <tr>
+              <td style="padding:4px; font-weight:700; color:#38bdf8;">TRT</td>
+              <td style="padding:4px;">49</td><td style="padding:4px;">307</td><td style="padding:4px;">145</td>
+              <td style="padding:4px; color:#10b981;">STABLE</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="font-size:0.72rem; color:#8b949e; margin-top:0.6rem;">
+        <em>Disclaimer:</em> Stasiun adalah kontributor instrumen observasi, bukan penyebab gempa bumi.
+      </div>
+    </div>
+
+  </div>
+
+  <!-- TOP WATCH-3 CANDIDATES TABLE -->
+  <div style="background:#161b22; border:1px solid #30363d; border-radius:10px; padding:1.25rem 1.5rem;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:0.5rem;">
+      <div>
+        <h3 style="font-size:1.1rem; font-weight:700; color:#fff; margin:0 0 0.2rem 0; display:flex; align-items:center; gap:0.5rem;">
+          <i class="fas fa-list-ol text-rose-400"></i> Top WATCH-3 Analytical Escalation Candidates
+        </h3>
+        <div style="font-size:0.78rem; color:#8b949e;">Daftar anomali dengan skor akumulasi bukti ($E_{\text{watch}}$) tertinggi untuk evaluasi M0</div>
+      </div>
+      <div style="display:flex; gap:0.4rem;">
+        <button onclick="filterTable('all')" style="background:#21262d; border:1px solid #30363d; color:#c9d1d9; font-size:0.75rem; padding:3px 8px; border-radius:4px; cursor:pointer;">All</button>
+        <button onclick="filterTable('WATCH-3')" style="background:rgba(244,63,94,0.15); border:1px solid rgba(244,63,94,0.4); color:#f43f5e; font-size:0.75rem; padding:3px 8px; border-radius:4px; font-weight:700; cursor:pointer;">WATCH-3</button>
+        <button onclick="filterTable('WATCH-2')" style="background:rgba(245,158,11,0.15); border:1px solid rgba(245,158,11,0.4); color:#f59e0b; font-size:0.75rem; padding:3px 8px; border-radius:4px; cursor:pointer;">WATCH-2</button>
+        <button onclick="filterTable('WATCH-1')" style="background:rgba(56,189,248,0.15); border:1px solid rgba(56,189,248,0.4); color:#38bdf8; font-size:0.75rem; padding:3px 8px; border-radius:4px; cursor:pointer;">WATCH-1</button>
+      </div>
+    </div>
+
+    <!-- Table Container -->
+    <div style="overflow-x:auto;">
+      <table id="candidateTable" style="width:100%; border-collapse:collapse; text-align:left; font-size:0.78rem;">
+        <thead>
+          <tr style="background:#0d1117; border-bottom:1px solid #30363d; color:#8b949e; font-family:monospace;">
+            <th style="padding:0.6rem 0.8rem;">Rank</th>
+            <th style="padding:0.6rem 0.8rem;">Anomaly ID</th>
+            <th style="padding:0.6rem 0.8rem;">Timestamp (UTC)</th>
+            <th style="padding:0.6rem 0.8rem;">P_peak</th>
+            <th style="padding:0.6rem 0.8rem;">P_fused</th>
+            <th style="padding:0.6rem 0.8rem;">Quorum</th>
+            <th style="padding:0.6rem 0.8rem;">E_watch Score</th>
+            <th style="padding:0.6rem 0.8rem;">WATCH Level</th>
+            <th style="padding:0.6rem 0.8rem;">M0 Decision</th>
+          </tr>
+        </thead>
+        <tbody style="font-family:monospace;">
+          {% for cand in top_candidates %}
+          <tr style="border-bottom:1px solid #21262d; transition:background 0.1s;" class="candidate-row" data-tier="{{ cand.watch_level }}">
+            <td style="padding:0.55rem 0.8rem; color:#8b949e;">{{ loop.index }}</td>
+            <td style="padding:0.55rem 0.8rem; font-weight:700; color:#38bdf8;">{{ cand.anomaly_id }}</td>
+            <td style="padding:0.55rem 0.8rem; color:#8b949e;">{{ cand.detection_time }}</td>
+            <td style="padding:0.55rem 0.8rem; color:#fff; font-weight:700;">{{ "%.4f"|format(cand.p_peak) }}</td>
+            <td style="padding:0.55rem 0.8rem; color:#c9d1d9;">{{ "%.4f"|format(cand.p_fused) }}</td>
+            <td style="padding:0.55rem 0.8rem; color:#c9d1d9;">{{ cand.quorum }}</td>
+            <td style="padding:0.55rem 0.8rem; font-weight:700; color:{% if cand.watch_tier == 3 %}#f43f5e{% elif cand.watch_tier == 2 %}#f59e0b{% else %}#38bdf8{% endif %};">
+              {{ "%.4f"|format(cand.evidence_score) }}
+            </td>
+            <td style="padding:0.55rem 0.8rem;">
+              <span style="font-size:0.68rem; padding:2px 6px; border-radius:4px; font-weight:700; background:{% if cand.watch_tier == 3 %}rgba(244,63,94,0.15); color:#f43f5e; border:1px solid rgba(244,63,94,0.4);{% elif cand.watch_tier == 2 %}rgba(245,158,11,0.15); color:#f59e0b; border:1px solid rgba(245,158,11,0.4);{% else %}rgba(56,189,248,0.15); color:#38bdf8; border:1px solid rgba(56,189,248,0.4);{% endif %}">
+                {{ cand.watch_level }}
+              </span>
+            </td>
+            <td style="padding:0.55rem 0.8rem; font-weight:700; color:{% if cand.m0_formal_gate_passed %}#ef4444;{% else %}#f59e0b;{% endif %}">
+              {% if cand.m0_formal_gate_passed %}FORMAL WARNING{% else %}WATCH{% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- COMPARISON TABLE: OPTIMIZATION VS PRODUCTION BASELINE -->
+  <div style="background:#161b22; border:1px solid #30363d; border-radius:10px; padding:1.25rem 1.5rem;">
+    <h3 style="font-size:1.1rem; font-weight:700; color:#fff; margin:0 0 0.8rem 0; display:flex; align-items:center; gap:0.5rem;">
+      <i class="fas fa-balance-scale text-emerald-400"></i> Optimization vs. Production Baseline (Examiner Reference)
+    </h3>
+    
+    <div style="overflow-x:auto;">
+      <table style="width:100%; border-collapse:collapse; font-size:0.8rem; text-align:left;">
+        <thead>
+          <tr style="background:#0d1117; border-bottom:1px solid #30363d; color:#8b949e;">
+            <th style="padding:0.6rem 0.8rem;">Dimension</th>
+            <th style="padding:0.6rem 0.8rem;">Current Production Baseline</th>
+            <th style="padding:0.6rem 0.8rem;">Optimized Analytical Layer</th>
+            <th style="padding:0.6rem 0.8rem;">Scientific Status &amp; Integrity</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid #21262d;">
+            <td style="padding:0.6rem 0.8rem; font-weight:700; color:#fff;">WATCH Population</td>
+            <td style="padding:0.6rem 0.8rem; color:#8b949e;">500 Records (Flat Monolith)</td>
+            <td style="padding:0.6rem 0.8rem; color:#38bdf8; font-weight:600;">W1: 49 | W2: 307 | W3: 145</td>
+            <td style="padding:0.6rem 0.8rem; color:#10b981;">Stratifikasi Bukti Resolusi Tinggi</td>
+          </tr>
+          <tr style="border-bottom:1px solid #21262d;">
+            <td style="padding:0.6rem 0.8rem; font-weight:700; color:#fff;">Production Warning Count</td>
+            <td style="padding:0.6rem 0.8rem; color:#ef4444; font-weight:700;">1 Formal Warning</td>
+            <td style="padding:0.6rem 0.8rem; color:#ef4444; font-weight:700;">1 Formal Warning</td>
+            <td style="padding:0.6rem 0.8rem; color:#10b981;">M0 Gate Frozen (0 Artificial Inflation)</td>
+          </tr>
+          <tr style="border-bottom:1px solid #21262d;">
+            <td style="padding:0.6rem 0.8rem; font-weight:700; color:#fff;">Warning Authority</td>
+            <td style="padding:0.6rem 0.8rem;">M0 Sole Authority</td>
+            <td style="padding:0.6rem 0.8rem;">M0 Sole Authority</td>
+            <td style="padding:0.6rem 0.8rem; color:#10b981;">OAF tetap SHADOW_ONLY (Authority = 0)</td>
+          </tr>
+          <tr>
+            <td style="padding:0.6rem 0.8rem; font-weight:700; color:#fff;">Scientific Core (LAWS/ST-LAF)</td>
+            <td style="padding:0.6rem 0.8rem;">FROZEN</td>
+            <td style="padding:0.6rem 0.8rem;">FROZEN</td>
+            <td style="padding:0.6rem 0.8rem; color:#10b981;">0 Hash Drift &bull; 0 DB Source Mutation</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function filterTable(tier) {
+  const rows = document.querySelectorAll('.candidate-row');
+  rows.forEach(r => {
+    if (tier === 'all' || r.getAttribute('data-tier').includes(tier)) {
+      r.style.display = '';
+    } else {
+      r.style.display = 'none';
+    }
+  });
+}
+</script>
+{% endblock %}

@@ -1,0 +1,13 @@
+Fri 2027-01-01 15:43:23 WIB            10s Fri 2027-01-01 15:38:23 WIB 4min 49s ago pimes-watchdog.timer             pimes-watchdog.service
+Fri 2027-01-01 15:47:25 WIB       4min 11s Fri 2027-01-01 15:17:25 WIB    25min ago pimes-ground-truth.timer         pimes-ground-truth.service
+Fri 2027-01-01 15:49:53 WIB           6min Fri 2027-01-01 15:39:53 WIB 3min 20s ago pimes-intelligence.timer         pimes-intelligence.service
+Fri 2027-01-01 15:54:54 WIB          11min Fri 2027-01-01 15:39:54 WIB 3min 18s ago pimes-phase4-qualification.timer pimes-phase4-qualification.service
+Fri 2027-01-01 15:54:54 WIB          11min Fri 2027-01-01 15:39:54 WIB 3min 18s ago pimes-system-health.timer        pimes-system-health.service
+Fri 2027-01-01 16:00:00 WIB          16min Fri 2027-01-01 15:00:00 WIB    43min ago pimes-inference.timer            pimes-inference.service
+Fri 2027-01-01 16:05:00 WIB          21min Fri 2027-01-01 15:05:00 WIB    38min ago pimes-cge-hourly.timer           pimes-cge-hourly.service
+Fri 2027-01-01 16:17:00 WIB          33min Fri 2027-01-01 15:17:00 WIB    26min ago pimes-cge-evidence.timer         pimes-cge-evidence.service
+Sat 2027-01-02 00:05:27 WIB             8h Fri 2027-01-01 00:05:01 WIB      15h ago pimes-daily-cycle.timer          pimes-daily-cycle.service
+Sat 2027-01-02 00:15:00 WIB             8h Fri 2027-01-01 00:15:02 WIB      15h ago pimes-daily-evidence.timer       pimes-daily-evidence.service
+Sat 2027-01-02 00:15:39 WIB             8h Fri 2027-01-01 00:15:05 WIB      15h ago pimes-cge-daily.timer            pimes-cge-daily.service
+Sat 2027-01-02 05:00:00 WIB            13h Fri 2027-01-01 05:00:01 WIB      10h ago pimes-live-daily.timer           pimes-live-daily.service
+Mon 2027-02-01 01:00:00 WIB 4 weeks 2 days Fri 2027-01-01 01:00:03 WIB      14h ago pimes-monthly-evidence.timer     pimes-monthly-evidence.service

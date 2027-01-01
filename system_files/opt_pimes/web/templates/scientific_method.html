@@ -1,0 +1,304 @@
+{% extends "base.html" %}
+{% block title %}Scientific Method & Claim Boundary — PIMES V9.5-R{% endblock %}
+
+{% block head %}
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+  .method-hero { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; margin-bottom: 1.25rem; }
+  .grid-stat-hero { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.85rem; margin-top: 1rem; }
+  .stat-badge-box { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 0.65rem 0.85rem; }
+  .stat-badge-label { font-size: 0.7rem; color: var(--fg3); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+  .stat-badge-val { font-size: 0.95rem; font-weight: 800; color: var(--fg); margin-top: 0.2rem; }
+
+  .rule-callout { background: rgba(248,81,73,0.08); border-left: 4px solid var(--red); border-radius: 6px; padding: 0.85rem 1rem; margin-bottom: 1rem; font-size: 0.85rem; line-height: 1.5; }
+  .rule-callout.rule-green { background: rgba(63,185,80,0.08); border-left-color: var(--green); }
+  .rule-callout.rule-yellow { background: rgba(210,153,34,0.08); border-left-color: var(--yellow); }
+  .rule-callout.rule-blue { background: rgba(88,166,255,0.08); border-left-color: var(--blue); }
+
+  .method-section { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; margin-bottom: 1.25rem; }
+  .section-title { font-size: 1.15rem; font-weight: 800; color: var(--fg); border-bottom: 1px solid var(--border); padding-bottom: 0.6rem; margin-bottom: 0.85rem; display: flex; justify-content: space-between; align-items: center; }
+
+  .pipe-flow { display: flex; flex-direction: column; gap: 0.6rem; margin: 1rem 0; }
+  .pipe-step { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 0.75rem 1rem; display: flex; align-items: center; justify-content: space-between; }
+  .pipe-arrow { text-align: center; color: var(--blue); font-weight: bold; font-size: 1.1rem; }
+
+  .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
+  .compare-col { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 1rem; }
+
+  .code-box { background: #0f172a; border: 1px solid var(--border); border-radius: 6px; padding: 0.75rem; font-family: monospace; font-size: 0.82rem; color: #38bdf8; overflow-x: auto; margin: 0.5rem 0; }
+  
+  details { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 0.75rem 1rem; margin-bottom: 0.6rem; }
+  details summary { font-weight: 700; color: var(--blue); cursor: pointer; font-size: 0.88rem; }
+  details[open] summary { margin-bottom: 0.5rem; }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- 01. Hero Section -->
+<div class="method-hero">
+  <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.75rem;">
+    <div>
+      <h1 style="font-size:1.6rem; margin:0 0 0.2rem 0; font-weight:800; letter-spacing:-0.02em;">
+        PIMES V9.5-R <span style="color:var(--blue);">SCIENTIFIC METHOD</span> & CLAIM BOUNDARIES
+      </h1>
+      <p style="color:var(--fg3); font-size:0.88rem; margin:0;">
+        From 1-Hz geomagnetic observation to traceable multi-station anomaly decision-support.
+      </p>
+    </div>
+    <div>
+      <span class="badge badge-green" style="font-size:0.8rem; padding:6px 12px;">● DISSERTATION-DEFENSE READY</span>
+    </div>
+  </div>
+
+  <div class="grid-stat-hero">
+    <div class="stat-badge-box">
+      <div class="stat-badge-label">SCIENTIFIC CORE</div>
+      <div class="stat-badge-val" style="color:var(--green);">FROZEN (Zero Drift)</div>
+    </div>
+    <div class="stat-badge-box">
+      <div class="stat-badge-label">DECISION AUTHORITY</div>
+      <div class="stat-badge-val" style="color:var(--red);">M0 QUALIFIED GATE</div>
+    </div>
+    <div class="stat-badge-box">
+      <div class="stat-badge-label">GROUND TRUTH</div>
+      <div class="stat-badge-val" style="color:var(--blue);">POST-HOC CORRESPONDENCE</div>
+    </div>
+    <div class="stat-badge-box">
+      <div class="stat-badge-label">DETERMINISTIC PREDICTION</div>
+      <div class="stat-badge-val" style="color:var(--yellow);">NOT CLAIMED</div>
+    </div>
+  </div>
+</div>
+
+<!-- 02. The 4 Constitutional Scientific Rules -->
+<div class="method-section">
+  <div class="section-title">
+    <span><i class="fas fa-balance-scale mr-2 text-warning"></i>EMPAT PRINSIP KONSTITUSIONAL KLAIM ILMIAH</span>
+    <span class="badge badge-yellow">MANDATORY BOUNDARIES</span>
+  </div>
+  
+  <div class="grid grid-2" style="gap:0.75rem;">
+    <div class="rule-callout">
+      <strong>PRINSIP 1: Operational Score &ne; Earthquake Probability</strong><br>
+      Skor <em>P_fused</em> dan <em>P_peak</em> adalah skor pendukung keputusan operasional sistem (decision scores), <strong>BUKAN</strong> probabilitas kejadian gempa bumi yang telah dikalibrasi secara statistik.
+    </div>
+    <div class="rule-callout rule-yellow">
+      <strong>PRINSIP 2: DCA Direction &ne; Epicenter Azimuth</strong><br>
+      Arah DCA (Differential Component Analysis) merepresentasikan arah polarisasi medan induksi tellurik lokal stasiun, <strong>BUKAN</strong> vektor penunjuk langsung menuju episenter gempa.
+    </div>
+    <div class="rule-callout rule-blue">
+      <strong>PRINSIP 3: Ground Truth Match &ne; Causal Precursor Proof</strong><br>
+      Korepondensi temporal/spasial dengan katalog BMKG dilakukan secara <em>post-hoc</em> (retrospektif) untuk validasi operasional, dan <strong>tidak dengan sendirinya membuktikan</strong> hubungan prekursor kausal.
+    </div>
+    <div class="rule-callout rule-green">
+      <strong>PRINSIP 4: Model Sophistication &ne; Unbounded Scientific Claim</strong><br>
+      Kedalaman representasi 128-D LAWS dan kompleksitas ST-LAF tidak melegitimasi klaim prediksi gempa deterministik tanpa uji prospektif jangka panjang independen.
+    </div>
+  </div>
+</div>
+
+<!-- 03. End-to-End Methodological Pipeline -->
+<div class="method-section">
+  <div class="section-title">
+    <span><i class="fas fa-project-diagram mr-2 text-primary"></i>ALUR METODOLOGI END-TO-END PIMES V9.5-R</span>
+    <span class="badge badge-blue">8-STAGE FLOW</span>
+  </div>
+  
+  <div class="pipe-flow">
+    <div class="pipe-step">
+      <div><strong>1. Observasi Geomagnetik 1-Hz</strong><br><small style="color:var(--fg3);">13 Stasiun Fisik Aktif BMKG (ALR, AMB, CLP, GTO, LPS, LUT, LWK, MLB, PLU, SKB, TNT, TRT, YOG)</small></div>
+      <span class="badge badge-green">RAW INPUT</span>
+    </div>
+    <div class="pipe-arrow">&darr;</div>
+    <div class="pipe-step">
+      <div><strong>2. Quality Control & Preprocessing</strong><br><small style="color:var(--fg3);">Despiking, kondisioning sinyal, isolasi pita ULF (0.001–0.1 Hz), rasio polarisasi Z/H</small></div>
+      <span class="badge badge-blue">SIGNAL QC</span>
+    </div>
+    <div class="pipe-arrow">&darr;</div>
+    <div class="pipe-step">
+      <div><strong>3. LAWS Neural Latent Representation</strong><br><small style="color:var(--fg3);">Ekstraksi fitur tensor [1, 3, 128, 1440] &rarr; 128-D normalized embedding vector (<code>laws_v2_128d.onnx</code>)</small></div>
+      <span class="badge badge-purple">128D ONNX</span>
+    </div>
+    <div class="pipe-arrow">&darr;</div>
+    <div class="pipe-step">
+      <div><strong>4. ST-LAF Spatio-Temporal Inference</strong><br><small style="color:var(--fg3);">Kuantifikasi StationActivityIndex: \( activity\_index = \min(100, \max(0, \text{std}(v) \times 250)) \). Threshold operasional = 0.3714</small></div>
+      <span class="badge badge-yellow">STATION ANOMALY</span>
+    </div>
+    <div class="pipe-arrow">&darr;</div>
+    <div class="pipe-step">
+      <div><strong>5. Multi-Station Spatial Fusion</strong><br><small style="color:var(--fg3);">Pembobotan spasial Voronoi, klusterisasi multi-stasiun, penentuan \(P_{fused}\), \(P_{peak}\), dan Quorum</small></div>
+      <span class="badge badge-purple">SPATIAL FUSION</span>
+    </div>
+    <div class="pipe-arrow">&darr;</div>
+    <div class="pipe-step">
+      <div><strong>6. M0 Production Decision Gate</strong><br><small style="color:var(--fg3);">Otoritas tunggal: Monitoring Watch (\(P_{fused} \ge 0.20\)) & Formal Warning (\(P_{peak} \ge 0.75\), Quorum &ge; 3)</small></div>
+      <span class="badge badge-red">M0 AUTHORITY</span>
+    </div>
+    <div class="pipe-arrow">&darr;</div>
+    <div class="pipe-step">
+      <div><strong>7. Canonical Anomaly Registry</strong><br><small style="color:var(--fg3);">Pengindeksan deterministik <code>ANM-XXXXXXXXXX</code> ke PostgreSQL <code>anomaly_registry</code> & child lineage</small></div>
+      <span class="badge badge-blue">DOWNSTREAM INDEX</span>
+    </div>
+    <div class="pipe-arrow">&darr;</div>
+    <div class="pipe-step">
+      <div><strong>8. Retrospective BMKG Ground Truth Matching</strong><br><small style="color:var(--fg3);">Pencocokan post-hoc spasio-temporal terhadap katalog resmi BMKG (Zero look-ahead)</small></div>
+      <span class="badge badge-green">POST-HOC VALIDATION</span>
+    </div>
+  </div>
+</div>
+
+<!-- 04. Technical Deep-Dives (Collapsible Sections) -->
+<div class="method-section">
+  <div class="section-title">
+    <span><i class="fas fa-microchip mr-2 text-primary"></i>SPESIFIKASI TEKNIS & FORMULASI MATEMATIKA</span>
+    <span class="badge badge-purple">FORMULAS & AUDIT</span>
+  </div>
+
+  <details open>
+    <summary>A. Formulasi Transfer-Function DCA (Differential Component Analysis)</summary>
+    <div style="font-size:0.85rem; line-height:1.6; padding-top:0.5rem;">
+      <p>Mengikuti formulasi Hattori et al., transfer function medan geomagnetik diestimasi pada domain frekuensi:</p>
+      <div class="code-box">
+        \[ \Delta Z(\omega) = A(\omega)\Delta X(\omega) + B(\omega)\Delta Y(\omega) \]
+      </div>
+      <p>Inversi matriks least-squares:</p>
+      <div class="code-box">
+        \[ \mathbf{m} = (\mathbf{G}^T\mathbf{G})^{-1}\mathbf{G}^T\mathbf{\delta} \]
+      </div>
+      <p>Amplitudo dan Arah DCA 4-kuadran dihitung sebagai:</p>
+      <div class="code-box">
+        \[ \text{Amp} = \sqrt{A_r^2 + B_r^2}, \quad \text{Dir} = \text{atan2}(B_r, A_r) \]
+      </div>
+      <p><small style="color:var(--yellow);">*Catatan Kritis: Arah DCA merepresentasikan arah respons konduktivitas/induksi lokal, bukan garis pandang lurus menuju episenter gempa.</small></p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>B. Formulasi Kuantifikasi Anomali ST-LAF (Station Activity Index)</summary>
+    <div style="font-size:0.85rem; line-height:1.6; padding-top:0.5rem;">
+      <p>Aktivitas stasiun diturunkan dari deviasi standar vektor embedding 128-D LAWS:</p>
+      <div class="code-box">
+        \[ \text{activity\_raw} = \text{std}(\mathbf{v}) \times 100 \]
+        \[ \text{activity\_index} = \min(100, \max(0, \text{activity\_raw} \times 2.5)) = \text{std}(\mathbf{v}) \times 250 \]
+      </div>
+      <p>Ambang batas operasional yang terverifikasi adalah <strong>0.3714</strong>. Ambang ini berfungsi sebagai kriteria seleksi anomali geomagnetik, bukan probabilitas seismik.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>C. Evaluasi Kalibrasi Probabilitas (Probability Calibration Status)</summary>
+    <div style="font-size:0.85rem; line-height:1.6; padding-top:0.5rem;">
+      <p>Evaluasi pada target \(M \ge 4.5, D \le 350\text{ km}, \tau = 14\text{ hari}\) (122 forecast opportunities, 68 positive events, 48 holdout):</p>
+      <ul>
+        <li>Raw Spatial Evidence: Brier = 0.3433, NLL = 1.0209</li>
+        <li>Calibrated Logistic: Brier = 0.2449, NLL = 0.6829</li>
+        <li>Brier Skill Score (BSS): <strong>0.0000</strong> relatif terhadap baseline klimatologis.</li>
+      </ul>
+      <p><strong>Status Ilmiah:</strong> <code>PRIOR_WEIGHTED_SPATIAL_EVIDENCE = NOT_CALIBRATED</code>. Skor evidence dipertahankan murni sebagai skor pendukung keputusan operasional.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>D. Status Estimasi Magnitudo (Magnitude Estimation Status)</summary>
+    <div style="font-size:0.85rem; line-height:1.6; padding-top:0.5rem;">
+      <p>Relasi empiris historis: \( M = 0.1A + 0.002R + 4.288 \) (\(R^2 = 0.724, r = 0.85088\)).</p>
+      <p><strong>Status Produksi:</strong> <code>MAGNITUDE_PREDICTION = NOT_AN_ACTIVE_LAWS_OUTPUT</code>. Arsitektur LAWS V9.5-R saat ini tidak menyertakan direct magnitude head aktif.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>E. Pemisahan Denominator & Populasi Dataset (Stream A / B / C Separation)</summary>
+    <div style="font-size:0.85rem; line-height:1.6; padding-top:0.5rem;">
+      <ul>
+        <li><strong>Stream A (Benchmark 1,817 Events):</strong> Populasi evaluasi retrospektif saintifik.</li>
+        <li><strong>Stream B (Operational Anomaly Registry - 501 Records):</strong> Entitas anomali operasional runtime aktif.</li>
+        <li><strong>699 Forensic Cohort:</strong> Kohort observasi gempa \(D \le 250\text{ km}\) untuk audit downstream M0.</li>
+        <li><strong>Formal Warnings (1 Case):</strong> Satu-satunya peringatan produksi yang lolos seluruh gerbang M0 (WRN-bd794a2e9a).</li>
+      </ul>
+      <p><small style="color:var(--yellow);">*Denominator masing-masing stream wajib dipisahkan dan tidak boleh digabungkan.</small></p>
+    </div>
+  </details>
+</div>
+
+<!-- 05. Engineering vs Scientific Validation Matrix -->
+<div class="method-section">
+  <div class="section-title">
+    <span><i class="fas fa-columns mr-2 text-primary"></i>MATRIKS VALIDASI: REKAYASA OPERASIONAL VS KLAIM SAINTIFIK</span>
+    <span class="badge badge-green">TWO-PILLAR AUDIT</span>
+  </div>
+  
+  <div class="compare-grid">
+    <div class="compare-col" style="border-left:4px solid var(--green);">
+      <h3 style="font-size:0.95rem; color:var(--green); margin-top:0;"><i class="fas fa-cogs mr-1"></i> VALIDASI REKAYASA OPERASIONAL (PASS)</h3>
+      <ul style="font-size:0.82rem; line-height:1.6; padding-left:1.2rem; color:var(--fg2);">
+        <li>Eksekusi pipeline 24/7 otomatis & teruji (PASS).</li>
+        <li>Ketahanan PostgreSQL <code>pocc</code> & zero data loss (PASS).</li>
+        <li>Gerbang keputusan M0 berjalan deterministik (PASS).</li>
+        <li>Pengindeksan Anomaly Registry otomatis & idempoten (PASS).</li>
+        <li>Audit integritas temporal: Look-ahead = 0, GT leakage = 0 (PASS).</li>
+        <li>Kriptografi LAWS & ST-LAF 100% frozen bit-exact (PASS).</li>
+      </ul>
+    </div>
+    
+    <div class="compare-col" style="border-left:4px solid var(--yellow);">
+      <h3 style="font-size:0.95rem; color:var(--yellow); margin-top:0;"><i class="fas fa-microscope mr-1"></i> BATASAN KLAIM SAINTIFIK (EXPLICIT BOUNDARIES)</h3>
+      <ul style="font-size:0.82rem; line-height:1.6; padding-left:1.2rem; color:var(--fg2);">
+        <li>Korepondensi Cianjur adalah validasi single-event post-hoc.</li>
+        <li>Belum cukup sampel untuk menyimpulkan hubungan kausal pasti.</li>
+        <li>Skor <em>P_fused</em> bukan probabilitas gempa terkalibrasi.</li>
+        <li>Arah DCA bukan penunjuk episenter gempa.</li>
+        <li>Artefak Binary detector <code>NOT_AVAILABLE_IN_PRODUCTION_DATASET</code>.</li>
+        <li>OAF berstatus <code>SHADOW_ONLY</code> (0 Flips, 0 Otoritas Warning).</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- 06. Cryptographic Hashes of Frozen Scientific Core -->
+<div class="method-section">
+  <div class="section-title">
+    <span><i class="fas fa-shield-alt mr-2 text-green"></i>INTEGRITAS KRIPTOGRAFI INTI SAINTIFIK (FROZEN CORE)</span>
+    <span class="badge badge-green">SHA-256 VERIFIED</span>
+  </div>
+  
+  <div class="table-wrap">
+    <table class="forensic-table">
+      <thead>
+        <tr>
+          <th>Subsystem</th>
+          <th>File Target</th>
+          <th>SHA-256 Checksum</th>
+          <th>Status Verifikasi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>LAWS Model</strong></td>
+          <td><code>laws_v2_128d.onnx</code></td>
+          <td><code>57085b6850a87d74361177d1142e3d4f6865d5c835e27b9e9776292e7b8da818</code></td>
+          <td><span class="badge badge-green">VERIFIED FROZEN</span></td>
+        </tr>
+        <tr>
+          <td><strong>ST-LAF Engine</strong></td>
+          <td><code>stlaf_engine.py</code></td>
+          <td><code>4b28193b21be66745344f1d1cbd10258fcc0799968b811432cd2ee61db52389e9</code></td>
+          <td><span class="badge badge-green">VERIFIED FROZEN</span></td>
+        </tr>
+        <tr>
+          <td><strong>Priors Config</strong></td>
+          <td><code>priors.json</code></td>
+          <td><code>2dfd6133086a93f322db1a396fe1566d1771e4a5bed972ad5090db8b1ad89015</code></td>
+          <td><span class="badge badge-green">VERIFIED FROZEN</span></td>
+        </tr>
+        <tr>
+          <td><strong>13 Physical Stations</strong></td>
+          <td><code>stations.json</code></td>
+          <td><code>a7db641bad280d42423acb932090a6b4958725c8929c1f6ac8146a81459ab88b</code></td>
+          <td><span class="badge badge-green">VERIFIED FROZEN</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

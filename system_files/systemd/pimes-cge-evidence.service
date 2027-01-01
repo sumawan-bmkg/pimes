@@ -1,0 +1,17 @@
+[Unit]
+Description=PIMES V9.5-R Continuous Geomagnetic Evidence (CGE) Pipeline Service (READ-ONLY)
+After=network.target postgresql.service
+Documentation=https://pimes.online/cge
+
+[Service]
+Type=oneshot
+User=bmkg
+Group=bmkg
+WorkingDirectory=/opt/pimes
+ExecStart=/opt/pimes/laws/runtime/.venv/bin/python /opt/pimes/scripts/run_cge_hourly_pipeline.py
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
+

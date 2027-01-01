@@ -1,0 +1,17 @@
+# /opt/pimes/config/dissemination_policy.yaml
+dissemination_policy:
+  version: "V9.5_H45"
+  active_mode: "MODE_2" # CLOSED_BETA
+  allowed_modes:
+    MODE_0: "HARD_DISABLED"
+    MODE_1: "SHADOW_ONLY"
+    MODE_2: "CLOSED_BETA"
+    MODE_3: "GOVERNANCE_REVIEW_ONLY"
+    MODE_4: "PUBLIC_RELEASE"
+  mode_4_public_release_enabled: false # HARD DISABLED
+  recipient_allowlist_enforced: true
+  public_route_tripwire_active: true
+  kill_switch_levels:
+    KILL_A: "DISPATCH_STOP"
+    KILL_B: "SERVICE_STOP"
+    KILL_C: "EMERGENCY_EGRESS_BLOCK"

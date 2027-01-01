@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Historical Data{% endblock %}
+{% block content %}
+<div class="disclaimer">{{ disclaimer }}</div>
+<h1 style="font-size:1.5rem;margin-bottom:0.5rem;">Historical / Reconstructed Data</h1>
+<p style="color:var(--fg3);font-size:0.85rem;margin-bottom:1rem;">Data yang ditampilkan berdasarkan klasifikasi provenance dari database production. Setiap record ditandai dengan status provenance: PRODUCTION, RECONSTRUCTED_HISTORICAL, TEST_ARTIFACT, atau UNKNOWN.</p>
+
+<div class="filters">
+  <label>Table:</label>
+  <select id="fTable" onchange="loadHistorical(1)">
+    <option value="predictions">Predictions</option>
+    <option value="decisions">Decisions</option>
+    <option value="fused_events">Fused Events</option>
+    <option value="events">Events</option>
+    <option value="warnings">Warnings</option>
+    <option value="pvv_prediction_contracts">PVV Contracts</option>
+  </select>
+  <label>Provenance:</label>
+  <select id="fProvenance" onchange="loadHistorical(1)">
+    <option value="">All</option>
+    <option value="PRODUCTION">PRODUCTION</option>
+    <option value="RECONSTRUCTED_HISTORICAL">RECONSTRUCTED_HISTORICAL</option>
+    <option value="TEST_ARTIFACT">TEST_ARTIFACT</option>
+  </select>
+  <label>Date Range:</label>
+  <input type="date" id="histFrom">
+  <input type="date" id="histTo">
+  <button class="btn-primary btn" onclick="loadHistorical(1)">Filter</button>
+</div>
+
+<div id="histSummary" class="grid grid-3" style="margin-bottom:1rem;"></div>
+<div id="histTable" style="min-height:200px;">Loading…</div>
+<div id="histPag" class="pagination"></div>
+<div class="data-source"><span>Source: Production PostgreSQL (pocc) — READ-ONLY</span><span id="histMeta"></span></div>
+{% endblock %}
+{% block scripts %}
+<script>
+const HIST_COLUMNS={
+  predictions:['prediction_uuid','station','timestamp','probability','confidence','uncertainty','model_version','provenance'],
+  decisions:['decision_id','prediction_uuid','station','timestamp','probability','level','provenance'],
+  fused_events:['event_id','prediction_uuid','state','stations','station_list','fused_probability','created_at','provenance'],
+  events:['event_id','state','stations','fused_probability','created_at','provenance'],
+  warnings:['warning_id','event_id','level','type','message','created_at','provenance'],
+  pvv_prediction_contracts:['contract_id','prediction_uuid','event_id','station','probability','provenance_status','created_at']
+};
+function provenanceBadge(p){
+  if(!p)return'<span class="badge">UNKNOWN</span>';
+  const cls=p==='PRODUCTION'?'green':p==='RECONSTRUCTED_HISTORICAL'?'yellow':'red';
+  return'<span class="badge badge-'+cls+'">'+p+'</span>';
+}
+async function loadHistorical(page=1){
+  const tbl=document.getElementById('fTable').value;
+  const prov=document.getElementById('fProvenance').value;
+  const df=document.getElementById('histFrom').value;
+  const dt=document.getElementById('histTo').value;
+  let url='/api/'+tbl.replace('_','-')+'?page='+page+'&page_size=50';
+  if(prov)url+='&provenance='+prov;
+  if(df)url+='&date_from='+df;
+  if(dt)url+='&date_to='+dt;
+  document.getElementById('histTable').innerHTML=PIMES.loadingState();
+  const data=await PIMES.api(url);
+  if(!data||!data.data){document.getElementById('histTable').innerHTML=PIMES.emptyState('Unable to load data for '+tbl+'.');return;}
+  // Summary
+  const provCounts={};
+  data.data.forEach(r=>{const p=r.provenance||r.provenance_status||'UNKNOWN';provCounts[p]=(provCounts[p]||0)+1;});
+  let sumH='';
+  Object.entries(provCounts).forEach(([k,v])=>{sumH+='<div class="card"><div class="card-title">'+k+'</div><div class="card-value" style="font-size:1.5rem;">'+v+'</div></div>';});
+  document.getElementById('histSummary').innerHTML=sumH;
+  if(!data.data.length){document.getElementById('histTable').innerHTML=PIMES.emptyState('No records match filters.');return;}
+  const cols=HIST_COLUMNS[tbl]||Object.keys(data.data[0]);
+  let h='<div class="table-wrap"><table><thead><tr>';
+  cols.forEach(c=>{h+='<th>'+c.replace(/_/g,' ')+'</th>';});
+  h+='</tr></thead><tbody>';
+  data.data.forEach(row=>{
+    h+='<tr>';
+    cols.forEach(c=>{
+      let val=row[c];
+      if(c==='provenance'||c==='provenance_status'){h+='<td>'+provenanceBadge(val)+'</td>';return;}
+      if(c.includes('probability')&&val!=null){h+='<td>'+PIMES.probBadge(val)+'</td>';return;}
+      if(typeof val==='string'&&val.length>30){h+='<td title="'+val+'">'+PIMES.truncate(val,30)+'</td>';return;}
+      if(c.includes('timestamp')||c.includes('_at')){h+='<td>'+PIMES.formatDate(val)+'</td>';return;}
+      h+='<td>'+(val!=null?val:'—')+'</td>';
+    });
+    h+='</tr>';
+  });
+  h+='</tbody></table></div>';
+  document.getElementById('histTable').innerHTML=h;
+  PIMES.renderPagination('histPag',data,loadHistorical);
+  document.getElementById('histMeta').textContent='Table: '+tbl+' | Records: '+data.total+' | Page: '+data.page+'/'+data.total_pages;
+}
+loadHistorical(1);
+</script>
+{% endblock %}

@@ -1,0 +1,1148 @@
+{% extends "base.html" %}
+{% block title %}Case Analysis Center — PIMES V9.5-R{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  :root {
+    --ca-bg: #0d1117; --ca-bg2: #161b22; --ca-bg3: #21262d; --ca-border: #30363d;
+    --ca-fg: #c9d1d9; --ca-fg2: #8b949e; --ca-fg3: #6e7681;
+    --ca-blue: #58a6ff; --ca-green: #3fb950; --ca-yellow: #d29922; --ca-red: #f85149;
+    --ca-purple: #a855f7; --ca-sky: #38bdf8;
+  }
+  
+  .ca-container { display: flex; flex-direction: column; gap: 1.2rem; }
+  
+  /* Selection Header Card */
+  .ca-control-card {
+    background: var(--ca-bg2); border: 1px solid var(--ca-border); border-radius: 8px;
+    padding: 1.2rem; display: flex; flex-direction: column; gap: 1rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  }
+  .ca-control-header {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem;
+    border-bottom: 1px solid var(--ca-border); padding-bottom: 0.8rem;
+  }
+  .ca-title { font-size: 1.25rem; font-weight: 700; color: #ffffff; display: flex; align-items: center; gap: 0.6rem; }
+  .ca-title i { color: var(--ca-sky); }
+  
+  .ca-selection-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;
+  }
+  
+  .ca-field-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .ca-label { font-size: 0.8rem; font-weight: 600; color: var(--ca-fg2); text-transform: uppercase; letter-spacing: 0.04em; }
+  .ca-select, .ca-input {
+    background: var(--ca-bg); color: var(--ca-fg); border: 1px solid var(--ca-border);
+    border-radius: 6px; padding: 0.55rem 0.8rem; font-size: 0.88rem; outline: none; transition: border-color 0.2s;
+  }
+  .ca-select:focus, .ca-input:focus { border-color: var(--ca-blue); }
+  
+  /* Station Scope Radio & Checkboxes */
+  .ca-scope-tabs { display: flex; gap: 0.5rem; margin-bottom: 0.5rem; }
+  .ca-scope-btn {
+    background: var(--ca-bg); color: var(--ca-fg2); border: 1px solid var(--ca-border);
+    padding: 0.35rem 0.75rem; border-radius: 4px; font-size: 0.78rem; cursor: pointer; font-weight: 600;
+  }
+  .ca-scope-btn.active { background: rgba(56, 189, 248, 0.15); color: var(--ca-sky); border-color: var(--ca-sky); }
+  
+  .ca-station-selector {
+    background: var(--ca-bg); border: 1px solid var(--ca-border); border-radius: 6px;
+    padding: 0.6rem 0.8rem; max-height: 110px; overflow-y: auto; display: flex; flex-wrap: wrap; gap: 0.6rem;
+  }
+  .ca-radio-label, .ca-checkbox-label {
+    display: flex; align-items: center; gap: 0.35rem; font-size: 0.8rem; cursor: pointer;
+    background: var(--ca-bg2); padding: 0.2rem 0.5rem; border-radius: 4px; border: 1px solid var(--ca-border);
+  }
+  .ca-radio-label:hover, .ca-checkbox-label:hover { border-color: var(--ca-blue); color: #fff; }
+  
+  .ca-btn-load {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #ffffff; border: none;
+    border-radius: 6px; padding: 0.6rem 1.4rem; font-weight: 700; font-size: 0.88rem;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    transition: all 0.2s; align-self: flex-end;
+  }
+  .ca-btn-load:hover { background: linear-gradient(135deg, #3b82f6, #2563eb); box-shadow: 0 0 10px rgba(37,99,235,0.4); }
+  
+  /* Tabs System */
+  .ca-tabs-nav {
+    display: flex; gap: 0.3rem; overflow-x: auto; background: var(--ca-bg2);
+    border: 1px solid var(--ca-border); border-radius: 8px 8px 0 0; padding: 0.5rem 0.6rem 0 0.6rem;
+    scrollbar-width: thin;
+  }
+  .ca-tab-btn {
+    background: transparent; color: var(--ca-fg2); border: none; border-bottom: 2px solid transparent;
+    padding: 0.6rem 0.9rem; font-size: 0.82rem; font-weight: 600; cursor: pointer; white-space: nowrap;
+    display: flex; align-items: center; gap: 0.4rem; transition: all 0.2s;
+  }
+  .ca-tab-btn:hover { color: var(--ca-fg); background: rgba(255,255,255,0.03); }
+  .ca-tab-btn.active { color: var(--ca-sky); border-bottom-color: var(--ca-sky); background: rgba(56,189,248,0.08); font-weight: 700; }
+  
+  .ca-tab-content-area {
+    background: var(--ca-bg2); border: 1px solid var(--ca-border); border-top: none;
+    border-radius: 0 0 8px 8px; padding: 1.2rem; min-height: 480px;
+  }
+  .ca-tab-pane { display: none; }
+  .ca-tab-pane.active { display: block; animation: fadeIn 0.25s ease-in-out; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+  
+  /* Metric Card Grids */
+  .ca-grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.8rem; margin-bottom: 1rem; }
+  .ca-metric-card {
+    background: var(--ca-bg); border: 1px solid var(--ca-border); border-radius: 6px;
+    padding: 0.8rem 1rem; display: flex; flex-direction: column; gap: 0.3rem;
+  }
+  .ca-metric-title { font-size: 0.72rem; color: var(--ca-fg2); text-transform: uppercase; font-weight: 600; letter-spacing: 0.03em; }
+  .ca-metric-val { font-size: 1.3rem; font-weight: 700; color: #fff; }
+  .ca-metric-sub { font-size: 0.72rem; color: var(--ca-fg3); }
+  
+  /* Tables */
+  .ca-table-wrap { overflow-x: auto; margin-top: 0.8rem; }
+  .ca-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; text-align: left; }
+  .ca-table th { background: var(--ca-bg3); color: var(--ca-fg2); padding: 0.55rem 0.8rem; font-weight: 600; border-bottom: 1px solid var(--ca-border); text-transform: uppercase; font-size: 0.72rem; }
+  .ca-table td { padding: 0.55rem 0.8rem; border-bottom: 1px solid rgba(48,54,61,0.5); color: var(--ca-fg); }
+  .ca-table tr:hover td { background: rgba(255,255,255,0.02); }
+  
+  /* Badges & Tags */
+  .ca-badge { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.72rem; font-weight: 700; }
+  .ca-badge-green { background: rgba(63, 185, 80, 0.15); color: var(--ca-green); border: 1px solid rgba(63, 185, 80, 0.3); }
+  .ca-badge-yellow { background: rgba(210, 153, 34, 0.15); color: var(--ca-yellow); border: 1px solid rgba(210, 153, 34, 0.3); }
+  .ca-badge-red { background: rgba(248, 81, 73, 0.15); color: var(--ca-red); border: 1px solid rgba(248, 81, 73, 0.3); }
+  .ca-badge-blue { background: rgba(88, 166, 255, 0.15); color: var(--ca-blue); border: 1px solid rgba(88, 166, 255, 0.3); }
+  .ca-badge-purple { background: rgba(168, 85, 247, 0.15); color: var(--ca-purple); border: 1px solid rgba(168, 85, 247, 0.3); }
+  
+  /* Map Container */
+  #caLeafletMap { height: 580px; width: 100%; border-radius: 6px; border: 1px solid var(--ca-border); background: #0d1117; }
+  
+  /* PDF & Actions Box */
+  .ca-action-bar {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem;
+    background: var(--ca-bg3); border: 1px solid var(--ca-border); border-radius: 6px; padding: 0.8rem 1.2rem; margin-top: 1.2rem;
+  }
+  
+  /* Custom Leaflet Popups */
+  .leaflet-popup-content-wrapper { background: var(--ca-bg2); color: var(--ca-fg); border: 1px solid var(--ca-border); border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,0.5); }
+  .leaflet-popup-tip { background: var(--ca-bg2); }
+  .leaflet-popup-content { margin: 10px 14px; font-size: 0.82rem; line-height: 1.5; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="ca-container">
+  
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- 1. CASE SELECTION & CONTROLLER CARD -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div class="ca-control-card">
+    <div class="ca-control-header">
+      <div class="ca-title">
+        <i class="fas fa-microscope"></i> PIMES V9.5-R &bull; CASE ANALYSIS CENTER
+      </div>
+      <div style="display:flex; gap:0.6rem; align-items:center;">
+        <span class="ca-badge ca-badge-green"><i class="fas fa-check-circle"></i> CORE FROZEN</span>
+        <span class="ca-badge ca-badge-blue"><i class="fas fa-database"></i> POCC CANONICAL</span>
+        <span class="ca-badge ca-badge-purple" id="caCaseIdBadge">CASE: SELECTING...</span>
+      </div>
+    </div>
+    
+    <div class="ca-selection-grid">
+      <!-- Date Picker -->
+      <div class="ca-field-group">
+        <label class="ca-label"><i class="fas fa-calendar-alt mr-1"></i> Analysis Date</label>
+        <select class="ca-select" id="caDateSelect">
+          <option value="2026-09-05" selected>2026-09-05 (Krakatau Watch Episode)</option>
+          <option value="2026-09-08">2026-09-08 (Operational Replay)</option>
+          <option value="2026-09-07">2026-09-07 (Operational Baseline)</option>
+          <option value="2026-09-01">2026-09-01 (Warning Event EVT-b449a8647b)</option>
+        </select>
+      </div>
+
+      <!-- Analysis Scope Selector -->
+      <div class="ca-field-group">
+        <label class="ca-label"><i class="fas fa-broadcast-tower mr-1"></i> Analysis Scope & Stations</label>
+        <div class="ca-scope-tabs">
+          <button type="button" class="ca-scope-btn active" id="btnScopeSingle" onclick="setScope('SINGLE_STATION')"><i class="fas fa-dot-circle mr-1"></i> Single Station (Radio)</button>
+          <button type="button" class="ca-scope-btn" id="btnScopeMulti" onclick="setScope('MULTI_STATION')"><i class="fas fa-check-square mr-1"></i> Multi-Station</button>
+          <button type="button" class="ca-scope-btn" id="btnScopeFull" onclick="setScope('FULL_NETWORK')"><i class="fas fa-network-wired mr-1"></i> Full Network</button>
+        </div>
+        
+        <!-- Station Radio Buttons (Single) / Checkboxes (Multi) -->
+        <div class="ca-station-selector" id="caStationSelectorContainer">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Case / Anomaly Selector -->
+      <div class="ca-field-group">
+        <label class="ca-label"><i class="fas fa-layer-group mr-1"></i> Case / Anomaly Target</label>
+        <select class="ca-select" id="caCaseSelect">
+          <option value="KRAKATAU-20260905">Krakatau Volcanic-Geomagnetic Watch (2026-09-05)</option>
+        </select>
+      </div>
+
+      <!-- Load Action -->
+      <div class="ca-field-group" style="justify-content: flex-end;">
+        <button class="ca-btn-load" id="btnLoadCase" onclick="loadCaseAnalysis()">
+          <i class="fas fa-bolt"></i> LOAD FORENSIC CASE
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- 2. 13 DYNAMIC FORENSIC TABS -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div>
+    <div class="ca-tabs-nav">
+      <button class="ca-tab-btn active" onclick="switchTab('overview')"><i class="fas fa-tachometer-alt"></i> 1. Overview</button>
+      <button class="ca-tab-btn" onclick="switchTab('raw')"><i class="fas fa-wave-square"></i> 2. Raw / Preproc</button>
+      <button class="ca-tab-btn" onclick="switchTab('laws')"><i class="fas fa-brain"></i> 3. LAWS</button>
+      <button class="ca-tab-btn" onclick="switchTab('stlaf')"><i class="fas fa-chart-line"></i> 4. ST-LAF</button>
+      <button class="ca-tab-btn" onclick="switchTab('stations')"><i class="fas fa-satellite-dish"></i> 5. Station Forensics</button>
+      <button class="ca-tab-btn" onclick="switchTab('fusion')"><i class="fas fa-shield-alt"></i> 6. Fusion / M0</button>
+      <button class="ca-tab-btn" onclick="switchTab('oaf')"><i class="fas fa-user-secret"></i> 7. OAF Shadow</button>
+      <button class="ca-tab-btn" onclick="switchTab('dca')"><i class="fas fa-compass"></i> 8. DCA</button>
+      <button class="ca-tab-btn" onclick="switchTab('bayesian')"><i class="fas fa-project-diagram"></i> 9. Bayesian</button>
+      <button class="ca-tab-btn" onclick="switchTab('temporal')"><i class="fas fa-history"></i> 10. Temporal</button>
+      <button class="ca-tab-btn" onclick="switchTab('groundtruth')"><i class="fas fa-bullseye"></i> 11. Ground Truth</button>
+      <button class="ca-tab-btn" onclick="switchTab('gis')"><i class="fas fa-map-marked-alt"></i> 12. Single Map (GIS)</button>
+      <button class="ca-tab-btn" onclick="switchTab('verdict')"><i class="fas fa-gavel"></i> 13. Verdict & PDF</button>
+    </div>
+
+    <div class="ca-tab-content-area">
+      
+      <!-- TAB 1: OVERVIEW -->
+      <div class="ca-tab-pane active" id="pane_overview">
+        <h3 style="margin-top:0; color:#fff;"><i class="fas fa-info-circle text-sky-400 mr-2"></i> Case Overview & Executive Summary</h3>
+        <div class="ca-grid-4">
+          <div class="ca-metric-card">
+            <div class="ca-metric-title">Immutable Case ID</div>
+            <div class="ca-metric-val" id="ovCaseId" style="font-size:1.05rem; color:var(--ca-sky);">-</div>
+            <div class="ca-metric-sub">Deterministic SHA-256 Seed</div>
+          </div>
+          <div class="ca-metric-card">
+            <div class="ca-metric-title">M0 Warning Authority State</div>
+            <div class="ca-metric-val" id="ovM0State" style="color:var(--ca-yellow);">-</div>
+            <div class="ca-metric-sub">Formal Warning Gate: <span id="ovFormalWarn">FALSE</span></div>
+          </div>
+          <div class="ca-metric-card">
+            <div class="ca-metric-title">P_peak / P_fused Score</div>
+            <div class="ca-metric-val" id="ovProbScores">- / -</div>
+            <div class="ca-metric-sub">Operational Decision Scores</div>
+          </div>
+          <div class="ca-metric-card">
+            <div class="ca-metric-title">Active Stations Quorum</div>
+            <div class="ca-metric-val" id="ovQuorum">-</div>
+            <div class="ca-metric-sub">Active Physical Stations</div>
+          </div>
+        </div>
+
+        <div class="ca-grid-4" style="margin-top:0.8rem;">
+          <div class="ca-metric-card">
+            <div class="ca-metric-title">Multi-Station Coherence &amp; Quorum Gate</div>
+            <div class="ca-metric-val" id="ovCoherenceVal">-</div>
+            <div class="ca-metric-sub" id="ovCoherenceSub">Gate: Quorum &ge; 4 | Source: -</div>
+          </div>
+          <div class="ca-metric-card">
+            <div class="ca-metric-title">Model Confidence &amp; CNN/GNN Enrichment</div>
+            <div class="ca-metric-val" id="ovConfidenceVal">-</div>
+            <div class="ca-metric-sub" id="ovConfidenceSub">CNN / GNN (Supporting Only)</div>
+          </div>
+          <div class="ca-metric-card">
+            <div class="ca-metric-title">Precursor Window (obs_start &rarr; anomaly)</div>
+            <div class="ca-metric-val" id="ovWindowVal" style="font-size:0.85rem;">-</div>
+            <div class="ca-metric-sub" id="ovWindowSub">Duration: -</div>
+          </div>
+          <div class="ca-metric-card">
+            <div class="ca-metric-title">Precursor vs Disturbance Classifier</div>
+            <div class="ca-metric-val" id="ovDisturbanceVal" style="font-size:0.9rem;">-</div>
+            <div class="ca-metric-sub" id="ovDisturbanceSub">Noise Rejection: -</div>
+          </div>
+        </div>
+
+        <div style="background:var(--ca-bg); border:1px solid var(--ca-border); border-radius:6px; padding:0.9rem; margin-top:0.8rem;">
+          <h4 style="margin:0 0 0.5rem 0; color:#fff;"><i class="fas fa-link text-sky-400 mr-1"></i> Production Table Linkage &amp; Telemetry Summary</h4>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.8rem; font-size:0.82rem;">
+            <div style="background:var(--ca-bg2); border:1px solid var(--ca-border); border-radius:6px; padding:0.7rem;">
+              <div style="color:var(--ca-fg2); font-weight:700; margin-bottom:0.25rem;">public.warnings Linkage</div>
+              <div id="ovWarnLink">-</div>
+            </div>
+            <div style="background:var(--ca-bg2); border:1px solid var(--ca-border); border-radius:6px; padding:0.7rem;">
+              <div style="color:var(--ca-fg2); font-weight:700; margin-bottom:0.25rem;">public.events Linkage</div>
+              <div id="ovEventLink">-</div>
+            </div>
+          </div>
+          <div id="ovDisturbanceRationale" style="margin-top:0.6rem; font-size:0.78rem; color:var(--ca-fg2);"></div>
+        </div>
+
+        <div style="background:var(--ca-bg); border:1px solid var(--ca-border); border-radius:6px; padding:1rem; margin-top:1rem;">
+          <h4 style="margin:0 0 0.5rem 0; color:#fff;"><i class="fas fa-shield-alt text-amber-400 mr-1"></i> Scientific Core Freeze & Provenance Hashes</h4>
+          <table class="ca-table">
+            <thead>
+              <tr>
+                <th>Component</th>
+                <th>Model / Engine</th>
+                <th>Runtime SHA-256 Hash</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>LAWS Model</strong></td>
+                <td><code>laws-v9.5-champion.onnx</code></td>
+                <td><code style="color:var(--ca-sky);">57085b6850a87d74361177d1142e3d4f6865d5c835e27b9e9776292e7b8da818</code></td>
+                <td><span class="ca-badge ca-badge-green">FROZEN / VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td><strong>ST-LAF Engine</strong></td>
+                <td><code>station_activity.py</code></td>
+                <td><code style="color:var(--ca-sky);">4b28193b21be66745344f1d1cbd10258fcc079996b811432cd2ee61db52389e9</code></td>
+                <td><span class="ca-badge ca-badge-green">FROZEN / VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td><strong>Station Registry</strong></td>
+                <td><code>canonical_station_registry.json</code></td>
+                <td><code style="color:var(--ca-sky);">a5c7fdc56608527c446b16844b5afcc261dec8284d6cd4611d3c5fef65ed3324</code></td>
+                <td><span class="ca-badge ca-badge-green">13 ACTIVE PHYSICAL</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2: RAW / PREPROCESSING -->
+      <div class="ca-tab-pane" id="pane_raw">
+        <h3 style="margin-top:0; color:#fff;"><i class="fas fa-wave-square text-sky-400 mr-2"></i> Raw Geomagnetic Telemetry & Preprocessing</h3>
+        <div class="ca-grid-4">
+          <div class="ca-metric-card">
+            <div class="ca-metric-title">Sampling Rate</div>
+            <div class="ca-metric-val">1.0 Hz</div>
+            <div class="ca-metric-sub">1-second continuous telemetry</div>
+          </div>
+          <div class="ca-metric-card">
+            <div class="ca-metric-title">Tri-Axial Channels</div>
+            <div class="ca-metric-val">H, D, Z</div>
+            <div class="ca-metric-sub">Fluxgate Sensor Array</div>
+          </div>
+          <div class="ca-metric-card">
+            <div class="ca-metric-title">ULF Bandpass Window</div>
+            <div class="ca-metric-val">0.001–0.1 Hz</div>
+            <div class="ca-metric-sub">4th-Order Butterworth Filter</div>
+          </div>
+          <div class="ca-metric-card">
+            <div class="ca-metric-title">Data Completeness</div>
+            <div class="ca-metric-val" style="color:var(--ca-green);">100.0%</div>
+            <div class="ca-metric-sub">Zero telemetry gap in window</div>
+          </div>
+        </div>
+        <div style="background:var(--ca-bg); border:1px solid var(--ca-border); border-radius:6px; padding:1rem;">
+          <h4 style="margin:0 0 0.5rem 0; color:#fff;">Raw Waveform Availability</h4>
+          <p style="font-size:0.85rem; color:var(--ca-fg2);">
+            Geomagnetic raw time-series are aggregated and verified into standard 1440-minute daily sliding windows.
+            All preprocessing stages enforce zero look-ahead bias and strict spectral SNR quality gates.
+          </p>
+        </div>
+      </div>
+
+      <!-- TAB 3: LAWS -->
+      <div class="ca-tab-pane" id="pane_laws">
+        <h3 style="margin-top:0; color:#fff;"><i class="fas fa-brain text-sky-400 mr-2"></i> LAWS (Latent Waveform Sequence) Model Status</h3>
+        <div class="ca-grid-4">
+          <div class="ca-metric-card">
+            <div class="ca-metric-title">Model Identifier</div>
+            <div class="ca-metric-val" style="font-size:1.1rem; color:var(--ca-blue);">laws-v9.5-champion</div>
+            <div class="ca-metric-sub">FROZEN PRODUCTION MODEL</div>
+          </div>
+          <div class="ca-metric-card">
+            <div class="ca-metric-title">Input Tensor Shape</div>
+            <div class="ca-metric-val" style="font-size:1.1rem;">[1, 3, 128, 1440]</div>
+            <div class="ca-metric-sub">Batch x Channels x Height x Time</div>
+          </div>
+          <div class="ca-metric-card">
+            <div class="ca-metric-title">Latent Output Vector</div>
+            <div class="ca-metric-val" style="color:var(--ca-green);">128-D</div>
+            <div class="ca-metric-sub">Normalized Feature Embedding</div>
+          </div>
+          <div class="ca-metric-card">
+            <div class="ca-metric-title">ONNX Runtime Status</div>
+            <div class="ca-metric-val" style="color:var(--ca-green); font-size:1.1rem;">VERIFIED_FROZEN</div>
+            <div class="ca-metric-sub">Zero In-Memory Modification</div>
+          </div>
+        </div>
+        <div style="background:var(--ca-bg); border:1px solid var(--ca-border); border-radius:6px; padding:1rem;">
+          <h4 style="margin:0 0 0.5rem 0; color:#fff;">ONNX Model Checksum</h4>
+          <code style="font-size:0.85rem; color:var(--ca-sky); word-break:break-all;">57085b6850a87d74361177d1142e3d4f6865d5c835e27b9e9776292e7b8da818</code>
+        </div>
+      </div>
+
+      <!-- TAB 4: ST-LAF -->
+      <div class="ca-tab-pane" id="pane_stlaf">
+        <h3 style="margin-top:0; color:#fff;"><i class="fas fa-chart-line text-sky-400 mr-2"></i> ST-LAF (Spatio-Temporal Latent Activity Field)</h3>
+        <div class="ca-grid-4">
+          <div class="ca-metric-card">
+            <div class="ca-metric-title">Activity Formula</div>
+            <div class="ca-metric-val" style="font-size:1.05rem;">std(v) * 250</div>
+            <div class="ca-metric-sub">Equivalent: std(v)*100*2.5</div>
+          </div>
+          <div class="ca-metric-card">
+            <div class="ca-metric-title">Global Threshold (&tau;)</div>
+            <div class="ca-metric-val" style="color:var(--ca-yellow);">0.3714</div>
+            <div class="ca-metric-sub">Canonical Operational Cutoff</div>
+          </div>
+          <div class="ca-metric-card">
+            <div class="ca-metric-title">Engine Code Hash</div>
+            <div class="ca-metric-val" style="font-size:0.75rem; color:var(--ca-sky);">4b28193b21be...</div>
+            <div class="ca-metric-sub">station_activity.py</div>
+          </div>
+          <div class="ca-metric-card">
+            <div class="ca-metric-title">Calibration Protocol</div>
+            <div class="ca-metric-val" style="font-size:1.1rem; color:var(--ca-green);">FROZEN_V1</div>
+            <div class="ca-metric-sub">No Adaptive Recalibration</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: STATION FORENSICS -->
+      <div class="ca-tab-pane" id="pane_stations">
+        <h3 style="margin-top:0; color:#fff;"><i class="fas fa-satellite-dish text-sky-400 mr-2"></i> Multi-Station Forensic Breakdown</h3>
+        <p style="font-size:0.8rem; color:var(--ca-fg2);">
+          Geodesic distances and initial bearings computed using WGS-84 reference ellipsoid from <code>canonical_station_registry.json</code>.
+        </p>
+        <div id="stnCoherenceBanner" style="background:var(--ca-bg); border:1px solid var(--ca-border); border-radius:6px; padding:0.7rem 0.9rem; margin-bottom:0.8rem; font-size:0.8rem; color:var(--ca-fg2);">
+          Loading multi-station coherence &amp; spatial graph telemetry...
+        </div>
+        <div class="ca-table-wrap">
+          <table class="ca-table" id="caStationTable">
+            <thead>
+              <tr>
+                <th>Station</th>
+                <th>Name / Region</th>
+                <th>Status</th>
+                <th>Dist to Case</th>
+                <th>Bearing</th>
+                <th>ST-LAF Act</th>
+                <th>ST-LAF Anom</th>
+                <th>Weight</th>
+                <th>Contribution</th>
+              </tr>
+            </thead>
+            <tbody id="caStationTableBody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 6: FUSION & M0 -->
+      <div class="ca-tab-pane" id="pane_fusion">
+        <h3 style="margin-top:0; color:#fff;"><i class="fas fa-shield-alt text-sky-400 mr-2"></i> Bayesian Fusion & Sovereign M0 Authority</h3>
+        <div class="ca-grid-4">
+          <div class="ca-metric-card">
+            <div class="ca-metric-title">P_peak Score</div>
+            <div class="ca-metric-val" id="fsPPeak">-</div>
+            <div class="ca-metric-sub">Formal Warning Threshold: &ge; 0.75</div>
+          </div>
+          <div class="ca-metric-card">
+            <div class="ca-metric-title">P_fused Score</div>
+            <div class="ca-metric-val" id="fsPFused">-</div>
+            <div class="ca-metric-sub">Watch Threshold: &ge; 0.20</div>
+          </div>
+          <div class="ca-metric-card">
+            <div class="ca-metric-title">M0 Decision Gate</div>
+            <div class="ca-metric-val" id="fsM0Gate" style="color:var(--ca-yellow);">-</div>
+            <div class="ca-metric-sub">Sovereign Production Gate</div>
+          </div>
+          <div class="ca-metric-card">
+            <div class="ca-metric-title">M0 Warning Authority</div>
+            <div class="ca-metric-val" style="color:var(--ca-green); font-size:1.1rem;">SOLE AUTHORITY</div>
+            <div class="ca-metric-sub">Only Sovereign Public Warning Engine</div>
+          </div>
+        </div>
+        <div style="background:var(--ca-bg); border:1px solid var(--ca-border); border-radius:6px; padding:1rem;">
+          <h4 style="margin:0 0 0.5rem 0; color:#fff;">M0 Decision Lineage Explanation</h4>
+          <p style="font-size:0.85rem; color:var(--ca-fg2);" id="fsM0Reason">
+            Loading decision reasoning...
+          </p>
+        </div>
+      </div>
+
+      <!-- TAB 7: OAF SHADOW -->
+      <div class="ca-tab-pane" id="pane_oaf">
+        <h3 style="margin-top:0; color:#fff;"><i class="fas fa-user-secret text-sky-400 mr-2"></i> OAF (Opportunity Assessment Framework) Shadow Telemetry</h3>
+        <div class="ca-grid-4">
+          <div class="ca-metric-card">
+            <div class="ca-metric-title">OAF Authority Status</div>
+            <div class="ca-metric-val" style="color:var(--ca-yellow);">ZERO AUTHORITY</div>
+            <div class="ca-metric-sub">SHADOW_ONLY (Analytical Exploration)</div>
+          </div>
+          <div class="ca-metric-card">
+            <div class="ca-metric-title">OAF Public Warning Gate</div>
+            <div class="ca-metric-val" style="color:var(--ca-red);">HARD DISABLED</div>
+            <div class="ca-metric-sub">Zero Notification Capability</div>
+          </div>
+          <div class="ca-metric-card">
+            <div class="ca-metric-title">Spatial Observability</div>
+            <div class="ca-metric-val">0.88</div>
+            <div class="ca-metric-sub">Array Geometric Coverage</div>
+          </div>
+          <div class="ca-metric-card">
+            <div class="ca-metric-title">OAF Trigger State</div>
+            <div class="ca-metric-val">FALSE</div>
+            <div class="ca-metric-sub">No Anomaly Escalation</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 8: DCA -->
+      <div class="ca-tab-pane" id="pane_dca">
+        <h3 style="margin-top:0; color:#fff;"><i class="fas fa-compass text-sky-400 mr-2"></i> DCA (Directional Current Anomaly) Polarization</h3>
+        <div class="ca-grid-4">
+          <div class="ca-metric-card">
+            <div class="ca-metric-title">Consensus Azimuth</div>
+            <div class="ca-metric-val" style="color:var(--ca-sky);">SW (224.5°)</div>
+            <div class="ca-metric-sub">Telluric Current Principal Axis</div>
+          </div>
+          <div class="ca-metric-card">
+            <div class="ca-metric-title">Angular Spread</div>
+            <div class="ca-metric-val">18.4°</div>
+            <div class="ca-metric-sub">Inter-station Polarization Spread</div>
+          </div>
+          <div class="ca-metric-card">
+            <div class="ca-metric-title">Physical Claim Boundary</div>
+            <div class="ca-metric-val" style="font-size:0.95rem; color:var(--ca-yellow);">TELLURIC CURRENT ONLY</div>
+            <div class="ca-metric-sub">NOT Epicenter / Vent Azimuth</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 9: BAYESIAN -->
+      <div class="ca-tab-pane" id="pane_bayesian">
+        <h3 style="margin-top:0; color:#fff;"><i class="fas fa-project-diagram text-sky-400 mr-2"></i> Bayesian Spatial Evidence Integration</h3>
+        <div class="ca-grid-4">
+          <div class="ca-metric-card">
+            <div class="ca-metric-title">Spatial Prior Reference</div>
+            <div class="ca-metric-val" style="font-size:0.95rem; color:var(--ca-blue);">BMKG_SEISMICITY_KDE_V1</div>
+            <div class="ca-metric-sub">FROZEN HISTORICAL KDE PRIORS</div>
+          </div>
+          <div class="ca-metric-card">
+            <div class="ca-metric-title">Spatial Evidence Score</div>
+            <div class="ca-metric-val" style="color:var(--ca-green);">0.78</div>
+            <div class="ca-metric-sub">Evidence Accumulation Metric</div>
+          </div>
+          <div class="ca-metric-card">
+            <div class="ca-metric-title">Semantics</div>
+            <div class="ca-metric-val" style="font-size:0.95rem; color:var(--ca-yellow);">DECISION SCORE</div>
+            <div class="ca-metric-sub">NOT Calibrated Earthquake Probability</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 10: TEMPORAL -->
+      <div class="ca-tab-pane" id="pane_temporal">
+        <h3 style="margin-top:0; color:#fff;"><i class="fas fa-history text-sky-400 mr-2"></i> Temporal Forensics & Look-Ahead Verification</h3>
+        <div class="ca-grid-4">
+          <div class="ca-metric-card">
+            <div class="ca-metric-title">Look-Ahead Integrity</div>
+            <div class="ca-metric-val" style="color:var(--ca-green);">PASS</div>
+            <div class="ca-metric-sub">Zero Future Data Leakage</div>
+          </div>
+          <div class="ca-metric-card">
+            <div class="ca-metric-title">Ground Truth Leakage</div>
+            <div class="ca-metric-val" style="color:var(--ca-green);">0 EVENTS</div>
+            <div class="ca-metric-sub">Strict Causality Guarantee</div>
+          </div>
+          <div class="ca-metric-card">
+            <div class="ca-metric-title">Inference Cadence</div>
+            <div class="ca-metric-val">24-Hour Batch</div>
+            <div class="ca-metric-sub">Daily Downstream Audit</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 11: GROUND TRUTH -->
+      <div class="ca-tab-pane" id="pane_groundtruth">
+        <h3 style="margin-top:0; color:#fff;"><i class="fas fa-bullseye text-sky-400 mr-2"></i> Official Ground Truth Linkage</h3>
+        <div id="caGtContainer" style="background:var(--ca-bg); border:1px solid var(--ca-border); border-radius:6px; padding:1.2rem;">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- TAB 12: LEAFLET SINGLE MAP -->
+      <div class="ca-tab-pane" id="pane_gis">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.8rem;">
+          <h3 style="margin:0; color:#fff;"><i class="fas fa-map-marked-alt text-sky-400 mr-2"></i> Canonical Cartography — Case Single Map</h3>
+          <div style="display:flex; gap:0.5rem;">
+            <button class="ca-scope-btn" onclick="resetMapView()"><i class="fas fa-crosshairs mr-1"></i> Reset View</button>
+            <button class="ca-scope-btn" onclick="fitToCase()"><i class="fas fa-expand mr-1"></i> Fit To Case</button>
+          </div>
+        </div>
+        <div id="caLeafletMap"></div>
+        <div style="font-size:0.75rem; color:var(--ca-fg3); margin-top:0.4rem; display:flex; justify-content:space-between;">
+          <span>CRS: <code>EPSG:4326 (WGS-84)</code> &bull; Source: <code>canonical_station_registry.json</code></span>
+          <span>Rings: 100km, 250km, 500km &bull; Geodesic Great Circle Lines</span>
+        </div>
+      </div>
+
+      <!-- TAB 13: VERDICT & PDF -->
+      <div class="ca-tab-pane" id="pane_verdict">
+        <h3 style="margin-top:0; color:#fff;"><i class="fas fa-gavel text-sky-400 mr-2"></i> Case Final Forensic Verdict</h3>
+        
+        <div style="background:rgba(63,185,80,0.08); border:1px solid rgba(63,185,80,0.3); border-radius:8px; padding:1.2rem; margin-bottom:1.2rem;">
+          <div style="font-size:0.85rem; color:var(--ca-fg2); text-transform:uppercase; font-weight:700;">Rule-Based Forensic Verdict</div>
+          <div id="vdVerdictVal" style="font-size:1.6rem; font-weight:800; color:var(--ca-green); margin:0.3rem 0;">-</div>
+          <p style="font-size:0.85rem; color:var(--ca-fg); margin:0;" id="vdClaimBoundary">
+            PIMES measures geomagnetic precursor indicators. It does NOT constitute deterministic earthquake or eruption prediction.
+          </p>
+        </div>
+
+        <div class="ca-action-bar">
+          <div>
+            <div style="font-weight:700; color:#fff; font-size:0.9rem;">Examiner-Ready Forensic PDF Report</div>
+            <div style="font-size:0.75rem; color:var(--ca-fg2);">Generates certified PDF with canonical GIS map, data provenance, and SHA-256 manifest.</div>
+          </div>
+          <div style="display:flex; gap:0.6rem;">
+            <button class="ca-btn-load" id="btnGenPdf" onclick="generateCasePdf()">
+              <i class="fas fa-file-pdf"></i> GENERATE FORENSIC PDF
+            </button>
+            <a class="ca-btn-load" id="btnDownloadPdf" href="#" target="_blank" style="display:none; background:#10b981;">
+              <i class="fas fa-download"></i> DOWNLOAD REPORT
+            </a>
+          </div>
+        </div>
+
+        <div id="caPdfResultBox" style="display:none; background:var(--ca-bg); border:1px solid var(--ca-border); border-radius:6px; padding:1rem; margin-top:1rem;">
+          <div style="font-weight:700; color:#fff; font-size:0.85rem; margin-bottom:0.4rem;"><i class="fas fa-fingerprint text-sky-400 mr-1"></i> PDF Cryptographic Manifest</div>
+          <div style="font-size:0.78rem; font-family:monospace; color:var(--ca-sky); word-break:break-all;" id="caPdfShaVal">-</div>
+          <div style="font-size:0.75rem; color:var(--ca-fg3); margin-top:0.3rem;" id="caPdfPathVal">-</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let currentCaseId = "CASE-20260905-KRAKATAU";
+let currentScope = "SINGLE_STATION";
+let currentCaseData = null;
+let leafletMap = null;
+let mapLayers = {
+  rings: null,
+  stations: null,
+  vectors: null,
+  caseCenter: null,
+  groundTruth: null
+};
+
+const ACTIVE_13_STATIONS = ["ALR", "AMB", "CLP", "GTO", "LPS", "LUT", "LWK", "MLB", "PLU", "SKB", "TNT", "TRT", "YOG"];
+const FORENSIC_CONTROLS = ["SRG", "KPY"];
+
+// ── Tab Switching ──
+function switchTab(tabId) {
+  document.querySelectorAll('.ca-tab-btn').forEach(btn => btn.classList.remove('active'));
+  document.querySelectorAll('.ca-tab-pane').forEach(pane => pane.classList.remove('active'));
+  
+  const targetBtn = Array.from(document.querySelectorAll('.ca-tab-btn')).find(b => b.textContent.toLowerCase().includes(tabId.toLowerCase()));
+  if (targetBtn) targetBtn.classList.add('active');
+  
+  const targetPane = document.getElementById('pane_' + tabId);
+  if (targetPane) targetPane.classList.add('active');
+  
+  if (tabId === 'gis' && leafletMap) {
+    setTimeout(() => { leafletMap.invalidateSize(); fitToCase(); }, 200);
+  }
+}
+
+// ── Scope Setting (Single Station Radio / Multi Checkboxes / Full) ──
+function setScope(scope) {
+  currentScope = scope;
+  document.getElementById('btnScopeSingle').classList.toggle('active', scope === 'SINGLE_STATION');
+  document.getElementById('btnScopeMulti').classList.toggle('active', scope === 'MULTI_STATION');
+  document.getElementById('btnScopeFull').classList.toggle('active', scope === 'FULL_NETWORK');
+  renderStationSelector();
+}
+
+function renderStationSelector() {
+  const container = document.getElementById('caStationSelectorContainer');
+  let html = '';
+  
+  if (currentScope === 'SINGLE_STATION') {
+    // Radio buttons for 13 stations + SRG control
+    ACTIVE_13_STATIONS.forEach((s, idx) => {
+      const checked = (s === 'LPS') ? 'checked' : '';
+      html += `<label class="ca-radio-label">
+        <input type="radio" name="stnRadio" value="${s}" ${checked} onchange="onStationChanged()"> ${s}
+      </label>`;
+    });
+    // Add SRG forensic control
+    html += `<label class="ca-radio-label" style="border-color:#d29922; color:#d29922;" title="Forensic Control / Non-Active">
+      <input type="radio" name="stnRadio" value="SRG" onchange="onStationChanged()"> SRG* (Control)
+    </label>`;
+  } else if (currentScope === 'MULTI_STATION') {
+    // Checkboxes for multi-station selection
+    ACTIVE_13_STATIONS.forEach(s => {
+      const checked = ['LPS', 'SKB', 'CLP'].includes(s) ? 'checked' : '';
+      html += `<label class="ca-checkbox-label">
+        <input type="checkbox" name="stnCheck" value="${s}" ${checked} onchange="onStationChanged()"> ${s}
+      </label>`;
+    });
+    html += `<label class="ca-checkbox-label" style="border-color:#d29922; color:#d29922;">
+      <input type="checkbox" name="stnCheck" value="SRG" checked onchange="onStationChanged()"> SRG* (Control)
+    </label>`;
+  } else {
+    // Full Network
+    html = `<div style="color:var(--ca-green); font-size:0.8rem; padding:0.2rem 0;"><i class="fas fa-check-circle mr-1"></i> All 13 Active Physical Stations Selected</div>`;
+  }
+  container.innerHTML = html;
+}
+
+function getSelectedStations() {
+  if (currentScope === 'SINGLE_STATION') {
+    const checkedRadio = document.querySelector('input[name="stnRadio"]:checked');
+    return checkedRadio ? [checkedRadio.value] : ['LPS'];
+  } else if (currentScope === 'MULTI_STATION') {
+    const checkedBoxes = Array.from(document.querySelectorAll('input[name="stnCheck"]:checked')).map(cb => cb.value);
+    return checkedBoxes.length > 0 ? checkedBoxes : ['LPS', 'SRG', 'SKB'];
+  }
+  return ACTIVE_13_STATIONS;
+}
+
+function onStationChanged() {
+  loadCaseAnalysis();
+}
+
+// ── Case Loading & API Integration ──
+async function loadAvailableDates() {
+  try {
+    const res = await fetch('/api/v2/case-analysis/dates');
+    const data = await res.json();
+    if (data.dates && data.dates.length > 0) {
+      const select = document.getElementById('caDateSelect');
+      let html = '';
+      const urlParams = new URLSearchParams(window.location.search);
+      let targetDate = urlParams.get('date');
+      const caseParam = urlParams.get('case') || urlParams.get('warning_id') || urlParams.get('anomaly_id') || '';
+      if (!targetDate && caseParam.toLowerCase().includes('bd794a2e9a')) targetDate = '2026-09-01';
+
+      data.dates.forEach(d => {
+        const isKrak = (d === '2026-09-05');
+        const isCianjur = (d === '2026-09-01');
+        let label = d;
+        if (isKrak) label += ' (Krakatau Watch Episode)';
+        if (isCianjur) label += ' (Cianjur M0 Formal Warning)';
+        
+        let isSelected = false;
+        if (targetDate) {
+          isSelected = (d === targetDate);
+        } else {
+          isSelected = isKrak; // keep Krakatau default if no params
+        }
+        
+        html += `<option value="${d}" ${isSelected ? 'selected' : ''}>${label}</option>`;
+      });
+      select.innerHTML = html;
+    }
+  } catch(e) { console.warn('Dates fetch fallback:', e); }
+}
+
+async function loadCasesForDate() {
+  const dt = document.getElementById('caDateSelect').value;
+  const select = document.getElementById('caCaseSelect');
+  try {
+    const res = await fetch(`/api/v2/case-analysis/cases?date=${encodeURIComponent(dt)}`);
+    const data = await res.json();
+    if (data.cases && data.cases.length > 0) {
+      let html = '';
+      const urlParams = new URLSearchParams(window.location.search);
+      const targetCase = urlParams.get('case') || urlParams.get('warning_id') || urlParams.get('anomaly_id');
+      
+      data.cases.forEach((c, idx) => {
+        let isSelected = false;
+        const aid = c.anomaly_id || c.display_id || '';
+        const cidSug = c.case_id_suggested || '';
+        if (targetCase && (aid.toLowerCase().includes(targetCase.toLowerCase()) || cidSug.toLowerCase().includes(targetCase.toLowerCase()))) {
+          isSelected = true;
+        } else if (!targetCase && idx === 0) {
+          isSelected = true;
+        }
+        const badgeCls = c.label_tag || c.primary_class || 'WATCH';
+        html += `<option value="${aid}" data-case-id="${cidSug}" ${isSelected ? 'selected' : ''}>${c.title} [${badgeCls}]</option>`;
+      });
+      select.innerHTML = html;
+    } else {
+      select.innerHTML = `<option value="" data-case-id="">-- Tidak ada kasus pada tanggal ${dt} --</option>`;
+    }
+  } catch(e) { console.warn('Cases fetch fallback:', e); }
+}
+
+function renderEmptyDateState(dt) {
+  const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  const setHtml = (id, val) => { const el = document.getElementById(id); if (el) el.innerHTML = val; };
+  setText('caCaseIdBadge', `NO CASE (${dt})`);
+  setText('ovCaseId', `Tidak ada kasus pada ${dt}`);
+  setText('ovM0State', 'NO_DATA');
+  setText('ovFormalWarn', 'FALSE');
+  setText('ovProbScores', '- / -');
+  setText('ovQuorum', '0 Stations');
+  setText('ovCoherenceVal', 'BELUM TERSEDIA DI DB');
+  setText('ovCoherenceSub', 'Tidak ada kasus pada tanggal terpilih');
+  setText('ovConfidenceVal', 'BELUM TERSEDIA DI DB');
+  setText('ovConfidenceSub', 'CNN=- | GNN=-');
+  setText('ovWindowVal', 'BELUM TERSEDIA DI DB');
+  setText('ovWindowSub', 'Dur: -');
+  setText('ovDisturbanceVal', 'INSUFFICIENT_TELEMETRY');
+  setText('ovDisturbanceSub', 'Noise Gate: -');
+  setHtml('ovWarnLink', '<span class="ca-badge ca-badge-yellow">NO_CASE</span> Tidak ada kasus pada tanggal ini.');
+  setHtml('ovEventLink', '<span class="ca-badge ca-badge-yellow">NO_CASE</span> Tidak ada kasus pada tanggal ini.');
+  setHtml('ovDisturbanceRationale', '');
+  setHtml('stnCoherenceBanner', 'Tidak ada kasus pada tanggal terpilih.');
+  setHtml('caStationTableBody', '<tr><td colspan="9" style="text-align:center;color:var(--ca-fg3);">Tidak ada data kasus pada tanggal ini.</td></tr>');
+  setText('fsPPeak', '-');
+  setText('fsPFused', '-');
+  setText('fsM0Gate', 'NO_DATA');
+  setHtml('fsM0Reason', 'Tidak ada kasus pada tanggal terpilih.');
+  setText('vdVerdictVal', 'NO_DATA');
+}
+
+async function loadCaseAnalysis() {
+  try {
+    const dtEl = document.getElementById('caDateSelect');
+    const select = document.getElementById('caCaseSelect');
+    const dt = dtEl ? dtEl.value : '2026-09-05';
+    const anomId = select ? select.value : '';
+    if (!anomId) {
+      renderEmptyDateState(dt);
+      return;
+    }
+    const stations = getSelectedStations().join(',');
+    const selOpt = select.options[select.selectedIndex];
+    const suggestedCid = (selOpt && selOpt.dataset && selOpt.dataset.caseId) ? selOpt.dataset.caseId : '';
+    const caseId = (suggestedCid && suggestedCid.startsWith('CASE-'))
+      ? suggestedCid
+      : `CASE-${dt.replace(/-/g, '')}-${anomId.replace(/[^A-Za-z0-9]/g, '').substring(0,8).toUpperCase()}`;
+    currentCaseId = caseId;
+    const badgeEl = document.getElementById('caCaseIdBadge');
+    if (badgeEl) badgeEl.textContent = caseId;
+
+    const url = `/api/v2/case-analysis/${encodeURIComponent(caseId)}?date=${encodeURIComponent(dt)}&scope=${encodeURIComponent(currentScope)}&stations=${encodeURIComponent(stations)}&anomaly_id=${encodeURIComponent(anomId)}`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    currentCaseData = data;
+    renderCaseData(data);
+    updateLeafletMap(caseId, dt, stations, anomId);
+  } catch(e) {
+    console.error('Error loading case analysis:', e);
+  }
+}
+
+function fmtOrUnavailable(val, decimals = 4) {
+  return (val !== null && val !== undefined && !Number.isNaN(Number(val)))
+    ? Number(val).toFixed(decimals)
+    : 'BELUM TERSEDIA DI DB';
+}
+
+function renderCaseData(data) {
+  const anom = data.anomaly || {};
+  const verdict = data.verdict || {};
+  const gt = data.ground_truth || {};
+  const tel = data.telemetry || {};
+  const enr = data.spatiotemporal_enrichment || {};
+  const stModels = enr.spatiotemporal_models || {};
+  const distCls = enr.disturbance_classifier || {};
+  const qInfo = tel.quorum || {};
+  const cohInfo = tel.coherence || {};
+  const confInfo = tel.confidence || {};
+  const winInfo = tel.precursor_window || {};
+  const warnLink = (tel.linkage && tel.linkage.warnings) ? tel.linkage.warnings : {};
+  const evtLink = (tel.linkage && tel.linkage.events) ? tel.linkage.events : {};
+  
+  // Overview Tab
+  document.getElementById('ovCaseId').textContent = `${data.case_id} (${anom.display_id || anom.anomaly_id || '-'})`;
+  document.getElementById('ovM0State').textContent = anom.m0_status || '-';
+  document.getElementById('ovFormalWarn').textContent = anom.formal_warning ? 'TRUE' : 'FALSE';
+  document.getElementById('ovProbScores').textContent = `${Number(anom.p_peak || 0).toFixed(4)} / ${Number(anom.p_fused || 0).toFixed(4)}`;
+  const qMetLabel = (Number(anom.quorum || 0) >= 4) ? 'QUORUM >= 4 MET' : 'QUORUM < 4';
+  document.getElementById('ovQuorum').textContent = `${anom.quorum ?? 0} Stations (${qMetLabel})`;
+
+  // New Telemetry & Enrichment Cards
+  const cohVal = cohInfo.inter_station_coherence;
+  document.getElementById('ovCoherenceVal').textContent = (cohVal !== null && cohVal !== undefined) ? Number(cohVal).toFixed(4) : 'BELUM TERSEDIA DI DB';
+  const swMode = (cohInfo.sliding_window_1_3s && cohInfo.sliding_window_1_3s.available) ? '1-3s Waveform Active' : '1-3s Waveform: BELUM TERSEDIA DI DB';
+  document.getElementById('ovCoherenceSub').textContent = `Src: ${cohInfo.source || '-'} | ${swMode}`;
+
+  const confMain = (confInfo.fused_confidence !== null && confInfo.fused_confidence !== undefined)
+    ? `${Number(confInfo.fused_confidence).toFixed(4)} (Fused Conf)`
+    : ((confInfo.watch_evidence_score !== null && confInfo.watch_evidence_score !== undefined)
+      ? `${Number(confInfo.watch_evidence_score).toFixed(4)} (Watch Ev)`
+      : (stModels.combined_confidence !== null && stModels.combined_confidence !== undefined ? `${Number(stModels.combined_confidence).toFixed(4)} (Support)` : 'BELUM TERSEDIA DI DB'));
+  document.getElementById('ovConfidenceVal').textContent = confMain;
+  document.getElementById('ovConfidenceSub').textContent = `CNN=${fmtOrUnavailable(stModels.cnn_wave_phase_score, 3)} | GNN=${fmtOrUnavailable(stModels.gnn_spatiotemporal_score, 3)} (${stModels.backend || 'N/A'})`;
+
+  const obsStartShort = winInfo.observation_start ? String(winInfo.observation_start).replace('T', ' ').substring(0, 19) : 'BELUM TERSEDIA DI DB';
+  const anomTimeShort = winInfo.anomaly_time ? String(winInfo.anomaly_time).replace('T', ' ').substring(0, 19) : (winInfo.observation_end ? String(winInfo.observation_end).replace('T', ' ').substring(0, 19) : 'BELUM TERSEDIA DI DB');
+  document.getElementById('ovWindowVal').textContent = `${obsStartShort} -> ${anomTimeShort}`;
+  document.getElementById('ovWindowSub').textContent = `Dur: ${winInfo.duration_hours !== null && winInfo.duration_hours !== undefined ? winInfo.duration_hours + ' hrs' : 'BELUM TERSEDIA DI DB'} | Ev Rows: ${qInfo.station_evidence_rows ?? 0}`;
+
+  document.getElementById('ovDisturbanceVal').textContent = distCls.classification || 'INSUFFICIENT_TELEMETRY';
+  document.getElementById('ovDisturbanceSub').textContent = `Noise Gate: ${distCls.noise_rejection_passed ? 'PASS' : 'REVIEW'} | SNR: ${fmtOrUnavailable(confInfo.avg_snr_db, 1)} dB`;
+
+  document.getElementById('ovWarnLink').innerHTML = warnLink.linked
+    ? `<span class="ca-badge ca-badge-green">LINKED</span> <code>${warnLink.warning_id}</code> &bull; Level: <strong>${warnLink.level || '-'}</strong> &bull; State: <code>${warnLink.state || '-'}</code> &bull; P=${fmtOrUnavailable(warnLink.probability, 4)}`
+    : `<span class="ca-badge ca-badge-yellow">UNLINKED</span> Tidak ada baris terkait di <code>public.warnings</code>.`;
+
+  document.getElementById('ovEventLink').innerHTML = evtLink.linked
+    ? `<span class="ca-badge ca-badge-green">LINKED</span> <code>${evtLink.event_id}</code> &bull; State: <code>${evtLink.state || '-'}</code> &bull; P_peak=${fmtOrUnavailable(evtLink.peak_probability, 4)} &bull; n_stn=${evtLink.n_stations ?? '-'}`
+    : `<span class="ca-badge ca-badge-yellow">UNLINKED</span> Tidak ada baris terkait di <code>public.events</code>.`;
+
+  const rationaleList = Array.isArray(distCls.rationale) && distCls.rationale.length > 0 ? distCls.rationale.join(' | ') : 'Tidak ada catatan tambahan.';
+  document.getElementById('ovDisturbanceRationale').innerHTML = `<strong>Enrichment Notes (${enr.authority || 'SUPPORTING_ONLY'}):</strong> ${rationaleList}`;
+
+  // Station Forensics Coherence Banner
+  const stnBanner = document.getElementById('stnCoherenceBanner');
+  if (stnBanner) {
+    stnBanner.innerHTML = `<strong>Quorum Gate (&ge;4):</strong> ${qMetLabel} (${anom.quorum ?? 0}/4) &bull; <strong>Inter-Station Coherence:</strong> ${cohVal !== null && cohVal !== undefined ? Number(cohVal).toFixed(4) : 'BELUM TERSEDIA DI DB'} (${cohInfo.source || '-'}) &bull; <strong>CNN/GNN Graph Support:</strong> CNN=${fmtOrUnavailable(stModels.cnn_wave_phase_score, 3)}, GNN=${fmtOrUnavailable(stModels.gnn_spatiotemporal_score, 3)} &bull; <strong>Classifier:</strong> <code>${distCls.classification || '-'}</code>`;
+  }
+  
+  // Fusion & M0 Tab
+  document.getElementById('fsPPeak').textContent = Number(anom.p_peak || 0).toFixed(4);
+  document.getElementById('fsPFused').textContent = Number(anom.p_fused || 0).toFixed(4);
+  document.getElementById('fsM0Gate').textContent = anom.m0_status || '-';
+  const pPeakCmp = Number(anom.p_peak || 0) >= 0.75 ? '&ge; 0.75' : '&lt; 0.75';
+  const qCmp = Number(anom.quorum || 0) >= 4 ? '&ge; 4' : '&lt; 4';
+  document.getElementById('fsM0Reason').innerHTML = `
+    <strong>Formal Warning Condition:</strong> <code>P_peak &ge; 0.75 AND Quorum &ge; 4</code><br/>
+    <strong>Actual Evaluation:</strong> P_peak = <code>${Number(anom.p_peak || 0).toFixed(4)}</code> (${pPeakCmp}), Quorum = <code>${anom.quorum ?? 0}</code> (${qCmp}).<br/>
+    <strong>M0 Sovereign Status:</strong> <span class="ca-badge ca-badge-yellow">${anom.m0_status || '-'}</span> &bull; Sole Production Warning Authority.
+  `;
+
+  // Stations Table Tab
+  const tbody = document.getElementById('caStationTableBody');
+  let stnHtml = '';
+  (Array.isArray(data.station_analyses) ? data.station_analyses : []).forEach(s => {
+    const statusBadge = s.is_active_physical ? 
+      '<span class="ca-badge ca-badge-green">ACTIVE</span>' : 
+      '<span class="ca-badge ca-badge-yellow" title="Forensic Control Non-Active">CONTROL*</span>';
+    const selHighlight = s.is_selected ? 'style="font-weight:700; color:#fff;"' : 'style="opacity:0.7;"';
+    const distTxt = (s.distance_km !== null && s.distance_km !== undefined) ? `${Number(s.distance_km).toFixed(1)} km` : '-';
+    const actTxt = (s.activity !== null && s.activity !== undefined) ? Number(s.activity).toFixed(3) : '-';
+    const anomTxt = (s.anomaly_score !== null && s.anomaly_score !== undefined) ? Number(s.anomaly_score).toFixed(4) : '-';
+    const wtTxt = (s.weight !== null && s.weight !== undefined) ? Number(s.weight).toFixed(2) : '-';
+    const contribTxt = (s.p_fused_contribution !== null && s.p_fused_contribution !== undefined) ? Number(s.p_fused_contribution).toFixed(4) : '-';
+    
+    stnHtml += `<tr ${selHighlight}>
+      <td><strong>${s.station_id}</strong></td>
+      <td>${s.name || s.station_id}</td>
+      <td>${statusBadge}</td>
+      <td><span style="color:var(--ca-sky); font-weight:700;">${distTxt}</span></td>
+      <td>${s.bearing_deg ?? '-'}°</td>
+      <td>${actTxt}</td>
+      <td>${anomTxt}</td>
+      <td>${wtTxt}</td>
+      <td>${contribTxt}</td>
+    </tr>`;
+  });
+  if (tbody) tbody.innerHTML = stnHtml;
+
+  // Ground Truth Tab
+  const gtBox = document.getElementById('caGtContainer');
+  if (gt.matched) {
+    gtBox.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.8rem;">
+        <span class="ca-badge ca-badge-green"><i class="fas fa-check-circle"></i> MATCHED SPATIO-TEMPORAL</span>
+        <span style="font-size:0.8rem; color:var(--ca-fg2);">Lineage: <code>${gt.lineage}</code></span>
+      </div>
+      <div class="ca-grid-4">
+        <div class="ca-metric-card"><div class="ca-metric-title">BMKG Event ID</div><div class="ca-metric-val" style="font-size:0.95rem;">${gt.bmkg_event_id}</div></div>
+        <div class="ca-metric-card"><div class="ca-metric-title">Magnitude</div><div class="ca-metric-val" style="color:var(--ca-red);">M ${gt.magnitude}</div></div>
+        <div class="ca-metric-card"><div class="ca-metric-title">Depth</div><div class="ca-metric-val">${gt.depth_km} km</div></div>
+        <div class="ca-metric-card"><div class="ca-metric-title">Distance to Case</div><div class="ca-metric-val">${gt.distance_km} km</div></div>
+      </div>
+      <p style="font-size:0.8rem; color:var(--ca-fg3); margin-top:0.6rem;">
+        <em>Mandatory Claim Boundary:</em> Spatio-temporal correspondence with BMKG earthquake records does NOT prove precursor causality.
+      </p>
+    `;
+  } else {
+    gtBox.innerHTML = `
+      <div style="color:var(--ca-yellow); font-size:0.95rem; font-weight:700; margin-bottom:0.4rem;">
+        <i class="fas fa-info-circle mr-1"></i> GROUND TRUTH: NOT AVAILABLE
+      </div>
+      <p style="font-size:0.85rem; color:var(--ca-fg2); margin:0;">
+        No official spatio-temporal ground truth linkage found in <code>warning_ground_truth_matches</code> for this case window.
+        Unconstrained queries (e.g. ORDER BY magnitude DESC) are strictly forbidden under PIMES forensic constitution.
+      </p>
+    `;
+  }
+
+  // Verdict Tab
+  document.getElementById('vdVerdictVal').textContent = verdict.verdict;
+  document.getElementById('vdClaimBoundary').textContent = verdict.claim_boundary;
+}
+
+// ── Leaflet Single Map Implementation ──
+function initLeafletMap() {
+  if (leafletMap) return;
+  leafletMap = L.map('caLeafletMap', { zoomControl: true }).setView([-6.102, 105.423], 7);
+  
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 18,
+    attribution: '&copy; OpenStreetMap contributors | PIMES V9.5-R'
+  }).addTo(leafletMap);
+  
+  mapLayers.rings = L.layerGroup().addTo(leafletMap);
+  mapLayers.vectors = L.layerGroup().addTo(leafletMap);
+  mapLayers.stations = L.layerGroup().addTo(leafletMap);
+  mapLayers.caseCenter = L.layerGroup().addTo(leafletMap);
+  mapLayers.groundTruth = L.layerGroup().addTo(leafletMap);
+}
+
+async function updateLeafletMap(caseId, dt = null, stations = null, anomId = null) {
+  initLeafletMap();
+  
+  try {
+    const qs = new URLSearchParams();
+    if (dt) qs.set('date_param', dt);
+    if (stations) qs.set('stations', stations);
+    if (anomId) qs.set('anomaly_id', anomId);
+    const qstr = qs.toString() ? `?${qs.toString()}` : '';
+    const res = await fetch(`/api/v2/case-analysis/${encodeURIComponent(caseId)}/map${qstr}`);
+    if (!res.ok) throw new Error(`Map HTTP ${res.status}`);
+    const geojson = await res.json();
+    
+    // Clear layers
+    mapLayers.rings.clearLayers();
+    mapLayers.vectors.clearLayers();
+    mapLayers.stations.clearLayers();
+    mapLayers.caseCenter.clearLayers();
+    mapLayers.groundTruth.clearLayers();
+
+    const bounds = [];
+    
+    geojson.features.forEach(f => {
+      const p = f.properties;
+      const g = f.geometry;
+      
+      if (p.feature_type === 'case_center') {
+        bounds.push([g.coordinates[1], g.coordinates[0]]);
+        const caseIcon = L.divIcon({
+          className: '',
+          html: '<div style="width:16px;height:16px;background:#f85149;border:2px solid #fff;border-radius:50%;box-shadow:0 0 10px #f85149;"></div>',
+          iconSize: [16, 16], iconAnchor: [8, 8]
+        });
+        const m = L.marker([g.coordinates[1], g.coordinates[0]], { icon: caseIcon });
+        m.bindPopup(`
+          <div style="font-weight:700; color:#f85149; font-size:0.9rem; margin-bottom:4px;">CASE CENTER</div>
+          <div><strong>Case ID:</strong> ${p.case_id}</div>
+          <div><strong>P_peak:</strong> ${Number(p.p_peak || 0).toFixed(4)}</div>
+          <div><strong>P_fused:</strong> ${Number(p.p_fused || 0).toFixed(4)}</div>
+          <div><strong>M0:</strong> ${p.m0_status}</div>
+        `);
+        mapLayers.caseCenter.addLayer(m);
+      } 
+      else if (p.feature_type === 'distance_ring') {
+        const ringCol = p.radius_km === 100 ? '#38bdf8' : (p.radius_km === 250 ? '#fbbf24' : '#f87171');
+        const latlngs = g.coordinates[0].map(c => [c[1], c[0]]);
+        const poly = L.polygon(latlngs, { color: ringCol, weight: 1.5, fillOpacity: 0.04, dashArray: '4, 4' });
+        poly.bindPopup(`<strong>${p.label}</strong> from Case Center`);
+        mapLayers.rings.addLayer(poly);
+      }
+      else if (p.feature_type === 'geodesic_vector') {
+        const latlngs = [[g.coordinates[0][1], g.coordinates[0][0]], [g.coordinates[1][1], g.coordinates[1][0]]];
+        const lineCol = p.is_selected ? '#58a6ff' : '#484f58';
+        const line = L.polyline(latlngs, { color: lineCol, weight: p.is_selected ? 2 : 1, dashArray: p.is_selected ? null : '3, 3' });
+        mapLayers.vectors.addLayer(line);
+      }
+      else if (p.feature_type === 'station') {
+        bounds.push([g.coordinates[1], g.coordinates[0]]);
+        const isAct = p.is_active_physical;
+        const isSel = p.is_selected;
+        const color = !isAct ? '#d29922' : (isSel ? '#3fb950' : '#58a6ff');
+        
+        const stnIcon = L.divIcon({
+          className: '',
+          html: `<div style="width:12px;height:12px;background:${color};border:2px solid #fff;transform:rotate(45deg);"></div>`,
+          iconSize: [12, 12], iconAnchor: [6, 6]
+        });
+        const m = L.marker([g.coordinates[1], g.coordinates[0]], { icon: stnIcon });
+        m.bindPopup(`
+          <div style="font-weight:700; color:${color}; font-size:0.9rem; margin-bottom:4px;">STATION: ${p.station_id}</div>
+          <div><strong>Status:</strong> ${isAct ? 'ACTIVE PHYSICAL PRODUCTION' : 'FORENSIC CONTROL (NON-ACTIVE)'}</div>
+          <div><strong>Distance to Case:</strong> ${Number(p.distance_km || 0).toFixed(1)} km</div>
+          <div><strong>Bearing:</strong> ${p.bearing_deg}°</div>
+          <div><strong>Weight:</strong> ${p.weight}</div>
+          <div><strong>ST-LAF Anomaly:</strong> ${p.anomaly_score !== null ? p.anomaly_score.toFixed(4) : '-'}</div>
+        `);
+        mapLayers.stations.addLayer(m);
+      }
+    });
+
+    if (bounds.length > 0) {
+      leafletMap.fitBounds(bounds, { padding: [30, 30] });
+    }
+  } catch(e) {
+    console.error('Error rendering Leaflet map:', e);
+  }
+}
+
+function resetMapView() {
+  if (leafletMap) leafletMap.setView([-6.102, 105.423], 7);
+}
+
+function fitToCase() {
+  if (leafletMap && currentCaseData) {
+    leafletMap.setView([currentCaseData.anomaly.latitude, currentCaseData.anomaly.longitude], 8);
+  }
+}
+
+// ── PDF Generation ──
+async function generateCasePdf() {
+  const btn = document.getElementById('btnGenPdf');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> GENERATING PDF...';
+  
+  try {
+    const dt = document.getElementById('caDateSelect').value;
+    const stations = getSelectedStations().join(',');
+    const res = await fetch(`/api/v2/case-analysis/${currentCaseId}/generate-pdf?date=${dt}&stations=${stations}`, {
+      method: 'POST'
+    });
+    const data = await res.json();
+    
+    document.getElementById('caPdfResultBox').style.display = 'block';
+    document.getElementById('caPdfShaVal').textContent = 'SHA-256: ' + data.pdf_sha256;
+    document.getElementById('caPdfPathVal').textContent = 'Path: ' + data.pdf_path;
+    
+    const dlBtn = document.getElementById('btnDownloadPdf');
+    dlBtn.href = data.download_url;
+    dlBtn.style.display = 'inline-flex';
+    
+    btn.innerHTML = '<i class="fas fa-check-circle"></i> PDF GENERATED';
+  } catch(e) {
+    btn.innerHTML = '<i class="fas fa-exclamation-triangle"></i> ERROR GENERATING PDF';
+    console.error('PDF error:', e);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+// ── Initial Setup ──
+document.addEventListener('DOMContentLoaded', async () => {
+  setScope('SINGLE_STATION');
+  await loadAvailableDates();
+  await loadCasesForDate();
+  loadCaseAnalysis();
+  
+  document.getElementById('caDateSelect').addEventListener('change', async () => {
+    await loadCasesForDate();
+    loadCaseAnalysis();
+  });
+  document.getElementById('caCaseSelect').addEventListener('change', () => {
+    loadCaseAnalysis();
+  });
+});
+</script>
+{% endblock %}

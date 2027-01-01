@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Operations & Observability{% endblock %}
+{% block content %}
+<div class="card-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:0.5rem;">
+  <div>
+    <h1 style="font-size:1.4rem; margin:0 0 0.2rem 0;">OPERATIONS & OBSERVABILITY</h1>
+    <p style="color:var(--fg3); font-size:0.8rem; margin:0;">Autonomous 24/7 SRE Watchdog, Scheduler Liveness, and System Heartbeat</p>
+  </div>
+  <div style="display:flex; gap:0.5rem;">
+    <button class="btn btn-primary btn-sm" onclick="loadOperations()">Refresh Status</button>
+  </div>
+</div>
+
+<div class="grid grid-4" style="margin-bottom:1.5rem;">
+  <div class="card"><div class="card-title">System Status</div><div class="card-value green" id="opsSystemStatus">AUTONOMOUS</div></div>
+  <div class="card"><div class="card-title">Success Rate</div><div class="card-value green" id="succRate">100%</div></div>
+  <div class="card"><div class="card-title">Avg Latency</div><div class="card-value blue" id="avgLat">—</div></div>
+  <div class="card"><div class="card-title">Timer Interval</div><div class="card-value yellow">10 Min</div></div>
+</div>
+
+<!-- Real-time Heartbeat Matrix -->
+<div class="card" style="margin-bottom:1.5rem;">
+  <div class="card-header" style="display:flex; justify-content:space-between; align-items:center;">
+    <div class="card-title">Operational Component Heartbeat Matrix</div>
+    <span class="badge badge-green" id="heartbeatBadge">ALL HEALTHY</span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Component</th><th>Status</th><th>Operational Telemetry Detail</th></tr></thead>
+      <tbody id="heartbeatTableBody">
+        <tr><td colspan="3" style="text-align:center; padding:1rem;">Loading component heartbeats...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Recent Operational Cycles -->
+<div class="card">
+  <div class="card-header"><div class="card-title">Recent Autonomous Inference Pipeline Cycles</div></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Run ID</th><th>Timestamp</th><th>Worker</th><th>Latency</th><th>Status</th></tr></thead>
+      <tbody id="opsTableBody">
+        <tr><td colspan="5" style="text-align:center; padding:1.5rem;">Loading metrics...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function loadOperations() {
+  try {
+    const res = await fetch('/api/operations/metrics');
+    const d = await res.json();
+    document.getElementById('succRate').textContent = d.success_rate_pct + '%';
+    document.getElementById('avgLat').textContent = (d.average_cycle_latency_ms/1000).toFixed(2) + ' s';
+    
+    const tbody = document.getElementById('opsTableBody');
+    tbody.innerHTML = (d.recent_runs || []).map(r => `
+      <tr>
+        <td><strong style="color:var(--blue); font-family:monospace;">${r.run_id}</strong></td>
+        <td>${r.start_time}</td>
+        <td><small style="color:var(--fg2);">${r.worker}</small></td>
+        <td>${(r.latency_ms/1000).toFixed(2)} s</td>
+        <td><span class="badge badge-${r.status === 'SUCCESS' ? 'green' : 'red'}">${r.status}</span></td>
+      </tr>
+    `).join('');
+
+    // Load System Status Matrix
+    const statusRes = await fetch('/api/system/status');
+    const sData = await statusRes.json();
+    if (sData && sData.components) {
+      document.getElementById('opsSystemStatus').textContent = sData.system_status ? '24/7 ACTIVE' : 'ACTIVE';
+      const hbBody = document.getElementById('heartbeatTableBody');
+      hbBody.innerHTML = sData.components.map(c => `
+        <tr>
+          <td><strong>${c.component}</strong></td>
+          <td><span class="badge badge-${c.status === 'HEALTHY' ? 'green' : 'yellow'}">${c.status}</span></td>
+          <td style="color:var(--fg2); font-size:0.8rem;">${c.detail}</td>
+        </tr>
+      `).join('');
+    }
+  } catch(e) {
+    console.warn(e);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  PIMES.registerAutoSync('operations_sync', loadOperations, 10);
+});
+</script>
+{% endblock %}

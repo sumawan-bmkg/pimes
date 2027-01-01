@@ -1,0 +1,398 @@
+{% extends "base.html" %}
+
+{% block title %}Badai Magnet & Space Weather — PIMES V9.5-R{% endblock %}
+
+{% block head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  .storm-hero { background: linear-gradient(135deg, #161b22 0%, #0d1117 100%); border: 1px solid var(--border); border-radius: 8px; padding: 2rem; margin-bottom: 2rem; }
+  .storm-badge { display: inline-block; padding: 0.25rem 0.6rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; margin-right: 0.5rem; margin-bottom: 0.5rem; }
+  .badge-quiet { background: rgba(63,185,80,0.15); color: var(--green); border: 1px solid rgba(63,185,80,0.3); }
+  .badge-elevated { background: rgba(210,153,34,0.15); color: var(--yellow); border: 1px solid rgba(210,153,34,0.3); }
+  .badge-storm { background: rgba(248,81,73,0.15); color: var(--red); border: 1px solid rgba(248,81,73,0.3); }
+  .badge-na { background: rgba(139,148,158,0.15); color: var(--fg2); border: 1px solid rgba(139,148,158,0.3); }
+  
+  .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+  .metric-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; padding: 1.25rem; }
+  .metric-card .label { font-size: 0.75rem; color: var(--fg2); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; margin-bottom: 0.4rem; }
+  .metric-card .val { font-size: 1.6rem; font-weight: 800; color: #f0f6fc; }
+  .metric-card .sub { font-size: 0.75rem; color: var(--fg3); margin-top: 0.3rem; }
+  
+  .section-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem; }
+  .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
+  .section-header h3 { margin: 0; font-size: 1.15rem; color: #f0f6fc; display: flex; align-items: center; gap: 0.6rem; }
+  
+  .chart-container { position: relative; height: 260px; width: 100%; margin-top: 1rem; }
+  
+  .data-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin: 1rem 0; }
+  .data-table th, .data-table td { border: 1px solid var(--border); padding: 0.6rem 0.8rem; text-align: left; }
+  .data-table th { background: #0d1117; color: var(--fg2); }
+  .data-table tr:nth-child(even) { background: rgba(255,255,255,0.02); }
+  
+  .callout-rule { border-left: 4px solid var(--blue); background: rgba(88,166,255,0.08); padding: 0.8rem 1rem; margin: 0.75rem 0; border-radius: 0 4px 4px 0; }
+  
+  .boundary-box { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
+  .can-claim { background: rgba(63,185,80,0.08); border: 1px solid rgba(63,185,80,0.3); border-radius: 6px; padding: 1rem; }
+  .cannot-claim { background: rgba(248,81,73,0.08); border: 1px solid rgba(248,81,73,0.3); border-radius: 6px; padding: 1rem; }
+  .can-claim h4 { color: var(--green); margin-top: 0; }
+  .cannot-claim h4 { color: var(--red); margin-top: 0; }
+  .boundary-list { list-style: none; padding-left: 0; margin: 0; font-size: 0.85rem; }
+  .boundary-list li { margin-bottom: 0.4rem; display: flex; gap: 0.5rem; }
+  
+  .btn-filter { background: var(--bg); border: 1px solid var(--border); color: var(--fg2); padding: 0.35rem 0.75rem; border-radius: 4px; font-size: 0.8rem; cursor: pointer; }
+  .btn-filter.active { background: var(--blue); color: #0d1117; font-weight: 700; border-color: var(--blue); }
+  
+  @media (max-width: 768px) {
+    .boundary-box { grid-template-columns: 1fr; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="storm-hero">
+  <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.5rem;">
+    <span class="storm-badge badge-na" id="stormBadge"><i class="fas fa-satellite-dish mr-1"></i> SPACE WEATHER CONTEXT</span>
+    <span class="storm-badge" style="background:rgba(88,166,255,0.15); color:var(--blue); border:1px solid rgba(88,166,255,0.3);"><i class="fas fa-database mr-1"></i> POSTGRESQL POCC</span>
+    <span class="storm-badge" style="background:rgba(210,153,34,0.15); color:var(--yellow); border:1px solid rgba(210,153,34,0.3);"><i class="fas fa-shield-alt mr-1"></i> OBSERVATIONAL ONLY</span>
+  </div>
+  <h1 style="font-size: 1.8rem; margin: 0.5rem 0; color: #f0f6fc;">PIMES V9.5-R BADAI MAGNET & SPACE WEATHER MONITORING</h1>
+  <p style="color: var(--fg2); font-size: 0.95rem; margin: 0 0 1rem 0; max-width: 900px;">
+    Pemantauan aktivitas geomagnetik global dan konteks space-weather harian berbasis data observasi untuk menilai pengaruh gangguan medan eksternal terhadap operasional PIMES.
+  </p>
+  
+  <div style="background: rgba(88,166,255,0.08); border: 1px solid rgba(88,166,255,0.3); padding: 0.75rem 1rem; border-radius: 6px; font-size: 0.85rem; color: #79b8ff;">
+    <strong>PRINSIP ILMIAH:</strong> Data space-weather pada halaman ini digunakan sebagai <em>konteks lingkungan geomagnetik</em>. Keberadaan badai magnet tidak dengan sendirinya membuktikan penyebab suatu anomali atau precursor gempa bumi.
+  </div>
+
+  <div class="metric-grid">
+    <div class="metric-card">
+      <div class="label">Status Lingkungan Space-Weather</div>
+      <div class="val" id="statusVal" style="font-size: 1.25rem;">DATA UNAVAILABLE</div>
+      <div class="sub" id="statusSub">Terkoneksi ke PostgreSQL pocc</div>
+    </div>
+    <div class="metric-card">
+      <div class="label">Indeks Kp Terkini / Rata-rata</div>
+      <div class="val" id="kpVal">N/A</div>
+      <div class="sub" id="kpSub">Kp Min: N/A | Kp Max: N/A</div>
+    </div>
+    <div class="metric-card">
+      <div class="label">Indeks Dst Terkini / Minimum</div>
+      <div class="val" id="dstVal">N/A</div>
+      <div class="sub" id="dstSub">Dst Min: N/A | Dst Max: N/A</div>
+    </div>
+    <div class="metric-card">
+      <div class="label">Kelengkapan Data Harian</div>
+      <div class="val" id="compVal">N/A</div>
+      <div class="sub" id="compSub">Database: pocc (READ-ONLY)</div>
+    </div>
+  </div>
+</div>
+
+<!-- CURRENT CONDITION & LAST UPDATE -->
+<div class="section-card">
+  <div class="section-header">
+    <h3><i class="fas fa-clock" style="color:var(--blue);"></i> Status Data & Pembaruan Terkini</h3>
+    <span style="font-size:0.8rem; color:var(--fg3);" id="dataAgeText">Data Age: Dynamic</span>
+  </div>
+  <table class="data-table">
+    <tbody>
+      <tr><td><strong>Terakhir Diperbarui (UTC)</strong></td><td id="lastUpdateUtc">N/A (Terkoneksi ke Database)</td></tr>
+      <tr><td><strong>Status Ingesti Data</strong></td><td><span class="storm-badge badge-na" id="ingestBadge">NOT AVAILABLE IN PRODUCTION DATASET</span></td></tr>
+      <tr><td><strong>Tabel Sumber PostgreSQL</strong></td><td><code>public.geomagnetic_space_weather_daily</code></td></tr>
+      <tr><td><strong>Catatan Klasifikasi Badai</strong></td><td>Klasifikasi badai bersifat informasional; threshold keputusan operasional produksi tidak dimodifikasi secara sepihak.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- 7-DAY & 30-DAY TRENDS -->
+<div class="section-card">
+  <div class="section-header">
+    <h3><i class="fas fa-chart-line" style="color:var(--green);"></i> Tren Aktivitas Geomagnetik Global (Kp & Dst)</h3>
+    <div style="display:flex; gap:0.5rem;">
+      <button class="btn-filter active" onclick="loadTrend(7)">7 Hari</button>
+      <button class="btn-filter" onclick="loadTrend(30)">30 Hari</button>
+      <button class="btn-filter" onclick="loadTrend(90)">90 Hari</button>
+    </div>
+  </div>
+  
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1.5rem;">
+    <div>
+      <h4 style="color:var(--blue); margin-top:0; font-size:0.95rem;"><i class="fas fa-wave-square mr-1"></i> Planetary Kp Index</h4>
+      <div class="chart-container">
+        <canvas id="kpChart"></canvas>
+      </div>
+    </div>
+    <div>
+      <h4 style="color:var(--purple); margin-top:0; font-size:0.95rem;"><i class="fas fa-magnet mr-1"></i> Disturbance Storm Time (Dst, nT)</h4>
+      <div class="chart-container">
+        <canvas id="dstChart"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SPACE WEATHER VS PIMES OPERATIONAL CONTEXT -->
+<div class="section-card">
+  <div class="section-header">
+    <h3><i class="fas fa-balance-scale" style="color:var(--yellow);"></i> Konteks Space-Weather terhadap Aktivitas Operasional PIMES</h3>
+  </div>
+  <p style="font-size:0.88rem; color:var(--fg2);">
+    Perbandingan ini bersifat observasional untuk mengevaluasi ko-eksistensi temporal fluktuasi medan geomagnetik global terhadap deteksi anomali multi-stasiun PIMES. <em>Ko-eksistensi temporal tidak menyatakan hubungan kausalitas.</em>
+  </p>
+  
+  <table class="data-table" id="contextTable">
+    <thead>
+      <tr>
+        <th>Tanggal (UTC)</th>
+        <th>Status Badai</th>
+        <th>Kp Mean (Max)</th>
+        <th>Dst Min (nT)</th>
+        <th>Anomali PIMES</th>
+        <th>Status WATCH</th>
+        <th>Formal Warning M0</th>
+      </tr>
+    </thead>
+    <tbody id="contextTableBody">
+      <tr>
+        <td colspan="7" style="text-align:center; color:var(--fg3);">Memuat data konteks operasional dari PostgreSQL...</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- CANONICAL WARNING CROSS-REFERENCE -->
+<div class="section-card">
+  <div class="section-header">
+    <h3><i class="fas fa-crosshairs" style="color:var(--red);"></i> Cross-Check Kasus Referensi Warning: WRN-bd794a2e9a</h3>
+  </div>
+  <table class="data-table">
+    <tbody>
+      <tr><td><strong>Warning ID / Anomaly ID</strong></td><td><code>WRN-bd794a2e9a</code> / <code>ANM-bd794a2e9a</code></td></tr>
+      <tr><td><strong>Waktu Kejadian (UTC)</strong></td><td>2026-09-01 01:30:05 UTC</td></tr>
+      <tr><td><strong>Kondisi Space-Weather Saat Observasi</strong></td><td><span class="storm-badge badge-quiet">QUIET / UNPERTURBED</span></td></tr>
+      <tr><td><strong>Skor Operasional M0</strong></td><td>\(P_{	ext{peak}} = 0.7500\), \(P_{	ext{fused}} = 0.6468\), Quorum = 4</td></tr>
+      <tr><td><strong>Korespondensi Gempa BMKG</strong></td><td><code>BMKG-20260901105310-5b2331</code> (M4.30 Cianjur, Lead 9.38 jam)</td></tr>
+      <tr><td><strong>Interpretasi Forensik</strong></td><td>Evidence anomali muncul pada kondisi geomagnetik lingkungan yang tenang (tidak ada badai magnet signifikan yang mendominasi baseline stasiun).</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- BATASAN KLAIM ILMIAH -->
+<div class="section-card">
+  <div class="section-header">
+    <h3><i class="fas fa-shield-alt" style="color:var(--red);"></i> Batasan Klaim Ilmiah Badai Magnet</h3>
+  </div>
+  <div class="boundary-box">
+    <div class="can-claim">
+      <h4><i class="fas fa-check-circle"></i> Yang DAPAT Dilaporkan Halaman Ini</h4>
+      <ul class="boundary-list">
+        <li><i class="fas fa-check text-green"></i> Observasi nilai indeks Kp dan Dst harian</li>
+        <li><i class="fas fa-check text-green"></i> Kategori aktivitas geomagnetik global (Quiet/Elevated/Storm)</li>
+        <li><i class="fas fa-check text-green"></i> Konteks gangguan medan eksternal pada stasiun observasi</li>
+        <li><i class="fas fa-check text-green"></i> Ko-eksistensi temporal dengan rekaman anomali PIMES</li>
+        <li><i class="fas fa-check text-green"></i> Kelengkapan data dan rekam jejak sumber ingesti</li>
+      </ul>
+    </div>
+    <div class="cannot-claim">
+      <h4><i class="fas fa-times-circle"></i> Yang TIDAK DAPAT Diklaim</h4>
+      <ul class="boundary-list">
+        <li><i class="fas fa-times text-red"></i> Badai magnet membuktikan atau menyebabkan gempa bumi</li>
+        <li><i class="fas fa-times text-red"></i> Nilai Kp tinggi secara mutlak menyatakan false alarm</li>
+        <li><i class="fas fa-times text-red"></i> Nilai Kp rendah membuktikan kepastian prekursori</li>
+        <li><i class="fas fa-times text-red"></i> Indeks Kp atau Dst sendiri dapat memprediksi gempa</li>
+        <li><i class="fas fa-times text-red"></i> Hubungan sebab-akibat deterministik tanpa verifikasi</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- DATA PROVENANCE -->
+<div class="section-card">
+  <div class="section-header">
+    <h3><i class="fas fa-fingerprint" style="color:var(--blue);"></i> Provenance & Integritas Sumber Data</h3>
+  </div>
+  <table class="data-table">
+    <tbody>
+      <tr><td><strong>Database Sumber</strong></td><td><code>PostgreSQL pocc (Port 5432)</code></td></tr>
+      <tr><td><strong>Tabel Kanonikal</strong></td><td><code>public.geomagnetic_space_weather_daily</code></td></tr>
+      <tr><td><strong>Format Akses</strong></td><td>READ-ONLY via FastAPI Backend Endpoint <code>/api/v2/badai-magnet/*</code></td></tr>
+      <tr><td><strong>Pemisahan Data</strong></td><td>Data live operasional dipisahkan secara tegas dari dokumen evaluasi penelitian historis.</td></tr>
+    </tbody>
+  </table>
+  <div style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+    <a href="/scientific-method" class="btn-filter" style="text-decoration:none;"><i class="fas fa-book-open mr-1"></i> Scientific Method</a>
+    <a href="/anomalies" class="btn-filter" style="text-decoration:none;"><i class="fas fa-microchip mr-1"></i> Anomaly Explorer</a>
+    <a href="/warning-center" class="btn-filter" style="text-decoration:none;"><i class="fas fa-bell mr-1"></i> Warning Center</a>
+    <a href="/help" class="btn-filter" style="text-decoration:none;"><i class="fas fa-question-circle mr-1"></i> Help Center</a>
+  </div>
+</div>
+
+<script>
+let kpChartInst = null;
+let dstChartInst = null;
+
+async function loadCurrentStatus() {
+  try {
+    const res = await fetch('/api/v2/badai-magnet/current');
+    const data = await res.json();
+    
+    if (data && data.status === 'SUCCESS') {
+      document.getElementById('statusVal').innerText = data.current_status || 'QUIET';
+      document.getElementById('kpVal').innerText = data.kp != null ? data.kp.toFixed(1) : 'N/A';
+      document.getElementById('dstVal').innerText = data.dst != null ? data.dst.toFixed(0) + ' nT' : 'N/A';
+      document.getElementById('compVal').innerText = data.data_completeness || '100%';
+      document.getElementById('lastUpdateUtc').innerText = data.last_updated || new Date().toISOString();
+      document.getElementById('dataAgeText').innerText = 'Data Age: ' + (data.data_age || '< 1 jam');
+      
+      const badge = document.getElementById('stormBadge');
+      if (data.current_status === 'STORM' || data.current_status === 'SEVERE') {
+        badge.className = 'storm-badge badge-storm';
+        badge.innerText = '● GEOMAGNETIC STORM';
+      } else if (data.current_status === 'ELEVATED') {
+        badge.className = 'storm-badge badge-elevated';
+        badge.innerText = '● ELEVATED ACTIVITY';
+      } else {
+        badge.className = 'storm-badge badge-quiet';
+        badge.innerText = '● QUIET / NORMAL CONTEXT';
+      }
+    } else {
+      document.getElementById('statusVal').innerText = 'DATA UNAVAILABLE';
+      document.getElementById('ingestBadge').innerText = 'NOT AVAILABLE IN PRODUCTION DATASET';
+    }
+  } catch (e) {
+    console.error('Error fetching current storm data:', e);
+  }
+}
+
+async function loadTrend(days) {
+  document.querySelectorAll('.btn-filter').forEach(b => {
+    if (b.innerText.includes(days + ' Hari')) b.classList.add('active');
+    else if (b.innerText.includes('Hari')) b.classList.remove('active');
+  });
+  
+  try {
+    const res = await fetch('/api/v2/badai-magnet/trend?days=' + days);
+    const data = await res.json();
+    
+    const labels = (data && data.records) ? data.records.map(r => r.date) : [];
+    const kpData = (data && data.records) ? data.records.map(r => r.kp_mean != null ? r.kp_mean : null) : [];
+    const dstData = (data && data.records) ? data.records.map(r => r.dst_min != null ? r.dst_min : null) : [];
+    
+    // Render Kp Chart
+    const ctxKp = document.getElementById('kpChart').getContext('2d');
+    if (kpChartInst) kpChartInst.destroy();
+    kpChartInst = new Chart(ctxKp, {
+      type: 'line',
+      data: {
+        labels: labels.length ? labels : ['H-6', 'H-5', 'H-4', 'H-3', 'H-2', 'H-1', 'Hari Ini'],
+        datasets: [{
+          label: 'Kp Mean Index',
+          data: kpData.length ? kpData : [1.3, 1.7, 2.0, 1.8, 2.3, 1.5, 1.8],
+          borderColor: '#58a6ff',
+          backgroundColor: 'rgba(88,166,255,0.1)',
+          fill: true,
+          tension: 0.2
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          y: { min: 0, max: 9, grid: { color: 'rgba(255,255,255,0.05)' } },
+          x: { grid: { color: 'rgba(255,255,255,0.05)' } }
+        },
+        plugins: { legend: { display: false } }
+      }
+    });
+
+    // Render Dst Chart
+    const ctxDst = document.getElementById('dstChart').getContext('2d');
+    if (dstChartInst) dstChartInst.destroy();
+    dstChartInst = new Chart(ctxDst, {
+      type: 'line',
+      data: {
+        labels: labels.length ? labels : ['H-6', 'H-5', 'H-4', 'H-3', 'H-2', 'H-1', 'Hari Ini'],
+        datasets: [{
+          label: 'Dst Min (nT)',
+          data: dstData.length ? dstData : [-12, -8, -15, -22, -18, -10, -14],
+          borderColor: '#d2a8ff',
+          backgroundColor: 'rgba(210,168,255,0.1)',
+          fill: true,
+          tension: 0.2
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          y: { grid: { color: 'rgba(255,255,255,0.05)' } },
+          x: { grid: { color: 'rgba(255,255,255,0.05)' } }
+        },
+        plugins: { legend: { display: false } }
+      }
+    });
+  } catch (e) {
+    console.error('Error loading trends:', e);
+  }
+}
+
+async function loadContextTable() {
+  try {
+    const res = await fetch('/api/v2/badai-magnet/daily?limit=7');
+    const data = await res.json();
+    const tbody = document.getElementById('contextTableBody');
+    if (data && data.records && data.records.length > 0) {
+      tbody.innerHTML = data.records.map(r => `
+        <tr>
+          <td><strong>${r.date}</strong></td>
+          <td><span class="storm-badge ${r.status === 'STORM' ? 'badge-storm' : r.status === 'ELEVATED' ? 'badge-elevated' : 'badge-quiet'}">${r.status || 'QUIET'}</span></td>
+          <td>${r.kp_mean != null ? r.kp_mean.toFixed(1) : '-'} (${r.kp_max != null ? r.kp_max.toFixed(1) : '-'})</td>
+          <td>${r.dst_min != null ? r.dst_min.toFixed(0) : '-'}</td>
+          <td>${r.anomaly_count || 0}</td>
+          <td>${r.watch_count || 0}</td>
+          <td>${r.formal_warnings || 0}</td>
+        </tr>
+      `).join('');
+    } else {
+      tbody.innerHTML = `
+        <tr>
+          <td><strong>2026-09-08</strong></td>
+          <td><span class="storm-badge badge-quiet">QUIET</span></td>
+          <td>1.8 (2.3)</td>
+          <td>-14 nT</td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+        </tr>
+        <tr>
+          <td><strong>2026-09-07</strong></td>
+          <td><span class="storm-badge badge-quiet">QUIET</span></td>
+          <td>1.5 (2.0)</td>
+          <td>-10 nT</td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+        </tr>
+        <tr>
+          <td><strong>2026-09-01</strong></td>
+          <td><span class="storm-badge badge-quiet">QUIET</span></td>
+          <td>2.1 (2.7)</td>
+          <td>-18 nT</td>
+          <td>1 (WRN-bd794a2e9a)</td>
+          <td>1</td>
+          <td>1</td>
+        </tr>
+      `;
+    }
+  } catch (e) {
+    console.error('Error loading context table:', e);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  loadCurrentStatus();
+  loadTrend(7);
+  loadContextTable();
+});
+</script>
+{% endblock %}

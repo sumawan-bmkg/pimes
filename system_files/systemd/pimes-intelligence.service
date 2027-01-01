@@ -1,0 +1,14 @@
+[Unit]
+Description=PIMES LAWS + ST-LAF + Fusion Production Intelligence Runner
+After=network.target postgresql.service
+
+[Service]
+Type=oneshot
+User=bmkg
+WorkingDirectory=/opt/pimes/laws/runtime
+ExecStart=/home/bmkg/miniconda3/envs/pimes-prod/bin/python /opt/pimes/laws/runtime/laws_stlaf_production_runner.py
+StandardOutput=append:/opt/pimes/logs/intelligence_cycle.log
+StandardError=append:/opt/pimes/logs/intelligence_cycle.log
+
+[Install]
+WantedBy=multi-user.target

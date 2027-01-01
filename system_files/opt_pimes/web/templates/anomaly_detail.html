@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+{% block title %}Anomaly Detail — {{ anomaly.anomaly_id }}{% endblock %}
+{% block content %}
+<div class="container-fluid px-4 py-3">
+    <!-- Breadcrumb & Title -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb bg-transparent p-0 mb-1" style="font-size: 0.8rem;">
+                    <li class="breadcrumb-item"><a href="/anomalies" class="text-info">Anomaly Registry</a></li>
+                    <li class="breadcrumb-item active text-white" aria-current="page">{{ anomaly.anomaly_id }}</li>
+                </ol>
+            </nav>
+            <h4 class="mb-0 text-white font-weight-bold"><i class="fas fa-fingerprint text-info mr-2"></i>Canonical Anomaly Entity: {{ anomaly.anomaly_id }}</h4>
+        </div>
+        <div>
+            {% if anomaly.m0_formal_warning %}
+            <span class="badge badge-danger px-3 py-2 font-weight-bold"><i class="fas fa-exclamation-triangle mr-1"></i>FORMAL PRODUCTION WARNING</span>
+            {% elif anomaly.m0_watch %}
+            <span class="badge badge-warning px-3 py-2 text-dark font-weight-bold"><i class="fas fa-eye mr-1"></i>M0 OPERATIONAL WATCH</span>
+            {% else %}
+            <span class="badge badge-secondary px-3 py-2">INFORMATIONAL SIGNAL</span>
+            {% endif %}
+            <a href="/api/v2/anomalies/{{ anomaly.anomaly_id }}" target="_blank" class="btn btn-sm btn-outline-info ml-2"><i class="fas fa-code mr-1"></i>Raw JSON</a>
+        </div>
+    </div>
+
+    <!-- Overview Stat Cards -->
+    <div class="row mb-3">
+        <div class="col-md-3">
+            <div class="card bg-dark border-secondary text-white shadow-sm p-3">
+                <small class="text-muted font-weight-bold">EVIDENCE PEAK SCORE (P_PEAK)</small>
+                <div class="h3 mb-0 {% if anomaly.p_peak >= 0.75 %}text-danger{% else %}text-info{% endif %} font-weight-bold">{{ anomaly.p_peak }}</div>
+                <small class="text-secondary">Driver Station: {{ anomaly.nearest_station }}</small>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-dark border-secondary text-white shadow-sm p-3">
+                <small class="text-muted font-weight-bold">BAYESIAN FUSED SCORE (P_FUSED)</small>
+                <div class="h3 mb-0 text-info font-weight-bold">{{ anomaly.p_fused }}</div>
+                <small class="text-secondary">Spatial Consensus Weight</small>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-dark border-secondary text-white shadow-sm p-3">
+                <small class="text-muted font-weight-bold">SPATIAL QUORUM</small>
+                <div class="h3 mb-0 {% if anomaly.quorum >= 4 %}text-success{% else %}text-warning{% endif %} font-weight-bold">{{ anomaly.quorum }} Stations</div>
+                <small class="text-secondary">{{ anomaly.contributing_station_codes or 'Single Station' }}</small>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-dark border-secondary text-white shadow-sm p-3">
+                <small class="text-muted font-weight-bold">M0 DECISION AUTHORITY</small>
+                <div class="h4 mb-0 text-white font-weight-bold">{{ anomaly.m0_status }}</div>
+                <small class="text-secondary">{{ anomaly.m0_decision_reason or 'Sub-threshold' }}</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detail Sections in Grid -->
+    <div class="row">
+        <!-- Left Column: Identity & Evidence Breakdown -->
+        <div class="col-md-6">
+            <!-- 1. Identity & Provenance -->
+            <div class="card bg-dark border-secondary text-white mb-3 shadow-sm">
+                <div class="card-header bg-black text-info py-2 font-weight-bold"><i class="fas fa-id-card mr-2"></i>1. Identity & Source Provenance</div>
+                <div class="card-body p-0">
+                    <table class="table table-dark table-sm mb-0">
+                        <tr><td class="text-muted" width="40%">Anomaly ID:</td><td class="font-weight-bold font-monospace text-info">{{ anomaly.anomaly_id }}</td></tr>
+                        <tr><td class="text-muted">Registry Version:</td><td>{{ anomaly.anomaly_version }} (Record v{{ anomaly.record_version }})</td></tr>
+                        <tr><td class="text-muted">Source Table / Record:</td><td><code>{{ anomaly.source_table }}</code> / <code>{{ anomaly.source_record_id }}</code></td></tr>
+                        <tr><td class="text-muted">Source Hash:</td><td class="font-monospace text-muted">{{ anomaly.source_hash }}</td></tr>
+                        <tr><td class="text-muted">Creation Timestamp:</td><td>{{ anomaly.created_at }}</td></tr>
+                        <tr><td class="text-muted">Warning ID:</td><td>{% if anomaly.warning_id %}<code>{{ anomaly.warning_id }}</code> (Status: {{ anomaly.warning_status }}){% else %}<span class="text-muted">NONE (Not Triggered)</span>{% endif %}</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 2. Temporal Metadata -->
+            <div class="card bg-dark border-secondary text-white mb-3 shadow-sm">
+                <div class="card-header bg-black text-info py-2 font-weight-bold"><i class="fas fa-clock mr-2"></i>2. Temporal Lineage</div>
+                <div class="card-body p-0">
+                    <table class="table table-dark table-sm mb-0">
+                        <tr><td class="text-muted" width="40%">Anomaly Detection Time:</td><td class="font-weight-bold">{{ anomaly.anomaly_time }}</td></tr>
+                        <tr><td class="text-muted">Decision Time:</td><td>{{ anomaly.decision_time or anomaly.anomaly_time }}</td></tr>
+                        <tr><td class="text-muted">Lookahead Audit Status:</td><td><span class="badge badge-success">{{ anomaly.lookahead_status }}</span></td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 3. Contributing Station Evidence -->
+            <div class="card bg-dark border-secondary text-white mb-3 shadow-sm">
+                <div class="card-header bg-black text-info py-2 font-weight-bold"><i class="fas fa-broadcast-tower mr-2"></i>3. Station Evidence Breakdown</div>
+                <div class="card-body p-0">
+                    <table class="table table-dark table-sm mb-0">
+                        <thead><tr><th>Station</th><th>Distance (km)</th><th>Score</th><th>Weight</th><th>Role</th></tr></thead>
+                        <tbody>
+                            {% for stn in stations %}
+                            <tr>
+                                <td><b>{{ stn.station_code }}</b></td>
+                                <td>{{ stn.station_distance_km }}</td>
+                                <td><b>{{ stn.station_score }}</b></td>
+                                <td>{{ stn.station_weight }}</td>
+                                <td><span class="badge {% if stn.contribution_status == 'PEAK_DRIVER' %}badge-danger{% else %}badge-info{% endif %}">{{ stn.contribution_status }}</span></td>
+                            </tr>
+                            {% else %}
+                            <tr><td colspan="5" class="text-muted text-center py-2">Single station observation: {{ anomaly.nearest_station }}</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Models & Ground Truth -->
+        <div class="col-md-6">
+            <!-- 4. LAWS & ST-LAF Models -->
+            <div class="card bg-dark border-secondary text-white mb-3 shadow-sm">
+                <div class="card-header bg-black text-info py-2 font-weight-bold"><i class="fas fa-brain mr-2"></i>4. Scientific Core Models (LAWS & ST-LAF)</div>
+                <div class="card-body p-0">
+                    <table class="table table-dark table-sm mb-0">
+                        <tr><td class="text-muted" width="40%">LAWS Model ID:</td><td>{{ anomaly.laws_model_id }} ({{ anomaly.laws_embedding_dimension }}-d Latent)</td></tr>
+                        <tr><td class="text-muted">LAWS Model Hash:</td><td class="font-monospace" style="font-size:0.75rem;">{{ anomaly.laws_model_hash }} (<span class="text-success">{{ anomaly.laws_status }}</span>)</td></tr>
+                        <tr><td class="text-muted">ST-LAF Anomaly Score:</td><td class="font-weight-bold text-warning">{{ anomaly.stlaf_anomaly_score }} (Threshold: {{ anomaly.stlaf_threshold }})</td></tr>
+                        <tr><td class="text-muted">ST-LAF Signal Detected:</td><td>{% if anomaly.stlaf_signal %}<span class="badge badge-success">TRUE</span>{% else %}<span class="badge badge-secondary">FALSE</span>{% endif %}</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 5. OAF & DCA Auxiliary Models -->
+            <div class="card bg-dark border-secondary text-white mb-3 shadow-sm">
+                <div class="card-header bg-black text-info py-2 font-weight-bold"><i class="fas fa-layer-group mr-2"></i>5. Auxiliary Models (OAF & DCA)</div>
+                <div class="card-body p-0">
+                    <table class="table table-dark table-sm mb-0">
+                        <tr><td class="text-muted" width="40%">OAF Role & Authority:</td><td><span class="badge badge-dark border border-secondary text-warning">{{ anomaly.oaf_authority }}</span> (Zero M0 Authority)</td></tr>
+                        <tr><td class="text-muted">OAF Signal / Candidate:</td><td>Signal: {{ anomaly.oaf_signal }} | Candidate: {{ anomaly.oaf_candidate }}</td></tr>
+                        <tr><td class="text-muted">DCA Role:</td><td><span class="badge badge-secondary">{{ anomaly.dca_status }}</span> (Non-epicenter locator)</td></tr>
+                        <tr><td class="text-muted">DCA Azimuth & Error:</td><td>Azimuth: {{ anomaly.dca_direction_deg or 'N/A' }}° | Angular Error vs GT: {{ anomaly.dca_epicenter_angular_error_deg or 'N/A' }}°</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 6. Ground Truth Post-Hoc Correspondence -->
+            <div class="card bg-dark border-secondary text-white mb-3 shadow-sm">
+                <div class="card-header bg-black text-info py-2 font-weight-bold"><i class="fas fa-map-marker-alt mr-2"></i>6. Post-Hoc BMKG Ground Truth</div>
+                <div class="card-body p-0">
+                    <table class="table table-dark table-sm mb-0">
+                        <tr><td class="text-muted" width="40%">BMKG Event ID:</td><td>{% if anomaly.bmkg_event_id %}<b>{{ anomaly.bmkg_event_id }}</b>{% else %}<span class="text-muted">GROUND TRUTH NOT AVAILABLE</span>{% endif %}</td></tr>
+                        <tr><td class="text-muted">Match Status:</td><td><span class="badge {% if anomaly.gt_match_status == 'CANONICAL_BMKG_GT' %}badge-success{% else %}badge-secondary{% endif %}">{{ anomaly.gt_match_status }}</span></td></tr>
+                        <tr><td class="text-muted">Magnitude & Depth:</td><td>{% if anomaly.gt_magnitude %}M{{ anomaly.gt_magnitude }} (Depth: {{ anomaly.gt_depth_km }} km){% else %}N/A{% endif %}</td></tr>
+                        <tr><td class="text-muted">Operational Lead Time:</td><td>{% if anomaly.gt_lead_time_hours %}<b>{{ anomaly.gt_lead_time_hours }} Hours</b>{% else %}N/A{% endif %}</td></tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Provenance Stage Trace Table -->
+    {% if traces %}
+    <div class="card bg-dark border-secondary text-white shadow-sm mt-2">
+        <div class="card-header bg-black text-info py-2 font-weight-bold"><i class="fas fa-stream mr-2"></i>7. Complete Deterministic Pipeline Stage Trace</div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-dark table-sm table-striped mb-0" style="font-size: 0.8rem;">
+                    <thead><tr><th>Order</th><th>Stage Name</th><th>Status</th><th>Source Table / Record</th><th>Payload Summary</th></tr></thead>
+                    <tbody>
+                        {% for tr in traces %}
+                        <tr>
+                            <td><b>{{ tr.stage_order }}</b></td>
+                            <td><span class="badge badge-info">{{ tr.stage_name }}</span></td>
+                            <td><span class="badge badge-success">{{ tr.stage_status }}</span></td>
+                            <td><code>{{ tr.source_table }}</code> / <code>{{ tr.source_record_id }}</code></td>
+                            <td><pre class="mb-0 text-muted" style="font-size: 0.75rem;">{{ tr.value_jsonb }}</pre></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

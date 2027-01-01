@@ -1,0 +1,15 @@
+[Unit]
+Description=PIMES Inference
+
+[Service]
+Type=oneshot
+User=bmkg
+WorkingDirectory=/opt/pimes/apps
+
+ExecStart=/home/bmkg/miniconda3/envs/pimes-prod/bin/python /opt/pimes/apps/run_all_stations.py
+
+StandardOutput=append:/opt/pimes/logs/inference.log
+StandardError=append:/opt/pimes/logs/inference.log
+
+[Install]
+WantedBy=multi-user.target

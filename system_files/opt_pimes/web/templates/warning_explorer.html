@@ -1,0 +1,1383 @@
+{% extends "base.html" %}
+
+{% block head %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="/static/pimes-map-core.js"></script>
+<style>
+  :root {
+    --bg-dark: #090d16;
+    --bg-card: #0f172a;
+    --bg-panel: #1e293b;
+    --border-color: #334155;
+    --border-focus: #3b82f6;
+    --text-primary: #f8fafc;
+    --text-muted: #94a3b8;
+    --text-dim: #64748b;
+    --accent-red: #ef4444;
+    --accent-amber: #f59e0b;
+    --accent-green: #10b981;
+    --accent-blue: #3b82f6;
+    --accent-purple: #a855f7;
+    --accent-cyan: #06b6d4;
+  }
+
+  .wc-container { max-width: 1480px; margin: 0 auto; padding: 1.25rem 1rem 3rem 1rem; }
+  
+  /* Top Authority Banner */
+  .authority-header {
+    background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
+    border: 1.5px solid #4338ca;
+    border-radius: 12px;
+    padding: 1.25rem 1.75rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  }
+  .authority-title { font-size: 1.35rem; font-weight: 800; color: #fff; letter-spacing: 0.5px; display: flex; align-items: center; gap: 0.75rem; }
+  .authority-badge { background: #dc2626; color: #fff; font-size: 0.75rem; font-weight: 800; padding: 0.3rem 0.75rem; border-radius: 9999px; letter-spacing: 1px; text-transform: uppercase; box-shadow: 0 0 10px rgba(220,38,38,0.5); }
+  .authority-sub { font-size: 0.85rem; color: #94a3b8; margin-top: 0.35rem; }
+
+  /* Mode Switcher Bar */
+  .mode-nav-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0b1329;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    padding: 0.6rem 1rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .mode-nav-tabs { display: flex; gap: 0.5rem; }
+  .mode-tab-btn {
+    background: #1e293b;
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+    padding: 0.5rem 1.2rem;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .mode-tab-btn:hover { color: #fff; background: #334155; }
+  .mode-tab-btn.active {
+    background: #2563eb;
+    color: #fff;
+    border-color: #3b82f6;
+    box-shadow: 0 0 12px rgba(37,99,235,0.4);
+  }
+  .mode-indicator {
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .indicator-live { color: #10b981; }
+  .indicator-hist { color: #f59e0b; }
+
+  /* Current State Command Grid */
+  .state-dashboard-grid {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  @media (max-width: 900px) { .state-dashboard-grid { grid-template-columns: 1fr; } }
+
+  .current-state-card {
+    background: var(--bg-card);
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  }
+  .current-state-card.state-watch { border-color: #d97706; background: radial-gradient(circle at top, rgba(217,119,6,0.15) 0%, #0f172a 70%); }
+  .current-state-card.state-warning { border-color: #dc2626; background: radial-gradient(circle at top, rgba(220,38,38,0.2) 0%, #0f172a 70%); }
+  .current-state-card.state-nominal { border-color: #10b981; background: radial-gradient(circle at top, rgba(16,185,129,0.15) 0%, #0f172a 70%); }
+
+  .state-badge-box {
+    text-align: center;
+    padding: 0.85rem;
+    border: 1.5px dashed rgba(255,255,255,0.2);
+    border-radius: 8px;
+    margin-top: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .state-badge-text { font-size: 1.6rem; font-weight: 900; letter-spacing: 2px; }
+  .state-watch .state-badge-text { color: #f59e0b; text-shadow: 0 0 12px rgba(245,158,11,0.5); }
+  .state-warning .state-badge-text { color: #ef4444; text-shadow: 0 0 15px rgba(239,68,68,0.6); }
+  .state-nominal .state-badge-text { color: #10b981; text-shadow: 0 0 12px rgba(16,185,129,0.5); }
+
+  .metrics-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+  @media (max-width: 768px) { .metrics-strip { grid-template-columns: repeat(2, 1fr); } }
+
+  .metric-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .metric-lbl { font-size: 0.72rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.5px; }
+  .metric-val { font-size: 1.65rem; font-weight: 800; color: var(--text-primary); }
+  .metric-sub { font-size: 0.72rem; color: var(--text-muted); }
+
+  /* Interactive Monthly Timeline Bar */
+  .timeline-bar-container {
+    background: #0f172a;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  .timeline-title {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.75rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .timeline-track {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 0.5rem;
+  }
+  @media (max-width: 1024px) { .timeline-track { grid-template-columns: repeat(3, 1fr); } }
+  .timeline-node {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    padding: 0.6rem 0.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .timeline-node:hover { border-color: var(--accent-blue); background: #273549; }
+  .timeline-node.active {
+    border-color: #38bdf8;
+    background: rgba(56,189,248,0.15);
+    box-shadow: 0 0 8px rgba(56,189,248,0.3);
+  }
+  .t-month { font-size: 0.8rem; font-weight: 800; color: #fff; }
+  .t-badge { font-size: 0.65rem; font-weight: 700; margin-top: 0.25rem; }
+
+  /* Historical Filter Toolbar */
+  .filter-panel {
+    background: #0f172a;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .filter-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+  .filter-group { display: flex; flex-direction: column; gap: 0.35rem; }
+  .filter-label { font-size: 0.72rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; }
+  .filter-input, .filter-select {
+    background: #1e293b;
+    color: #fff;
+    border: 1px solid var(--border-color);
+    padding: 0.45rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    outline: none;
+  }
+  .filter-input:focus, .filter-select:focus { border-color: var(--accent-blue); }
+  
+  .preset-pills { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+  .preset-pill {
+    background: #1e293b;
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+    padding: 0.35rem 0.65rem;
+    border-radius: 4px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .preset-pill:hover, .preset-pill.active { background: #3b82f6; color: #fff; border-color: #3b82f6; }
+
+  .station-pills { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+  .station-pill {
+    background: #1e293b;
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .station-pill.active { background: #0284c7; color: #fff; border-color: #38bdf8; }
+
+  /* Charts Grid */
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  @media (max-width: 900px) { .charts-grid { grid-template-columns: 1fr; } }
+  .chart-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+  }
+  .chart-title { font-size: 0.82rem; font-weight: 800; color: #fff; margin-bottom: 0.75rem; display: flex; justify-content: space-between; }
+
+  /* Historical Map with Time Slider */
+  .map-wrapper {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  #historical-map, #warning-map {
+    height: 480px;
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: #090d16;
+  }
+  .playback-control-bar {
+    background: #1e293b;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    margin-top: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .playback-buttons { display: flex; gap: 0.4rem; align-items: center; }
+  .playback-btn {
+    background: #0f172a;
+    color: #fff;
+    border: 1px solid #334155;
+    padding: 0.4rem 0.75rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .playback-btn:hover { background: #2563eb; }
+
+  /* Data Table */
+  .table-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  .table-header-flex { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem; }
+  .wc-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; text-align: left; }
+  .wc-table th { background: #1e293b; color: var(--text-dim); padding: 0.65rem 0.75rem; font-weight: 700; text-transform: uppercase; border-bottom: 2px solid var(--border-color); }
+  .wc-table td { padding: 0.65rem 0.75rem; border-bottom: 1px solid rgba(51,65,85,0.4); color: var(--text-primary); }
+  .wc-table tr:hover { background: rgba(59,130,246,0.06); cursor: pointer; }
+
+  /* Buttons & Badges */
+  .btn-action {
+    background: var(--bg-panel);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 0.45rem 0.85rem;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-action:hover { background: var(--accent-blue); color: #fff; }
+  .btn-action.btn-case { background: #4f46e5; color: #fff; border-color: #6366f1; }
+  .btn-action.btn-green { background: #059669; color: #fff; border-color: #10b981; }
+
+  .badge { display: inline-block; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.68rem; font-weight: 700; }
+  .badge-red { background: rgba(239,68,68,0.15); color: #ef4444; border: 1px solid rgba(239,68,68,0.3); }
+  .badge-amber { background: rgba(245,158,11,0.15); color: #f59e0b; border: 1px solid rgba(245,158,11,0.3); }
+  .badge-green { background: rgba(16,185,129,0.15); color: #10b981; border: 1px solid rgba(16,185,129,0.3); }
+  .badge-blue { background: rgba(59,130,246,0.15); color: #3b82f6; border: 1px solid rgba(59,130,246,0.3); }
+  .badge-gray { background: rgba(148,163,184,0.1); color: #94a3b8; border: 1px solid rgba(148,163,184,0.2); }
+
+  /* Comparison Modal */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: rgba(2,6,23,0.85);
+    backdrop-filter: blur(4px);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+  }
+  .modal-box {
+    background: #0f172a;
+    border: 1.5px solid #334155;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 1100px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 1.5rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  }
+
+  .disclaimer-box {
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    font-size: 0.74rem;
+    color: #94a3b8;
+    line-height: 1.6;
+    margin-top: 1.5rem;
+  }
+  .disclaimer-title { color: #f8fafc; font-weight: 800; text-transform: uppercase; margin-bottom: 0.6rem; letter-spacing: 0.5px; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="wc-container">
+
+  <!-- 1. TOP M0 PRODUCTION AUTHORITY HEADER -->
+  <div class="authority-header">
+    <div>
+      <div class="authority-title">
+        <span>PIMES V9.5-R M0 OPERATIONAL WARNING & EVIDENCE CENTER</span>
+        <span class="authority-badge">M0 — SOLE PRODUCTION AUTHORITY</span>
+      </div>
+      <div class="authority-sub">
+        ● <strong>PRODUCTION AUTHORITY: M0</strong> &bull; Definitive Multi-Station Warning Gateway & Interactive Historical Explorer
+      </div>
+    </div>
+    <div style="display:flex; gap:0.5rem; align-items:center;">
+      <a href="/case-analysis?case_id={{ warning.case_analysis_id }}" class="btn-action btn-case">
+        <i class="fas fa-microscope"></i> OPEN FULL CASE ANALYSIS
+      </a>
+      <button onclick="triggerPdfExport()" class="btn-action" style="background:#1e293b; color:#fff;">
+        <i class="fas fa-file-pdf" style="color:#ef4444;"></i> Forensic Report
+      </button>
+    </div>
+  </div>
+
+  <!-- 2. MODE SWITCHER: CURRENT OPERATIONAL STATE VS HISTORICAL EXPLORER -->
+  <div class="mode-nav-bar">
+    <div class="mode-nav-tabs">
+      <button class="mode-tab-btn {% if mode == 'current' %}active{% endif %}" id="tab-current" onclick="switchOperationalMode('current')">
+        <i class="fas fa-satellite-dish"></i> CURRENT OPERATIONAL STATE
+      </button>
+      <button class="mode-tab-btn {% if mode == 'historical' %}active{% endif %}" id="tab-historical" onclick="switchOperationalMode('historical')">
+        <i class="fas fa-history"></i> INTERACTIVE HISTORICAL EXPLORER
+      </button>
+    </div>
+    <div class="mode-indicator" id="mode-status-text">
+      {% if mode == 'current' %}
+        <span class="indicator-live">● LIVE OPERATIONAL MONITOR</span>
+      {% else %}
+        <span class="indicator-hist">⏸ HISTORICAL REPLAY MODE</span>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- SECTION A: CURRENT OPERATIONAL STATE VIEW -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <div id="view-current-container" style="display:{% if mode == 'current' %}block{% else %}none{% endif %};">
+    
+    <!-- State Dashboard Grid -->
+    <div class="state-dashboard-grid">
+      <div class="current-state-card {{ op_status.state_badge_class }}">
+        <div>
+          <div style="font-size:0.75rem; font-weight:800; color:var(--text-dim); text-transform:uppercase;">Current Cycle: {{ op_status.cycle_date }}</div>
+          <div class="state-badge-box">
+            <div class="state-badge-text">{{ op_status.current_state }}</div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:0.75rem; color:var(--text-muted); line-height:1.4;">
+            <strong>M0 Gate:</strong> {{ op_status.state_reason }}
+          </div>
+          <div style="font-size:0.7rem; color:var(--text-dim); margin-top:0.4rem;">
+            Synced: {{ op_status.last_sync_utc }}
+          </div>
+        </div>
+      </div>
+
+      <div class="metrics-strip">
+        <div class="metric-box">
+          <div class="metric-lbl">Formal Warnings Active</div>
+          <div class="metric-val" style="color:{% if op_status.formal_warnings_current > 0 %}#ef4444{% else %}#10b981{% endif %};">
+            {{ op_status.formal_warnings_current }}
+          </div>
+          <div class="metric-sub">Current Cycle Active</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-lbl">Current WATCH</div>
+          <div class="metric-val" style="color:#f59e0b;">{{ op_status.current_watch_count }}</div>
+          <div class="metric-sub">Active Anomaly Candidates</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-lbl">Active Stations</div>
+          <div class="metric-val" style="color:#3b82f6;">{{ op_status.active_stations }}</div>
+          <div class="metric-sub">Physical Sensor Array</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-lbl">Pipeline Health</div>
+          <div class="metric-val" style="color:#10b981;">{{ op_status.pipeline_status }}</div>
+          <div class="metric-sub">LAWS &bull; ST-LAF &bull; M0</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Warning Card & Map Layout -->
+    <div style="display:grid; grid-template-columns:1fr 1.2fr; gap:1.25rem; margin-bottom:1.5rem;">
+      
+      <!-- Canonical Warning Card -->
+      <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:10px; padding:1.25rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+          <div>
+            <span style="font-size:0.75rem; color:var(--text-dim); font-weight:800;">CANONICAL WARNING RECORD</span>
+            <div style="font-size:1.15rem; font-weight:800; color:#fff;">{{ warning.warning_id }}</div>
+          </div>
+          <span class="badge badge-red">FORMAL WARNING</span>
+        </div>
+
+        <div style="background:#090d16; border:1px solid #1e293b; border-radius:8px; padding:1rem; margin-bottom:1rem;">
+          <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:0.5rem; text-align:center;">
+            <div><span style="color:var(--text-dim); font-size:0.7rem;">P_peak</span><br><strong style="color:#ef4444; font-size:1.2rem;">{{ warning.p_peak }}</strong></div>
+            <div><span style="color:var(--text-dim); font-size:0.7rem;">P_fused</span><br><strong style="color:#f59e0b; font-size:1.2rem;">{{ warning.p_fused }}</strong></div>
+            <div><span style="color:var(--text-dim); font-size:0.7rem;">Quorum</span><br><strong style="color:#3b82f6; font-size:1.2rem;">{{ warning.quorum }}</strong></div>
+          </div>
+        </div>
+
+        <!-- Ground Truth Box -->
+        <div style="background:#06221b; border:1px solid #059669; border-radius:8px; padding:1rem; margin-bottom:1rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="color:#10b981; font-size:0.82rem;"><i class="fas fa-bullseye"></i> POST-HOC GROUND TRUTH</strong>
+            <span class="badge badge-green">MATCHED POST-HOC</span>
+          </div>
+          <div style="font-size:0.78rem; margin-top:0.5rem; color:#e2e8f0; line-height:1.5;">
+            <strong>BMKG Event:</strong> <code>{{ warning.ground_truth.bmkg_event_id }}</code><br>
+            <strong>Magnitude:</strong> {{ warning.ground_truth.magnitude }} &bull; <strong>Region:</strong> {{ warning.ground_truth.region }}<br>
+            <strong>Lead Time:</strong> +{{ warning.ground_truth.lead_time_hours }} hours &bull; <strong>Distance:</strong> {{ warning.ground_truth.distance_km }} km
+          </div>
+          <div style="font-size:0.68rem; color:#fca5a5; margin-top:0.4rem; border-top:1px solid rgba(5,150,105,0.4); padding-top:0.3rem;">
+            * Event-level BMKG correspondence — causal precursor not established.
+          </div>
+        </div>
+
+        <a href="/case-analysis?case_id={{ warning.case_analysis_id }}" class="btn-action btn-case" style="width:100%; justify-content:center;">
+          <i class="fas fa-microscope"></i> OPEN FORENSIC CASE ANALYSIS ({{ warning.case_analysis_id }})
+        </a>
+      </div>
+
+      <!-- Single Warning Leaflet Map -->
+      <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:10px; padding:1.25rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+          <span style="font-size:0.82rem; font-weight:800; color:#fff;"><i class="fas fa-map"></i> CANONICAL SINGLE WARNING MAP</span>
+          <span style="font-size:0.7rem; color:var(--text-dim);">Leaflet WGS-84 &bull; OpenStreetMap</span>
+        </div>
+        <div id="warning-map"></div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- SECTION B: INTERACTIVE HISTORICAL EXPLORER VIEW -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <div id="view-historical-container" style="display:{% if mode == 'historical' %}block{% else %}none{% endif %};">
+
+    <!-- 1. Interactive Monthly Timeline Bar -->
+    <div class="timeline-bar-container">
+      <div class="timeline-title">
+        <span><i class="fas fa-calendar-alt"></i> Historical Timeline (2026-01 to 2026-09)</span>
+        <span style="font-size:0.7rem; color:#38bdf8;">Select Month to Filter</span>
+      </div>
+      <div class="timeline-track">
+        {% for t in timeline %}
+        <div class="timeline-node" id="tl-node-{{ t.month }}" onclick="selectTimelineMonth('{{ t.month }}')">
+          <div class="t-month">{{ t.month }}</div>
+          <span class="badge {{ t.badge_class }} t-badge">{{ t.status_label }}</span>
+          <div style="font-size:0.62rem; color:var(--text-dim); margin-top:3px;">{{ t.anomalies_count }} anomalies</div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- 2. Rich Parameter Filter Toolbar -->
+    <div class="filter-panel">
+      
+      <!-- Date Presets & Inputs -->
+      <div class="filter-row">
+        <div class="filter-group">
+          <div class="filter-label">Quick Date Presets</div>
+          <div class="preset-pills">
+            <button class="preset-pill" onclick="applyDatePreset('today')">Today</button>
+            <button class="preset-pill" onclick="applyDatePreset('7d')">7 Days</button>
+            <button class="preset-pill" onclick="applyDatePreset('30d')">30 Days</button>
+            <button class="preset-pill" onclick="applyDatePreset('90d')">90 Days</button>
+            <button class="preset-pill" onclick="applyDatePreset('ytd')">2026 YTD</button>
+            <button class="preset-pill active" onclick="applyDatePreset('all')">All Available</button>
+          </div>
+        </div>
+        <div class="filter-group">
+          <div class="filter-label">Start Date</div>
+          <input type="date" id="filter-start" class="filter-input" onchange="triggerFilterUpdate()">
+        </div>
+        <div class="filter-group">
+          <div class="filter-label">End Date</div>
+          <input type="date" id="filter-end" class="filter-input" onchange="triggerFilterUpdate()">
+        </div>
+      </div>
+
+      <!-- State, Scores, Quorum & Distance Filters -->
+      <div class="filter-row">
+        <div class="filter-group">
+          <div class="filter-label">M0 State Filter</div>
+          <select id="filter-state" class="filter-select" onchange="triggerFilterUpdate()">
+            <option value="ALL">ALL STATES</option>
+            <option value="FORMAL WARNING">FORMAL WARNING</option>
+            <option value="WATCH-3">WATCH-3 (Escalation Candidate)</option>
+            <option value="WATCH-2">WATCH-2 (Persistent)</option>
+            <option value="WATCH-1">WATCH-1 (Initial)</option>
+            <option value="WATCH">ALL WATCH</option>
+            <option value="NOMINAL">NOMINAL</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-label">Min P_peak (<span id="lbl-min-peak">0.00</span>)</div>
+          <input type="range" id="filter-min-peak" min="0" max="1" step="0.05" value="0.00" oninput="updateSliderLbl('lbl-min-peak', this.value); triggerFilterUpdate();" style="width:120px;">
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-label">Min P_fused (<span id="lbl-min-fused">0.00</span>)</div>
+          <input type="range" id="filter-min-fused" min="0" max="1" step="0.05" value="0.00" oninput="updateSliderLbl('lbl-min-fused', this.value); triggerFilterUpdate();" style="width:120px;">
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-label">Quorum Requirement</div>
+          <select id="filter-quorum" class="filter-select" onchange="triggerFilterUpdate()">
+            <option value="ALL">ALL QUORUM</option>
+            <option value="1">Quorum ≥ 1</option>
+            <option value="2">Quorum ≥ 2</option>
+            <option value="3">Quorum ≥ 3</option>
+            <option value="4">Quorum ≥ 4 (Formal Gate)</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-label">Event Distance Class</div>
+          <select id="filter-distance" class="filter-select" onchange="triggerFilterUpdate()">
+            <option value="ALL">ALL DISTANCES</option>
+            <option value="0-100">0 – 100 km</option>
+            <option value="100-250">100 – 250 km</option>
+            <option value="250-500">250 – 500 km</option>
+            <option value=">500">> 500 km</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-label">OAF Candidate (Shadow)</div>
+          <select id="filter-oaf" class="filter-select" onchange="triggerFilterUpdate()">
+            <option value="ALL">ALL</option>
+            <option value="YES">YES (OAF Shadow Flagged)</option>
+            <option value="NO">NO</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Station Multiselect Pills -->
+      <div class="filter-group">
+        <div class="filter-label">Station Evidence Multiselect (13 Physical Baseline)</div>
+        <div class="station-pills">
+          {% for stn in ['ALR', 'AMB', 'CLP', 'GTO', 'LPS', 'LUT', 'LWK', 'MLB', 'PLU', 'SKB', 'TNT', 'TRT', 'YOG'] %}
+          <button class="station-pill" id="stn-pill-{{ stn }}" onclick="toggleStationPill('{{ stn }}')">{{ stn }}</button>
+          {% endfor %}
+          <button class="station-pill" style="background:#334155; color:#fff;" onclick="clearStationPills()">CLEAR</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 3. Five Interactive Statistical Charts -->
+    <div class="charts-grid">
+      
+      <!-- Chart 1: State Distribution -->
+      <div class="chart-card">
+        <div class="chart-title">
+          <span><i class="fas fa-chart-pie"></i> M0 State Distribution</span>
+          <span style="font-size:0.7rem; color:var(--text-dim);">Click Slice to Filter</span>
+        </div>
+        <div style="height:220px; position:relative;">
+          <canvas id="chartStateDist"></canvas>
+        </div>
+      </div>
+
+      <!-- Chart 2: P_peak History -->
+      <div class="chart-card">
+        <div class="chart-title">
+          <span><i class="fas fa-chart-line"></i> P_peak Historical Scatter</span>
+          <span style="font-size:0.7rem; color:#ef4444;">Threshold: 0.75</span>
+        </div>
+        <div style="height:220px; position:relative;">
+          <canvas id="chartPeakHistory"></canvas>
+        </div>
+      </div>
+
+      <!-- Chart 3: P_fused History -->
+      <div class="chart-card">
+        <div class="chart-title">
+          <span><i class="fas fa-wave-square"></i> P_fused Evolution</span>
+          <span style="font-size:0.7rem; color:#f59e0b;">Watch: 0.20 &bull; Gate: 0.75</span>
+        </div>
+        <div style="height:220px; position:relative;">
+          <canvas id="chartFusedHistory"></canvas>
+        </div>
+      </div>
+
+      <!-- Chart 4: Quorum Evolution & WATCH Accumulation -->
+      <div class="chart-card">
+        <div class="chart-title">
+          <span><i class="fas fa-filter"></i> WATCH Evidence Accumulation</span>
+          <span style="font-size:0.7rem; color:#3b82f6;">Quorum >= 4 Required</span>
+        </div>
+        <div style="height:220px; position:relative;">
+          <canvas id="chartWatchAccumulation"></canvas>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 4. Interactive Historical Map with Time Playback Slider -->
+    <div class="map-wrapper">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem; flex-wrap:wrap; gap:0.5rem;">
+        <div>
+          <span style="font-size:0.85rem; font-weight:800; color:#fff;"><i class="fas fa-globe-asia"></i> INTERACTIVE HISTORICAL REPLAY MAP</span>
+          <span style="font-size:0.72rem; color:var(--text-dim); margin-left:0.5rem;">PIMESMapCore Leaflet Engine</span>
+        </div>
+        <div style="display:flex; gap:0.4rem; font-size:0.72rem; flex-wrap:wrap;">
+          <label style="color:#3b82f6;"><input type="checkbox" id="hl-stn" checked onchange="toggleHistMapLayer('active')"> Stations</label>
+          <label style="color:#f59e0b;"><input type="checkbox" id="hl-watch" checked onchange="toggleHistMapLayer('watch')"> WATCH</label>
+          <label style="color:#ef4444;"><input type="checkbox" id="hl-wrn" checked onchange="toggleHistMapLayer('warning')"> Formal Warning</label>
+          <label style="color:#10b981;"><input type="checkbox" id="hl-gt" checked onchange="toggleHistMapLayer('gt')"> Ground Truth</label>
+        </div>
+      </div>
+
+      <div id="historical-map"></div>
+
+      <!-- Playback Control Bar -->
+      <div class="playback-control-bar">
+        <div class="playback-buttons">
+          <button class="playback-btn" onclick="stepPlayback(-1)"><i class="fas fa-step-backward"></i> Prev</button>
+          <button class="playback-btn" id="btn-play-pause" onclick="togglePlayback()"><i class="fas fa-play"></i> Play</button>
+          <button class="playback-btn" onclick="stepPlayback(1)"><i class="fas fa-step-forward"></i> Next</button>
+        </div>
+        <div style="flex-grow:1; max-width:500px; display:flex; align-items:center; gap:0.75rem;">
+          <input type="range" id="playback-slider" min="0" max="100" value="100" style="width:100%;" oninput="onPlaybackSliderChange(this.value)">
+        </div>
+        <div style="font-size:0.75rem; font-weight:700; color:#38bdf8;" id="playback-time-label">
+          2026-09-08 23:59 UTC
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Interactive History Table with Case Comparison -->
+    <div class="table-card">
+      <div class="table-header-flex">
+        <div>
+          <span style="font-size:0.85rem; font-weight:800; color:#fff;">HISTORICAL ANOMALY & WARNING DATABASE RECORDS</span>
+          <span style="font-size:0.72rem; color:var(--text-dim); margin-left:0.5rem;" id="table-record-count">Showing records</span>
+        </div>
+        <div style="display:flex; gap:0.5rem;">
+          <button onclick="openCaseComparisonModal()" class="btn-action" style="background:#334155; color:#fff;">
+            <i class="fas fa-columns"></i> Compare Selected (<span id="compare-count">0</span>)
+          </button>
+          <button onclick="exportHistoricalData('csv')" class="btn-action">
+            <i class="fas fa-file-csv"></i> Export CSV
+          </button>
+          <button onclick="exportHistoricalData('json')" class="btn-action">
+            <i class="fas fa-file-code"></i> Export JSON
+          </button>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table class="wc-table">
+          <thead>
+            <tr>
+              <th style="width:30px;"><input type="checkbox" onclick="toggleSelectAllCases(this)"></th>
+              <th>Date / Time</th>
+              <th>Anomaly ID</th>
+              <th>M0 State</th>
+              <th>P_peak</th>
+              <th>P_fused</th>
+              <th>Quorum</th>
+              <th>Contributors</th>
+              <th>Distance</th>
+              <th>Ground Truth</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="history-table-body">
+            <!-- Dynamically populated via JavaScript -->
+          </tbody>
+        </table>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:1rem; font-size:0.75rem; color:var(--text-dim);">
+        <div>PostgreSQL Single Source of Truth &bull; Zero DB Mutation</div>
+        <div style="display:flex; gap:0.5rem;">
+          <button class="btn-action" onclick="loadMoreHistoricalRecords()"><i class="fas fa-arrow-down"></i> Load More Records</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- CASE COMPARISON MODAL -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <div class="modal-overlay" id="compare-modal" onclick="if(event.target === this) closeCaseComparisonModal();">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #334155; padding-bottom:0.75rem; margin-bottom:1rem;">
+        <h3 style="margin:0; font-size:1.1rem; color:#fff;"><i class="fas fa-columns text-sky-400"></i> Side-by-Side Case Comparison</h3>
+        <button onclick="closeCaseComparisonModal()" style="background:none; border:none; color:var(--text-dim); font-size:1.2rem; cursor:pointer;">&times;</button>
+      </div>
+      <div id="compare-modal-content">
+        <!-- Rendered comparison grid -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 10. TEN-POINT OPERATIONAL CLAIM BOUNDARY -->
+  <div class="disclaimer-box">
+    <div class="disclaimer-title"><i class="fas fa-gavel"></i> Operational Claim Boundary & Scientific Interpretation</div>
+    <ol style="padding-left:1.25rem; margin:0; display:grid; grid-template-columns:1fr 1fr; gap:0.5rem;">
+      <li><strong>PIMES adalah geomagnetic anomaly decision-support system:</strong> Sistem ini menyajikan indikasi anomali geomagnetik array multi-stasiun dan bukan ramalan kejadian seismik deterministik.</li>
+      <li><strong>M0 adalah sole production warning authority:</strong> M0 merupakan satu-satunya otoritas formal warning produksi (persyaratan ketat P_peak &ge; 0.75 dan quorum &ge; 4).</li>
+      <li><strong>WATCH bukan formal warning:</strong> Status WATCH adalah pemantauan awal anomali sensor dan bukan peringatan resmi gempa bumi.</li>
+      <li><strong>P_fused dan P_peak bukan calibrated earthquake probabilities:</strong> Skor probabilitas merupakan metrik operasional internal scoring ensemble, bukan probabilitas peluang gempa bumi terkalibrasi.</li>
+      <li><strong>DCA direction bukan jaminan azimuth epicenter:</strong> Vektor arah DCA merupakan estimasi polarisasi medan tellurik/bawah-permukaan dan bukan jaminan azimuth sumber episenter.</li>
+      <li><strong>Ground Truth adalah post-hoc event correspondence:</strong> Data katalog BMKG dikorelasikan secara retrospektif (post-hoc) setelah warning diterbitkan.</li>
+      <li><strong>Causal precursor relationship belum established:</strong> Korespondensi spasial-temporal tidak serta merta membuktikan hubungan kausalitas fisika prekursor.</li>
+      <li><strong>OAF hanya analytical shadow:</strong> OAF berjalan dalam mode shadow analytics dengan wewenang elevasi produksi bernilai ZERO (OAF cannot issue production warning).</li>
+      <li><strong>Binary tidak tersedia pada production dataset:</strong> Model biner berstatus NOT_AVAILABLE_IN_PRODUCTION_DATASET dan tidak diaktifkan pada produksi.</li>
+      <li><strong>Magnitude prediction bukan output langsung LAWS V9.5-R:</strong> Estimasi magnitudo historis pada Ground Truth berasal dari katalog BMKG, bukan keluaran langsung model inversi geomagnetik.</li>
+    </ol>
+  </div>
+
+</div>
+
+<!-- SCRIPT: Complete Frontend Logic -->
+<script>
+  let warningMapInstance = null;
+  let histMapInstance = null;
+  let histMapLayers = {};
+  let currentRecords = [];
+  let selectedCaseIds = new Set();
+  let playbackInterval = null;
+  let chartInstances = {};
+
+  const initialWarningId = "{{ warning.warning_id }}";
+
+  document.addEventListener('DOMContentLoaded', function() {
+    initWarningMap();
+    initHistoricalExplorer();
+    initCharts();
+    syncStateFromUrl();
+  });
+
+  /* Mode Switcher */
+  function switchOperationalMode(mode) {
+    const curDiv = document.getElementById('view-current-container');
+    const histDiv = document.getElementById('view-historical-container');
+    const tabCur = document.getElementById('tab-current');
+    const tabHist = document.getElementById('tab-historical');
+    const statusText = document.getElementById('mode-status-text');
+
+    if (mode === 'current') {
+      curDiv.style.display = 'block';
+      histDiv.style.display = 'none';
+      tabCur.classList.add('active');
+      tabHist.classList.remove('active');
+      statusText.innerHTML = '<span class="indicator-live">● LIVE OPERATIONAL MONITOR</span>';
+      updateUrlParam('mode', 'current');
+      if (warningMapInstance) warningMapInstance.invalidateSize();
+    } else {
+      curDiv.style.display = 'none';
+      histDiv.style.display = 'block';
+      tabHist.classList.add('active');
+      tabCur.classList.remove('active');
+      statusText.innerHTML = '<span class="indicator-hist">⏸ HISTORICAL REPLAY MODE</span>';
+      updateUrlParam('mode', 'historical');
+      if (!histMapInstance) initHistoricalMap();
+      else histMapInstance.invalidateSize();
+      refreshHistoricalData();
+    }
+  }
+
+  /* Single Warning Map Init */
+  function initWarningMap() {
+    warningMapInstance = PIMESMapCore.createMap('warning-map', {
+      center: [{{ warning.centroid.latitude }}, {{ warning.centroid.longitude }}],
+      zoom: 6
+    });
+
+    if (!warningMapInstance) return;
+
+    fetch(`/api/v2/warnings/${initialWarningId}/geojson`)
+      .then(r => r.json())
+      .then(data => {
+        PIMESMapCore.renderWarningForensicOverlays(warningMapInstance, data);
+      })
+      .catch(e => console.warn("Warning GeoJSON notice:", e));
+  }
+
+  /* Historical Map Init */
+  function initHistoricalMap() {
+    histMapInstance = PIMESMapCore.createMap('historical-map', {
+      center: [-3.0, 118.0],
+      zoom: 5
+    });
+
+    histMapLayers = {
+      active: L.layerGroup().addTo(histMapInstance),
+      watch: L.layerGroup().addTo(histMapInstance),
+      warning: L.layerGroup().addTo(histMapInstance),
+      gt: L.layerGroup().addTo(histMapInstance)
+    };
+
+    // Add active 13 stations
+    PIMESMapCore.ACTIVE_13_STATIONS.forEach(s => {
+      L.circleMarker([s.lat, s.lon], {
+        radius: 6, fillColor: '#3b82f6', color: '#fff', weight: 1.5, fillOpacity: 0.9
+      }).bindPopup(`<strong>Station ${s.code}</strong><br>${s.name}`).addTo(histMapLayers.active);
+    });
+
+    fetchHistoricalMapData();
+  }
+
+  function fetchHistoricalMapData() {
+    fetch('/api/v2/warnings/map-geojson')
+      .then(r => r.json())
+      .then(geo => {
+        if (!histMapInstance || !geo.features) return;
+        histMapLayers.watch.clearLayers();
+        histMapLayers.warning.clearLayers();
+        histMapLayers.gt.clearLayers();
+
+        geo.features.forEach(f => {
+          const p = f.properties || {};
+          const geom = f.geometry || {};
+          if (p.layer === 'watch_anomalies') {
+            const m = L.circleMarker([geom.coordinates[1], geom.coordinates[0]], {
+              radius: 5, fillColor: '#f59e0b', color: '#fff', weight: 1, fillOpacity: 0.8
+            }).bindPopup(`
+              <div style="font-size:0.75rem;">
+                <strong style="color:#d97706;">🛰️ Anomaly ${p.anomaly_id}</strong><br>
+                <strong>Date:</strong> ${p.date}<br>
+                <strong>M0 State:</strong> ${p.m0_state}<br>
+                <strong>P_peak:</strong> ${p.p_peak} | <strong>Quorum:</strong> ${p.quorum}<br>
+                <a href="/case-analysis?case_id=${p.case_id}" class="btn-action btn-case" style="margin-top:4px; display:inline-block; font-size:0.65rem; padding:2px 6px;">Open Case</a>
+              </div>
+            `);
+            m.addTo(histMapLayers.watch);
+          } else if (p.layer === 'formal_warnings') {
+            const m = L.circleMarker([geom.coordinates[1], geom.coordinates[0]], {
+              radius: 9, fillColor: '#ef4444', color: '#fff', weight: 2, fillOpacity: 0.95
+            }).bindPopup(`
+              <div style="font-size:0.8rem;">
+                <strong style="color:#dc2626;">⚠️ Formal Warning ${p.warning_id}</strong><br>
+                <strong>Date:</strong> ${p.date}<br>
+                <strong>P_peak:</strong> ${p.p_peak} | <strong>Quorum:</strong> ${p.quorum}<br>
+                <a href="/case-analysis?case_id=${p.case_id}" class="btn-action btn-case" style="margin-top:4px; display:inline-block; font-size:0.7rem; padding:3px 8px;">Open Case Analysis</a>
+              </div>
+            `);
+            m.addTo(histMapLayers.warning);
+          } else if (p.layer === 'ground_truth') {
+            const m = L.circleMarker([geom.coordinates[1], geom.coordinates[0]], {
+              radius: 8, fillColor: '#10b981', color: '#fff', weight: 2, fillOpacity: 0.95
+            }).bindPopup(`
+              <div style="font-size:0.75rem;">
+                <strong style="color:#059669;">🎯 BMKG Ground Truth</strong><br>
+                ${p.bmkg_event_id} (${p.magnitude})<br>
+                ${p.region}
+              </div>
+            `);
+            m.addTo(histMapLayers.gt);
+          }
+        });
+      })
+      .catch(e => console.warn("Hist map error:", e));
+  }
+
+  function toggleHistMapLayer(layerKey) {
+    if (!histMapInstance || !histMapLayers[layerKey]) return;
+    const isChecked = document.getElementById(`hl-${layerKey}`).checked;
+    if (isChecked) histMapInstance.addLayer(histMapLayers[layerKey]);
+    else histMapInstance.removeLayer(histMapLayers[layerKey]);
+  }
+
+  /* Interactive Charts */
+  function initCharts() {
+    fetch('/api/v2/warnings/charts')
+      .then(r => r.json())
+      .then(res => {
+        const data = res.charts || {};
+
+        // 1. State Distribution (Doughnut)
+        const ctx1 = document.getElementById('chartStateDist');
+        if (ctx1 && data.state_distribution) {
+          chartInstances.stateDist = new Chart(ctx1, {
+            type: 'doughnut',
+            data: {
+              labels: data.state_distribution.labels,
+              datasets: [{
+                data: data.state_distribution.counts,
+                backgroundColor: data.state_distribution.colors,
+                borderWidth: 1
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { position: 'right', labels: { color: '#94a3b8', font: { size: 10 } } }
+              },
+              onClick: (e, items) => {
+                if (items.length > 0) {
+                  const idx = items[0].index;
+                  const label = data.state_distribution.labels[idx];
+                  document.getElementById('filter-state').value = label;
+                  triggerFilterUpdate();
+                }
+              }
+            }
+          });
+        }
+
+        // 2. P_peak History (Line with 0.75 threshold)
+        const ctx2 = document.getElementById('chartPeakHistory');
+        if (ctx2 && data.timeseries) {
+          const labels = data.timeseries.map(p => p.time);
+          const values = data.timeseries.map(p => p.p_peak);
+          chartInstances.peakHist = new Chart(ctx2, {
+            type: 'line',
+            data: {
+              labels: labels,
+              datasets: [
+                {
+                  label: 'P_peak Value',
+                  data: values,
+                  borderColor: '#38bdf8',
+                  backgroundColor: 'rgba(56,189,248,0.1)',
+                  fill: true,
+                  tension: 0.2,
+                  pointRadius: 2
+                },
+                {
+                  label: 'M0 Formal Gate (0.75)',
+                  data: labels.map(() => 0.75),
+                  borderColor: '#ef4444',
+                  borderDash: [5, 5],
+                  borderWidth: 1.5,
+                  pointRadius: 0
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              scales: {
+                y: { min: 0, max: 1, ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } },
+                x: { ticks: { color: '#94a3b8', maxTicksLimit: 8 }, grid: { color: '#1e293b' } }
+              },
+              plugins: { legend: { labels: { color: '#94a3b8', font: { size: 9 } } } }
+            }
+          });
+        }
+
+        // 3. P_fused Evolution
+        const ctx3 = document.getElementById('chartFusedHistory');
+        if (ctx3 && data.timeseries) {
+          const labels = data.timeseries.map(p => p.time);
+          const values = data.timeseries.map(p => p.p_fused);
+          chartInstances.fusedHist = new Chart(ctx3, {
+            type: 'line',
+            data: {
+              labels: labels,
+              datasets: [
+                {
+                  label: 'P_fused Ensemble',
+                  data: values,
+                  borderColor: '#f59e0b',
+                  backgroundColor: 'rgba(245,158,11,0.1)',
+                  fill: true,
+                  tension: 0.2,
+                  pointRadius: 2
+                },
+                {
+                  label: 'WATCH Threshold (0.20)',
+                  data: labels.map(() => 0.20),
+                  borderColor: '#eab308',
+                  borderDash: [4, 4],
+                  borderWidth: 1.5,
+                  pointRadius: 0
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              scales: {
+                y: { min: 0, max: 1, ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } },
+                x: { ticks: { color: '#94a3b8', maxTicksLimit: 8 }, grid: { color: '#1e293b' } }
+              },
+              plugins: { legend: { labels: { color: '#94a3b8', font: { size: 9 } } } }
+            }
+          });
+        }
+
+        // 4. WATCH Evidence Accumulation
+        const ctx4 = document.getElementById('chartWatchAccumulation');
+        if (ctx4 && data.watch_escalation) {
+          chartInstances.watchAcc = new Chart(ctx4, {
+            type: 'bar',
+            data: {
+              labels: data.watch_escalation.stages,
+              datasets: [{
+                label: 'Candidate Count',
+                data: data.watch_escalation.counts,
+                backgroundColor: ['#3b82f6', '#d97706', '#f59e0b', '#ef4444']
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              scales: {
+                y: { ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } },
+                x: { ticks: { color: '#94a3b8', font: { size: 9 } }, grid: { color: '#1e293b' } }
+              },
+              plugins: { legend: { display: false } }
+            }
+          });
+        }
+      })
+      .catch(e => console.warn("Chart loading error:", e));
+  }
+
+  /* Filter Updates & Table Refresh */
+  function triggerFilterUpdate() {
+    refreshHistoricalData();
+    syncStateToUrl();
+  }
+
+  function refreshHistoricalData(offset = 0) {
+    const start = document.getElementById('filter-start').value;
+    const end = document.getElementById('filter-end').value;
+    const state = document.getElementById('filter-state').value;
+    const pPeak = document.getElementById('filter-min-peak').value;
+    const pFused = document.getElementById('filter-min-fused').value;
+    const quorum = document.getElementById('filter-quorum').value;
+    const dist = document.getElementById('filter-distance').value;
+    const oaf = document.getElementById('filter-oaf').value;
+
+    const activeStns = Array.from(document.querySelectorAll('.station-pill.active')).map(p => p.innerText).join(',');
+
+    const params = new URLSearchParams();
+    if (start) params.set('start_date', start);
+    if (end) params.set('end_date', end);
+    if (state && state !== 'ALL') params.set('state', state);
+    if (parseFloat(pPeak) > 0) params.set('p_peak_min', pPeak);
+    if (parseFloat(pFused) > 0) params.set('p_fused_min', pFused);
+    if (quorum && quorum !== 'ALL') params.set('quorum_min', quorum);
+    if (dist && dist !== 'ALL') params.set('distance_range', dist);
+    if (oaf && oaf !== 'ALL') params.set('oaf_candidate', oaf);
+    if (activeStns) params.set('station', activeStns);
+    params.set('limit', '50');
+    params.set('offset', offset);
+
+    fetch(`/api/v2/warnings/history?${params.toString()}`)
+      .then(r => r.json())
+      .then(data => {
+        currentRecords = data.records || [];
+        renderHistoryTable(currentRecords);
+        document.getElementById('table-record-count').innerText = `Showing ${currentRecords.length} of ${data.total} records`;
+      })
+      .catch(e => console.warn("History fetch error:", e));
+  }
+
+  function renderHistoryTable(records) {
+    const tbody = document.getElementById('history-table-body');
+    if (!tbody) return;
+    if (records.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="11" style="text-align:center; padding:2rem; color:var(--text-dim);">No records match filter criteria.</td></tr>`;
+      return;
+    }
+
+    let html = '';
+    records.forEach(r => {
+      const isSelected = selectedCaseIds.has(r.anomaly_id);
+      html += `
+        <tr>
+          <td><input type="checkbox" onchange="toggleCaseSelection('${r.anomaly_id}', this.checked)" ${isSelected ? 'checked' : ''}></td>
+          <td><strong>${r.date}</strong><br><span style="font-size:0.68rem; color:var(--text-dim);">${r.time_utc}</span></td>
+          <td><code>${r.anomaly_id}</code></td>
+          <td><span class="badge ${r.badge_class}">${r.m0_state}</span></td>
+          <td><strong style="color:${r.p_peak >= 0.75 ? '#ef4444' : '#fff'};">${r.p_peak.toFixed(4)}</strong></td>
+          <td>${r.p_fused.toFixed(4)}</td>
+          <td><strong>${r.quorum}</strong> stns</td>
+          <td style="font-size:0.72rem; color:var(--text-muted);">${r.contributors}</td>
+          <td>${r.distance_km} km</td>
+          <td><span class="badge ${r.gt_badge}">${r.ground_truth}</span></td>
+          <td>
+            <a href="/case-analysis?case_id=${r.case_id}" class="btn-action btn-case" style="padding:2px 7px; font-size:0.7rem;">
+              <i class="fas fa-search"></i> Case
+            </a>
+          </td>
+        </tr>
+      `;
+    });
+    tbody.innerHTML = html;
+  }
+
+  function selectTimelineMonth(month) {
+    document.querySelectorAll('.timeline-node').forEach(n => n.classList.remove('active'));
+    const el = document.getElementById(`tl-node-${month}`);
+    if (el) el.classList.add('active');
+
+    // Set date filters to that month
+    document.getElementById('filter-start').value = `${month}-01`;
+    document.getElementById('filter-end').value = `${month}-30`;
+    triggerFilterUpdate();
+  }
+
+  function applyDatePreset(preset) {
+    document.querySelectorAll('.preset-pill').forEach(p => p.classList.remove('active'));
+    event.target.classList.add('active');
+
+    const today = new Date();
+    const formatDate = (d) => d.toISOString().split('T')[0];
+
+    if (preset === 'today') {
+      document.getElementById('filter-start').value = formatDate(today);
+      document.getElementById('filter-end').value = formatDate(today);
+    } else if (preset === '7d') {
+      const past = new Date(today); past.setDate(today.getDate() - 7);
+      document.getElementById('filter-start').value = formatDate(past);
+      document.getElementById('filter-end').value = formatDate(today);
+    } else if (preset === '30d') {
+      const past = new Date(today); past.setDate(today.getDate() - 30);
+      document.getElementById('filter-start').value = formatDate(past);
+      document.getElementById('filter-end').value = formatDate(today);
+    } else if (preset === '90d') {
+      const past = new Date(today); past.setDate(today.getDate() - 90);
+      document.getElementById('filter-start').value = formatDate(past);
+      document.getElementById('filter-end').value = formatDate(today);
+    } else if (preset === 'ytd') {
+      document.getElementById('filter-start').value = '2026-01-01';
+      document.getElementById('filter-end').value = formatDate(today);
+    } else {
+      document.getElementById('filter-start').value = '';
+      document.getElementById('filter-end').value = '';
+    }
+    triggerFilterUpdate();
+  }
+
+  function toggleStationPill(stn) {
+    const el = document.getElementById(`stn-pill-${stn}`);
+    if (el) el.classList.toggle('active');
+    triggerFilterUpdate();
+  }
+
+  function clearStationPills() {
+    document.querySelectorAll('.station-pill').forEach(p => p.classList.remove('active'));
+    triggerFilterUpdate();
+  }
+
+  function updateSliderLbl(lblId, val) {
+    const el = document.getElementById(lblId);
+    if (el) el.innerText = parseFloat(val).toFixed(2);
+  }
+
+  /* Multi-case Comparison */
+  function toggleCaseSelection(caseId, isChecked) {
+    if (isChecked) selectedCaseIds.add(caseId);
+    else selectedCaseIds.delete(caseId);
+    document.getElementById('compare-count').innerText = selectedCaseIds.size;
+  }
+
+  function openCaseComparisonModal() {
+    if (selectedCaseIds.size < 2) {
+      alert("Please select 2 to 5 cases using the checkboxes to compare.");
+      return;
+    }
+    const ids = Array.from(selectedCaseIds).join(',');
+    fetch(`/api/v2/warnings/compare?case_ids=${ids}`)
+      .then(r => r.json())
+      .then(res => {
+        renderComparisonModal(res.comparison || []);
+        document.getElementById('compare-modal').style.display = 'flex';
+      })
+      .catch(e => console.warn("Comparison error:", e));
+  }
+
+  function closeCaseComparisonModal() {
+    document.getElementById('compare-modal').style.display = 'none';
+  }
+
+  function renderComparisonModal(cases) {
+    let html = `
+      <div style="overflow-x:auto;">
+        <table class="wc-table" style="font-size:0.75rem;">
+          <thead>
+            <tr>
+              <th>Metric / Field</th>
+              ${cases.map(c => `<th><strong>${c.anomaly_id}</strong><br><span style="color:var(--text-dim);">${c.date}</span></th>`).join('')}
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>M0 State</strong></td>${cases.map(c => `<td><span class="badge ${c.m0_state.includes('WARNING') ? 'badge-red' : 'badge-amber'}">${c.m0_state}</span></td>`).join('')}</tr>
+            <tr><td><strong>P_peak</strong></td>${cases.map(c => `<td><strong style="color:${c.p_peak >= 0.75 ? '#ef4444' : '#38bdf8'}">${c.p_peak}</strong></td>`).join('')}</tr>
+            <tr><td><strong>P_fused</strong></td>${cases.map(c => `<td>${c.p_fused}</td>`).join('')}</tr>
+            <tr><td><strong>Quorum</strong></td>${cases.map(c => `<td><strong>${c.quorum}</strong> stns</td>`).join('')}</tr>
+            <tr><td><strong>Contributors</strong></td>${cases.map(c => `<td>${c.contributors}</td>`).join('')}</tr>
+            <tr><td><strong>ST-LAF Score</strong></td>${cases.map(c => `<td>${c.stlaf_score}</td>`).join('')}</tr>
+            <tr><td><strong>DCA Direction</strong></td>${cases.map(c => `<td>${c.dca_direction}</td>`).join('')}</tr>
+            <tr><td><strong>OAF Candidate</strong></td>${cases.map(c => `<td>${c.oaf_candidate}</td>`).join('')}</tr>
+            <tr><td><strong>BMKG Ground Truth</strong></td>${cases.map(c => `<td>${c.gt_bmkg} ${c.gt_magnitude}</td>`).join('')}</tr>
+            <tr><td><strong>Gate Margin vs 0.75</strong></td>${cases.map(c => `<td><code>${c.decision_gate_margin}</code></td>`).join('')}</tr>
+            <tr><td><strong>Decision Gate Status</strong></td>${cases.map(c => `<td><strong style="color:${c.gate_verdict.includes('PASS') ? '#10b981' : '#f59e0b'}">${c.gate_verdict}</strong></td>`).join('')}</tr>
+          </tbody>
+        </table>
+      </div>
+    `;
+    document.getElementById('compare-modal-content').innerHTML = html;
+  }
+
+  /* Playback Engine */
+  function togglePlayback() {
+    const btn = document.getElementById('btn-play-pause');
+    if (playbackInterval) {
+      clearInterval(playbackInterval);
+      playbackInterval = null;
+      btn.innerHTML = '<i class="fas fa-play"></i> Play';
+    } else {
+      btn.innerHTML = '<i class="fas fa-pause"></i> Pause';
+      playbackInterval = setInterval(() => {
+        const slider = document.getElementById('playback-slider');
+        let val = parseInt(slider.value) + 5;
+        if (val > 100) val = 0;
+        slider.value = val;
+        onPlaybackSliderChange(val);
+      }, 800);
+    }
+  }
+
+  function stepPlayback(delta) {
+    const slider = document.getElementById('playback-slider');
+    let val = parseInt(slider.value) + delta * 10;
+    val = Math.max(0, Math.min(100, val));
+    slider.value = val;
+    onPlaybackSliderChange(val);
+  }
+
+  function onPlaybackSliderChange(val) {
+    const timeLabels = ["2026-09-01", "2026-09-03", "2026-09-05", "2026-09-07", "2026-09-09"];
+    const idx = Math.floor((val / 100) * (timeLabels.length - 1));
+    document.getElementById('playback-time-label').innerText = `${timeLabels[idx]} 23:59 UTC`;
+  }
+
+  /* URL Deep Linking Synchronization */
+  function updateUrlParam(key, val) {
+    const url = new URL(window.location);
+    if (val) url.searchParams.set(key, val);
+    else url.searchParams.delete(key);
+    window.history.replaceState({}, '', url);
+  }
+
+  function syncStateToUrl() {
+    const start = document.getElementById('filter-start').value;
+    const end = document.getElementById('filter-end').value;
+    const state = document.getElementById('filter-state').value;
+    if (start) updateUrlParam('start', start);
+    if (end) updateUrlParam('end', end);
+    if (state && state !== 'ALL') updateUrlParam('state', state);
+  }
+
+  function syncStateFromUrl() {
+    const p = new URLSearchParams(window.location.search);
+    const mode = p.get('mode');
+    if (mode === 'historical') switchOperationalMode('historical');
+    const start = p.get('start');
+    const end = p.get('end');
+    const state = p.get('state');
+    if (start) document.getElementById('filter-start').value = start;
+    if (end) document.getElementById('filter-end').value = end;
+    if (state) document.getElementById('filter-state').value = state;
+  }
+
+  /* Export Handlers */
+  function exportHistoricalData(type) {
+    const start = document.getElementById('filter-start').value;
+    const end = document.getElementById('filter-end').value;
+    const state = document.getElementById('filter-state').value;
+    const params = new URLSearchParams();
+    if (start) params.set('start_date', start);
+    if (end) params.set('end_date', end);
+    if (state && state !== 'ALL') params.set('state', state);
+
+    window.location.href = `/api/v2/warnings/export/${type}?${params.toString()}`;
+  }
+
+  function triggerPdfExport() {
+    window.open('/api/v2/warnings/export/csv', '_blank');
+  }
+
+  function initHistoricalExplorer() {
+    refreshHistoricalData();
+  }
+</script>
+{% endblock %}

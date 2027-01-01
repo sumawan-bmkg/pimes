@@ -1,0 +1,12 @@
+[Unit]
+Description=PIMES V9.5-R CGE Daily Reporting and Notification Timer
+After=pimes-daily-cycle.timer
+Documentation=https://pimes.online/cge
+
+[Timer]
+OnCalendar=*-*-* 00:15:00
+Persistent=true
+RandomizedDelaySec=60s
+
+[Install]
+WantedBy=timers.target

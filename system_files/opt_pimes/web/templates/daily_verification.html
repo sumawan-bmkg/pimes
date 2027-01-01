@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PIMES — Daily Verification</title>
+<style>
+body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f1117; color: #e2e8f0; margin: 0; padding: 1.5rem; line-height: 1.6; }
+.container { max-width: 1200px; margin: 0 auto; }
+h1 { color: #f1f5f9; border-bottom: 2px solid #334155; padding-bottom: 0.5rem; }
+h2 { color: #94a3b8; margin-top: 2rem; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.status-badge { display: inline-block; padding: 0.3rem 1rem; border-radius: 4px; font-weight: 700; font-size: 1.1rem; color: #fff; }
+.status-PASS { background: #22c55e; }
+.status-PASS_WITH_LIMITATION { background: #f59e0b; }
+.status-NO_DATA { background: #94a3b8; }
+.status-NO_PREDICTION_GENERATED { background: #f59e0b; }
+.status-PIPELINE_FAILED { background: #ef4444; }
+.status-DATABASE_FAILURE { background: #ef4444; }
+.status-UNKNOWN { background: #64748b; }
+table { width: 100%; border-collapse: collapse; margin: 0.5rem 0 1.5rem; }
+th, td { text-align: left; padding: 0.5rem 0.75rem; border: 1px solid #1e293b; }
+th { background: #1e293b; color: #94a3b8; font-size: 0.85rem; }
+td { background: #0f1117; }
+.card { background: #1e293b; border-radius: 8px; padding: 1rem 1.25rem; margin: 0.5rem 0; }
+.card-header { font-weight: 700; color: #f1f5f9; margin-bottom: 0.5rem; }
+.nav { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 1rem 0; }
+.nav a { color: #60a5fa; text-decoration: none; padding: 0.4rem 0.8rem; background: #1e293b; border-radius: 4px; font-size: 0.9rem; }
+.nav a:hover { background: #334155; }
+.nav a.active { background: #3b82f6; color: #fff; }
+.loading { color: #64748b; font-style: italic; }
+.disclaimer { background: #1e293b; border: 1px solid #334155; padding: 0.75rem; border-radius: 4px; margin-bottom: 1rem; font-size: 0.85rem; color: #94a3b8; }
+select, input[type="date"] { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; padding: 0.4rem 0.8rem; border-radius: 4px; font-size: 0.9rem; }
+button { background: #3b82f6; color: #fff; border: none; padding: 0.4rem 1rem; border-radius: 4px; cursor: pointer; font-size: 0.9rem; }
+button:hover { background: #2563eb; }
+button:disabled { background: #475569; cursor: not-allowed; }
+.error-box { background: #1e293b; border-left: 3px solid #ef4444; padding: 0.75rem 1rem; margin: 0.5rem 0; }
+.pass-box { background: #1e293b; border-left: 3px solid #22c55e; padding: 0.75rem 1rem; margin: 0.5rem 0; }
+.warn-box { background: #1e293b; border-left: 3px solid #f59e0b; padding: 0.75rem 1rem; margin: 0.5rem 0; }
+.lineage-arrow { color: #60a5fa; font-weight: bold; }
+.meta { color: #64748b; font-size: 0.8rem; }
+.section { display: none; }
+.section.active { display: block; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="disclaimer">
+⚠️ This is an automated verification system for PIMES production database (READ-ONLY).
+All values are derived from actual PostgreSQL records. No mock data, fabricated values, or synthetic predictions were used.<br>
+<strong>Scientific disclaimer:</strong> This system performs probabilistic anomaly detection on geomagnetic data, NOT earthquake prediction.
+</div>
+
+<h1>🔍 PIMES Daily Verification</h1>
+
+<div class="nav">
+  <a href="#" class="active" onclick="showSection('summary')">Summary</a>
+  <a href="#" onclick="showSection('pipeline')">Pipeline</a>
+  <a href="#" onclick="showSection('predictions')">Predictions</a>
+  <a href="#" onclick="showSection('lineage')">Lineage</a>
+  <a href="#" onclick="showSection('reports')">Past Reports</a>
+</div>
+
+<!-- Controls -->
+<div style="display:flex;gap:0.75rem;align-items:center;margin:1rem 0;flex-wrap:wrap;">
+  <label>Verify date:</label>
+  <input type="date" id="verifyDate">
+  <button onclick="runVerification()" id="runBtn">Run Verification</button>
+  <button onclick="loadLatest()" style="background:#1e293b;color:#94a3b8;">Load Latest</button>
+  <button onclick="loadRecent()" style="background:#1e293b;color:#94a3b8;">Recent Reports</button>
+  <span id="statusMsg" class="loading"></span>
+</div>
+
+<!-- SUMMARY -->
+<div id="section-summary" class="section active">
+  <h2>Executive Summary</h2>
+  <div id="summary-content"><div class="loading">Click "Load Latest" to load the most recent verification report.</div></div>
+</div>
+
+<!-- PIPELINE -->
+<div id="section-pipeline" class="section">
+  <h2>Pipeline Health</h2>
+  <div id="pipeline-content"><div class="loading">Loading...</div></div>
+</div>
+
+<!-- PREDICTIONS -->
+<div id="section-predictions" class="section">
+  <h2>Prediction Statistics</h2>
+  <div id="predictions-content"><div class="loading">Loading...</div></div>
+</div>
+
+<!-- LINEAGE -->
+<div id="section-lineage" class="section">
+  <h2>End-to-End Traceability</h2>
+  <div id="lineage-content"><div class="loading">Loading...</div></div>
+</div>
+
+<!-- REPORTS -->
+<div id="section-reports" class="section">
+  <h2>Past Verification Reports</h2>
+  <div id="reports-content"><div class="loading">Loading...</div></div>
+</div>
+
+<div class="meta" style="margin-top:2rem;padding-top:1rem;border-top:1px solid #1e293b;">
+PIMES Information System v2.0 | Daily Verification Module | Database is Single Source of Truth
+</div>
+</div>
+
+<script>
+var currentData = null;
+
+function showSection(name) {
+  document.querySelectorAll('.section').forEach(function(s) { s.classList.remove('active'); });
+  document.getElementById('section-' + name).classList.add('active');
+  document.querySelectorAll('.nav a').forEach(function(a) { a.classList.remove('active'); });
+  event.target.classList.add('active');
+}
+
+function renderSummary(data) {
+  var s = document.getElementById('summary-content');
+  if (!data || !data.overall_status) {
+    s.innerHTML = '<div class="error-box">No report data available.</div>';
+    return;
+  }
+  var statusClass = 'status-' + (data.overall_status || 'UNKNOWN');
+  var pred = data.predictions || {};
+  var dec = data.decisions || {};
+  var fuse = data.fused_events || {};
+  var evt = data.events || {};
+  var warn = data.warnings || {};
+  var pvv = data.pvv_contracts || {};
+  var pipe = data.pipeline_health || {};
+  var model = data.model_provenance || {};
+
+  var html = '<div class="card"><div class="card-header">Date: ' + data.report_date + '</div>';
+  html += '<p>Status: <span class="status-badge ' + statusClass + '">' + data.overall_status + '</span></p>';
+  html += '<p class="meta">Window: ' + data.window_start + ' → ' + data.window_end + '</p>';
+  html += '<p class="meta">Execution: ' + (data.execution_id || '—') + ' | Generated: ' + (data.generated_at || '—') + '</p>';
+  html += '</div>';
+
+  html += '<table><tr><th>Component</th><th>Count</th><th>Detail</th></tr>';
+  html += '<tr><td>Predictions</td><td>' + (pred.count || 0) + '</td><td>' + (pred.distinct_stations || 0) + ' stations, ' + (pred.model_versions || 0) + ' models</td></tr>';
+  html += '<tr><td>Decisions</td><td>' + (dec.count || 0) + '</td><td>' + JSON.stringify(dec.levels || {}) + '</td></tr>';
+  html += '<tr><td>Fused Events</td><td>' + (fuse.count || 0) + '</td><td>—</td></tr>';
+  html += '<tr><td>Events</td><td>' + (evt.count || 0) + '</td><td>' + JSON.stringify(evt.states || {}) + '</td></tr>';
+  html += '<tr><td>Warnings</td><td>' + (warn.count || 0) + '</td><td>' + JSON.stringify((warn.warnings || []).map(function(w) { return w.warning_id + ':' + w.level; })) + '</td></tr>';
+  html += '<tr><td>PVV Contracts</td><td>' + (pvv.count || 0) + '</td><td>—</td></tr>';
+  html += '<tr><td>Pipeline Runs</td><td>' + (pipe.total_runs || 0) + '</td><td>' + (pipe.successful || 0) + ' success, ' + (pipe.failed || 0) + ' failed</td></tr>';
+  html += '</table>';
+
+  if (model.models && model.models.length > 0) {
+    html += '<h2>Model Provenance</h2><table><tr><th>Version</th><th>Count</th></tr>';
+    model.models.forEach(function(m) {
+      html += '<tr><td>' + m.version + '</td><td>' + m.count + '</td></tr>';
+    });
+    html += '<tr><td>Mock Detected</td><td>' + (model.is_mock ? '⚠ YES — CRITICAL' : '✗ No (production)') + '</td></tr>';
+    html += '</table>';
+  }
+
+  // Critical issues
+  if (data.critical_issues && data.critical_issues.length > 0) {
+    html += '<h2>Critical Issues</h2>';
+    data.critical_issues.forEach(function(i) {
+      html += '<div class="error-box">🔴 ' + i + '</div>';
+    });
+  } else {
+    html += '<div class="pass-box">✓ No critical issues detected.</div>';
+  }
+
+  // DQ
+  if (data.data_quality_issues && data.data_quality_issues.length > 0) {
+    html += '<h2>Data Quality Issues</h2>';
+    data.data_quality_issues.forEach(function(i) {
+      html += '<div class="warn-box">⚠ ' + i.table + '.' + i.issue + ': ' + i.count + '</div>';
+    });
+  } else {
+    html += '<div class="pass-box">✓ No data quality issues.</div>';
+  }
+
+  s.innerHTML = html;
+}
+
+function renderPipeline(data) {
+  var s = document.getElementById('pipeline-content');
+  if (!data) { s.innerHTML = '<div class="loading">No data.</div>'; return; }
+  var pipe = data.pipeline_health || {};
+  var html = '<div class="card">';
+  html += '<div class="card-header">Pipeline Runs: ' + (pipe.total_runs || 0) + ' total</div>';
+  html += '<table><tr><th>Status</th><th>Count</th></tr>';
+  var statuses = pipe.statuses || {};
+  for (var st in statuses) {
+    html += '<tr><td>' + st + '</td><td>' + statuses[st] + '</td></tr>';
+  }
+  html += '</table>';
+  html += '<p>Failed: ' + (pipe.failed || 0) + ' | Running: ' + (pipe.running || 0) + ' | Partial: ' + (pipe.partial || 0) + '</p>';
+  html += '</div>';
+  s.innerHTML = html;
+}
+
+function renderPredictions(data) {
+  var s = document.getElementById('predictions-content');
+  if (!data) { s.innerHTML = '<div class="loading">No data.</div>'; return; }
+  var pred = data.predictions || {};
+  var stats = data.station_statistics || [];
+  var html = '<div class="card">';
+  html += '<div class="card-header">Predictions: ' + (pred.count || 0) + '</div>';
+  html += '<p>Probability range: ' + (pred.min_probability || '—') + ' — ' + (pred.max_probability || '—') + '</p>';
+  html += '<p>Model: ' + (pred.model_versions || 0) + ' version(s) | Timestamp: ' + (pred.timestamp_min || '—') + '</p>';
+  html += '</div>';
+  if (stats.length > 0) {
+    html += '<table><tr><th>Station</th><th>Model</th><th>Count</th><th>Min P</th><th>Avg P</th><th>Max P</th></tr>';
+    stats.forEach(function(st) {
+      html += '<tr><td>' + st.station + '</td><td>' + st.model_version + '</td><td>' + st.count + '</td>';
+      html += '<td>' + (st.min_probability || '—') + '</td><td>' + (st.avg_probability || '—') + '</td><td>' + (st.max_probability || '—') + '</td></tr>';
+    });
+    html += '</table>';
+  }
+  s.innerHTML = html;
+}
+
+function renderLineage(data) {
+  var s = document.getElementById('lineage-content');
+  if (!data) { s.innerHTML = '<div class="loading">No data.</div>'; return; }
+  var lin = data.lineage || {};
+  var counts = lin.counts || {};
+  var rates = lin.rates || {};
+  var stages = ['predictions', 'decisions', 'fused_events', 'events', 'warnings', 'pvv_contracts'];
+  var html = '<div class="card"><div class="card-header">Data Lineage Chain</div>';
+  html += '<table><tr><th>Stage</th><th>Count</th><th>Conversion Rate</th></tr>';
+  var keys = Object.keys(counts);
+  var rateKeys = Object.keys(rates);
+  keys.forEach(function(k, idx) {
+    var rate = idx < rateKeys.length ? rates[rateKeys[idx]] : '—';
+    html += '<tr><td>' + k + '</td><td>' + counts[k] + '</td><td>' + rate + '</td></tr>';
+    if (idx < keys.length - 1) {
+      html += '<tr><td colspan="3" style="text-align:center;color:#60a5fa;">↓</td></tr>';
+    }
+  });
+  html += '</table>';
+  html += '<p>Traceability: <strong>' + (lin.traceability || '—') + '</strong></p>';
+  html += '</div>';
+  s.innerHTML = html;
+}
+
+function renderReports(list) {
+  var s = document.getElementById('reports-content');
+  if (!list || list.length === 0) {
+    s.innerHTML = '<div class="loading">No reports found.</div>';
+    return;
+  }
+  var html = '<table><tr><th>Date</th><th>Status</th><th>Predictions</th><th>Warnings</th><th>Actions</th></tr>';
+  list.forEach(function(r) {
+    var sc = 'status-' + (r.overall_status || 'UNKNOWN');
+    html += '<tr><td>' + r.report_date + '</td>';
+    html += '<td><span class="status-badge ' + sc + '" style="font-size:0.8rem;padding:0.15rem 0.6rem;">' + (r.overall_status || '—') + '</span></td>';
+    html += '<td>' + ((r.predictions || {}).count || 0) + '</td>';
+    html += '<td>' + ((r.warnings || {}).count || 0) + '</td>';
+    html += '<td><a href="/api/daily-verification/report/' + r.report_date + '" style="color:#60a5fa;">JSON</a></td>';
+    html += '</tr>';
+  });
+  html += '</table>';
+  s.innerHTML = html;
+}
+
+function loadLatest() {
+  document.getElementById('statusMsg').textContent = 'Loading latest report...';
+  fetch('/api/daily-verification/latest')
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+      currentData = data;
+      document.getElementById('statusMsg').textContent = 'Loaded: ' + (data.report_date || 'unknown');
+      renderSummary(data);
+      renderPipeline(data);
+      renderPredictions(data);
+      renderLineage(data);
+      if (data.report_date) {
+        document.getElementById('verifyDate').value = data.report_date;
+      }
+    })
+    .catch(function(e) {
+      document.getElementById('statusMsg').textContent = 'Error: ' + e.message;
+    });
+}
+
+function loadRecent() {
+  document.getElementById('statusMsg').textContent = 'Loading recent reports...';
+  fetch('/api/daily-verification/reports')
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+      renderReports(data.reports || []);
+      document.getElementById('statusMsg').textContent = 'Found ' + (data.reports || []).length + ' reports';
+    })
+    .catch(function(e) {
+      document.getElementById('statusMsg').textContent = 'Error: ' + e.message;
+    });
+}
+
+function runVerification() {
+  var dateVal = document.getElementById('verifyDate').value;
+  if (!dateVal) {
+    alert('Select a date first.');
+    return;
+  }
+  document.getElementById('runBtn').disabled = true;
+  document.getElementById('statusMsg').textContent = 'Running verification for ' + dateVal + '...';
+  fetch('/api/daily-verification/run/' + dateVal)
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+      currentData = data;
+      document.getElementById('runBtn').disabled = false;
+      document.getElementById('statusMsg').textContent = 'Complete: ' + (data.overall_status || 'UNKNOWN');
+      renderSummary(data);
+      renderPipeline(data);
+      renderPredictions(data);
+      renderLineage(data);
+    })
+    .catch(function(e) {
+      document.getElementById('runBtn').disabled = false;
+      document.getElementById('statusMsg').textContent = 'Error: ' + e.message;
+    });
+}
+
+// Auto-load on page open
+window.addEventListener('DOMContentLoaded', function() {
+  var today = new Date();
+  today.setDate(today.getDate() - 1);
+  document.getElementById('verifyDate').value = today.toISOString().split('T')[0];
+  loadLatest();
+  loadRecent();
+});
+</script>
+</body>
+</html>

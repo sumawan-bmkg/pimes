@@ -1,0 +1,10 @@
+[Unit]
+Description=Run PIMES Daily Scientific Evidence Reporter daily at 00:15 WIB
+Ref=pimes-daily-evidence.service
+
+[Timer]
+OnCalendar=*-*-* 00:15:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

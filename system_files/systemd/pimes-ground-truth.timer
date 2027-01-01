@@ -1,0 +1,11 @@
+[Unit]
+Description=PIMES Ground Truth 30-Minute Ingestion Timer
+Requires=pimes-ground-truth.service
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=30min
+Unit=pimes-ground-truth.service
+
+[Install]
+WantedBy=timers.target

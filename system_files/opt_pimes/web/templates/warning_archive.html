@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block title %}Warning Archive{% endblock %}
+{% block head %}
+<style>
+  .archive-header { margin-bottom: 1.5rem; }
+  .archive-header h1 { font-size: 1.5rem; font-weight: 800; color: var(--fg); margin-bottom: 0.3rem; }
+  .archive-header .sub { font-size: 0.8rem; color: var(--fg2); }
+  .archive-meta { display: flex; flex-wrap: wrap; gap: 1rem; margin: 0.8rem 0 1.2rem; }
+  .meta-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; padding: 0.7rem 1.1rem; min-width: 160px; }
+  .meta-card .label { font-size: 0.7rem; color: var(--fg3); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.2rem; }
+  .meta-card .value { font-size: 1.6rem; font-weight: 800; color: var(--blue); }
+  .meta-card .value.green { color: var(--green); }
+  .status-badge { display: inline-block; font-size: 0.68rem; font-weight: 600; padding: 0.15rem 0.45rem; border-radius: 3px; }
+  .badge-warning { background: rgba(210,153,34,0.15); color: var(--yellow); border: 1px solid rgba(210,153,34,0.3); }
+  .badge-updated { background: rgba(63,185,80,0.12); color: var(--green); border: 1px solid rgba(63,185,80,0.3); }
+  .badge-new { background: rgba(88,166,255,0.12); color: var(--blue); border: 1px solid rgba(88,166,255,0.3); }
+  .badge-retracted { background: rgba(248,81,73,0.12); color: var(--red); border: 1px solid rgba(248,81,73,0.3); }
+  .badge-verified { background: rgba(210,168,255,0.12); color: var(--purple); border: 1px solid rgba(210,168,255,0.3); }
+  .month-section { margin-bottom: 1.5rem; }
+  .month-header { display: flex; align-items: center; gap: 0.6rem; padding: 0.5rem 0.8rem; background: var(--bg2); border: 1px solid var(--border); border-radius: 6px 6px 0 0; cursor: pointer; user-select: none; }
+  .month-header:hover { border-color: var(--blue); }
+  .month-header .chevron { color: var(--fg3); font-size: 0.75rem; transition: transform 0.2s; }
+  .month-header.collapsed .chevron { transform: rotate(-90deg); }
+  .month-header h2 { font-size: 0.95rem; font-weight: 700; color: var(--fg); margin: 0; }
+  .month-header .count { font-size: 0.75rem; color: var(--fg2); margin-left: auto; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-top: none; border-radius: 0 0 6px 6px; }
+  table.warning-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  table.warning-table th { background: var(--bg2); color: var(--fg2); font-weight: 600; padding: 0.5rem 0.8rem; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  table.warning-table td { padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--border); color: var(--fg); vertical-align: middle; }
+  table.warning-table tr:hover td { background: rgba(88,166,255,0.04); }
+  table.warning-table tr:last-child td { border-bottom: none; }
+  a.warn-link { color: var(--blue); text-decoration: none; font-weight: 600; font-family: monospace; }
+  a.warn-link:hover { text-decoration: underline; }
+  .station-list { font-size: 0.75rem; color: var(--fg2); }
+  .empty-state { text-align: center; padding: 3rem 1rem; color: var(--fg3); }
+  .empty-state p { font-size: 0.9rem; margin-top: 0.5rem; }
+  .archive-disclaimer { font-size: 0.72rem; color: var(--fg3); border-top: 1px solid var(--border); padding-top: 0.8rem; margin-top: 1.5rem; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="archive-header">
+  <h1>⚠ WARNING ARCHIVE</h1>
+  <div class="sub">Formal Warning Records — Database: PostgreSQL / pocc / warnings</div>
+  <div class="guardrail-banner" style="margin-top:0.6rem;">
+    ⚠ Scientific status: <strong style="margin-left:0.3rem;">Operational Decision Record</strong>
+    — Not deterministic earthquake prediction
+  </div>
+</div>
+
+<div class="archive-meta">
+  <div class="meta-card">
+    <div class="label">Total Formal Warnings</div>
+    <div class="value">{{ total_count }}</div>
+  </div>
+  <div class="meta-card">
+    <div class="label">Months</div>
+    <div class="value green">{{ month_groups|length }}</div>
+  </div>
+  <div class="meta-card">
+    <div class="label">Source of Truth</div>
+    <div class="value" style="font-size:0.75rem; color:var(--fg2);">PostgreSQL pocc</div>
+  </div>
+</div>
+
+{% if total_count == 0 %}
+<div class="empty-state">
+  <div style="font-size:2rem; margin-bottom:0.5rem;">📭</div>
+  <p>No formal warning records are currently available.</p>
+</div>
+{% else %}
+  {% for month_key, warnings in month_groups.items() %}
+  <div class="month-section">
+    <div class="month-header" onclick="this.classList.toggle('collapsed'); this.nextElementSibling.style.display = this.classList.contains('collapsed') ? 'none' : 'block';">
+      <span class="chevron">▼</span>
+      <h2>{{ warnings[0].month_label }}</h2>
+      <span class="count">{{ warnings|length }} formal warning{{ 's' if warnings|length != 1 }}</span>
+    </div>
+    <div class="table-wrap">
+      <table class="warning-table">
+        <thead>
+          <tr>
+            <th>Issued (WIB)</th>
+            <th>Warning ID</th>
+            <th>Event ID</th>
+            <th>Level</th>
+            <th>P<sub>peak</sub></th>
+            <th>State</th>
+            <th>Stations</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for w in warnings %}
+          <tr>
+            <td style="white-space:nowrap;">{{ w.issued_display }}</td>
+            <td>
+              <a class="warn-link" href="/verification/warning/{{ w.warning_id }}">{{ w.warning_id }}</a>
+            </td>
+            <td style="font-family:monospace; font-size:0.78rem; color:var(--fg2);">{{ w.event_id or '—' }}</td>
+            <td>
+              <span class="status-badge badge-warning">{{ w.level }}</span>
+            </td>
+            <td style="font-weight:600;">{{ "%.4f"|format(w.probability) if w.probability is not none else '—' }}</td>
+            <td>
+              <span class="status-badge badge-{{ w.state|lower }}">{{ w.state }}</span>
+            </td>
+            <td class="station-list">{{ w.stations_display }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% endfor %}
+{% endif %}
+
+<div class="archive-disclaimer">
+  Data from PostgreSQL pocc database. Month grouping by <code>issued_at</code> (WIB). Warning ID links to Warning Explorer detail.
+</div>
+{% endblock %}

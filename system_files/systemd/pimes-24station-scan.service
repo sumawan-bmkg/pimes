@@ -1,0 +1,9 @@
+
+[Unit]
+Description=PIMES 24‑Station Scan Service
+
+[Service]
+Type=oneshot
+User=bmkg
+ExecStart=/opt/pimes/scan_24_stations.sh
+

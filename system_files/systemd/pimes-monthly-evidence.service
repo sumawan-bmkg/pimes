@@ -1,0 +1,14 @@
+[Unit]
+Description=PIMES V9.5-R Monthly Scientific Evidence Reporter
+After=network.target postgresql.service
+
+[Service]
+Type=oneshot
+User=bmkg
+WorkingDirectory=/opt/pimes
+ExecStart=/opt/pimes/laws/runtime/.venv/bin/python /opt/pimes/tools/pimes_evidence_reporter.py --monthly
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

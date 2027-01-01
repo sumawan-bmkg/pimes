@@ -1,0 +1,11 @@
+[Unit]
+Description=PIMES Ground Truth Collector & Matching Engine
+After=network.target postgresql.service
+
+[Service]
+Type=oneshot
+User=bmkg
+WorkingDirectory=/opt/pimes
+ExecStart=/opt/pimes/laws/runtime/.venv/bin/python /opt/pimes/runtime/pimes_ground_truth_engine.py
+StandardOutput=journal
+StandardError=journal

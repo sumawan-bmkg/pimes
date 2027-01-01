@@ -1,0 +1,13 @@
+{
+  "checkpoint": "/opt/pimes/laws/checkpoints/retrained/best_epoch1.pt",
+  "window_start": "2025-07-01",
+  "window_end": "2026-07-19",
+  "n_samples": 384,
+  "n_positives": 14,
+  "det_auc": 0.567953667953668,
+  "det_recall_at_fpr5pct": 0.07142857142857142,
+  "det_f1_best": 0.16666666663194443,
+  "det_best_threshold": 0.3799999999999999,
+  "gate_recall": 0.5,
+  "passes_gate": false
+}

@@ -1,0 +1,47 @@
+{
+  "policy_version": "PUBLIC_WARNING_V1_RELEASE_POLICY_2026",
+  "freeze_timestamp_utc": "2026-08-21T13:10:00Z",
+  "minimum_review_n_eff": 10.0,
+  "minimum_matured_decisions": 20,
+  "gates": {
+    "G1_SCIENTIFIC_INTEGRITY": {
+      "checkpoint_sha256": "44d96367b36b2af835eb85041991269ea2a09145b83e0ae4c1531d56b580a938",
+      "protocol_hash": "d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c30001",
+      "tau_cost": 0.3714
+    },
+    "G2_TEMPORAL_INTEGRITY": {
+      "temporal_leakage_allowed": 0
+    },
+    "G3_DATA_INTEGRITY": {
+      "min_station_availability": 0.75,
+      "canonical_stations": 22
+    },
+    "G4_BINARY_PERFORMANCE": {
+      "min_pod": 0.65,
+      "max_far": 0.45,
+      "min_csi": 0.45
+    },
+    "G5_FALSE_ALARM_BURDEN": {
+      "max_false_alerts_per_month": 4.0
+    },
+    "G6_LAWS_VALIDITY": {
+      "max_mae_mag": 0.5,
+      "min_picp_90": 0.85
+    },
+    "G7_STLAF_VALIDITY": {
+      "min_250km_hit_rate": 0.9,
+      "max_fabricated_epicenters": 0
+    },
+    "G8_OPERATIONAL_RELIABILITY": {
+      "idempotency_required": true,
+      "reboot_disarm_required": true
+    },
+    "G9_SAFETY_CONTROLS": {
+      "kill_switch_layers": 3,
+      "default_deny_firewall": true
+    },
+    "G10_GOVERNANCE_AUTHORIZATION": {
+      "quorum_required": "3_OF_3_HUMAN_MULTISIG"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "model_family": "EfficientNet-B1",
+  "model_version": "efficientnet_v1",
+  "checkpoint": "/opt/pimes/v8_operational/checkpoints/v3_v8_conv_fpr_best_weights.pth",
+  "checkpoint_sha256": "8e6821b9ba254072fe9459442df9f01df0e879b08141a06cf2f3c42e01ed6b52",
+  "runtime_contract": "PIMES-V9.5-R-NATIVE-EFFICIENTNET",
+  "downstream": "native_efficientnet_m0_adapter",
+  "decision_authority": "M0",
+  "qualified": true,
+  "activated_at_utc": "2026-09-28T02:42:06.600092+00:00",
+  "previous_model": "LAWS V9.5-R",
+  "previous_model_artifact": "/opt/pimes/laws/checkpoints/v95_pimes_champion.pth",
+  "previous_model_sha256": "1b114ce6cb7e4df111cf0c6bf38274137294b61c8e0dffab4f79950d68251a00",
+  "rollback_available": true,
+  "rollback_script": "/opt/pimes/efficientnet_v1/rollback/rollback_to_laws.py",
+  "rollback_model": "LAWS V9.5-R",
+  "rollback_onnx_sha256": "57085b6850a87d74361177d1142e3d4f6865d5c835e27b9e9776292e7b8da818"
+}

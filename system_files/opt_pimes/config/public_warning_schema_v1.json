@@ -1,0 +1,6 @@
+# H46C — PUBLIC MESSAGE TAXONOMY & LEVELS
+- **LEVEL_0:** NORMAL_OBSERVATION (No anomaly)
+- **LEVEL_1:** GEOMAGNETIC_ANOMALY_OBSERVED (Single-station elevation)
+- **LEVEL_2:** MULTI_STATION_ANOMALY_CANDIDATE (Regional multi-station candidate)
+- **LEVEL_3:** VALIDATED_PRECURSOR_ANOMALY (Fully qualified precursor anomaly)
+*Strict Prohibitions: No deterministic guarantees, no fabricated point epicenters, no guaranteed occurrence dates.*

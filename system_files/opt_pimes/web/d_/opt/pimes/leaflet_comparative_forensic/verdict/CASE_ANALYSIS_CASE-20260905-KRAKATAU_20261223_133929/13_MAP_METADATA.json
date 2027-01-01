@@ -1,0 +1,15 @@
+{
+  "case_id": "CASE-20260905-KRAKATAU",
+  "crs": "EPSG:4326 (WGS-84)",
+  "station_registry_hash": "a5c7fdc56608527c446b16844b5afcc261dec8284d6cd4611d3c5fef65ed3324",
+  "active_physical_stations": 13,
+  "controls": [
+    "SRG",
+    "KPY"
+  ],
+  "rings_km": [
+    100,
+    250,
+    500
+  ]
+}

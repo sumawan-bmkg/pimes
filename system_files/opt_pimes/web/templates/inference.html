@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block title %}Inference Monitor{% endblock %}
+{% block content %}
+<div class="card-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+  <div>
+    <h1 style="font-size:1.4rem; margin:0 0 0.2rem 0;">INFERENCE MONITOR</h1>
+    <p style="color:var(--fg3); font-size:0.8rem; margin:0;">Real-time cycle telemetry & step-by-step tensor lineage across 13 physical stations</p>
+  </div>
+  <button class="btn btn-primary" onclick="loadInferenceRuns()">Refresh Cycles</button>
+</div>
+
+<!-- Architecture Lineage Banner -->
+<div class="card" style="margin-bottom:1.5rem; background:var(--bg2); border:1px solid var(--border); border-left:4px solid var(--blue);">
+  <div style="font-weight:700; color:var(--fg); margin-bottom:0.5rem; font-size:0.85rem;">END-TO-END DATA LINEAGE & SCIENTIFIC TENSOR FLOW:</div>
+  <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; font-size:0.75rem; color:var(--fg2);">
+    <span class="badge" style="background:#21262d; border:1px solid var(--border); color:var(--blue);">1. 1-Hz SCN Raw (86400, 3)</span>
+    <span>→</span>
+    <span class="badge" style="background:#21262d; border:1px solid var(--border); color:var(--blue);">2. CWT Scalogram (1, 3, 128, 1440)</span>
+    <span>→</span>
+    <span class="badge" style="background:#21262d; border:1px solid var(--border); color:var(--green);">3. LAWS SharedEncoder (1, 128)</span>
+    <span>→</span>
+    <span class="badge" style="background:#21262d; border:1px solid var(--border); color:var(--yellow);">4. ST-LAF Activity Index (0-100)</span>
+    <span>→</span>
+    <span class="badge" style="background:#21262d; border:1px solid var(--border); color:var(--purple);">5. Spatial Fusion (13 Unique Stations)</span>
+    <span>→</span>
+    <span class="badge" style="background:#21262d; border:1px solid var(--border); color:var(--fg);">6. PostgreSQL pocc</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header"><div class="card-title">Recent Inference Cycles (pipeline_runs)</div></div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Run ID</th>
+          <th>Start Time</th>
+          <th>End Time</th>
+          <th>Processed Stations</th>
+          <th>Cycle Latency</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="runsTableBody">
+        <tr><td colspan="7" style="text-align:center; padding:2rem;">Loading inference runs from PostgreSQL...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Modal / Detail Panel -->
+<div id="cycleDetailModal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.7); z-index:3000; align-items:center; justify-content:center;">
+  <div style="background:var(--bg); border:1px solid var(--border); border-radius:8px; width:90%; max-width:900px; max-height:85vh; overflow-y:auto; padding:1.5rem; position:relative;">
+    <button onclick="closeModal()" style="position:absolute; top:1rem; right:1rem; background:none; border:none; color:var(--fg2); font-size:1.4rem; cursor:pointer;">×</button>
+    <h3 id="modalTitle" style="margin-top:0;">Cycle Details</h3>
+    <div id="modalContent"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function loadInferenceRuns() {
+  const tbody = document.getElementById('runsTableBody');
+  tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:1rem;">Loading...</td></tr>';
+  try {
+    const res = await fetch('/api/inference/runs?limit=15');
+    const json = await res.json();
+    if (!json.data || json.data.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;">No runs recorded</td></tr>';
+      return;
+    }
+    tbody.innerHTML = json.data.map(r => `
+      <tr>
+        <td><strong style="color:var(--blue); font-family:monospace;">${r.run_id}</strong></td>
+        <td>${new Date(r.start_time).toLocaleTimeString('id-ID')}</td>
+        <td>${new Date(r.end_time).toLocaleTimeString('id-ID')}</td>
+        <td><span class="badge badge-blue">${r.processed_files || 13} Stations</span></td>
+        <td><strong style="color:var(--green);">${r.latency_ms ? (r.latency_ms/1000).toFixed(2) + ' s' : '—'}</strong></td>
+        <td><span class="badge badge-${r.status === 'SUCCESS' ? 'green' : 'red'}">${r.status}</span></td>
+        <td><button class="btn btn-sm" onclick="viewRunDetail('${r.run_id}')">Inspect Lineage →</button></td>
+      </tr>
+    `).join('');
+  } catch(e) {
+    tbody.innerHTML = `<tr><td colspan="7" style="color:var(--red);">Failed to load runs: ${e}</td></tr>`;
+  }
+}
+
+async function viewRunDetail(runId) {
+  const modal = document.getElementById('cycleDetailModal');
+  const title = document.getElementById('modalTitle');
+  const content = document.getElementById('modalContent');
+  modal.style.display = 'flex';
+  title.textContent = `Inference Cycle: ${runId}`;
+  content.innerHTML = '<p>Loading prediction lineage from PostgreSQL...</p>';
+  try {
+    const res = await fetch(`/api/inference/run/${runId}`);
+    const json = await res.json();
+    const run = json.run;
+    const preds = json.predictions || [];
+    content.innerHTML = `
+      <div class="grid grid-3" style="margin-bottom:1rem;">
+        <div class="card"><div class="card-title">Latency</div><div class="card-value green">${(run.latency_ms/1000).toFixed(2)}s</div></div>
+        <div class="card"><div class="card-title">Processed Stations</div><div class="card-value blue">${run.processed_files}</div></div>
+        <div class="card"><div class="card-title">Status</div><div class="card-value">${run.status}</div></div>
+      </div>
+      <h4>Station Predictions Generated (${preds.length}):</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Station</th><th>Probability</th><th>Confidence</th><th>Explanation</th><th>Model Version</th></tr></thead>
+          <tbody>
+            ${preds.map(p => `
+              <tr>
+                <td><strong>${p.station}</strong></td>
+                <td><span class="badge badge-green">${(p.probability*100).toFixed(1)}%</span></td>
+                <td>${p.confidence}</td>
+                <td><small style="color:var(--fg2);">${p.explanation}</small></td>
+                <td><span class="badge badge-blue">${p.model_version}</span></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+  } catch(err) {
+    content.innerHTML = `<p style="color:var(--red);">Error: ${err}</p>`;
+  }
+}
+
+function closeModal() {
+  document.getElementById('cycleDetailModal').style.display = 'none';
+}
+window.onload = loadInferenceRuns;
+</script>
+{% endblock %}

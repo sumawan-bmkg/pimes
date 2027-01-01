@@ -1,0 +1,912 @@
+{% extends "base.html" %}
+{% block title %}Smart Map — PIMES{% endblock %}
+{% block head %}
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
+<meta http-equiv="Pragma" content="no-cache"/>
+<meta http-equiv="Expires" content="0"/>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<style>
+  :root {
+    --sm-bg: #0d1117; --sm-bg2: #161b22; --sm-border: #30363d;
+    --sm-fg: #c9d1d9; --sm-fg2: #8b949e; --sm-green: #3fb950;
+    --sm-yellow: #d29922; --sm-red: #f85149; --sm-blue: #58a6ff;
+    --sm-cyan: #06b6d4;
+  }
+  .sm-header { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.75rem; margin-bottom:0.75rem; }
+  .sm-summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:0.5rem; margin-bottom:0.75rem; }
+  .sm-card { background:var(--sm-bg2); border:1px solid var(--sm-border); border-radius:6px; padding:0.6rem 0.8rem; text-align:center; }
+  .sm-card .num { font-size:1.4rem; font-weight:700; color:var(--sm-fg); }
+  .sm-card .lbl { font-size:0.7rem; color:var(--sm-fg2); text-transform:uppercase; letter-spacing:0.03em; }
+  .sm-card.station .num { color:var(--sm-blue); }
+  .sm-card.pred .num { color:var(--sm-yellow); }
+  .sm-card.fused .num { color:var(--sm-green); }
+  .sm-card.event .num { color:var(--sm-red); }
+  .sm-card.warn .num { color:#ff7b72; }
+  .sm-card.pvv .num { color:#d2a8ff; }
+  .sm-filters { display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem; align-items:center; }
+  .sm-filters select, .sm-filters input {
+    background:var(--sm-bg2); color:var(--sm-fg); border:1px solid var(--sm-border);
+    border-radius:4px; padding:0.35rem 0.5rem; font-size:0.8rem;
+  }
+  .sm-filters label { font-size:0.75rem; color:var(--sm-fg2); display:flex; align-items:center; gap:0.3rem; }
+  .sm-btn-toggle {
+    background: var(--sm-bg2); color: var(--sm-fg); border: 1px solid var(--sm-border);
+    border-radius: 4px; padding: 0.35rem 0.65rem; font-size: 0.78rem; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; transition: all 0.2s;
+  }
+  .sm-btn-toggle:hover { background: var(--sm-border); }
+  .sm-btn-toggle.active-100 {
+    background: rgba(6, 182, 212, 0.18); border-color: var(--sm-cyan); color: #38bdf8;
+  }
+  .sm-btn-toggle.active-250 {
+    background: rgba(59, 130, 246, 0.18); border-color: var(--sm-blue); color: #60a5fa;
+  }
+  #map { height:68vh; background:var(--sm-bg); border-radius:8px; border:1px solid var(--sm-border); }
+  .sm-legend {
+    position:absolute; bottom:24px; right:12px; z-index:1000;
+    background:rgba(13,17,23,0.92); border:1px solid var(--sm-border); border-radius:6px;
+    padding:0.6rem 0.8rem; font-size:0.7rem; color:var(--sm-fg); line-height:1.5; max-width:260px;
+  }
+  .sm-legend-title { font-weight:700; margin-bottom:0.3rem; font-size:0.75rem; border-bottom:1px solid var(--sm-border); padding-bottom:3px; }
+  .sm-legend-item { display:flex; align-items:center; gap:0.4rem; margin-bottom:2px; }
+  .sm-legend-dot { width:10px; height:10px; border-radius:50%; border:1px solid rgba(255,255,255,0.2); }
+  .sm-legend-ring100 { width:12px; height:12px; border-radius:50%; border:1.5px dashed #06b6d4; background:rgba(6,182,212,0.20); }
+  .sm-legend-ring250 { width:14px; height:14px; border-radius:50%; border:1.5px dashed #3b82f6; background:rgba(59,130,246,0.15); }
+  .sm-legend-diamond { width:8px; height:8px; transform:rotate(45deg); border:1px solid rgba(255,255,255,0.2); }
+  .sm-legend-tri { width:0; height:0; border-left:5px solid transparent; border-right:5px solid transparent; border-bottom:10px solid; }
+  .sm-legend-warn { width:0; height:0; border-left:5px solid transparent; border-right:5px solid transparent; border-bottom:10px solid #ff7b72; }
+  .sm-data-source {
+    display:flex; justify-content:space-between; align-items:center;
+    margin-top:0.5rem; font-size:0.7rem; color:var(--sm-fg2);
+  }
+  .sm-data-source .badge { background:var(--sm-green); color:#000; padding:2px 6px; border-radius:3px; font-weight:600; }
+  .sm-detail-panel {
+    display:none; position:fixed; top:0; right:0; width:440px; height:100vh;
+    background:var(--sm-bg); border-left:1px solid var(--sm-border);
+    z-index:2000; overflow-y:auto; padding:1rem; box-shadow:-4px 0 16px rgba(0,0,0,0.5);
+  }
+  .sm-detail-panel.open { display:block; }
+  .sm-detail-close { position:absolute; top:0.5rem; right:0.5rem; background:none; border:none; color:var(--sm-fg2); font-size:1.2rem; cursor:pointer; }
+  .sm-detail-title { font-size:1rem; font-weight:700; margin-bottom:0.75rem; border-bottom:1px solid var(--sm-border); padding-bottom:0.5rem; }
+  .sm-detail-row { display:flex; justify-content:space-between; padding:0.3rem 0; border-bottom:1px solid rgba(48,54,61,0.5); font-size:0.8rem; }
+  .sm-detail-row .k { color:var(--sm-fg2); }
+  .sm-detail-row .v { color:var(--sm-fg); font-weight:500; text-align:right; max-width:55%; word-break:break-all; }
+  .sm-lineage { margin-top:0.75rem; }
+  .sm-lineage-step { padding:0.4rem 0.6rem; background:var(--sm-bg2); border-left:3px solid var(--sm-border); margin-bottom:0.3rem; border-radius:0 4px 4px 0; font-size:0.75rem; }
+  .sm-lineage-step.active { border-left-color:var(--sm-green); }
+  .sm-lineage-step.missing { border-left-color:var(--sm-yellow); opacity:0.6; }
+  .sm-lineage-arrow { text-align:center; color:var(--sm-fg2); font-size:0.8rem; }
+  .sm-overlay-msg {
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    z-index:999; background:rgba(13,17,23,0.95); border:1px solid var(--sm-border);
+    border-radius:8px; padding:1.5rem 2rem; text-align:center; color:var(--sm-fg);
+    font-size:0.9rem; display:none;
+  }
+  .sm-overlay-msg.visible { display:block; }
+  .sm-loading { display:inline-block; width:16px; height:16px; border:2px solid var(--sm-fg2); border-top-color:var(--sm-blue); border-radius:50%; animation:spin 0.8s linear infinite; margin-right:0.5rem; vertical-align:middle; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  /* Popup overrides for Leaflet */
+  .leaflet-popup-content-wrapper { background:var(--sm-bg2); color:var(--sm-fg); border:1px solid var(--sm-border); border-radius:8px; }
+  .leaflet-popup-tip { background:var(--sm-bg2); }
+  .leaflet-popup-content { margin:8px 12px; font-size:0.8rem; line-height:1.5; }
+  .sm-popup-title { font-weight:700; font-size:0.85rem; margin-bottom:4px; }
+  .sm-popup-row { display:flex; justify-content:space-between; }
+  .sm-popup-row .k { color:var(--sm-fg2); }
+  .sm-popup-actions { margin-top:6px; padding-top:6px; border-top:1px solid var(--sm-border); }
+  .sm-popup-actions button {
+    background:var(--sm-bg); color:var(--sm-blue); border:1px solid var(--sm-border);
+    border-radius:4px; padding:3px 8px; font-size:0.7rem; cursor:pointer; margin-right:4px;
+  }
+  .sm-popup-actions button:hover { background:var(--sm-border); }
+  .sm-popup-actions button:disabled { opacity:0.3; cursor:default; }
+  .sm-coverage-box {
+    margin-top:6px; padding:6px 8px; background:rgba(22,27,34,0.85); border:1px solid var(--sm-border);
+    border-radius:4px; font-size:0.75rem;
+  }
+  /* Custom Layer Control styling */
+  .leaflet-control-layers {
+    background: rgba(13,17,23,0.92) !important;
+    border: 1px solid var(--sm-border) !important;
+    color: var(--sm-fg) !important;
+    border-radius: 6px !important;
+    font-size: 0.75rem !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5) !important;
+  }
+  .leaflet-control-layers-expanded {
+    padding: 8px 10px !important;
+  }
+  .leaflet-control-layers-separator {
+    border-top: 1px solid var(--sm-border) !important;
+    margin: 6px 0 !important;
+  }
+</style>
+{% endblock %}
+{% block content %}
+<div class="disclaimer">{{ disclaimer }}</div>
+
+<div class="sm-header">
+  <div>
+    <h1 style="font-size:1.3rem;margin:0 0 0.2rem 0;">SMART MAP — GEOMAGNETIC MONITORING & STATION COVERAGE</h1>
+    <p style="color:var(--sm-fg2);font-size:0.75rem;margin:0;">
+      Probabilitas = anomali geomagnetik di lokasi stasiun. Referensi radius 100 km & 250 km merupakan batas geometrik cakupan spasial stasiun fisik aktif.
+    </p>
+  </div>
+</div>
+
+<div class="sm-model-intel" id="modelIntelBar" style="display:flex; flex-wrap:wrap; gap:0.75rem; background:var(--sm-bg2); border:1px solid var(--sm-border); border-radius:6px; padding:0.5rem 0.8rem; margin-bottom:0.75rem; align-items:center; font-size:0.76rem;">
+  <div style="font-weight:700; color:var(--sm-fg); margin-right:0.3rem; text-transform:uppercase; letter-spacing:0.04em; display:flex; align-items:center; gap:0.4rem;">
+    <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--sm-green); box-shadow:0 0 6px var(--sm-green);"></span>
+    Model Intelligence:
+  </div>
+  <div style="display:flex; gap:0.4rem; align-items:center; color:var(--sm-fg2);">
+    <strong style="color:var(--sm-fg);">LAWS:</strong>
+    <span id="intelLawsStatus" class="badge" style="background:#238636; color:#fff; padding:1px 5px; border-radius:3px; font-weight:600;">FROZEN/ACTIVE</span>
+    <span style="font-family:monospace; color:var(--sm-blue);">P1 Raw Event</span>
+    <span class="badge" style="background:#1f6feb; color:#fff; padding:1px 5px; border-radius:3px;">LAWS-CAL-V3 ACTIVE</span>
+  </div>
+  <div style="color:var(--sm-border);">|</div>
+  <div style="display:flex; gap:0.4rem; align-items:center; color:var(--sm-fg2);">
+    <strong style="color:var(--sm-fg);">ST-LAF:</strong>
+    <span id="intelStlafStatus" class="badge" style="background:#238636; color:#fff; padding:1px 5px; border-radius:3px; font-weight:600;">V1 FROZEN</span>
+    <span class="badge" style="background:#1f6feb; color:#fff; padding:1px 5px; border-radius:3px;">ST-LAF-CAL-V1 ACTIVE</span>
+  </div>
+  <div style="color:var(--sm-border);">|</div>
+  <div style="display:flex; gap:0.4rem; align-items:center; color:var(--sm-fg2);">
+    <strong style="color:var(--sm-fg);">AUTHORITY:</strong>
+    <span id="intelFusionStatus" class="badge" style="background:#8957e5; color:#fff; padding:1px 5px; border-radius:3px; font-weight:600;">M0 SOLE PRODUCTION AUTHORITY</span>
+  </div>
+  <div style="margin-left:auto; color:var(--sm-fg2); font-size:0.72rem;">
+    Evidence Only &bull; <span style="color:var(--sm-yellow); font-weight:bold;">Geometric Observational Reference</span>
+  </div>
+</div>
+
+<div class="sm-summary" id="summary">
+  <div class="sm-card station"><div class="num" id="cntStations">13</div><div class="lbl" title="Authoritative Active Physical BMKG Observation Stations">Stasiun Fisik Aktif</div></div>
+  <div class="sm-card pred"><div class="num" id="cntPred">-</div><div class="lbl" title="Streaming Anomaly Ticks Persisted in PostgreSQL">Prediksi Streaming (Ticks)</div></div>
+  <div class="sm-card fused"><div class="num" id="cntFused">-</div><div class="lbl" title="Multi-station Spatial Fused Events">Spatial Fused Events</div></div>
+  <div class="sm-card event"><div class="num" id="cntEvent">-</div><div class="lbl" title="PostgreSQL Event Records (State: CLOSED)">Event Records</div></div>
+  <div class="sm-card warn"><div class="num" id="cntWarn">-</div><div class="lbl" title="PostgreSQL Formal Operational Warnings (M0 Governed)">Formal Warnings</div></div>
+  <div class="sm-card pvv"><div class="num" id="cntPVV">-</div><div class="lbl" title="Prospective Verification & Validation Contracts">PVV Contracts</div></div>
+</div>
+
+<div class="sm-filters">
+  <label>Tanggal: <input type="date" id="fDate" onchange="reloadMap()"></label>
+  <label>Sampai: <input type="date" id="fDateTo" onchange="reloadMap()"></label>
+  <label>Stasiun:
+    <select id="fStation" onchange="reloadMap()">
+      <option value="">Semua Stasiun</option>
+    </select>
+  </label>
+  <label>Min Prob:
+    <select id="fMinProb" onchange="reloadMap()">
+      <option value="">Semua</option>
+      <option value="0.3">≥ 0.30</option>
+      <option value="0.4">≥ 0.40</option>
+      <option value="0.5">≥ 0.50</option>
+      <option value="0.6">≥ 0.60</option>
+      <option value="0.7">≥ 0.70</option>
+      <option value="0.8">≥ 0.80</option>
+    </select>
+  </label>
+  <label>Model:
+    <select id="fModel" onchange="reloadMap()">
+      <option value="">Semua Model</option>
+    </select>
+  </label>
+  <button id="btnCov100" class="sm-btn-toggle active-100" onclick="toggleCoverageBtn('100')">
+    <span class="sm-legend-ring100" style="display:inline-block;"></span> Cakupan 100 km: ON
+  </button>
+  <button id="btnCov250" class="sm-btn-toggle active-250" onclick="toggleCoverageBtn('250')">
+    <span class="sm-legend-ring250" style="display:inline-block;"></span> Cakupan 250 km: ON
+  </button>
+  <label style="cursor:pointer;" onclick="resetFilters()">↻ Reset</label>
+</div>
+
+<div style="position:relative;">
+  <div id="map"></div>
+  <div id="mapOverlay" class="sm-overlay-msg"></div>
+  <div class="sm-legend" id="legend">
+    <div class="sm-legend-title">LEGENDA SPASIAL</div>
+    <div class="sm-legend-item"><div class="sm-legend-dot" style="background:var(--sm-blue)"></div> Stasiun Fisik (13)</div>
+    <div class="sm-legend-item"><div class="sm-legend-ring100"></div> Cakupan Stasiun 100 km</div>
+    <div class="sm-legend-item"><div class="sm-legend-ring250"></div> Cakupan Stasiun 250 km</div>
+    <div class="sm-legend-item"><div class="sm-legend-dot" style="background:var(--sm-red)"></div> Prediksi Tinggi (≥0.7)</div>
+    <div class="sm-legend-item"><div class="sm-legend-dot" style="background:var(--sm-yellow)"></div> Prediksi Sedang (0.4–0.7)</div>
+    <div class="sm-legend-item"><div class="sm-legend-dot" style="background:var(--sm-green)"></div> Prediksi Rendah (&lt;0.4)</div>
+    <div class="sm-legend-item"><div class="sm-legend-diamond" style="background:var(--sm-green)"></div> Fused Event</div>
+    <div class="sm-legend-item"><div class="sm-legend-tri" style="border-bottom-color:#ff7b72"></div> Operational Warning</div>
+  </div>
+</div>
+
+<div class="sm-data-source">
+  <span>SOURCE: PIMES Production PostgreSQL (read-only) &bull; Canonical FSR-V1 Station Registry</span>
+  <span id="mapMeta"></span>
+</div>
+<div class="sm-data-source">
+  <span><span class="badge">REAL PRODUCTION DATA</span> <span style="margin-left:8px;font-style:italic;color:var(--sm-fg2);">Radius coverage is a geometric observational reference, not a physical earthquake detection guarantee.</span></span>
+  <span id="lastUpdated"></span>
+</div>
+
+<!-- Detail Panel -->
+<div class="sm-detail-panel" id="detailPanel">
+  <button class="sm-detail-close" onclick="closeDetail()">✕</button>
+  <div id="detailContent"></div>
+</div>
+
+{% endblock %}
+{% block scripts %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+/* ═══════════════════════════════════════════════════════════
+   PIMES SMART MAP — Production Database-Grounded
+   Station Coverage Reference (100 km & 250 km Independent Layers)
+   ═══════════════════════════════════════════════════════════ */
+let map;
+let allData = null;
+let layerControl = null;
+let cov100Enabled = true;
+let cov250Enabled = true;
+
+const LAYERS = {
+  stations: null,
+  stationCoverage100: null,
+  stationCoverage250: null,
+  predHigh: null,
+  predMed: null,
+  predLow: null,
+  fusedEvents: null,
+  events: null,
+  warnings: null
+};
+const PRED_COLORS = { high:'#f85149', medium:'#d29922', low:'#3fb950' };
+
+function formatDate(iso) {
+  if (!iso) return '-';
+  try { return new Date(iso).toLocaleString('id-ID', {timeZone:'Asia/Jakarta'}); }
+  catch(e) { return iso; }
+}
+
+function probClass(p) {
+  if (p >= 0.7) return 'high';
+  if (p >= 0.4) return 'medium';
+  return 'low';
+}
+
+function markerColor(level) {
+  if (level === 'high') return PRED_COLORS.high;
+  if (level === 'medium') return PRED_COLORS.medium;
+  return PRED_COLORS.low;
+}
+
+function haversineKm(lat1, lon1, lat2, lon2) {
+  const R = 6371.0;
+  const dLat = (lat2 - lat1) * Math.PI / 180.0;
+  const dLon = (lon2 - lon1) * Math.PI / 180.0;
+  const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+            Math.cos(lat1 * Math.PI / 180.0) * Math.cos(lat2 * Math.PI / 180.0) *
+            Math.sin(dLon/2) * Math.sin(dLon/2);
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function calculateCoverageVerification(lat, lon) {
+  if (!allData || !allData.stations || lat == null || lon == null) return null;
+  const list = allData.stations
+    .filter(s => s.lat != null && s.lng != null)
+    .map(s => {
+      const d = haversineKm(lat, lon, s.lat, s.lng);
+      let cls = 'OUTSIDE_250KM';
+      let badge = '<span style="color:#f85149;font-weight:600;">>250 km (Di Luar)</span>';
+      if (d <= 100.0) {
+        cls = 'WITHIN_100KM';
+        badge = '<span style="color:#3fb950;font-weight:600;">≤100 km (Primer)</span>';
+      } else if (d <= 250.0) {
+        cls = 'WITHIN_250KM';
+        badge = '<span style="color:#d29922;font-weight:600;">≤250 km (Sekunder)</span>';
+      }
+      return { id: s.id, name: s.name, distance_km: d, coverage_class: cls, badge: badge };
+    })
+    .sort((a, b) => a.distance_km - b.distance_km);
+
+  return { nearest: list[0] || null, all: list };
+}
+
+function toggleCoverageBtn(ring) {
+  if (ring === '100') {
+    cov100Enabled = !cov100Enabled;
+    const btn = document.getElementById('btnCov100');
+    if (cov100Enabled) {
+      if (LAYERS.stationCoverage100 && !map.hasLayer(LAYERS.stationCoverage100)) map.addLayer(LAYERS.stationCoverage100);
+      if (btn) { btn.className = 'sm-btn-toggle active-100'; btn.innerHTML = '<span class="sm-legend-ring100" style="display:inline-block;"></span> Cakupan 100 km: ON'; }
+    } else {
+      if (LAYERS.stationCoverage100 && map.hasLayer(LAYERS.stationCoverage100)) map.removeLayer(LAYERS.stationCoverage100);
+      if (btn) { btn.className = 'sm-btn-toggle'; btn.innerHTML = '<span class="sm-legend-ring100" style="display:inline-block;opacity:0.4;"></span> Cakupan 100 km: OFF'; }
+    }
+  } else if (ring === '250') {
+    cov250Enabled = !cov250Enabled;
+    const btn = document.getElementById('btnCov250');
+    if (cov250Enabled) {
+      if (LAYERS.stationCoverage250 && !map.hasLayer(LAYERS.stationCoverage250)) map.addLayer(LAYERS.stationCoverage250);
+      if (btn) { btn.className = 'sm-btn-toggle active-250'; btn.innerHTML = '<span class="sm-legend-ring250" style="display:inline-block;"></span> Cakupan 250 km: ON'; }
+    } else {
+      if (LAYERS.stationCoverage250 && map.hasLayer(LAYERS.stationCoverage250)) map.removeLayer(LAYERS.stationCoverage250);
+      if (btn) { btn.className = 'sm-btn-toggle'; btn.innerHTML = '<span class="sm-legend-ring250" style="display:inline-block;opacity:0.4;"></span> Cakupan 250 km: OFF'; }
+    }
+  }
+}
+
+/* ── Station Popup ───────────────────────────────────────── */
+function stationPopup(s) {
+  let h = `<div class="sm-popup-title">STASIUN: ${s.id}</div>`;
+  h += `<div class="sm-popup-row"><span class="k">Nama</span><span>${s.name}</span></div>`;
+  h += `<div class="sm-popup-row"><span class="k">Status</span><span style="color:var(--sm-green);font-weight:600;">ACTIVE (Fisik)</span></div>`;
+  h += `<div class="sm-popup-row"><span class="k">Koordinat</span><span>${Number(s.lat).toFixed(5)}, ${Number(s.lng).toFixed(5)}</span></div>`;
+  h += `<div class="sm-popup-row"><span class="k">Total Prediksi</span><span>${s.prediction_count}</span></div>`;
+  h += `<div class="sm-popup-row"><span class="k">Avg Probability</span><span>${(s.avg_probability*100).toFixed(1)}%</span></div>`;
+  h += `<div class="sm-popup-row"><span class="k">Max Probability</span><span>${(s.max_probability*100).toFixed(1)}%</span></div>`;
+  h += `<div class="sm-coverage-box">`;
+  h += `<div><strong>Referensi Cakupan Spasial:</strong></div>`;
+  h += `<div>&bull; Radius 100 km (Lingkar Dalam)</div>`;
+  h += `<div>&bull; Radius 250 km (Lingkar Luar)</div>`;
+  h += `<div style="font-size:0.68rem;color:var(--sm-fg2);margin-top:4px;font-style:italic;">Radius merupakan referensi geometrik cakupan spasial stasiun, bukan jaminan sensitivitas, probabilitas deteksi, atau jangkauan prediksi gempa.</div>`;
+  h += `</div>`;
+  h += `<div class="sm-popup-actions">`;
+  h += `<button onclick="showStationDetail('${s.id}')">Detail</button>`;
+  h += `<button onclick="filterByStation('${s.id}')">Filter</button>`;
+  h += `</div>`;
+  return h;
+}
+
+/* ── Prediction Popup ────────────────────────────────────── */
+function predPopup(p) {
+  let cls = probClass(p.probability);
+  let h = `<div class="sm-popup-title" style="color:${markerColor(cls)}">PREDIKSI ANOMALI</div>`;
+  h += `<div class="sm-popup-row"><span class="k">Station</span><span>${p.station}</span></div>`;
+  h += `<div class="sm-popup-row"><span class="k">Timestamp</span><span>${formatDate(p.timestamp)}</span></div>`;
+  h += `<div class="sm-popup-row"><span class="k">Probability</span><span style="color:${markerColor(cls)};font-weight:700">${(p.probability*100).toFixed(1)}%</span></div>`;
+  if (p.confidence !== null && p.confidence !== undefined)
+    h += `<div class="sm-popup-row"><span class="k">Confidence</span><span>${p.confidence}</span></div>`;
+  if (p.azimuth !== null && p.azimuth !== undefined)
+    h += `<div class="sm-popup-row"><span class="k">Azimuth (DCA)</span><span>${p.azimuth}&deg;</span></div>`;
+  h += `<div class="sm-popup-row"><span class="k">Model</span><span>${p.model_version || '-'}</span></div>`;
+  h += `<div class="sm-popup-row"><span class="k">UUID</span><span style="font-size:0.65rem">${p.prediction_uuid}</span></div>`;
+  h += `<div class="sm-popup-actions">`;
+  h += `<button onclick="showPredDetail('${p.prediction_uuid}')">Detail</button>`;
+  h += `</div>`;
+  return h;
+}
+
+/* ── Fused Event Popup ───────────────────────────────────── */
+function fusedPopup(fe) {
+  let h = `<div class="sm-popup-title" style="color:#3fb950">SPATIAL FUSED EVENT</div>`;
+  h += `<div class="sm-popup-row"><span class="k">Event ID</span><span style="font-size:0.65rem">${fe.event_id}</span></div>`;
+  h += `<div class="sm-popup-row"><span class="k">Fused Probability</span><span style="font-weight:700">${(fe.fused_probability*100).toFixed(1)}%</span></div>`;
+  h += `<div class="sm-popup-row"><span class="k">Stations</span><span>${fe.n_stations} (${fe.stations || '-'})</span></div>`;
+  h += `<div class="sm-popup-row"><span class="k">Time Window</span><span style="font-size:0.65rem">${formatDate(fe.time_window_start)} &rarr; ${formatDate(fe.time_window_end)}</span></div>`;
+  
+  const cov = calculateCoverageVerification(fe.lat, fe.lng);
+  if (cov && cov.nearest) {
+    h += `<div class="sm-coverage-box">`;
+    h += `<div><strong>Verifikasi Cakupan Spasial:</strong></div>`;
+    h += `<div class="sm-popup-row"><span class="k">Stasiun Terdekat</span><span><strong>${cov.nearest.id}</strong> (${cov.nearest.distance_km.toFixed(1)} km)</span></div>`;
+    h += `<div class="sm-popup-row"><span class="k">Klasifikasi</span><span>${cov.nearest.badge}</span></div>`;
+    h += `</div>`;
+  }
+
+  h += `<div class="sm-popup-actions">`;
+  h += `<button onclick="showLineage('${fe.event_id}')">Lineage</button>`;
+  h += `</div>`;
+  return h;
+}
+
+/* ── Warning Popup ───────────────────────────────────────── */
+function warnPopup(w) {
+  let h = `<div class="sm-popup-title" style="color:#ff7b72">&warning; OPERATIONAL WARNING</div>`;
+  h += `<div class="sm-popup-row"><span class="k">Warning ID</span><span style="font-size:0.65rem">${w.warning_id || '-'}</span></div>`;
+  h += `<div class="sm-popup-row"><span class="k">Event ID</span><span style="font-size:0.65rem">${w.event_id || '-'}</span></div>`;
+  h += `<div class="sm-popup-row"><span class="k">Level</span><span>${w.level || '-'}</span></div>`;
+  h += `<div class="sm-popup-row"><span class="k">Probability</span><span style="font-weight:700">${w.probability !== null ? (w.probability*100).toFixed(1)+'%' : '-'}</span></div>`;
+  h += `<div class="sm-popup-row"><span class="k">State</span><span>${w.state || '-'}</span></div>`;
+  h += `<div class="sm-popup-row"><span class="k">Stations</span><span>${w.stations || '-'}</span></div>`;
+  h += `<div class="sm-popup-row"><span class="k">Issued At</span><span>${formatDate(w.issued_at)}</span></div>`;
+
+  const cov = calculateCoverageVerification(w.lat, w.lng);
+  if (cov && cov.nearest) {
+    h += `<div class="sm-coverage-box">`;
+    h += `<div><strong>Verifikasi Cakupan Stasiun:</strong></div>`;
+    h += `<div class="sm-popup-row"><span class="k">Stasiun Terdekat</span><span><strong>${cov.nearest.id}</strong> (${cov.nearest.distance_km.toFixed(1)} km)</span></div>`;
+    h += `<div class="sm-popup-row"><span class="k">Klasifikasi</span><span>${cov.nearest.badge}</span></div>`;
+    h += `</div>`;
+  }
+
+  h += `<div class="sm-popup-actions">`;
+  if (w.warning_id) h += `<a href="/verification/warning/${w.warning_id}" target="_blank" style="display:inline-block;padding:3px 8px;font-size:0.7rem;background:var(--sm-bg);color:var(--sm-blue);border:1px solid var(--sm-border);border-radius:4px;text-decoration:none;margin-right:4px;">Explorer</a>`;
+  if (w.event_id) h += `<button onclick="showLineage('${w.event_id}')">Lineage</button>`;
+  h += `</div>`;
+  return h;
+}
+
+/* ── Event Popup ─────────────────────────────────────────── */
+function eventPopup(ev) {
+  let h = `<div class="sm-popup-title" style="color:var(--sm-red)">EVENT RECORD</div>`;
+  h += `<div class="sm-popup-row"><span class="k">Event ID</span><span style="font-size:0.65rem">${ev.event_id}</span></div>`;
+  h += `<div class="sm-popup-row"><span class="k">State</span><span>${ev.state || '-'}</span></div>`;
+  h += `<div class="sm-popup-row"><span class="k">Fused Probability</span><span>${ev.fused_probability !== null ? (ev.fused_probability*100).toFixed(1)+'%' : '-'}</span></div>`;
+  h += `<div class="sm-popup-row"><span class="k">Peak Probability</span><span>${ev.peak_probability !== null ? (ev.peak_probability*100).toFixed(1)+'%' : '-'}</span></div>`;
+  h += `<div class="sm-popup-row"><span class="k">Stations</span><span>${ev.n_stations} (${ev.stations || '-'})</span></div>`;
+  h += `<div class="sm-popup-row"><span class="k">Created</span><span>${formatDate(ev.created_at)}</span></div>`;
+
+  const cov = calculateCoverageVerification(ev.lat, ev.lng);
+  if (cov && cov.nearest) {
+    h += `<div class="sm-coverage-box">`;
+    h += `<div><strong>Verifikasi Cakupan Spasial:</strong></div>`;
+    h += `<div class="sm-popup-row"><span class="k">Stasiun Terdekat</span><span><strong>${cov.nearest.id}</strong> (${cov.nearest.distance_km.toFixed(1)} km)</span></div>`;
+    h += `<div class="sm-popup-row"><span class="k">Klasifikasi</span><span>${cov.nearest.badge}</span></div>`;
+    h += `</div>`;
+  }
+
+  h += `<div class="sm-popup-actions">`;
+  h += `<button onclick="showLineage('${ev.event_id}')">Lineage</button>`;
+  h += `</div>`;
+  return h;
+}
+
+/* ── Detail Panel ────────────────────────────────────────── */
+function openDetail(html) {
+  document.getElementById('detailContent').innerHTML = html;
+  document.getElementById('detailPanel').classList.add('open');
+}
+function closeDetail() {
+  document.getElementById('detailPanel').classList.remove('open');
+}
+
+async function showLineage(eventId) {
+  let h = `<div class="sm-detail-title">EVIDENCE / PROVENANCE</div>`;
+  h += `<div style="font-size:0.75rem;color:var(--sm-fg2);margin-bottom:0.5rem;">Event: ${eventId}</div>`;
+  h += `<div style="color:var(--sm-blue)"><span class="sm-loading"></span> Loading lineage...</div>`;
+  openDetail(h);
+
+  try {
+    const data = await PIMES.api('/api/map/lineage/' + eventId);
+    h = `<div class="sm-detail-title">EVIDENCE / PROVENANCE</div>`;
+    h += `<div style="font-size:0.75rem;color:var(--sm-fg2);margin-bottom:0.5rem;">Traceability: <strong>${data.traceability || 'UNKNOWN'}</strong></div>`;
+
+    const steps = [
+      { label:'Input Predictions', items: data.input_predictions, icon:'◉' },
+      { label:'Decisions', items: data.decisions, icon:'◆' },
+      { label:'Fused Event', items: data.fused_event ? [data.fused_event] : null, icon:'◆' },
+      { label:'Event', items: data.event ? [data.event] : null, icon:'◆' },
+      { label:'Warnings', items: data.warnings, icon:'▲' },
+      { label:'PVV Contracts', items: data.pvv_contracts, icon:'📋' },
+    ];
+
+    for (let i = 0; i < steps.length; i++) {
+      const step = steps[i];
+      const has = step.items && (Array.isArray(step.items) ? step.items.length > 0 : true);
+      const cls = has ? 'active' : 'missing';
+      h += `<div class="sm-lineage-step ${cls}">${step.icon} ${step.label}: ${has ? (Array.isArray(step.items) ? step.items.length + ' record(s)' : 'Available') : 'NOT AVAILABLE'}</div>`;
+      if (i < steps.length - 1) h += `<div class="sm-lineage-arrow">&darr;</div>`;
+    }
+
+    if (data.input_predictions && data.input_predictions.length > 0) {
+      h += `<div style="margin-top:0.75rem;font-weight:600;font-size:0.8rem;">Input Predictions:</div>`;
+      data.input_predictions.forEach(p => {
+        h += `<div class="sm-detail-row"><span class="k">${p.station} @ ${formatDate(p.timestamp)}</span><span class="v">${(p.probability*100).toFixed(1)}%</span></div>`;
+      });
+    }
+    if (data.warnings && data.warnings.length > 0) {
+      h += `<div style="margin-top:0.75rem;font-weight:600;font-size:0.8rem;">Warnings:</div>`;
+      data.warnings.forEach(w => {
+        h += `<div class="sm-detail-row"><span class="k">${w.warning_id}</span><span class="v">${w.level} @ ${formatDate(w.issued_at)}</span></div>`;
+      });
+    }
+
+    document.getElementById('detailContent').innerHTML = h;
+  } catch(e) {
+    document.getElementById('detailContent').innerHTML =
+      `<div class="sm-detail-title">EVIDENCE / PROVENANCE</div><div style="color:var(--sm-red)">Error loading lineage: ${e.message || e}</div>`;
+  }
+}
+
+async function showStationDetail(stationId) {
+  let h = `<div class="sm-detail-title">STASIUN: ${stationId}</div>`;
+  h += `<div style="color:var(--sm-blue)"><span class="sm-loading"></span> Loading...</div>`;
+  openDetail(h);
+
+  const station = allData.stations.find(s => s.id === stationId);
+  const preds = allData.predictions.filter(p => p.station === stationId);
+
+  h = `<div class="sm-detail-title">STASIUN: ${stationId}</div>`;
+  if (station) {
+    h += `<div class="sm-detail-row"><span class="k">Nama</span><span class="v">${station.name}</span></div>`;
+    h += `<div class="sm-detail-row"><span class="k">Latitude</span><span class="v">${Number(station.lat).toFixed(5)}</span></div>`;
+    h += `<div class="sm-detail-row"><span class="k">Longitude</span><span class="v">${Number(station.lng).toFixed(5)}</span></div>`;
+    h += `<div class="sm-detail-row"><span class="k">Total Prediksi</span><span class="v">${station.prediction_count}</span></div>`;
+    h += `<div class="sm-detail-row"><span class="k">Avg Probability</span><span class="v">${(station.avg_probability*100).toFixed(1)}%</span></div>`;
+    h += `<div class="sm-detail-row"><span class="k">Max Probability</span><span class="v">${(station.max_probability*100).toFixed(1)}%</span></div>`;
+    h += `<div class="sm-coverage-box" style="margin-top:0.75rem;">`;
+    h += `<div><strong>Cakupan Spasial Geometrik:</strong></div>`;
+    h += `<div>&bull; Lingkar Dalam: 100 km (100.000 meter)</div>`;
+    h += `<div>&bull; Lingkar Luar: 250 km (250.000 meter)</div>`;
+    h += `<div style="font-size:0.7rem;color:var(--sm-fg2);margin-top:4px;">Radius ini merupakan referensi geometrik cakupan spasial dari masing-masing stasiun untuk verifikasi observasional, bukan jaminan sensitivitas, probabilitas deteksi, atau jangkauan prediksi gempa.</div>`;
+    h += `</div>`;
+  }
+  if (preds.length > 0) {
+    h += `<div style="margin-top:0.75rem;font-weight:600;font-size:0.8rem;">Recent Predictions (${preds.length}):</div>`;
+    preds.slice(0, 10).forEach(p => {
+      const cls = probClass(p.probability);
+      h += `<div class="sm-detail-row"><span class="k">${formatDate(p.timestamp)}</span><span class="v" style="color:${markerColor(cls)}">${(p.probability*100).toFixed(1)}%</span></div>`;
+    });
+  } else {
+    h += `<div style="margin-top:0.75rem;color:var(--sm-fg2);">No predictions in current filter window.</div>`;
+  }
+  document.getElementById('detailContent').innerHTML = h;
+}
+
+async function showPredDetail(uuid) {
+  let h = `<div class="sm-detail-title">PREDICTION DETAIL</div>`;
+  h += `<div style="color:var(--sm-blue)"><span class="sm-loading"></span> Loading...</div>`;
+  openDetail(h);
+
+  try {
+    const data = await PIMES.api('/api/predictions/' + uuid);
+    const p = data.prediction;
+    h = `<div class="sm-detail-title">PREDICTION DETAIL</div>`;
+    h += `<div class="sm-detail-row"><span class="k">UUID</span><span class="v">${p.prediction_uuid}</span></div>`;
+    h += `<div class="sm-detail-row"><span class="k">Station</span><span class="v">${p.station}</span></div>`;
+    h += `<div class="sm-detail-row"><span class="k">Timestamp</span><span class="v">${formatDate(p.timestamp)}</span></div>`;
+    h += `<div class="sm-detail-row"><span class="k">Probability</span><span class="v" style="color:${markerColor(probClass(p.probability))};font-weight:700">${(p.probability*100).toFixed(1)}%</span></div>`;
+    if (p.confidence !== null) h += `<div class="sm-detail-row"><span class="k">Confidence</span><span class="v">${p.confidence}</span></div>`;
+    if (p.uncertainty !== null) h += `<div class="sm-detail-row"><span class="k">Uncertainty</span><span class="v">${p.uncertainty}</span></div>`;
+    if (p.azimuth !== null) h += `<div class="sm-detail-row"><span class="k">Azimuth</span><span class="v">${p.azimuth}&deg;</span></div>`;
+    if (data.decision) {
+      h += `<div style="margin-top:0.75rem;font-weight:600;font-size:0.8rem;">Related Decision:</div>`;
+      h += `<div class="sm-detail-row"><span class="k">Level</span><span class="v">${data.decision.level}</span></div>`;
+      h += `<div class="sm-detail-row"><span class="k">Created</span><span class="v">${formatDate(data.decision.created_at)}</span></div>`;
+    }
+    document.getElementById('detailContent').innerHTML = h;
+  } catch(e) {
+    document.getElementById('detailContent').innerHTML =
+      `<div class="sm-detail-title">PREDICTION DETAIL</div><div style="color:var(--sm-red)">Error: ${e.message || e}</div>`;
+  }
+}
+
+function filterByStation(stationId) {
+  document.getElementById('fStation').value = stationId;
+  reloadMap();
+}
+function resetFilters() {
+  document.getElementById('fDate').value = '';
+  document.getElementById('fDateTo').value = '';
+  document.getElementById('fStation').value = '';
+  document.getElementById('fMinProb').value = '';
+  document.getElementById('fModel').value = '';
+  reloadMap();
+}
+
+/* ═══════════════════════════════════════════════════════════
+   MAP INITIALIZATION & LAYER BUILDER
+   ═══════════════════════════════════════════════════════════ */
+function buildMap(data) {
+  allData = data;
+  const overlay = document.getElementById('mapOverlay');
+  if (!data || !data.stations) {
+    overlay.innerHTML = '<span style="color:#f85149">Data tidak valid dari server.</span>';
+    overlay.classList.add('visible');
+    return;
+  }
+
+  if (!data.stations.length && !data.predictions.length && !data.fused_events.length && !data.warnings.length) {
+    overlay.innerHTML = 'Tidak ada data tersedia untuk periode yang dipilih.';
+    overlay.classList.add('visible');
+    return;
+  }
+  overlay.classList.remove('visible');
+
+  // Update summary
+  document.getElementById('cntStations').textContent = data.stations.length || 13;
+  document.getElementById('cntPred').textContent = data.summary.total_predictions;
+  document.getElementById('cntFused').textContent = data.summary.total_fused_events;
+  document.getElementById('cntEvent').textContent = data.summary.total_events;
+  document.getElementById('cntWarn').textContent = data.summary.total_warnings;
+  document.getElementById('cntPVV').textContent = data.summary.total_pvv_contracts;
+  document.getElementById('lastUpdated').textContent = 'Updated: ' + formatDate(data._meta.generated_at);
+
+  // Populate station filter
+  const stationSelect = document.getElementById('fStation');
+  if (stationSelect.options.length <= 1) {
+    data.stations.forEach(s => {
+      const opt = document.createElement('option');
+      opt.value = s.id;
+      opt.textContent = s.id + ' — ' + s.name;
+      stationSelect.appendChild(opt);
+    });
+  }
+
+  // Populate model filter
+  const modelSelect = document.getElementById('fModel');
+  if (modelSelect.options.length <= 1) {
+    const models = new Set();
+    data.predictions.forEach(p => { if (p.model_version) models.add(p.model_version); });
+    models.forEach(m => {
+      const opt = document.createElement('option');
+      opt.value = m;
+      opt.textContent = m;
+      modelSelect.appendChild(opt);
+    });
+  }
+
+  // Clear existing layers safely
+  Object.keys(LAYERS).forEach(k => {
+    if (LAYERS[k]) {
+      map.removeLayer(LAYERS[k]);
+      LAYERS[k] = null;
+    }
+  });
+
+  const bounds = [];
+
+  // ── 1. Station Layer & Coverage Radius Rings ──
+  LAYERS.stations = L.layerGroup();
+  LAYERS.stationCoverage100 = L.layerGroup();
+  LAYERS.stationCoverage250 = L.layerGroup();
+
+  data.stations.forEach(s => {
+    if (s.lat == null || s.lng == null) return;
+    const lat = Number(s.lat);
+    const lng = Number(s.lng);
+    bounds.push([lat, lng]);
+
+    // Station Marker
+    const maxP = s.max_probability || 0;
+    let fillColor = '#58a6ff';
+    if (maxP >= 0.7) fillColor = '#f85149';
+    else if (maxP >= 0.4) fillColor = '#d29922';
+
+    const m = L.circleMarker([lat, lng], {
+      radius: 10, color: '#30363d', fillColor: fillColor, fillOpacity: 0.9, weight: 2,
+    });
+    m.bindTooltip(`<b>${s.id}</b> — ${s.name}`, {permanent: false});
+    m.bindPopup(stationPopup(s), {maxWidth: 350});
+    LAYERS.stations.addLayer(m);
+
+    // 100 km Radius Circle (100,000 meters)
+    const c100 = L.circle([lat, lng], {
+      radius: 100000,
+      color: '#06b6d4',
+      fillColor: '#06b6d4',
+      fillOpacity: 0.08,
+      weight: 1.4,
+      dashArray: '4, 4'
+    });
+    c100.bindTooltip(`<b>Radius 100 km</b> — Stasiun ${s.id} (${s.name})<br><span style="font-size:0.7rem;color:#94a3b8;">Referensi geometrik cakupan spasial</span>`, {sticky: true});
+    c100.bindPopup(
+      `<div class="sm-popup-title" style="color:#06b6d4">CAKUPAN SPASIAL 100 KM</div>` +
+      `<div class="sm-popup-row"><span class="k">Stasiun</span><span>${s.id} (${s.name})</span></div>` +
+      `<div class="sm-popup-row"><span class="k">Radius</span><span>100 km (100.000 m)</span></div>` +
+      `<div class="sm-popup-row"><span class="k">Koordinat</span><span>${lat.toFixed(5)}, ${lng.toFixed(5)}</span></div>` +
+      `<div style="font-size:0.7rem;color:var(--sm-fg2);margin-top:6px;border-top:1px solid var(--sm-border);padding-top:4px;"><em>Radius merupakan referensi geometrik cakupan spasial stasiun, bukan jaminan sensitivitas atau deteksi gempa.</em></div>`
+    );
+    LAYERS.stationCoverage100.addLayer(c100);
+
+    // 250 km Radius Circle (250,000 meters)
+    const c250 = L.circle([lat, lng], {
+      radius: 250000,
+      color: '#3b82f6',
+      fillColor: '#3b82f6',
+      fillOpacity: 0.04,
+      weight: 1.2,
+      dashArray: '6, 6'
+    });
+    c250.bindTooltip(`<b>Radius 250 km</b> — Stasiun ${s.id} (${s.name})<br><span style="font-size:0.7rem;color:#94a3b8;">Referensi geometrik cakupan spasial</span>`, {sticky: true});
+    c250.bindPopup(
+      `<div class="sm-popup-title" style="color:#3b82f6">CAKUPAN SPASIAL 250 KM</div>` +
+      `<div class="sm-popup-row"><span class="k">Stasiun</span><span>${s.id} (${s.name})</span></div>` +
+      `<div class="sm-popup-row"><span class="k">Radius</span><span>250 km (250.000 m)</span></div>` +
+      `<div class="sm-popup-row"><span class="k">Koordinat</span><span>${lat.toFixed(5)}, ${lng.toFixed(5)}</span></div>` +
+      `<div style="font-size:0.7rem;color:var(--sm-fg2);margin-top:6px;border-top:1px solid var(--sm-border);padding-top:4px;"><em>Radius merupakan referensi geometrik cakupan spasial stasiun, bukan jaminan sensitivitas atau deteksi gempa.</em></div>`
+    );
+    LAYERS.stationCoverage250.addLayer(c250);
+  });
+
+  LAYERS.stations.addTo(map);
+  if (cov100Enabled) LAYERS.stationCoverage100.addTo(map);
+  if (cov250Enabled) LAYERS.stationCoverage250.addTo(map);
+
+  // ── 2. Prediction Layers ──
+  LAYERS.predHigh = L.layerGroup();
+  LAYERS.predMed = L.layerGroup();
+  LAYERS.predLow = L.layerGroup();
+  data.predictions.forEach(p => {
+    if (!p.lat || !p.lng) return;
+    const cls = probClass(p.probability);
+    const layer = cls === 'high' ? LAYERS.predHigh : cls === 'medium' ? LAYERS.predMed : LAYERS.predLow;
+    const m = L.circleMarker([p.lat, p.lng], {
+      radius: 7, color: '#1a1a2e', fillColor: markerColor(cls), fillOpacity: 0.85, weight: 1,
+    });
+    m.bindPopup(predPopup(p), {maxWidth: 350});
+    layer.addLayer(m);
+  });
+  LAYERS.predHigh.addTo(map);
+  LAYERS.predMed.addTo(map);
+
+  // ── 3. Fused Events Layer ──
+  LAYERS.fusedEvents = L.layerGroup();
+  data.fused_events.forEach(fe => {
+    if (!fe.lat || !fe.lng) return;
+    bounds.push([fe.lat, fe.lng]);
+    const icon = L.divIcon({
+      className: '',
+      html: '<div style="width:14px;height:14px;background:#3fb950;border:2px solid rgba(255,255,255,0.4);transform:rotate(45deg);"></div>',
+      iconSize: [14, 14], iconAnchor: [7, 7],
+    });
+    const m = L.marker([fe.lat, fe.lng], {icon: icon});
+    m.bindPopup(fusedPopup(fe), {maxWidth: 350});
+    LAYERS.fusedEvents.addLayer(m);
+  });
+  LAYERS.fusedEvents.addTo(map);
+
+  // ── 4. Events Layer ──
+  LAYERS.events = L.layerGroup();
+  data.events.forEach(ev => {
+    if (!ev.lat || !ev.lng) return;
+    bounds.push([ev.lat, ev.lng]);
+    const icon = L.divIcon({
+      className: '',
+      html: '<div style="width:12px;height:12px;background:#f85149;border:2px solid rgba(255,255,255,0.4);border-radius:2px;"></div>',
+      iconSize: [12, 12], iconAnchor: [6, 6],
+    });
+    const m = L.marker([ev.lat, ev.lng], {icon: icon});
+    m.bindPopup(eventPopup(ev), {maxWidth: 350});
+    LAYERS.events.addLayer(m);
+  });
+  LAYERS.events.addTo(map);
+
+  // ── 5. Warnings Layer ──
+  LAYERS.warnings = L.layerGroup();
+  data.warnings.forEach(w => {
+    if (!w.lat || !w.lng) return;
+    bounds.push([w.lat, w.lng]);
+    const icon = L.divIcon({
+      className: '',
+      html: '<div style="width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:14px solid #ff7b72;"></div>',
+      iconSize: [16, 14], iconAnchor: [8, 14],
+    });
+    const m = L.marker([w.lat, w.lng], {icon: icon});
+    m.bindPopup(warnPopup(w), {maxWidth: 350});
+    LAYERS.warnings.addLayer(m);
+  });
+  LAYERS.warnings.addTo(map);
+
+  // ── 6. Setup / Refresh Leaflet Layer Control ──
+  if (layerControl) {
+    map.removeControl(layerControl);
+  }
+  const overlayMaps = {
+    "Stasiun Fisik Aktif (13)": LAYERS.stations,
+    "Radius Cakupan Stasiun — 100 km": LAYERS.stationCoverage100,
+    "Radius Cakupan Stasiun — 250 km": LAYERS.stationCoverage250,
+    "Prediksi Tinggi (≥0.70)": LAYERS.predHigh,
+    "Prediksi Sedang (0.40–0.70)": LAYERS.predMed,
+    "Prediksi Rendah (&lt;0.40)": LAYERS.predLow,
+    "Spatial Fused Events": LAYERS.fusedEvents,
+    "Event Records": LAYERS.events,
+    "Formal Warnings (M0)": LAYERS.warnings
+  };
+  layerControl = L.control.layers(null, overlayMaps, {
+    position: 'topright',
+    collapsed: false
+  }).addTo(map);
+
+  // Listen to layer add/remove from layerControl to update header buttons
+  map.on('overlayadd', function(e) {
+    if (e.name.includes('100 km')) {
+      cov100Enabled = true;
+      const btn = document.getElementById('btnCov100');
+      if (btn) { btn.className = 'sm-btn-toggle active-100'; btn.innerHTML = '<span class="sm-legend-ring100" style="display:inline-block;"></span> Cakupan 100 km: ON'; }
+    } else if (e.name.includes('250 km')) {
+      cov250Enabled = true;
+      const btn = document.getElementById('btnCov250');
+      if (btn) { btn.className = 'sm-btn-toggle active-250'; btn.innerHTML = '<span class="sm-legend-ring250" style="display:inline-block;"></span> Cakupan 250 km: ON'; }
+    }
+  });
+
+  map.on('overlayremove', function(e) {
+    if (e.name.includes('100 km')) {
+      cov100Enabled = false;
+      const btn = document.getElementById('btnCov100');
+      if (btn) { btn.className = 'sm-btn-toggle'; btn.innerHTML = '<span class="sm-legend-ring100" style="display:inline-block;opacity:0.4;"></span> Cakupan 100 km: OFF'; }
+    } else if (e.name.includes('250 km')) {
+      cov250Enabled = false;
+      const btn = document.getElementById('btnCov250');
+      if (btn) { btn.className = 'sm-btn-toggle'; btn.innerHTML = '<span class="sm-legend-ring250" style="display:inline-block;opacity:0.4;"></span> Cakupan 250 km: OFF'; }
+    }
+  });
+
+  // Fit Bounds on first load
+  if (!window._mapBoundsInitialized) {
+    if (bounds.length > 1) {
+      map.fitBounds(bounds, {padding: [30, 30], maxZoom: 8});
+    } else if (bounds.length === 1) {
+      map.setView(bounds[0], 8);
+    }
+    window._mapBoundsInitialized = true;
+  }
+
+  // Meta update
+  let meta = `Stations: ${data.stations.length} | Predictions: ${data.summary.total_predictions}`;
+  meta += ` | Fused: ${data.summary.total_fused_events} | Warnings: ${data.summary.total_warnings}`;
+  document.getElementById('mapMeta').textContent = meta;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   DATA LOADING
+   ═══════════════════════════════════════════════════════════ */
+async function loadData() {
+  const overlay = document.getElementById('mapOverlay');
+  if (!window._mapBoundsInitialized) {
+    overlay.innerHTML = '<span class="sm-loading"></span> Loading production data...';
+    overlay.classList.add('visible');
+  }
+
+  const params = new URLSearchParams();
+  const df = document.getElementById('fDate').value;
+  const dt = document.getElementById('fDateTo').value;
+  const st = document.getElementById('fStation').value;
+  const mp = document.getElementById('fMinProb').value;
+  const md = document.getElementById('fModel').value;
+  if (df) params.set('date_from', df + 'T00:00:00');
+  if (dt) params.set('date_to', dt + 'T23:59:59');
+  if (st) params.set('station', st);
+  if (mp) params.set('min_prob', mp);
+  if (md) params.set('model', md);
+  params.set('_t', Date.now());
+
+  try {
+    const data = await PIMES.api('/api/map/data?' + params.toString());
+    if (!data) {
+      overlay.innerHTML = '<span class="sm-loading" style="color:#f85149"></span> Production database tidak merespon. Silakan refresh halaman.';
+      overlay.classList.add('visible');
+      return;
+    }
+    buildMap(data);
+
+    try {
+      const intel = await PIMES.api('/api/models/status?_t=' + Date.now());
+      if (intel && intel.models) {
+        if (intel.models.laws) {
+          const elS = document.getElementById('intelLawsStatus'); if (elS) elS.textContent = intel.models.laws.status || 'ACTIVE';
+        }
+        if (intel.models.st_laf) {
+          const elS = document.getElementById('intelStlafStatus'); if (elS) elS.textContent = intel.models.st_laf.status || 'ACTIVE';
+        }
+        if (intel.models.fusion) {
+          const elS = document.getElementById('intelFusionStatus'); if (elS) elS.textContent = intel.models.fusion.status || 'ACTIVE';
+        }
+      }
+    } catch(e) { console.warn('Model status error:', e); }
+
+  } catch(e) {
+    overlay.innerHTML = 'Error loading data: ' + (e.message || e);
+    overlay.classList.add('visible');
+  }
+}
+
+function reloadMap() { loadData(); }
+
+/* ═══════════════════════════════════════════════════════════
+   INIT
+   ═══════════════════════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', function() {
+  if (typeof L === 'undefined') {
+    document.getElementById('map').innerHTML = 'Map library loading failed.';
+    return;
+  }
+  map = L.map('map', {zoomControl: true}).setView([-3.0, 118.0], 5);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19, attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(map);
+  loadData();
+  PIMES.registerAutoSync('map_auto_sync', loadData, 15);
+});
+</script>
+{% endblock %}

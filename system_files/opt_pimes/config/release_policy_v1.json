@@ -1,0 +1,17 @@
+{
+  "mode": "SHADOW",
+  "armed": false,
+  "human_authorization_required": true,
+  "automatic_unrestricted_broadcast": false,
+  "max_messages_per_day": 1,
+  "min_cooldown_hours": 24.0,
+  "duplicate_suppression": true,
+  "idempotency_mandatory": true,
+  "kill_switch_active": true,
+  "allowed_levels": [
+    "SHADOW",
+    "INTERNAL_REVIEW",
+    "CONTROLLED_PILOT",
+    "PUBLIC_OPERATION"
+  ]
+}

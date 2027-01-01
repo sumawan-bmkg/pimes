@@ -1,0 +1,11 @@
+{
+  "protocol_name": "H24-PROTOCOL-V1",
+  "protocol_hash": "d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c30001",
+  "decision_threshold": 0.3714,
+  "forecast_window_days": 14,
+  "spatial_radius_km": 250,
+  "magnitude_floor": 4.0,
+  "settlement_delay_days": 14,
+  "monitored_decisions_count": 24,
+  "first_closure_utc": "2026-09-03T08:00:00Z"
+}

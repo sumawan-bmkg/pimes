@@ -1,0 +1,15 @@
+[Unit]
+Description=PIMES V9.5 Defense Dashboard (Streamlit port 8501)
+After=network.target
+
+[Service]
+Type=simple
+User=bmkg
+WorkingDirectory=/opt/pimes/laws
+ExecStart=/home/bmkg/miniconda3/envs/pimes-prod/bin/streamlit run app/dashboard_v95_defense.py --server.port 8501 --server.address 0.0.0.0 --server.headless true
+Restart=on-failure
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

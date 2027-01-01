@@ -1,0 +1,329 @@
+{% extends "base.html" %}
+{% block title %}PIMES V9.5-R — Operational Intelligence Dashboard{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+
+  <!-- HERO & TITLE -->
+  <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1rem; background:linear-gradient(135deg, #161b22, #0d1117); border:1px solid #30363d; border-radius:10px; padding:1.25rem 1.5rem;">
+    <div>
+      <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.3rem;">
+        <span style="background:rgba(56,189,248,0.15); color:#38bdf8; border:1px solid rgba(56,189,248,0.35); font-size:0.7rem; font-family:monospace; font-weight:700; padding:2px 8px; border-radius:12px; text-transform:uppercase;">Operational Intelligence Platform</span>
+        <span style="background:rgba(16,185,129,0.15); color:#10b981; border:1px solid rgba(16,185,129,0.35); font-size:0.7rem; font-family:monospace; font-weight:700; padding:2px 8px; border-radius:12px;">SNAPSHOT: WATCH-EA-V1</span>
+      </div>
+      <h1 style="font-size:1.6rem; font-weight:800; color:#fff; margin:0 0 0.3rem 0;">PIMES V9.5-R Operational Intelligence Dashboard</h1>
+      <p style="color:#8b949e; font-size:0.85rem; margin:0; line-height:1.4;">
+        Sistem monitoring anomali prekursori geomagnetik observasional terintegrasi. Memisahkan <strong>Operational Warnings</strong>, <strong>Downstream Evidence Analysis</strong>, dan <strong>Ground Truth Validation</strong>.
+      </p>
+    </div>
+    <div style="display:flex; gap:0.5rem; align-items:center;">
+      <a href="/watch-intelligence" style="display:inline-flex; align-items:center; gap:0.4rem; background:#0284c7; color:#fff; font-size:0.82rem; font-weight:600; padding:0.5rem 0.9rem; border-radius:6px; text-decoration:none; transition:all 0.15s;">
+        <i class="fas fa-eye"></i> WATCH Intelligence Center
+      </a>
+      <a href="/warning-center" style="display:inline-flex; align-items:center; gap:0.4rem; background:#21262d; border:1px solid #30363d; color:#c9d1d9; font-size:0.82rem; font-weight:600; padding:0.5rem 0.9rem; border-radius:6px; text-decoration:none;">
+        <i class="fas fa-bell text-rose-400"></i> Warning Center
+      </a>
+    </div>
+  </div>
+
+  <!-- 1. HEADER KPI CARDS -->
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:1rem;">
+    <!-- 501 ANOMALIES -->
+    <div style="background:#161b22; border:1px solid #30363d; border-radius:8px; padding:1.1rem; position:relative;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+        <span style="font-size:0.75rem; font-family:monospace; font-weight:700; color:#8b949e; text-transform:uppercase;">Evaluated Anomalies</span>
+        <i class="fas fa-microchip" style="color:#38bdf8;"></i>
+      </div>
+      <div style="font-size:2rem; font-weight:800; color:#fff; font-family:monospace;">501</div>
+      <div style="font-size:0.75rem; color:#8b949e; margin-top:0.2rem;">Total Anomaly Registry Population</div>
+    </div>
+
+    <!-- 500 WATCH -->
+    <div style="background:#161b22; border:1px solid rgba(245,158,11,0.4); border-radius:8px; padding:1.1rem; position:relative;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+        <span style="font-size:0.75rem; font-family:monospace; font-weight:700; color:#f59e0b; text-transform:uppercase;">Operational WATCH</span>
+        <i class="fas fa-eye" style="color:#f59e0b;"></i>
+      </div>
+      <div style="font-size:2rem; font-weight:800; color:#f59e0b; font-family:monospace;">500</div>
+      <div style="font-size:0.75rem; color:#8b949e; margin-top:0.2rem;">Sub-Formal Gate Observational State</div>
+    </div>
+
+    <!-- 145 WATCH-3 ANALYTICAL ESCALATION CANDIDATES -->
+    <div style="background:#161b22; border:1px solid rgba(244,63,94,0.4); border-radius:8px; padding:1.1rem; position:relative;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+        <span style="font-size:0.75rem; font-family:monospace; font-weight:700; color:#f43f5e; text-transform:uppercase;">WATCH-3 Escalation</span>
+        <span style="font-size:0.65rem; background:rgba(244,63,94,0.15); color:#f43f5e; padding:1px 6px; border-radius:4px; font-weight:700;">ANALYTICAL</span>
+      </div>
+      <div style="font-size:2rem; font-weight:800; color:#f43f5e; font-family:monospace;">145</div>
+      <div style="font-size:0.75rem; color:#8b949e; margin-top:0.2rem;">Analytical Candidates for M0 Review</div>
+    </div>
+
+    <!-- 1 FORMAL WARNING -->
+    <div style="background:#161b22; border:1px solid rgba(239,68,68,0.7); border-radius:8px; padding:1.1rem; position:relative; box-shadow:0 0 15px rgba(239,68,68,0.15);">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+        <span style="font-size:0.75rem; font-family:monospace; font-weight:700; color:#ef4444; text-transform:uppercase;">Formal Warnings</span>
+        <span style="font-size:0.65rem; background:#ef4444; color:#fff; padding:1px 6px; border-radius:4px; font-weight:700;">M0 GATE MET</span>
+      </div>
+      <div style="font-size:2rem; font-weight:800; color:#ef4444; font-family:monospace;">1</div>
+      <div style="font-size:0.75rem; color:#f87171; margin-top:0.2rem; font-weight:600;">WRN-bd794a2e9a (Cianjur M4.3)</div>
+    </div>
+
+      <!-- Decision-Path Integrity Card -->
+      <div id="decision-path-card" style="background:#161b22; border:1px solid #30363d; border-radius:8px; padding:1.1rem; position:relative;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+          <span style="font-size:0.75rem; font-family:monospace; font-weight:700; color:#8b949e; text-transform:uppercase;">Decision-Path Integrity</span>
+          <span id="dpi-badge" style="font-size:0.7rem; font-weight:700; color:#10b981;"><i class="fas fa-spinner fa-spin"></i> LOADING</span>
+        </div>
+        <div style="font-size:0.75rem; color:#8b949e; margin-top:0.2rem;">
+          <ul style="margin:0; padding-left:1.2rem; line-height:1.4;">
+            <li>BMKG &rarr; LAWS: <strong id="dpi-laws" style="color:#fff;">--</strong></li>
+            <li>BMKG &rarr; ST-LAF: <strong id="dpi-stlaf" style="color:#fff;">--</strong></li>
+            <li>BMKG &rarr; Spatial Fusion: <strong id="dpi-spatial" style="color:#fff;">--</strong></li>
+            <li>BMKG &rarr; M0: <strong id="dpi-m0" style="color:#fff;">--</strong></li>
+            <li>BMKG &rarr; Warning: <strong id="dpi-warning" style="color:#fff;">--</strong></li>
+            <li>Indirect DB Dependency: <strong id="dpi-indirect" style="color:#fff;">--</strong></li>
+            <li>Execution Order: <strong id="dpi-exec" style="color:#fff;">--</strong></li>
+            <li>Ground Truth Role: <strong id="dpi-gt-role" style="color:#fff;">--</strong></li>
+            <li>Look-ahead Leakage: <strong id="dpi-leakage" style="color:#fff;">--</strong></li>
+            <li>Database Mutation: <strong id="dpi-mutation" style="color:#fff;">--</strong></li>
+          </ul>
+        </div>
+        <div id="dpi-audit-meta" style="margin-top:0.5rem; padding-top:0.4rem; border-top:1px solid #21262d; font-size:0.68rem; color:#6e7681; font-family:monospace;">
+          DB: <span id="dpi-db" style="color:#8b949e;">--</span> &bull; Audit: <span id="dpi-ts" style="color:#8b949e;">--</span>
+        </div>
+      </div>
+
+  </div>
+
+  <!-- SOLE AUTHORITY SUBTITLE BANNER -->
+  <div style="background:#21262d; border:1px solid #30363d; border-radius:6px; padding:0.6rem 1rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; font-size:0.8rem;">
+    <div style="display:flex; align-items:center; gap:0.5rem;">
+      <i class="fas fa-lock text-emerald-400"></i>
+      <span><strong>Production Warning Authority:</strong> M0 Sole Authority &mdash; <strong>1 formal warning</strong> (<code style="color:#f59e0b;">P_peak &ge; 0.75, quorum &ge; 4</code>).</span>
+    </div>
+    <div style="color:#8b949e; font-family:monospace; font-size:0.75rem;">
+      OAF Status: <span style="color:#a855f7; font-weight:700;">SHADOW_ONLY (Authority = 0)</span> &bull; Scientific Core: <span style="color:#10b981; font-weight:700;">FROZEN</span>
+    </div>
+  </div>
+
+  <!-- 2. WATCH EVIDENCE DISTRIBUTION CARD -->
+  <div style="background:#161b22; border:1px solid #30363d; border-radius:10px; padding:1.25rem 1.5rem;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:0.5rem;">
+      <div>
+        <h3 style="font-size:1.1rem; font-weight:700; color:#fff; margin:0 0 0.2rem 0; display:flex; align-items:center; gap:0.5rem;">
+          <i class="fas fa-layer-group text-sky-400"></i> WATCH Evidence Distribution
+        </h3>
+        <div style="font-size:0.78rem; color:#8b949e;">Stratifikasi Akumulasi Bukti Operasional (Snapshot: WATCH-EA-V1 | N=501)</div>
+      </div>
+      <a href="/watch-intelligence" style="font-size:0.78rem; color:#38bdf8; text-decoration:none; font-weight:600;">
+        Buka Detail Forensic &rarr;
+      </a>
+    </div>
+
+    <!-- Stacked Bar Representation -->
+    <div style="width:100%; height:28px; background:#0d1117; border-radius:6px; overflow:hidden; display:flex; margin-bottom:0.8rem; border:1px solid #30363d;">
+      <div style="width:9.8%; background:#38bdf8; height:100%; display:flex; align-items:center; justify-content:center; color:#0f172a; font-size:0.7rem; font-weight:800; font-family:monospace;" title="WATCH-1: 49 records (9.8%)">9.8%</div>
+      <div style="width:61.3%; background:#f59e0b; height:100%; display:flex; align-items:center; justify-content:center; color:#0f172a; font-size:0.7rem; font-weight:800; font-family:monospace;" title="WATCH-2: 307 records (61.3%)">61.3%</div>
+      <div style="width:28.9%; background:#f43f5e; height:100%; display:flex; align-items:center; justify-content:center; color:#fff; font-size:0.7rem; font-weight:800; font-family:monospace;" title="WATCH-3: 145 records (28.9%)">28.9%</div>
+    </div>
+
+    <!-- 3 Tier Cards Grid -->
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1rem; margin-bottom:1rem;">
+      <div style="background:#0d1117; border:1px solid rgba(56,189,248,0.3); border-radius:8px; padding:1rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:0.8rem; font-family:monospace; font-weight:700; color:#38bdf8;">WATCH-1 INITIAL</span>
+          <span style="font-size:1.1rem; font-weight:800; color:#fff; font-family:monospace;">49 <small style="font-size:0.7rem; color:#8b949e;">(9.8%)</small></span>
+        </div>
+        <p style="font-size:0.75rem; color:#8b949e; margin:0.4rem 0 0 0; line-height:1.3;">
+          Bukti awal / transien single-cycle dengan akumulasi temporal rendah. Berfungsi sebagai observasi dasar latar belakang.
+        </p>
+      </div>
+
+      <div style="background:#0d1117; border:1px solid rgba(245,158,11,0.3); border-radius:8px; padding:1rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:0.8rem; font-family:monospace; font-weight:700; color:#f59e0b;">WATCH-2 PERSISTENT</span>
+          <span style="font-size:1.1rem; font-weight:800; color:#fff; font-family:monospace;">307 <small style="font-size:0.7rem; color:#8b949e;">(61.3%)</small></span>
+        </div>
+        <p style="font-size:0.75rem; color:#8b949e; margin:0.4rem 0 0 0; line-height:1.3;">
+          Bukti persisten multi-siklus terakumulasi dengan konsistensi kuorum stabil antar stasiun.
+        </p>
+      </div>
+
+      <div style="background:#0d1117; border:1px solid rgba(244,63,94,0.3); border-radius:8px; padding:1rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:0.8rem; font-family:monospace; font-weight:700; color:#f43f5e;">WATCH-3 ESCALATION CANDIDATE</span>
+          <span style="font-size:1.1rem; font-weight:800; color:#fff; font-family:monospace;">145 <small style="font-size:0.7rem; color:#8b949e;">(28.9%)</small></span>
+        </div>
+        <p style="font-size:0.75rem; color:#8b949e; margin:0.4rem 0 0 0; line-height:1.3;">
+          Kandidat analitis berbukti tinggi untuk tinjauan M0. <strong>TIDAK</strong> memiliki otoritas menghasilkan formal warning secara mandiri.
+        </p>
+      </div>
+    </div>
+
+    <div style="background:rgba(210,153,34,0.08); border:1px solid rgba(210,153,34,0.25); border-radius:6px; padding:0.6rem 0.9rem; font-size:0.75rem; color:#d29922; line-height:1.4;">
+      <i class="fas fa-info-circle mr-1"></i>
+      <strong>Catatan Batas Klaim:</strong> WATCH level merupakan stratifikasi evidence operasional analitis, <strong>BUKAN</strong> probabilitas kejadian gempa dan <strong>BUKAN</strong> status warning.
+    </div>
+  </div>
+
+  <!-- 3. THREE SEPARATED WORLDS ARCHITECTURE -->
+  <div style="background:#161b22; border:1px solid #30363d; border-radius:10px; padding:1.25rem 1.5rem;">
+    <h3 style="font-size:1.1rem; font-weight:700; color:#fff; margin:0 0 0.3rem 0; display:flex; align-items:center; gap:0.5rem;">
+      <i class="fas fa-columns text-purple-400"></i> Pemisahan Tiga Dunia Sistem (Three Separated Worlds)
+    </h3>
+    <p style="font-size:0.8rem; color:#8b949e; margin:0 0 1rem 0;">
+      Untuk integritas saintifik sidang disertasi doktoral, PIMES V9.5-R memisahkan domain secara ketat:
+    </p>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1rem;">
+      <!-- OPERATIONAL -->
+      <div style="background:#0d1117; border:1px solid #30363d; border-top:3px solid #ef4444; border-radius:8px; padding:1rem;">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.6rem;">
+          <span style="font-size:0.82rem; font-weight:800; color:#ef4444; font-family:monospace; text-transform:uppercase;">1. OPERATIONAL DOMAIN</span>
+          <i class="fas fa-broadcast-tower text-rose-400"></i>
+        </div>
+        <ul style="margin:0; padding-left:1.2rem; font-size:0.78rem; color:#c9d1d9; line-height:1.5;">
+          <li><strong>M0 Sole Warning Authority:</strong> <code style="color:#ef4444;">P_peak &ge; 0.75, quorum &ge; 4</code></li>
+          <li><strong>1 Formal Warning:</strong> WRN-bd794a2e9a (Canonical Reference)</li>
+          <li><strong>500 WATCH:</strong> Sub-formal gate operational status</li>
+          <li><strong>Status:</strong> Terkunci (FROZEN), 0 mutasi</li>
+        </ul>
+      </div>
+
+      <!-- ANALYTICAL -->
+      <div style="background:#0d1117; border:1px solid #30363d; border-top:3px solid #38bdf8; border-radius:8px; padding:1rem;">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.6rem;">
+          <span style="font-size:0.82rem; font-weight:800; color:#38bdf8; font-family:monospace; text-transform:uppercase;">2. ANALYTICAL DOMAIN</span>
+          <i class="fas fa-calculator text-sky-400"></i>
+        </div>
+        <ul style="margin:0; padding-left:1.2rem; font-size:0.78rem; color:#c9d1d9; line-height:1.5;">
+          <li><strong>Evidence Accumulation Layer:</strong> Version <code>WATCH-EA-V1</code></li>
+          <li><strong>Stratifikasi 3 Level:</strong> W1 (49), W2 (307), W3 (145)</li>
+          <li><strong>DCA Polarization &amp; Spatial:</strong> Contextual evidence</li>
+          <li><strong>OAF Shadow Mode:</strong> Evaluasi 44 kandidat (Authority = 0)</li>
+        </ul>
+      </div>
+
+      <!-- VALIDATION -->
+      <div style="background:#0d1117; border:1px solid #30363d; border-top:3px solid #10b981; border-radius:8px; padding:1rem;">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.6rem;">
+          <span style="font-size:0.82rem; font-weight:800; color:#10b981; font-family:monospace; text-transform:uppercase;">3. VALIDATION DOMAIN</span>
+          <i class="fas fa-check-circle text-emerald-400"></i>
+        </div>
+        <ul style="margin:0; padding-left:1.2rem; font-size:0.78rem; color:#c9d1d9; line-height:1.5;">
+          <li><strong>BMKG Ground Truth:</strong> 1,869 gempa bumi tercatat</li>
+          <li><strong>Post-Hoc Match:</strong> BMKG M4.3 Cianjur (9.38h lead time)</li>
+          <li><strong>Chronological Holdout:</strong> Zero look-ahead leakage</li>
+          <li><strong>LOSO Robustness:</strong> Stabil terhadap stasiun dominan (SKB)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. SCIENTIFIC VALIDATION & PROVENANCE GRID -->
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:1rem;">
+    
+    <!-- Validation Status -->
+    <div style="background:#161b22; border:1px solid #30363d; border-radius:10px; padding:1.25rem;">
+      <h4 style="font-size:0.95rem; font-weight:700; color:#fff; margin:0 0 0.6rem 0; display:flex; align-items:center; gap:0.4rem;">
+        <i class="fas fa-vial text-emerald-400"></i> Scientific Validation Status
+      </h4>
+      <div style="font-size:0.78rem; color:#8b949e; line-height:1.4; margin-bottom:0.8rem;">
+        Hasil evaluasi out-of-sample Model 4 (Full Evidence Accumulation) dilaporkan secara transparan:
+      </div>
+      
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.6rem; font-family:monospace; font-size:0.75rem; margin-bottom:0.8rem;">
+        <div style="background:#0d1117; padding:0.6rem; border-radius:6px; border:1px solid #30363d;">
+          <div style="color:#8b949e;">Train / Validation:</div>
+          <div style="color:#10b981; font-weight:700; font-size:0.85rem;">SUPPORTED</div>
+        </div>
+        <div style="background:#0d1117; padding:0.6rem; border-radius:6px; border:1px solid #30363d;">
+          <div style="color:#8b949e;">Chronological Holdout:</div>
+          <div style="color:#f59e0b; font-weight:700; font-size:0.85rem;">NO DEMONSTRATED GAIN</div>
+        </div>
+      </div>
+
+      <div style="background:#0d1117; padding:0.6rem; border-radius:6px; border:1px solid #30363d; font-family:monospace; font-size:0.75rem; color:#8b949e;">
+        <div>Holdout CSI: <span style="color:#fff;">0.0000</span> | Holdout MCC: <span style="color:#fff;">0.0000</span></div>
+        <div>Bootstrap 95% CI: <span style="color:#fff;">[0.0000, 0.0213]</span></div>
+        <div>Status Layer: <span style="color:#38bdf8; font-weight:700;">ANALYTICAL / MONITORING ONLY</span></div>
+      </div>
+    </div>
+
+    <!-- Data Provenance Ledger -->
+    <div style="background:#161b22; border:1px solid #30363d; border-radius:10px; padding:1.25rem;">
+      <h4 style="font-size:0.95rem; font-weight:700; color:#fff; margin:0 0 0.6rem 0; display:flex; align-items:center; gap:0.4rem;">
+        <i class="fas fa-fingerprint text-sky-400"></i> Data Provenance &amp; Immutability
+      </h4>
+      <div style="font-size:0.78rem; color:#8b949e; line-height:1.4; margin-bottom:0.8rem;">
+        Integritas snapshot PostgreSQL produksi <code>pocc</code>:
+      </div>
+
+      <div style="font-family:monospace; font-size:0.75rem; color:#8b949e; line-height:1.6; background:#0d1117; padding:0.6rem 0.8rem; border-radius:6px; border:1px solid #30363d;">
+        <div>&bull; Analysis Version: <span style="color:#fff;">WATCH-EA-V1</span></div>
+        <div>&bull; Scientific Core: <span style="color:#10b981;">LAWS V9.5-R &amp; ST-LAF FROZEN (0 Drift)</span></div>
+        <div>&bull; DB Source Mutation: <span style="color:#10b981;">0 / PASS (Tables Frozen)</span></div>
+        <div>&bull; Look-Ahead Leakage: <span style="color:#10b981;">0 / PASS (Strictly Chronological)</span></div>
+        <div>&bull; M0 Formal Gate: <span style="color:#ef4444; font-weight:700;">FROZEN (P_peak &ge; 0.75, quorum &ge; 4)</span></div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", async function() {
+  try {
+    const res = await fetch("/api/v1/provenance/decision-path");
+    if (!res.ok) throw new Error("Network error " + res.status);
+    const data = await res.json();
+    
+    // Update Badge
+    const badgeEl = document.getElementById("dpi-badge");
+    if (badgeEl) {
+      if (data.status === "PROVEN") {
+        badgeEl.innerHTML = '<i class="fas fa-check-circle"></i> PASS';
+        badgeEl.style.color = "#10b981";
+      } else {
+        badgeEl.innerHTML = '<i class="fas fa-exclamation-triangle"></i> ' + (data.status || "NOT PROVEN");
+        badgeEl.style.color = "#ef4444";
+      }
+    }
+    
+    // Update Field Values
+    const setVal = (id, val, color) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.innerText = (val !== undefined && val !== null) ? val : "UNKNOWN";
+        if (color) el.style.color = color;
+      }
+    };
+    
+    setVal("dpi-laws", data.bmkg_to_laws);
+    setVal("dpi-stlaf", data.bmkg_to_stlaf);
+    setVal("dpi-spatial", data.bmkg_to_spatial_fusion);
+    setVal("dpi-m0", data.bmkg_to_m0);
+    setVal("dpi-warning", data.bmkg_to_warning);
+    setVal("dpi-indirect", data.indirect_db_dependency);
+    setVal("dpi-exec", data.execution_order, data.execution_order === "PROVEN" ? "#10b981" : "#f59e0b");
+    setVal("dpi-gt-role", data.ground_truth_role);
+    setVal("dpi-leakage", data.lookahead_leakage, data.lookahead_leakage === "NOT FOUND" ? "#10b981" : "#ef4444");
+    setVal("dpi-mutation", data.database_mutation);
+    setVal("dpi-db", data.database);
+    if (data.audit_timestamp_utc) {
+      const tsShort = data.audit_timestamp_utc.replace("T", " ").replace("Z", " UTC");
+      setVal("dpi-ts", tsShort);
+    }
+  } catch (err) {
+    console.error("Failed to load decision-path integrity:", err);
+    const badgeEl = document.getElementById("dpi-badge");
+    if (badgeEl) {
+      badgeEl.innerHTML = '<i class="fas fa-question-circle"></i> NOT PROVEN';
+      badgeEl.style.color = "#f59e0b";
+    }
+  }
+});
+</script>
+
+{% endblock %}

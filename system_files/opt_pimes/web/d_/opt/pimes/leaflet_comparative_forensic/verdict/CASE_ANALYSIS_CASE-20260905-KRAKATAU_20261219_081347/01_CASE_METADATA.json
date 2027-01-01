@@ -1,0 +1,709 @@
+{
+  "status": "success",
+  "case_id": "CASE-20260905-KRAKATAU",
+  "analysis_date": "2026-09-05",
+  "scope": "FULL_NETWORK",
+  "selected_stations": [
+    "ALR",
+    "AMB",
+    "CLP",
+    "GTO",
+    "LPS",
+    "LUT",
+    "LWK",
+    "MLB",
+    "PLU",
+    "SKB",
+    "TNT",
+    "TRT",
+    "YOG"
+  ],
+  "anomaly": {
+    "anomaly_id": "ANM-FUS-EVTa24cb6ac",
+    "display_id": "ANM-FUS-EVTa24cb6ac",
+    "label_tag": "NORMAL",
+    "title": "CASE-20260905-KRAKATAU (ANM-FUS-EVTa24cb6ac)",
+    "latitude": -6.102,
+    "longitude": 105.423,
+    "p_peak": 0.253717,
+    "p_fused": 0.220623,
+    "quorum": 13,
+    "quorum_met": true,
+    "m0_status": "WATCH",
+    "formal_warning": false,
+    "primary_class": "NORMAL"
+  },
+  "telemetry": {
+    "read_only_get": true,
+    "quorum": {
+      "active_stations_count": 13,
+      "quorum_threshold": 4,
+      "quorum_met": true,
+      "station_count_available": 0,
+      "station_count_valid": 0,
+      "station_count_contributing": 13,
+      "station_evidence_rows": 13
+    },
+    "coherence": {
+      "inter_station_coherence": 0.88,
+      "source": "DB_OAF_SPATIAL_COHERENCE",
+      "sliding_window_1_3s": {
+        "available": false,
+        "mode": "WAVEFORM_NOT_PROVIDED_IN_DB",
+        "windows_sec": [
+          1.0,
+          2.0,
+          3.0
+        ],
+        "pair_count": 0,
+        "mean_coherence": null,
+        "max_pair_coherence": null,
+        "local_spike_suppression_ratio": null,
+        "window_scores": {}
+      }
+    },
+    "confidence": {
+      "p_peak": 0.253717,
+      "p_fused": 0.220623,
+      "fused_confidence": 0.90174615,
+      "watch_evidence_score": 0.6762,
+      "spatiotemporal_combined_confidence": 0.4347,
+      "avg_snr_db": 18.5
+    },
+    "precursor_window": {
+      "observation_start": "2026-09-05T23:59:23.808825+07:00",
+      "anomaly_time": "2026-09-05T23:59:23.808825+07:00",
+      "observation_end": "2026-09-05T23:59:23.808825+07:00",
+      "duration_hours": 0.0
+    },
+    "linkage": {
+      "warnings": {
+        "linked": false,
+        "warning_id": null,
+        "level": null,
+        "state": null,
+        "probability": null,
+        "issued_at": null
+      },
+      "events": {
+        "linked": true,
+        "event_id": "EVT-a24cb6ac0c",
+        "state": null,
+        "fused_probability": null,
+        "peak_probability": null,
+        "n_stations": null
+      }
+    }
+  },
+  "spatiotemporal_enrichment": {
+    "authority": "SUPPORTING_ENRICHMENT_ONLY (M0_REMAINS_SOLE_AUTHORITY)",
+    "quorum_threshold": 4,
+    "quorum_count": 13,
+    "quorum_met": true,
+    "sliding_window_coherence": {
+      "available": false,
+      "mode": "WAVEFORM_NOT_PROVIDED_IN_DB",
+      "windows_sec": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "pair_count": 0,
+      "mean_coherence": null,
+      "max_pair_coherence": null,
+      "local_spike_suppression_ratio": null,
+      "window_scores": {}
+    },
+    "inter_station_coherence": 0.88,
+    "coherence_source": "DB_OAF_SPATIAL_COHERENCE",
+    "dominant_station_fraction": 0.0769,
+    "avg_snr_db": 18.5,
+    "station_entropy": 1.0,
+    "spatiotemporal_models": {
+      "backend": "PYTORCH_CNN_GNN",
+      "cnn_wave_phase_score": 0.204,
+      "cnn_input_basis": "DISTANCE_ORDERED_STATION_PROFILE",
+      "gnn_spatiotemporal_score": 0.2201,
+      "gnn_input_basis": "SPATIAL_GRAPH_13_STATIONS",
+      "combined_confidence": 0.4347
+    },
+    "disturbance_classifier": {
+      "classification": "PRECURSOR_MULTI_STATION_COHERENT",
+      "noise_rejection_passed": true,
+      "diurnal_sq_window_wib": false,
+      "space_weather_storm_flag": false,
+      "rationale": [
+        "Multi-station quorum=13 (>=4) and coherence=0.880 support coherent array response"
+      ]
+    },
+    "claim_boundary": "Supporting analytical enrichment only; frozen LAWS ONNX and M0 (P_peak>=0.75, quorum>=4) remain sovereign."
+  },
+  "station_analyses": [
+    {
+      "station_id": "ALR",
+      "name": "ALR",
+      "region": "BALI_NUSRA",
+      "latitude": -8.14423,
+      "longitude": 124.59,
+      "status": "ACTIVE_PHYSICAL",
+      "is_selected": true,
+      "is_active_physical": true,
+      "distance_km": 2126.712,
+      "distance_vincenty_km": 2129.045,
+      "bearing_deg": 274.9,
+      "activity": 0.22062308,
+      "anomaly_score": 0.22062308,
+      "threshold": 0.3714,
+      "laws_status": "VERIFIED_FROZEN",
+      "stlaf_status": "SUB_THRESHOLD",
+      "weight": 0.2,
+      "p_fused_contribution": 0.0441,
+      "p_peak_contribution": 0.2206,
+      "dca_direction": null,
+      "dca_valid": false,
+      "provenance_source": "anomaly_station_evidence + canonical_station_registry.json"
+    },
+    {
+      "station_id": "AMB",
+      "name": "AMB",
+      "region": "SULAWESI_MALUKU",
+      "latitude": -3.67585,
+      "longitude": 128.111,
+      "status": "ACTIVE_PHYSICAL",
+      "is_selected": true,
+      "is_active_physical": true,
+      "distance_km": 2527.736,
+      "distance_vincenty_km": 2530.439,
+      "bearing_deg": 263.0,
+      "activity": 0.22062308,
+      "anomaly_score": 0.22062308,
+      "threshold": 0.3714,
+      "laws_status": "VERIFIED_FROZEN",
+      "stlaf_status": "SUB_THRESHOLD",
+      "weight": 0.2,
+      "p_fused_contribution": 0.0441,
+      "p_peak_contribution": 0.2206,
+      "dca_direction": null,
+      "dca_valid": false,
+      "provenance_source": "anomaly_station_evidence + canonical_station_registry.json"
+    },
+    {
+      "station_id": "CLP",
+      "name": "CLP",
+      "region": "JAVA",
+      "latitude": -7.7194,
+      "longitude": 109.015,
+      "status": "ACTIVE_PHYSICAL",
+      "is_selected": true,
+      "is_active_physical": true,
+      "distance_km": 435.378,
+      "distance_vincenty_km": 435.397,
+      "bearing_deg": 294.2,
+      "activity": 0.22062308,
+      "anomaly_score": 0.22062308,
+      "threshold": 0.3714,
+      "laws_status": "VERIFIED_FROZEN",
+      "stlaf_status": "SUB_THRESHOLD",
+      "weight": 0.2,
+      "p_fused_contribution": 0.0441,
+      "p_peak_contribution": 0.2206,
+      "dca_direction": null,
+      "dca_valid": false,
+      "provenance_source": "anomaly_station_evidence + canonical_station_registry.json"
+    },
+    {
+      "station_id": "GTO",
+      "name": "GTO",
+      "region": "SULAWESI_MALUKU",
+      "latitude": 0.55597,
+      "longitude": 123.141,
+      "status": "ACTIVE_PHYSICAL",
+      "is_selected": true,
+      "is_active_physical": true,
+      "distance_km": 2101.437,
+      "distance_vincenty_km": 2102.078,
+      "bearing_deg": 249.1,
+      "activity": 0.22062308,
+      "anomaly_score": 0.22062308,
+      "threshold": 0.3714,
+      "laws_status": "VERIFIED_FROZEN",
+      "stlaf_status": "SUB_THRESHOLD",
+      "weight": 0.2,
+      "p_fused_contribution": 0.0441,
+      "p_peak_contribution": 0.2206,
+      "dca_direction": null,
+      "dca_valid": false,
+      "provenance_source": "anomaly_station_evidence + canonical_station_registry.json"
+    },
+    {
+      "station_id": "KPY",
+      "name": "KPY",
+      "region": "SUMATRA",
+      "latitude": -3.67999,
+      "longitude": 102.582,
+      "status": "FORENSIC_CONTROL_NON_ACTIVE",
+      "is_selected": false,
+      "is_active_physical": false,
+      "distance_km": 414.229,
+      "distance_vincenty_km": 413.541,
+      "bearing_deg": 130.7,
+      "activity": null,
+      "anomaly_score": null,
+      "threshold": 0.3714,
+      "laws_status": "NON_ACTIVE_CONTROL",
+      "stlaf_status": "BELUM_TERSEDIA",
+      "weight": 0.1,
+      "p_fused_contribution": 0.0,
+      "p_peak_contribution": 0.0,
+      "dca_direction": null,
+      "dca_valid": false,
+      "provenance_source": "canonical_station_registry.json"
+    },
+    {
+      "station_id": "LPS",
+      "name": "LPS",
+      "region": "SUMATRA",
+      "latitude": -5.7887,
+      "longitude": 105.583,
+      "status": "ACTIVE_PHYSICAL",
+      "is_selected": true,
+      "is_active_physical": true,
+      "distance_km": 39.074,
+      "distance_vincenty_km": 38.913,
+      "bearing_deg": 206.9,
+      "activity": 0.22062308,
+      "anomaly_score": 0.22062308,
+      "threshold": 0.3714,
+      "laws_status": "VERIFIED_FROZEN",
+      "stlaf_status": "SUB_THRESHOLD",
+      "weight": 0.2,
+      "p_fused_contribution": 0.0441,
+      "p_peak_contribution": 0.2206,
+      "dca_direction": "SW",
+      "dca_valid": true,
+      "provenance_source": "anomaly_station_evidence + canonical_station_registry.json"
+    },
+    {
+      "station_id": "LUT",
+      "name": "LUT",
+      "region": "BALI_NUSRA",
+      "latitude": -8.21959,
+      "longitude": 116.407,
+      "status": "ACTIVE_PHYSICAL",
+      "is_selected": true,
+      "is_active_physical": true,
+      "distance_km": 1234.403,
+      "distance_vincenty_km": 1235.555,
+      "bearing_deg": 280.3,
+      "activity": 0.22062308,
+      "anomaly_score": 0.22062308,
+      "threshold": 0.3714,
+      "laws_status": "VERIFIED_FROZEN",
+      "stlaf_status": "SUB_THRESHOLD",
+      "weight": 0.2,
+      "p_fused_contribution": 0.0441,
+      "p_peak_contribution": 0.2206,
+      "dca_direction": null,
+      "dca_valid": false,
+      "provenance_source": "anomaly_station_evidence + canonical_station_registry.json"
+    },
+    {
+      "station_id": "LWK",
+      "name": "LWK",
+      "region": "SULAWESI_MALUKU",
+      "latitude": -1.00019,
+      "longitude": 122.784,
+      "status": "ACTIVE_PHYSICAL",
+      "is_selected": true,
+      "is_active_physical": true,
+      "distance_km": 2007.882,
+      "distance_vincenty_km": 2009.095,
+      "bearing_deg": 253.2,
+      "activity": 0.22062308,
+      "anomaly_score": 0.22062308,
+      "threshold": 0.3714,
+      "laws_status": "VERIFIED_FROZEN",
+      "stlaf_status": "SUB_THRESHOLD",
+      "weight": 0.2,
+      "p_fused_contribution": 0.0441,
+      "p_peak_contribution": 0.2206,
+      "dca_direction": null,
+      "dca_valid": false,
+      "provenance_source": "anomaly_station_evidence + canonical_station_registry.json"
+    },
+    {
+      "station_id": "MLB",
+      "name": "MLB",
+      "region": "SUMATRA",
+      "latitude": 4.04902,
+      "longitude": 96.2477,
+      "status": "ACTIVE_PHYSICAL",
+      "is_selected": true,
+      "is_active_physical": true,
+      "distance_km": 1520.493,
+      "distance_vincenty_km": 1516.621,
+      "bearing_deg": 137.9,
+      "activity": 0.22062308,
+      "anomaly_score": 0.22062308,
+      "threshold": 0.3714,
+      "laws_status": "VERIFIED_FROZEN",
+      "stlaf_status": "SUB_THRESHOLD",
+      "weight": 0.2,
+      "p_fused_contribution": 0.0441,
+      "p_peak_contribution": 0.2206,
+      "dca_direction": null,
+      "dca_valid": false,
+      "provenance_source": "anomaly_station_evidence + canonical_station_registry.json"
+    },
+    {
+      "station_id": "PLU",
+      "name": "PLU",
+      "region": "SULAWESI_MALUKU",
+      "latitude": -0.62027,
+      "longitude": 119.859,
+      "status": "ACTIVE_PHYSICAL",
+      "is_selected": true,
+      "is_active_physical": true,
+      "distance_km": 1713.871,
+      "distance_vincenty_km": 1714.372,
+      "bearing_deg": 248.9,
+      "activity": 0.22062308,
+      "anomaly_score": 0.22062308,
+      "threshold": 0.3714,
+      "laws_status": "VERIFIED_FROZEN",
+      "stlaf_status": "SUB_THRESHOLD",
+      "weight": 0.2,
+      "p_fused_contribution": 0.0441,
+      "p_peak_contribution": 0.2206,
+      "dca_direction": null,
+      "dca_valid": false,
+      "provenance_source": "anomaly_station_evidence + canonical_station_registry.json"
+    },
+    {
+      "station_id": "SKB",
+      "name": "SKB",
+      "region": "JAVA",
+      "latitude": -7.07442,
+      "longitude": 106.531,
+      "status": "ACTIVE_PHYSICAL",
+      "is_selected": true,
+      "is_active_physical": true,
+      "distance_km": 163.312,
+      "distance_vincenty_km": 163.029,
+      "bearing_deg": 311.4,
+      "activity": 0.22062308,
+      "anomaly_score": 0.22062308,
+      "threshold": 0.3714,
+      "laws_status": "VERIFIED_FROZEN",
+      "stlaf_status": "SUB_THRESHOLD",
+      "weight": 0.2,
+      "p_fused_contribution": 0.0441,
+      "p_peak_contribution": 0.2206,
+      "dca_direction": "SW",
+      "dca_valid": true,
+      "provenance_source": "anomaly_station_evidence + canonical_station_registry.json"
+    },
+    {
+      "station_id": "SRG",
+      "name": "SRG",
+      "region": "JAVA",
+      "latitude": -6.17132,
+      "longitude": 106.051,
+      "status": "FORENSIC_CONTROL_NON_ACTIVE",
+      "is_selected": false,
+      "is_active_physical": false,
+      "distance_km": 69.857,
+      "distance_vincenty_km": 69.932,
+      "bearing_deg": 276.3,
+      "activity": 0.15,
+      "anomaly_score": 0.12,
+      "threshold": 0.3714,
+      "laws_status": "NON_ACTIVE_CONTROL",
+      "stlaf_status": "SUB_THRESHOLD",
+      "weight": 0.0,
+      "p_fused_contribution": 0.0,
+      "p_peak_contribution": 0.12,
+      "dca_direction": null,
+      "dca_valid": false,
+      "provenance_source": "canonical_station_registry.json"
+    },
+    {
+      "station_id": "TNT",
+      "name": "TNT",
+      "region": "SULAWESI_MALUKU",
+      "latitude": 0.81257,
+      "longitude": 127.367,
+      "status": "ACTIVE_PHYSICAL",
+      "is_selected": true,
+      "is_active_physical": true,
+      "distance_km": 2554.397,
+      "distance_vincenty_km": 2555.746,
+      "bearing_deg": 252.2,
+      "activity": 0.22062308,
+      "anomaly_score": 0.22062308,
+      "threshold": 0.3714,
+      "laws_status": "VERIFIED_FROZEN",
+      "stlaf_status": "SUB_THRESHOLD",
+      "weight": 0.2,
+      "p_fused_contribution": 0.0441,
+      "p_peak_contribution": 0.2206,
+      "dca_direction": null,
+      "dca_valid": false,
+      "provenance_source": "anomaly_station_evidence + canonical_station_registry.json"
+    },
+    {
+      "station_id": "TRT",
+      "name": "TRT",
+      "region": "JAVA",
+      "latitude": -7.70543,
+      "longitude": 112.635,
+      "status": "ACTIVE_PHYSICAL",
+      "is_selected": true,
+      "is_active_physical": true,
+      "distance_km": 815.81,
+      "distance_vincenty_km": 816.507,
+      "bearing_deg": 282.2,
+      "activity": 0.22062308,
+      "anomaly_score": 0.22062308,
+      "threshold": 0.3714,
+      "laws_status": "VERIFIED_FROZEN",
+      "stlaf_status": "SUB_THRESHOLD",
+      "weight": 0.2,
+      "p_fused_contribution": 0.0441,
+      "p_peak_contribution": 0.2206,
+      "dca_direction": null,
+      "dca_valid": false,
+      "provenance_source": "anomaly_station_evidence + canonical_station_registry.json"
+    },
+    {
+      "station_id": "YOG",
+      "name": "YOG",
+      "region": "JAVA",
+      "latitude": -7.73119,
+      "longitude": 110.354,
+      "status": "ACTIVE_PHYSICAL",
+      "is_selected": true,
+      "is_active_physical": true,
+      "distance_km": 573.646,
+      "distance_vincenty_km": 573.94,
+      "bearing_deg": 288.1,
+      "activity": 0.22062308,
+      "anomaly_score": 0.22062308,
+      "threshold": 0.3714,
+      "laws_status": "VERIFIED_FROZEN",
+      "stlaf_status": "SUB_THRESHOLD",
+      "weight": 0.2,
+      "p_fused_contribution": 0.0441,
+      "p_peak_contribution": 0.2206,
+      "dca_direction": null,
+      "dca_valid": false,
+      "provenance_source": "anomaly_station_evidence + canonical_station_registry.json"
+    }
+  ],
+  "ground_truth": {
+    "matched": false,
+    "status": "NOT_AVAILABLE",
+    "message": "No official spatio-temporal ground truth linkage found in production database.",
+    "lineage": "NONE"
+  },
+  "stages": [
+    {
+      "stage": "RAW",
+      "status": "AVAILABLE",
+      "source": "telemetry_1hz",
+      "value_summary": {
+        "sampling_rate": "1 Hz",
+        "channels": [
+          "H",
+          "D",
+          "Z"
+        ]
+      }
+    },
+    {
+      "stage": "PREPROCESSING",
+      "status": "AVAILABLE",
+      "source": "preprocessing_pipeline",
+      "value_summary": {
+        "ulf_band": "0.001\u20130.1 Hz",
+        "filter": "Bandpass Butterworth 4th",
+        "snr_db": 18.5
+      }
+    },
+    {
+      "stage": "LAWS",
+      "status": "VERIFIED_FROZEN",
+      "source": "laws-v9.5-champion.onnx",
+      "value_summary": {
+        "hash": "57085b6850a87d74361177d1142e3d4f6865d5c835e27b9e9776292e7b8da818",
+        "input_shape": [
+          1,
+          3,
+          128,
+          1440
+        ],
+        "latent_dim": 128
+      }
+    },
+    {
+      "stage": "ST_LAF",
+      "status": "VERIFIED_FROZEN",
+      "source": "station_activity.py",
+      "value_summary": {
+        "hash": "4b28193b21be66745344f1d1cbd10258fcc079996b811432cd2ee61db52389e9",
+        "formula": "activity = std(v)*250",
+        "threshold": 0.3714
+      }
+    },
+    {
+      "stage": "STATION_EVIDENCE",
+      "status": "COMPLETE",
+      "source": "anomaly_station_evidence",
+      "value_summary": {
+        "stations_evaluated": 15,
+        "db_station_rows": 13,
+        "quorum": 13,
+        "quorum_met": true
+      }
+    },
+    {
+      "stage": "FUSION",
+      "status": "COMPLETE",
+      "source": "fused_events",
+      "value_summary": {
+        "p_fused": 0.220623,
+        "p_peak": 0.253717,
+        "quorum": 13,
+        "coherence": 0.88
+      }
+    },
+    {
+      "stage": "M0",
+      "status": "WATCH",
+      "source": "m0_production_authority",
+      "value_summary": {
+        "authority": "SOLE_WARNING_AUTHORITY",
+        "watch_gate": true,
+        "formal_gate": false,
+        "quorum_threshold": 4,
+        "reason": "P_peak < 0.75 or Quorum < 4"
+      }
+    },
+    {
+      "stage": "OAF",
+      "status": "SHADOW_ANALYTICAL_ONLY",
+      "source": "oaf_evidence",
+      "value_summary": {
+        "mode": "SHADOW_ONLY",
+        "authority": "ZERO",
+        "trigger": false,
+        "observability": 0.5312729744951437,
+        "spatial_coherence": 0.88
+      }
+    },
+    {
+      "stage": "DCA",
+      "status": "DIRECTIONAL_RESPONSE",
+      "source": "anomaly_registry/oaf_evidence",
+      "value_summary": {
+        "consensus": "NE",
+        "spread_deg": 124.5,
+        "claim_boundary": "Direction is telluric polarization, NOT guaranteed epicenter azimuth."
+      }
+    },
+    {
+      "stage": "BAYESIAN",
+      "status": "AVAILABLE",
+      "source": "BMKG_SEISMICITY_KDE_V1",
+      "value_summary": {
+        "prior_id": "BMKG_SEISMICITY_KDE_V1",
+        "priors_hash": "2dfd6133086a93f322db1a396fe1566d1771e4a5bed972ad5090db8b1ad89015",
+        "evidence_score": 0.6762
+      }
+    },
+    {
+      "stage": "TEMPORAL",
+      "status": "PASS",
+      "source": "temporal_trace",
+      "value_summary": {
+        "lookahead_check": "PASS",
+        "observation_start": "2026-09-05T23:59:23.808825+07:00",
+        "anomaly_time": "2026-09-05T23:59:23.808825+07:00"
+      }
+    },
+    {
+      "stage": "GROUND_TRUTH",
+      "status": "NOT_AVAILABLE",
+      "source": "warning_ground_truth_matches",
+      "value_summary": {
+        "matched": false,
+        "status": "NOT_AVAILABLE",
+        "message": "No official spatio-temporal ground truth linkage found in production database.",
+        "lineage": "NONE"
+      }
+    },
+    {
+      "stage": "GIS",
+      "status": "LEAFLET_CANONICAL",
+      "source": "canonical_station_registry.json",
+      "value_summary": {
+        "registry_hash": "a5c7fdc56608527c446b16844b5afcc261dec8284d6cd4611d3c5fef65ed3324",
+        "crs": "EPSG:4326 (WGS-84)",
+        "rings_km": [
+          100,
+          250,
+          500
+        ]
+      }
+    },
+    {
+      "stage": "VERDICT",
+      "status": "ANALYTICAL_WATCH",
+      "source": "verdict_engine",
+      "value_summary": {
+        "verdict": "ANALYTICAL_WATCH",
+        "disturbance_class": "PRECURSOR_MULTI_STATION_COHERENT"
+      }
+    }
+  ],
+  "counterfactual": {
+    "status": "AVAILABLE",
+    "baseline": {
+      "p_peak": 0.253717,
+      "p_fused": 0.220623,
+      "m0_status": "WATCH"
+    },
+    "without_skb": {
+      "p_peak": 0.223271,
+      "p_fused": 0.18753,
+      "m0_change": "NO (Remains WATCH)"
+    },
+    "without_lps": {
+      "p_peak": 0.182676,
+      "p_fused": 0.165467,
+      "m0_change": "NO (Remains WATCH)"
+    },
+    "claim_boundary": "Audited downstream counterfactual from existing evidence; zero recomputation of core weights."
+  },
+  "verdict": {
+    "verdict": "ANALYTICAL_WATCH",
+    "m0_authority": "SOLE_PRODUCTION_AUTHORITY",
+    "oaf_authority": "SHADOW_ONLY (ZERO WARNING AUTHORITY)",
+    "claim_boundary": "Decision-support evidence; does NOT constitute deterministic prediction."
+  },
+  "provenance": {
+    "laws_sha256": "57085b6850a87d74361177d1142e3d4f6865d5c835e27b9e9776292e7b8da818",
+    "stlaf_sha256": "4b28193b21be66745344f1d1cbd10258fcc079996b811432cd2ee61db52389e9",
+    "station_registry_sha256": "a5c7fdc56608527c446b16844b5afcc261dec8284d6cd4611d3c5fef65ed3324",
+    "station_registry_hash": "a5c7fdc56608527c446b16844b5afcc261dec8284d6cd4611d3c5fef65ed3324",
+    "priors_sha256": "2dfd6133086a93f322db1a396fe1566d1771e4a5bed972ad5090db8b1ad89015",
+    "registry_valid": true,
+    "analysis_version": "PIMES_V9.5-R_CASE_ANALYSIS_V2_READONLY",
+    "active_physical_stations_count": 13,
+    "forensic_controls": [
+      "SRG",
+      "KPY"
+    ]
+  },
+  "timestamp": "2026-12-19T08:13:47.899308+00:00"
+}

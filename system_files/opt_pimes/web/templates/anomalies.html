@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+{% block title %}Canonical Anomaly Registry — PIMES V9.5-R{% endblock %}
+{% block content %}
+<div class="container-fluid px-4 py-3">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h4 class="mb-0 text-white font-weight-bold"><i class="fas fa-microchip text-primary mr-2"></i>Canonical Anomaly Registry</h4>
+            <small class="text-muted">Master Forensic & Operational Anomaly Index — PostgreSQL <code>anomaly_registry</code> (Single Source of Truth)</small>
+        </div>
+        <div>
+            <span class="badge badge-success px-3 py-2"><i class="fas fa-check-circle mr-1"></i>V1 Registry Active</span>
+            <span class="badge badge-dark border border-secondary px-3 py-2 text-warning"><i class="fas fa-shield-alt mr-1"></i>M0 Sole Warning Authority</span>
+        </div>
+    </div>
+
+    <!-- Quick Stat Cards -->
+    <div class="row mb-3" id="stat-cards">
+        <div class="col-md-3">
+            <div class="card bg-dark border-secondary text-white shadow-sm p-3">
+                <small class="text-muted font-weight-bold">TOTAL REGISTERED ANOMALIES</small>
+                <div class="h3 mb-0 text-info font-weight-bold" id="stat-total">501</div>
+                <small class="text-secondary">Indexed operational entities</small>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-dark border-danger text-white shadow-sm p-3">
+                <small class="text-danger font-weight-bold">FORMAL PRODUCTION WARNINGS</small>
+                <div class="h3 mb-0 text-danger font-weight-bold" id="stat-warnings">1</div>
+                <small class="text-danger">WRN-bd794a2e9a (Cianjur M4.3)</small>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-dark border-warning text-white shadow-sm p-3">
+                <small class="text-warning font-weight-bold">M0 WATCH RECORDS</small>
+                <div class="h3 mb-0 text-warning font-weight-bold" id="stat-watch">500</div>
+                <small class="text-secondary">P_fused &ge; 0.20 Informational</small>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-dark border-primary text-white shadow-sm p-3">
+                <small class="text-primary font-weight-bold">SPATIAL COHORT (D &le; 100 km)</small>
+                <div class="h3 mb-0 text-primary font-weight-bold" id="stat-proximal">501</div>
+                <small class="text-secondary">Proximal physical telemetry</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filters & Search Toolbar -->
+    <div class="card bg-dark border-secondary text-white mb-3 shadow-sm">
+        <div class="card-body py-2">
+            <div class="row align-items-center">
+                <div class="col-md-3">
+                    <div class="input-group input-group-sm">
+                        <div class="input-group-prepend"><span class="input-group-text bg-secondary text-white border-0"><i class="fas fa-search"></i></span></div>
+                        <input type="text" id="filter-search" class="form-control bg-dark text-white border-secondary" placeholder="Search Anomaly ID, Warning ID, BMKG ID...">
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <select id="filter-class" class="form-control form-control-sm bg-dark text-white border-secondary">
+                        <option value="">All Primary Classes</option>
+                        <option value="FORMAL_WARNING">FORMAL WARNING</option>
+                        <option value="WATCH">M0 WATCH</option>
+                        <option value="SIGNAL">SIGNAL</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <select id="filter-distance" class="form-control form-control-sm bg-dark text-white border-secondary">
+                        <option value="">All Distances</option>
+                        <option value="100">&le; 100 km</option>
+                        <option value="250">&le; 250 km</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <div class="custom-control custom-checkbox custom-control-inline">
+                        <input type="checkbox" id="chk-formal" class="custom-control-input">
+                        <label class="custom-control-label text-danger font-weight-bold" for="chk-formal">Formal Warnings Only</label>
+                    </div>
+                </div>
+                <div class="col-md-2 text-right">
+                    <button class="btn btn-sm btn-primary" onclick="loadAnomalies()"><i class="fas fa-sync-alt mr-1"></i>Refresh</button>
+                    <a href="/api/v2/anomalies" target="_blank" class="btn btn-sm btn-outline-info ml-1"><i class="fas fa-code mr-1"></i>JSON API</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Anomalies Master Table -->
+    <div class="card bg-dark border-secondary text-white shadow-sm">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-dark table-hover table-striped table-sm mb-0" id="anomalies-table">
+                    <thead class="bg-black text-muted text-uppercase" style="font-size: 0.75rem;">
+                        <tr>
+                            <th>Anomaly ID</th>
+                            <th>Anomaly Time (UTC)</th>
+                            <th>Dmin (km)</th>
+                            <th>Station</th>
+                            <th>ST-LAF Score</th>
+                            <th>P_fused</th>
+                            <th>P_peak</th>
+                            <th>Quorum</th>
+                            <th>M0 Decision</th>
+                            <th>Ground Truth</th>
+                            <th>Classification</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="anomalies-tbody" style="font-size: 0.82rem;">
+                        <tr><td colspan="12" class="text-center py-4 text-muted"><i class="fas fa-spinner fa-spin mr-2"></i>Loading Canonical Anomaly Registry from PostgreSQL...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+async function loadAnomalies() {
+    const tbody = document.getElementById('anomalies-tbody');
+    try {
+        const res = await fetch('/api/v2/anomalies?limit=100');
+        const data = await res.json();
+        const items = data.anomalies || [];
+        
+        if (items.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="12" class="text-center py-3 text-muted">No anomalies match criteria</td></tr>';
+            return;
+        }
+
+        let html = '';
+        items.forEach(item => {
+            const isWarn = item.m0_formal_warning;
+            const rowClass = isWarn ? 'table-danger' : '';
+            const warnBadge = isWarn ? '<span class="badge badge-danger">FORMAL WARNING</span>' : (item.m0_watch ? '<span class="badge badge-warning text-dark">WATCH</span>' : '<span class="badge badge-secondary">SIGNAL</span>');
+            const gtText = item.bmkg_event_id ? `<span class="badge badge-info">${item.bmkg_event_id.substring(0, 16)}</span>` : '<span class="text-muted">NONE</span>';
+            
+            html += `
+            <tr class="${rowClass}">
+                <td class="font-weight-bold font-monospace"><a href="/anomalies/${item.anomaly_id}" class="text-info">${item.anomaly_id}</a></td>
+                <td>${item.anomaly_time ? item.anomaly_time.replace('T', ' ').substring(0, 19) : '-'}</td>
+                <td>${item.nearest_station_distance_km ? parseFloat(item.nearest_station_distance_km).toFixed(1) : '-'}</td>
+                <td><span class="badge badge-dark border border-secondary">${item.nearest_station || 'SKB'}</span></td>
+                <td>${item.stlaf_anomaly_score ? parseFloat(item.stlaf_anomaly_score).toFixed(4) : '-'}</td>
+                <td><b>${item.p_fused ? parseFloat(item.p_fused).toFixed(4) : '-'}</b></td>
+                <td class="${isWarn ? 'text-danger font-weight-bold' : ''}"><b>${item.p_peak ? parseFloat(item.p_peak).toFixed(4) : '-'}</b></td>
+                <td><span class="badge badge-pill ${item.quorum >= 4 ? 'badge-success' : 'badge-secondary'}">${item.quorum}</span></td>
+                <td>${warnBadge}</td>
+                <td>${gtText}</td>
+                <td><small class="badge badge-outline-secondary">${item.primary_class}</small></td>
+                <td><a href="/anomalies/${item.anomaly_id}" class="btn btn-xs btn-outline-info py-0 px-2"><i class="fas fa-eye"></i> Detail</a></td>
+            </tr>
+            `;
+        });
+        tbody.innerHTML = html;
+    } catch (e) {
+        tbody.innerHTML = `<tr><td colspan="12" class="text-center py-3 text-danger">Failed to load anomalies: ${e}</td></tr>`;
+    }
+}
+document.addEventListener('DOMContentLoaded', loadAnomalies);
+</script>
+{% endblock %}

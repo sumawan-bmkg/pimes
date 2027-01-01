@@ -1,0 +1,10 @@
+[Unit]
+Description=PIMES V9.5-R Automated System Health Auditor Timer (15-min Cadence)
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=15min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

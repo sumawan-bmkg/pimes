@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Pipeline Runs{% endblock %}
+{% block content %}
+<div class="disclaimer">{{ disclaimer }}</div>
+<h1 style="font-size:1.5rem;margin-bottom:1rem;">Pipeline Run History</h1>
+<div class="filters">
+  <label>Status:</label><select id="fStatus"><option value="">All</option><option>COMPLETED</option><option>PARTIAL</option><option>FAILED</option><option>RUNNING</option></select>
+  <button class="btn-primary btn" onclick="loadPipeline(1)">Filter</button>
+</div>
+<div id="pipeTable" style="min-height:200px;">Loading…</div>
+<div id="pipePag" class="pagination"></div>
+<div class="data-source"><span>Source: Production PostgreSQL (pocc) — READ-ONLY</span><span id="pipeMeta"></span></div>
+{% endblock %}
+{% block scripts %}
+<script>
+async function loadPipeline(page=1){
+  const st=document.getElementById('fStatus').value;
+  let url='/api/pipeline-runs?page='+page+'&page_size=50';
+  if(st)url+='&status='+st;
+  document.getElementById('pipeTable').innerHTML=PIMES.loadingState();
+  const data=await PIMES.api(url);
+  if(!data||!data.data){document.getElementById('pipeTable').innerHTML=PIMES.emptyState('Unable to load pipeline runs.');return;}
+  if(!data.data.length){document.getElementById('pipeTable').innerHTML=PIMES.emptyState('No pipeline runs match filters.');return;}
+  let h='<div class="table-wrap"><table><thead><tr><th>Run ID</th><th>Status</th><th>Start Time</th><th>End Time</th><th>Duration</th><th>Records</th><th>Errors</th></tr></thead><tbody>';
+  data.data.forEach(p=>{
+    const stCls=p.status==='COMPLETED'?'green':p.status==='FAILED'?'red':p.status==='RUNNING'?'blue':'yellow';
+    let dur='—';
+    if(p.start_time&&p.end_time){
+      const ms=new Date(p.end_time)-new Date(p.start_time);
+      dur=(ms/1000).toFixed(1)+'s';
+    }
+    h+='<tr><td title="'+p.run_id+'">'+PIMES.truncate(p.run_id,16)+'</td>';
+    h+='<td><span class="badge badge-'+stCls+'">'+(p.status||'—')+'</span></td>';
+    h+='<td>'+PIMES.formatDate(p.start_time)+'</td>';
+    h+='<td>'+PIMES.formatDate(p.end_time)+'</td>';
+    h+='<td>'+dur+'</td>';
+    h+='<td>'+(p.records_processed!=null?p.records_processed:'—')+'</td>';
+    h+='<td>'+(p.errors!=null?p.errors:'—')+'</td></tr>';
+  });
+  h+='</tbody></table></div>';
+  document.getElementById('pipeTable').innerHTML=h;
+  PIMES.renderPagination('pipePag',data,loadPipeline);
+  document.getElementById('pipeMeta').textContent='Records: '+data.total+' | Page: '+data.page+'/'+data.total_pages;
+}
+loadPipeline(1);
+</script>
+{% endblock %}

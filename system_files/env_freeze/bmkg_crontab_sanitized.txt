@@ -1,0 +1,2 @@
+0 6 * * * /usr/bin/flock -n /opt/pimes/daily_verification/locks/cron.lock /opt/pimes/laws/runtime/.venv/bin/python /opt/pimes/daily_verification/daily_verifier.py >> /opt/pimes/daily_verification/logs/cron.log 2>&1
+0 23 * * * /opt/pimes/.venv/bin/python /opt/pimes/telegram_outbox_worker.py --enqueue-daily $(date -d yesterday +\%F) # PIMES daily enqueue WIB

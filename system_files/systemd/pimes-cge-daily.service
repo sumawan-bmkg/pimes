@@ -1,0 +1,18 @@
+[Unit]
+Description=PIMES V9.5-R CGE Daily Reporting and Notification Service
+After=network.target postgresql.service pimes-daily-cycle.service
+Wants=postgresql.service
+Documentation=https://pimes.online/cge
+
+[Service]
+Type=oneshot
+User=bmkg
+Group=bmkg
+WorkingDirectory=/opt/pimes
+Environment=PYTHONPATH=/opt/pimes
+ExecStart=/opt/pimes/laws/runtime/.venv/bin/python /opt/pimes/scripts/run_cge_daily_pipeline.py
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

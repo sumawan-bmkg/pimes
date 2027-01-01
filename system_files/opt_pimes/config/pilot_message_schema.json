@@ -1,0 +1,76 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PIMES_Closed_Pilot_Warning_Message_Schema_V1",
+  "type": "object",
+  "required": [
+    "message_id",
+    "model_version",
+    "issue_time_utc",
+    "validity_window_start_utc",
+    "validity_window_end_utc",
+    "operational_status",
+    "anomaly_probability",
+    "laws_magnitude_representation",
+    "spatial_alert_contour",
+    "uncertainty_disclaimer",
+    "authorization_digest"
+  ],
+  "properties": {
+    "message_id": {
+      "type": "string"
+    },
+    "model_version": {
+      "type": "string",
+      "enum": [
+        "PIMES_EEWS_V9.5_optA"
+      ]
+    },
+    "issue_time_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "validity_window_start_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "validity_window_end_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "operational_status": {
+      "type": "string",
+      "enum": [
+        "CLOSED_PILOT_RESTRICTED",
+        "SHADOW_OPERATION"
+      ]
+    },
+    "anomaly_probability": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "laws_magnitude_representation": {
+      "type": "object",
+      "properties": {
+        "q05": {
+          "type": "number"
+        },
+        "q50": {
+          "type": "number"
+        },
+        "q95": {
+          "type": "number"
+        }
+      }
+    },
+    "spatial_alert_contour": {
+      "type": "string"
+    },
+    "uncertainty_disclaimer": {
+      "type": "string"
+    },
+    "authorization_digest": {
+      "type": "string"
+    }
+  }
+}

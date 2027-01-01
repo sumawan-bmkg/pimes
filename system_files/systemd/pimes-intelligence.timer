@@ -1,0 +1,10 @@
+[Unit]
+Description=PIMES LAWS + ST-LAF Production Intelligence Timer (Every 10 Minutes)
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=10min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

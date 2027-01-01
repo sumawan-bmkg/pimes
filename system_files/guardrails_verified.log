@@ -1,0 +1,5 @@
+timestamp_utc: 2027-01-01T08:43:13Z
+notification_dispatcher_L48:             payload = {"chat_id": channel_id, "text": tg_text, "parse_mode": "HTML"}
+/opt/pimes/web/case_analysis_engine.py:18:M0_QUORUM_THRESHOLD = 4
+/opt/pimes/web/spatiotemporal_coherence.py:25:M0_QUORUM_THRESHOLD = 4
+systemd_unit_count: 35

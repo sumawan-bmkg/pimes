@@ -1,0 +1,32 @@
+[Unit]
+Description=PIMES Telegram Transactional Outbox Worker — BMKG PIMES V9.5-R
+Documentation=https://bmkg.go.id/pimes
+After=network-online.target postgresql.service
+Wants=network-online.target
+StartLimitIntervalSec=120
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=bmkg
+Group=bmkg
+WorkingDirectory=/opt/pimes
+ExecStart=/usr/bin/python3 /opt/pimes/telegram_outbox_worker.py --daemon --interval 10
+Restart=always
+RestartSec=5s
+
+EnvironmentFile=/opt/pimes/.env
+
+# Security hardening
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/pimes
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=pimes-telegram-worker
+
+[Install]
+WantedBy=multi-user.target

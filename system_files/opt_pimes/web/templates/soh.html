@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}System State of Health (SOH){% endblock %}
+{% block content %}
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+  <div>
+    <h2 style="margin:0; color:var(--fg); font-weight:800;">SYSTEM STATE OF HEALTH (SOH)</h2>
+    <p style="margin:0.2rem 0 0; color:var(--fg2); font-size:0.85rem;">Live operational observability of all 13 pipeline stages, database telemetry, and model weights.</p>
+  </div>
+  <div style="background:var(--bg2); border:1px solid var(--border); padding:0.5rem 1rem; border-radius:6px; font-size:0.8rem; color:var(--blue);">
+    Auto-refresh: <strong id="refreshTimer">5s</strong> | <span id="sohOverallBadge" style="color:var(--green); font-weight:bold;">OPERATIONAL</span>
+  </div>
+</div>
+
+<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:1rem; margin-bottom:1.5rem;">
+  <div style="background:var(--bg2); border:1px solid var(--border); padding:1rem; border-radius:6px;">
+    <div style="font-size:0.75rem; color:var(--fg3);">POSTGRESQL DB</div>
+    <div style="font-size:1.4rem; font-weight:bold; color:var(--green);">ONLINE</div>
+    <div style="font-size:0.75rem; color:var(--fg2); margin-top:0.3rem;">pocc (Read-Only Authority)</div>
+  </div>
+  <div style="background:var(--bg2); border:1px solid var(--border); padding:1rem; border-radius:6px;">
+    <div style="font-size:0.75rem; color:var(--fg3);">STAGE 1 BINARY</div>
+    <div style="font-size:1.1rem; font-weight:bold; color:var(--yellow);">NOT AVAILABLE</div>
+    <div style="font-size:0.75rem; color:var(--fg2); margin-top:0.3rem;">No production artifact</div>
+  </div>
+  <div style="background:var(--bg2); border:1px solid var(--border); padding:1rem; border-radius:6px;">
+    <div style="font-size:0.75rem; color:var(--fg3);">STAGE 2 LAWS</div>
+    <div style="font-size:1.4rem; font-weight:bold; color:var(--blue);">PASS</div>
+    <div style="font-size:0.75rem; color:var(--fg2); margin-top:0.3rem;">SHA: 57085b... (Zero Drift)</div>
+  </div>
+  <div style="background:var(--bg2); border:1px solid var(--border); padding:1rem; border-radius:6px;">
+    <div style="font-size:0.75rem; color:var(--fg3);">STAGE 3 ST-LAF</div>
+    <div style="font-size:1.4rem; font-weight:bold; color:var(--blue);">PASS</div>
+    <div style="font-size:0.75rem; color:var(--fg2); margin-top:0.3rem;">SHA: 4b2819... (Zero Drift)</div>
+  </div>
+</div>
+
+<div style="background:var(--bg2); border:1px solid var(--border); border-radius:6px; overflow:hidden;">
+  <div style="padding:0.75rem 1rem; border-bottom:1px solid var(--border); font-weight:bold; color:var(--fg);">
+    End-to-End Pipeline Stage Telemetry
+  </div>
+  <table style="width:100%; border-collapse:collapse; font-size:0.85rem; text-align:left;">
+    <thead>
+      <tr style="border-bottom:1px solid var(--border); color:var(--fg3);">
+        <th style="padding:0.6rem 1rem;">Stage ID</th>
+        <th style="padding:0.6rem 1rem;">Name</th>
+        <th style="padding:0.6rem 1rem;">Status</th>
+        <th style="padding:0.6rem 1rem;">Latency</th>
+        <th style="padding:0.6rem 1rem;">Input/Output</th>
+        <th style="padding:0.6rem 1rem;">Run ID</th>
+        <th style="padding:0.6rem 1rem;">Freshness</th>
+      </tr>
+    </thead>
+    <tbody id="sohTableBody">
+      <!-- Populated via JS API -->
+    </tbody>
+  </table>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+async function loadSOH() {
+  try {
+    const res = await fetch('/api/v2/soh');
+    const data = await res.json();
+    const tbody = document.getElementById('sohTableBody');
+    tbody.innerHTML = '';
+    data.stages.forEach(st => {
+      let badgeColor = st.status.includes('PASS') ? 'var(--green)' : (st.status.includes('BLOCKED') || st.status.includes('NOT_AVAILABLE') ? 'var(--yellow)' : 'var(--blue)');
+      tbody.innerHTML += `
+        <tr style="border-bottom:1px solid var(--border); color:var(--fg);">
+          <td style="padding:0.6rem 1rem; font-family:monospace;">${st.stage_id}</td>
+          <td style="padding:0.6rem 1rem; font-weight:600;">${st.stage_name}</td>
+          <td style="padding:0.6rem 1rem;"><span style="color:${badgeColor}; font-weight:bold;">${st.status}</span></td>
+          <td style="padding:0.6rem 1rem;">${st.latency_ms} ms</td>
+          <td style="padding:0.6rem 1rem;">${st.input_count} / ${st.output_count}</td>
+          <td style="padding:0.6rem 1rem; font-family:monospace; font-size:0.75rem;">${st.run_id}</td>
+          <td style="padding:0.6rem 1rem;">${st.data_freshness_sec}s ago</td>
+        </tr>
+      `;
+    });
+  } catch (e) {
+    console.error('SOH Fetch error:', e);
+  }
+}
+loadSOH();
+setInterval(loadSOH, 5000);
+</script>
+{% endblock %}

@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PIMES_Public_Warning_Message_Schema_V1",
+  "type": "object",
+  "required": [
+    "message_id",
+    "decision_id",
+    "issue_time_utc",
+    "model_status",
+    "anomaly_status",
+    "confidence_class",
+    "probability",
+    "LAWS_quantile_range",
+    "station_coverage",
+    "active_stations",
+    "data_quality",
+    "ST_LAF_zone",
+    "geographic_uncertainty",
+    "validity_window",
+    "model_version",
+    "checkpoint_hash",
+    "disclaimer_version",
+    "authorization_state"
+  ]
+}

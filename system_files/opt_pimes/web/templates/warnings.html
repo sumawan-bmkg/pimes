@@ -1,0 +1,516 @@
+{% extends "base.html" %}
+{% block title %}Warning Intelligence Center{% endblock %}
+{% block content %}
+<!-- Header -->
+<div class="card-header" style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
+  <div>
+    <h1 style="font-size:1.5rem; margin:0 0 0.2rem 0; font-weight:800; letter-spacing:-0.02em;">WARNING INTELLIGENCE CENTER</h1>
+    <p style="color:var(--fg3); font-size:0.82rem; margin:0;">Full Historical Anomaly Monitoring, Backfill Verification & Evidence-Based Decision Support</p>
+  </div>
+  <div style="display:flex; gap:0.5rem; align-items:center;">
+    <button class="btn btn-primary btn-sm" onclick="exportData('csv')">Export CSV</button>
+    <button class="btn btn-sm" onclick="exportData('json')">Export JSON</button>
+    <button class="btn btn-sm" onclick="resetFilters()">Reset Filter</button>
+  </div>
+</div>
+
+<!-- Top KPI Cards -->
+<div class="grid grid-4" style="margin-bottom:1.5rem;" id="kpiContainer">
+  <div class="card" style="cursor:pointer;" onclick="quickFilterSource('ALL')">
+    <div class="card-title">Total Fused Events</div>
+    <div class="card-value purple" id="kpiTotalEvents">—</div>
+    <div style="font-size:0.7rem; color:var(--fg3);">All Database Records</div>
+  </div>
+  <div class="card" style="cursor:pointer;" onclick="quickFilterSource('REALTIME')">
+    <div class="card-title">Realtime Cycles</div>
+    <div class="card-value green" id="kpiRealtime">—</div>
+    <div style="font-size:0.7rem; color:var(--fg3);">Active Daemon Executions</div>
+  </div>
+  <div class="card" style="cursor:pointer;" onclick="quickFilterSource('BACKFILL')">
+    <div class="card-title">Backfill Cycles</div>
+    <div class="card-value blue" id="kpiBackfill">—</div>
+    <div style="font-size:0.7rem; color:var(--fg3);">Historical SCN Ingestions</div>
+  </div>
+  <div class="card">
+    <div class="card-title">Historical Date Coverage</div>
+    <div class="card-value yellow" style="font-size:0.95rem; margin:0.3rem 0;" id="kpiDateCoverage">Loading...</div>
+    <div style="font-size:0.7rem; color:var(--fg3);">13 Unique Active Stations</div>
+  </div>
+</div>
+
+<!-- Interactive Filter Toolbar -->
+<div class="card" style="margin-bottom:1.5rem; background:var(--bg2);">
+  <div style="font-weight:700; font-size:0.85rem; color:var(--fg); margin-bottom:0.75rem; display:flex; align-items:center; justify-content:space-between;">
+    <span>SEARCH & MULTI-DIMENSIONAL FILTERS</span>
+    <span id="activeFilterBadge" class="badge badge-blue">ALL DATA</span>
+  </div>
+  
+  <div class="grid grid-4" style="gap:0.75rem; margin-bottom:0.75rem;">
+    <div>
+      <label style="font-size:0.72rem; color:var(--fg3); font-weight:600;">FROM DATE (WIB)</label>
+      <input type="date" id="filterFromDate" class="input" style="width:100%; background:var(--bg); color:var(--fg); border:1px solid var(--border); padding:0.4rem 0.6rem; border-radius:4px; font-size:0.8rem;">
+    </div>
+    <div>
+      <label style="font-size:0.72rem; color:var(--fg3); font-weight:600;">TO DATE (WIB)</label>
+      <input type="date" id="filterToDate" class="input" style="width:100%; background:var(--bg); color:var(--fg); border:1px solid var(--border); padding:0.4rem 0.6rem; border-radius:4px; font-size:0.8rem;">
+    </div>
+    <div>
+      <label style="font-size:0.72rem; color:var(--fg3); font-weight:600;">STATION SELECTOR</label>
+      <select id="filterStation" style="width:100%; background:var(--bg); color:var(--fg); border:1px solid var(--border); padding:0.4rem 0.6rem; border-radius:4px; font-size:0.8rem;">
+        <option value="ALL">ALL STATIONS (24 BMKG)</option>
+        <option value="ALR">ALR — Alor</option>
+        <option value="AMB">AMB — Ambon</option>
+        <option value="CLP">CLP — Cilacap</option>
+        <option value="GSI">GSI — Gunungsitoli</option>
+        <option value="GTO">GTO — Gorontalo</option>
+        <option value="JYP">JYP — Jayapura</option>
+        <option value="KPY">KPY — Kepahiang</option>
+        <option value="LPS">LPS — Lampung Selatan</option>
+        <option value="LUT">LUT — Lombok Utara</option>
+        <option value="LWA">LWA — Liwa</option>
+        <option value="LWK">LWK — Luwuk</option>
+        <option value="MLB">MLB — Meulaboh</option>
+        <option value="PLU">PLU — Palu</option>
+        <option value="SBG">SBG — Sabang</option>
+        <option value="SCN">SCN — Sicincin</option>
+        <option value="SKB">SKB — Sukabumi</option>
+        <option value="SMI">SMI — Saumlaki</option>
+        <option value="SRG">SRG — Serang</option>
+        <option value="SRO">SRO — Sorong</option>
+        <option value="TND">TND — Tondano</option>
+        <option value="TNT">TNT — Ternate</option>
+        <option value="TRD">TRD — Tanjung Redeb</option>
+        <option value="TRT">TRT — Tretes</option>
+        <option value="YOG">YOG — Yogyakarta</option>
+      </select>
+    </div>
+    <div>
+      <label style="font-size:0.72rem; color:var(--fg3); font-weight:600;">SOURCE CLASSIFICATION</label>
+      <select id="filterSource" style="width:100%; background:var(--bg); color:var(--fg); border:1px solid var(--border); padding:0.4rem 0.6rem; border-radius:4px; font-size:0.8rem;">
+        <option value="ALL">ALL SOURCES</option>
+        <option value="REALTIME">REALTIME (Autonomous Daemon)</option>
+        <option value="BACKFILL">BACKFILL (Historical Ingestion)</option>
+        <option value="HISTORICAL">HISTORICAL (Baseline)</option>
+      </select>
+    </div>
+  </div>
+  
+  <!-- Quick Date Presets -->
+  <div style="display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center; margin-top:0.5rem;">
+    <span style="font-size:0.72rem; color:var(--fg3); font-weight:600;">PRESETS:</span>
+    <button class="btn btn-sm" onclick="setPreset('today')">Today</button>
+    <button class="btn btn-sm" onclick="setPreset('yesterday')">Yesterday</button>
+    <button class="btn btn-sm" onclick="setPreset('7d')">Last 7 Days</button>
+    <button class="btn btn-sm" onclick="setPreset('30d')">Last 30 Days</button>
+    <button class="btn btn-sm" onclick="setPreset('90d')">Last 90 Days</button>
+    <button class="btn btn-sm" onclick="setPreset('all')">All Historical Data</button>
+    <button class="btn btn-primary btn-sm" style="margin-left:auto;" onclick="applyFilters()">Apply Filters</button>
+  </div>
+</div>
+
+<!-- Calendar Heatmap & Station Matrix Section -->
+<div class="grid grid-2" style="margin-bottom:1.5rem;">
+  <div class="card">
+    <div class="card-header"><div class="card-title">Daily Anomaly Event Frequency</div><span class="badge badge-green">LIVE AGGREGATION</span></div>
+    <div id="heatmapContainer" style="display:flex; flex-wrap:wrap; gap:0.3rem; padding:0.5rem 0; min-height:80px; align-items:center;">
+      <span style="color:var(--fg3); font-size:0.8rem;">Loading calendar frequency...</span>
+    </div>
+    <div style="font-size:0.7rem; color:var(--fg3); margin-top:0.4rem;">Click any date box to filter Warning Center to that specific observation day.</div>
+  </div>
+  
+  <div class="card">
+    <div class="card-header"><div class="card-title">Station Observational Activity Matrix</div><span class="badge badge-blue">PREDICTIONS</span></div>
+    <div id="matrixContainer" style="max-height:160px; overflow-y:auto; font-size:0.75rem; color:var(--fg2);">
+      Loading station matrix...
+    </div>
+    <div style="font-size:0.7rem; color:var(--fg3); margin-top:0.4rem;">Shows anomaly probability distribution per active physical station.</div>
+  </div>
+</div>
+
+<!-- Main Warnings & Fused Events Table -->
+<div class="card" style="margin-bottom:1.5rem;">
+  <div class="card-header" style="display:flex; justify-content:space-between; align-items:center;">
+    <div class="card-title">Warning & Fused Anomaly Records</div>
+    <div style="display:flex; align-items:center; gap:0.5rem; font-size:0.8rem;">
+      <span>Page Size:</span>
+      <select id="pageSizeSelect" onchange="changePageSize(this.value)" style="background:var(--bg); color:var(--fg); border:1px solid var(--border); border-radius:4px; padding:2px 5px;">
+        <option value="25">25</option>
+        <option value="50">50</option>
+        <option value="100">100</option>
+      </select>
+    </div>
+  </div>
+  
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="cursor:pointer;" onclick="sortBy('event_id')">Event / Warning ID ⬍</th>
+          <th style="cursor:pointer;" onclick="sortBy('created_at')">Timestamp (WIB) ⬍</th>
+          <th>Source</th>
+          <th>Status</th>
+          <th style="cursor:pointer;" onclick="sortBy('probability')">Fused Probability ⬍</th>
+          <th style="cursor:pointer;" onclick="sortBy('n_stations')">Stations ⬍</th>
+          <th>Participating Stations</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="warningsTableBody">
+        <tr><td colspan="8" style="text-align:center; padding:2rem;">Loading warning records from PostgreSQL...</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  <!-- Pagination Controls -->
+  <div style="display:flex; justify-content:space-between; align-items:center; padding:0.75rem 0; border-top:1px solid var(--border); margin-top:0.5rem; font-size:0.8rem;">
+    <div id="pageInfoText" style="color:var(--fg2);">Showing page 1 of 1</div>
+    <div style="display:flex; gap:0.4rem;">
+      <button class="btn btn-sm" id="btnPrevPage" onclick="changePage(-1)">← Previous</button>
+      <button class="btn btn-sm" id="btnNextPage" onclick="changePage(1)">Next →</button>
+    </div>
+  </div>
+</div>
+
+<!-- Warning Dossier Modal -->
+<div id="dossierModal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.7); z-index:3000; align-items:center; justify-content:center;">
+  <div style="background:var(--bg); border:1px solid var(--border); border-radius:8px; width:90%; max-width:960px; max-height:85vh; overflow-y:auto; padding:1.5rem; position:relative;">
+    <button onclick="closeDossierModal()" style="position:absolute; top:1rem; right:1rem; background:none; border:none; color:var(--fg2); font-size:1.4rem; cursor:pointer;">×</button>
+    <h3 id="dossierTitle" style="margin-top:0; color:var(--purple);">Warning Evidence Dossier</h3>
+    <div id="dossierContent">Loading evidence dossier...</div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let currentPage = 1;
+let pageSize = 25;
+let currentSort = 'created_at';
+let currentOrder = 'desc';
+
+async function loadCoverage() {
+  try {
+    const res = await fetch('/api/warnings/coverage');
+    const d = await res.json();
+    const cov = d.data_coverage;
+    document.getElementById('kpiTotalEvents').textContent = cov.total_fused_events ? cov.total_fused_events.toLocaleString() : 0;
+    document.getElementById('kpiRealtime').textContent = cov.realtime_cycles_count || 0;
+    document.getElementById('kpiBackfill').textContent = cov.backfill_cycles_count ? cov.backfill_cycles_count.toLocaleString() : 0;
+    
+    if (cov.earliest_observation && cov.latest_observation) {
+      const eDate = new Date(cov.earliest_observation).toLocaleDateString('id-ID');
+      const lDate = new Date(cov.latest_observation).toLocaleDateString('id-ID');
+      document.getElementById('kpiDateCoverage').textContent = `${eDate} → ${lDate}`;
+    }
+  } catch(e) {
+    console.error(e);
+  }
+}
+
+async function loadAnalytics() {
+  const fromD = document.getElementById('filterFromDate').value;
+  const toD = document.getElementById('filterToDate').value;
+  const stn = document.getElementById('filterStation').value;
+  
+  let url = `/api/warnings/analytics?`;
+  if (fromD) url += `from_date=${fromD}&`;
+  if (toD) url += `to_date=${toD}&`;
+  if (stn && stn !== 'ALL') url += `station=${stn}&`;
+  
+  try {
+    const res = await fetch(url);
+    const d = await res.json();
+    
+    // 1. Heatmap
+    const heatDiv = document.getElementById('heatmapContainer');
+    if (!d.calendar_heatmap || d.calendar_heatmap.length === 0) {
+      heatDiv.innerHTML = '<span style="color:var(--fg3); font-size:0.8rem;">No events in selected interval</span>';
+    } else {
+      heatDiv.innerHTML = d.calendar_heatmap.map(h => {
+        const cnt = h.event_count;
+        const color = cnt > 5 ? 'var(--purple)' : cnt > 2 ? 'var(--blue)' : 'var(--green)';
+        return `
+          <div onclick="filterSpecificDate('${h.day}')" title="${h.day}: ${cnt} events (avg prob: ${(h.avg_prob*100).toFixed(1)}%)" 
+               style="background:#21262d; border:1px solid var(--border); border-radius:4px; padding:4px 6px; text-align:center; cursor:pointer; min-width:65px;">
+            <div style="font-size:0.65rem; color:var(--fg3);">${h.day.substring(5)}</div>
+            <div style="font-size:0.85rem; font-weight:700; color:${color};">${cnt}</div>
+          </div>
+        `;
+      }).join('');
+    }
+    
+    // 2. Matrix
+    const matDiv = document.getElementById('matrixContainer');
+    if (!d.station_matrix || d.station_matrix.length === 0) {
+      matDiv.innerHTML = '<span style="color:var(--fg3);">No station activity records</span>';
+    } else {
+      matDiv.innerHTML = `
+        <table style="width:100%; font-size:0.72rem;">
+          <thead><tr><th>Station</th><th>Date</th><th>Samples</th><th>Mean Prob</th><th>Max Prob</th></tr></thead>
+          <tbody>
+            ${d.station_matrix.slice(0, 15).map(m => `
+              <tr>
+                <td><strong>${m.station}</strong></td>
+                <td>${m.day}</td>
+                <td>${m.preds_count}</td>
+                <td>${(m.avg_prob*100).toFixed(1)}%</td>
+                <td><span class="badge badge-${m.max_prob >= 0.2 ? 'yellow' : 'green'}">${(m.max_prob*100).toFixed(1)}%</span></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+  } catch(e) {
+    console.error(e);
+  }
+}
+
+async function loadWarnings() {
+  const fromD = document.getElementById('filterFromDate').value;
+  const toD = document.getElementById('filterToDate').value;
+  const stn = document.getElementById('filterStation').value;
+  const src = document.getElementById('filterSource').value;
+  
+  let url = `/api/warnings/search?page=${currentPage}&page_size=${pageSize}&sort=${currentSort}&order=${currentOrder}&`;
+  if (fromD) url += `from_date=${fromD}&`;
+  if (toD) url += `to_date=${toD}&`;
+  if (stn && stn !== 'ALL') url += `station=${stn}&`;
+  if (src && src !== 'ALL') url += `source=${src}&`;
+  
+  // Update URL Query State for sharing/bookmarking
+  const qParams = new URLSearchParams();
+  if (fromD) qParams.set('from', fromD);
+  if (toD) qParams.set('to', toD);
+  if (stn && stn !== 'ALL') qParams.set('station', stn);
+  if (src && src !== 'ALL') qParams.set('source', src);
+  if (currentPage > 1) qParams.set('page', currentPage);
+  window.history.replaceState({}, '', `${location.pathname}?${qParams.toString()}`);
+  
+  const tbody = document.getElementById('warningsTableBody');
+  tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:1.5rem;">Loading records...</td></tr>';
+  
+  try {
+    const res = await fetch(url);
+    const json = await res.json();
+    
+    document.getElementById('pageInfoText').textContent = `Showing page ${json.page} of ${json.total_pages} (${json.total.toLocaleString()} total records)`;
+    document.getElementById('btnPrevPage').disabled = json.page <= 1;
+    document.getElementById('btnNextPage').disabled = json.page >= json.total_pages;
+    
+    if (!json.data || json.data.length === 0) {
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="8" style="text-align:center; padding:2rem; color:var(--fg3);">
+            <strong>No warning/event found for the selected criteria.</strong><br>
+            <small>Date: ${fromD || 'ALL'} → ${toD || 'ALL'} | Station: ${stn} | Source: ${src}</small>
+          </td>
+        </tr>
+      `;
+      return;
+    }
+    
+    tbody.innerHTML = json.data.map(r => {
+      const srcBadge = r.derived_source === 'REALTIME' ? 'badge-green' : r.derived_source === 'BACKFILL' ? 'badge-blue' : 'badge-yellow';
+      const probPct = (r.fused_probability * 100).toFixed(2);
+      const stnList = (r.stations || []).join(', ');
+      
+      return `
+        <tr>
+          <td><strong style="color:var(--purple); font-family:monospace;">${r.warning_id || r.event_id}</strong></td>
+          <td>${new Date(r.created_at).toLocaleString('id-ID')}</td>
+          <td><span class="badge ${srcBadge}">${r.derived_source}</span></td>
+          <td><span class="badge badge-green">${r.warning_level || 'ADVISORY'}</span></td>
+          <td>
+            <div style="display:flex; align-items:center; gap:0.5rem;">
+              <strong>${probPct}%</strong>
+              <div style="width:50px; height:5px; background:var(--border); border-radius:3px; overflow:hidden;">
+                <div style="height:100%; width:${probPct}%; background:var(--green);"></div>
+              </div>
+            </div>
+          </td>
+          <td><span class="badge badge-blue">${r.n_stations} Stn</span></td>
+          <td><small style="color:var(--fg2); max-width:200px; display:inline-block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${stnList}</small></td>
+          <td>
+            <div style="display:flex; gap:0.3rem;">
+              <button class="btn btn-sm" onclick="openDossier('${r.event_id}')">Dossier →</button>
+              <a href="/map?event=${r.event_id}" class="btn btn-sm">Map ↗</a>
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  } catch(e) {
+    tbody.innerHTML = `<tr><td colspan="8" style="color:var(--red);">Error loading warnings: ${e}</td></tr>`;
+  }
+}
+
+async function openDossier(eventId) {
+  const modal = document.getElementById('dossierModal');
+  const title = document.getElementById('dossierTitle');
+  const content = document.getElementById('dossierContent');
+  modal.style.display = 'flex';
+  title.textContent = `Warning & Anomaly Dossier: ${eventId}`;
+  content.innerHTML = '<p>Loading cryptographic evidence bundle from PostgreSQL...</p>';
+  
+  try {
+    const res = await fetch(`/api/events/detail/${eventId}`);
+    const d = await res.json();
+    const evt = d.event;
+    
+    content.innerHTML = `
+      <div class="grid grid-3" style="margin-bottom:1rem;">
+        <div class="card"><div class="card-title">Fused Probability</div><div class="card-value purple">${(evt.fused_probability*100).toFixed(2)}%</div></div>
+        <div class="card"><div class="card-title">Participating Stations</div><div class="card-value blue">${d.stations_count} Unique</div></div>
+        <div class="card"><div class="card-title">Spatial Centroid</div><div class="card-value">${evt.centroid_lat?.toFixed(2) || -7.5}, ${evt.centroid_lon?.toFixed(2) || 110.0}</div></div>
+      </div>
+      
+      <h4>Evidence Breakdown:</h4>
+      <div class="grid grid-2" style="gap:0.75rem; font-size:0.8rem; margin-bottom:1rem;">
+        <div style="background:var(--bg2); padding:0.75rem; border-radius:6px; border:1px solid var(--border);">
+          <strong>LAWS Neural Embedding Evidence:</strong><br>
+          Model: laws-v9.5-champion (128D ONNX)<br>
+          SHA256: <code>80e72f9a7db9...</code><br>
+          Scalogram Tensor: [1, 3, 128, 1440]
+        </div>
+        <div style="background:var(--bg2); padding:0.75rem; border-radius:6px; border:1px solid var(--border);">
+          <strong>ST-LAF Spatio-Temporal Prior Evidence:</strong><br>
+          Algorithm: StationActivityIndex<br>
+          Priors Array: (22, 360) stacked azimuth weights<br>
+          Status: Verified Frozen Champion
+        </div>
+      </div>
+      
+      <h4>Participating BMKG Observatories (${d.stations_count}):</h4>
+      <div style="display:flex; flex-wrap:wrap; gap:0.3rem; margin-bottom:1rem;">
+        ${(d.stations_list || []).map(s => `<span class="badge badge-blue">${s}</span>`).join('')}
+      </div>
+      
+      <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border); padding-top:0.75rem;">
+        <a href="/event/${eventId}" class="btn btn-primary btn-sm">Full 4-Panel Timeline View →</a>
+        <a href="/map?event=${eventId}" class="btn btn-sm">View Consensus Polygon on Map ↗</a>
+      </div>
+    `;
+  } catch(e) {
+    content.innerHTML = `<p style="color:var(--red);">Failed to load dossier: ${e}</p>`;
+  }
+}
+
+function closeDossierModal() {
+  document.getElementById('dossierModal').style.display = 'none';
+}
+
+function setPreset(p) {
+  const now = new Date();
+  const toStr = now.toISOString().split('T')[0];
+  let fromDate = new Date();
+  
+  if (p === 'today') {
+    document.getElementById('filterFromDate').value = toStr;
+    document.getElementById('filterToDate').value = toStr;
+  } else if (p === 'yesterday') {
+    fromDate.setDate(now.getDate() - 1);
+    const yStr = fromDate.toISOString().split('T')[0];
+    document.getElementById('filterFromDate').value = yStr;
+    document.getElementById('filterToDate').value = yStr;
+  } else if (p === '7d') {
+    fromDate.setDate(now.getDate() - 7);
+    document.getElementById('filterFromDate').value = fromDate.toISOString().split('T')[0];
+    document.getElementById('filterToDate').value = toStr;
+  } else if (p === '30d') {
+    fromDate.setDate(now.getDate() - 30);
+    document.getElementById('filterFromDate').value = fromDate.toISOString().split('T')[0];
+    document.getElementById('filterToDate').value = toStr;
+  } else if (p === '90d') {
+    fromDate.setDate(now.getDate() - 90);
+    document.getElementById('filterFromDate').value = fromDate.toISOString().split('T')[0];
+    document.getElementById('filterToDate').value = toStr;
+  } else if (p === 'all') {
+    document.getElementById('filterFromDate').value = '';
+    document.getElementById('filterToDate').value = '';
+  }
+  applyFilters();
+}
+
+function filterSpecificDate(dStr) {
+  document.getElementById('filterFromDate').value = dStr;
+  document.getElementById('filterToDate').value = dStr;
+  applyFilters();
+}
+
+function quickFilterSource(src) {
+  document.getElementById('filterSource').value = src;
+  applyFilters();
+}
+
+function applyFilters() {
+  currentPage = 1;
+  const f = document.getElementById('filterFromDate').value;
+  const t = document.getElementById('filterToDate').value;
+  const s = document.getElementById('filterStation').value;
+  const src = document.getElementById('filterSource').value;
+  
+  document.getElementById('activeFilterBadge').textContent = 
+    (f || t || s !== 'ALL' || src !== 'ALL') ? `FILTERED (${s}/${src})` : 'ALL DATA';
+    
+  loadWarnings();
+  loadAnalytics();
+}
+
+function resetFilters() {
+  document.getElementById('filterFromDate').value = '';
+  document.getElementById('filterToDate').value = '';
+  document.getElementById('filterStation').value = 'ALL';
+  document.getElementById('filterSource').value = 'ALL';
+  currentPage = 1;
+  applyFilters();
+}
+
+function changePage(delta) {
+  currentPage += delta;
+  if (currentPage < 1) currentPage = 1;
+  loadWarnings();
+}
+
+function changePageSize(sz) {
+  pageSize = parseInt(sz);
+  currentPage = 1;
+  loadWarnings();
+}
+
+function sortBy(col) {
+  if (currentSort === col) {
+    currentOrder = currentOrder === 'asc' ? 'desc' : 'asc';
+  } else {
+    currentSort = col;
+    currentOrder = 'desc';
+  }
+  loadWarnings();
+}
+
+function exportData(fmt) {
+  const fromD = document.getElementById('filterFromDate').value;
+  const toD = document.getElementById('filterToDate').value;
+  const stn = document.getElementById('filterStation').value;
+  let url = `/api/warnings/export?format=${fmt}&`;
+  if (fromD) url += `from_date=${fromD}&`;
+  if (toD) url += `to_date=${toD}&`;
+  if (stn && stn !== 'ALL') url += `station=${stn}&`;
+  window.open(url, '_blank');
+}
+
+// Initialize from URL Params if present
+window.onload = () => {
+  const p = new URLSearchParams(location.search);
+  if (p.get('from')) document.getElementById('filterFromDate').value = p.get('from');
+  if (p.get('to')) document.getElementById('filterToDate').value = p.get('to');
+  if (p.get('station')) document.getElementById('filterStation').value = p.get('station');
+  if (p.get('source')) document.getElementById('filterSource').value = p.get('source');
+  if (p.get('page')) currentPage = parseInt(p.get('page')) || 1;
+  
+  loadCoverage();
+  loadAnalytics();
+  loadWarnings();
+};
+</script>
+{% endblock %}

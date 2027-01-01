@@ -1,0 +1,8 @@
+{
+  "model_family": "EfficientNet-B1",
+  "model_version": "efficientnet_v1",
+  "checkpoint": "/opt/pimes/v8_operational/checkpoints/v3_v8_conv_fpr_best_weights.pth",
+  "checkpoint_sha256": "8e6821b9ba254072fe9459442df9f01df0e879b08141a06cf2f3c42e01ed6b52",
+  "production_status": "CANDIDATE",
+  "created_utc": "20260928T024206Z"
+}

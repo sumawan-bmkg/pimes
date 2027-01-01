@@ -1,0 +1,26 @@
+[Unit]
+Description=PIMES V9.5 FastAPI Service
+After=network.target
+
+[Service]
+
+Type=simple
+
+User=bmkg
+Group=bmkg
+
+WorkingDirectory=/opt/pimes/laws/runtime
+
+ExecStart=/home/bmkg/miniconda3/envs/pimes-prod/bin/uvicorn \
+    api:app \
+    --host 127.0.0.1 \
+    --port 8000
+
+Restart=always
+RestartSec=5
+
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
+

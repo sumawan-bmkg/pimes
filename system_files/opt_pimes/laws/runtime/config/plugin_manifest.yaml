@@ -1,0 +1,224 @@
+plugins:
+  # ── Prediction Validators ──────────────────────────────
+  - id: probability-validator
+    class: ProbabilityValidator
+    module: core.prediction_validators
+    type: PREDICTION_VALIDATOR
+    version: 2.1
+    api_version: 1
+    enabled: true
+    priority: 20
+    singleton: true
+    stage:
+      - PredictionValidatorStage
+    lifecycle:
+      initialize: true
+      shutdown: true
+    dependencies:
+      requires: []
+      optional: []
+    configuration:
+      nan_policy: reject
+    metadata:
+      author: BMKG
+      description: Validate detection probability in [0,1]
+    features:
+      enable_cache: true
+      enable_metrics: false
+    requires:
+      runtime: ">=1.0"
+      api: ">=1"
+      python: ">=3.11"
+    environments:
+      default: { enabled: true }
+      production: { enabled: true }
+      testing: { enabled: true }
+
+  - id: azimuth-validator
+    class: AzimuthValidator
+    module: core.prediction_validators
+    type: PREDICTION_VALIDATOR
+    version: 1.1
+    api_version: 1
+    enabled: true
+    priority: 30
+    singleton: true
+    dependencies:
+      requires: []
+      optional: []
+    configuration:
+      nan_policy: reject
+    features:
+      enable_cache: false
+    requires:
+      runtime: ">=1.0"
+      api: ">=1"
+    environments:
+      default: { enabled: true }
+      production: { enabled: true }
+
+  - id: gate-validator
+    class: GateValidator
+    module: core.prediction_validators
+    type: PREDICTION_VALIDATOR
+    version: 1.0
+    api_version: 1
+    enabled: true
+    priority: 40
+    singleton: true
+    dependencies:
+      requires: []
+    features:
+      enable_cache: false
+    requires:
+      runtime: ">=1.0"
+      api: ">=1"
+    environments:
+      default: { enabled: true }
+
+  - id: uncertainty-validator
+    class: UncertaintyValidator
+    module: core.prediction_validators
+    type: PREDICTION_VALIDATOR
+    version: 1.0
+    api_version: 1
+    enabled: true
+    priority: 50
+    singleton: true
+    dependencies:
+      requires: []
+    features:
+      enable_cache: false
+    requires:
+      runtime: ">=1.0"
+      api: ">=1"
+    environments:
+      default: { enabled: true }
+
+  - id: station-duplicate-validator
+    class: StationDuplicateValidator
+    module: core.prediction_validators
+    type: PREDICTION_VALIDATOR
+    version: 1.0
+    api_version: 1
+    enabled: true
+    priority: 60
+    singleton: true
+    dependencies:
+      requires: []
+    features:
+      enable_cache: false
+    requires:
+      runtime: ">=1.0"
+      api: ">=1"
+    environments:
+      default: { enabled: true }
+
+  # ── Decision Rules ─────────────────────────────────────
+  - id: alert-threshold-rule
+    class: AlertThresholdRule
+    module: core.decision_engine
+    type: DECISION_RULE
+    version: 1.0
+    api_version: 1
+    enabled: true
+    priority: 10
+    singleton: true
+    dependencies:
+      requires: []
+    configuration:
+      threshold: 0.8
+    features:
+      enable_cache: false
+    requires:
+      runtime: ">=1.0"
+      api: ">=1"
+    environments:
+      default: { enabled: true }
+
+  - id: watch-threshold-rule
+    class: WatchThresholdRule
+    module: core.decision_engine
+    type: DECISION_RULE
+    version: 1.0
+    api_version: 1
+    enabled: true
+    priority: 20
+    singleton: true
+    dependencies:
+      requires: []
+    configuration:
+      threshold: 0.4
+      alert_threshold: 0.8
+    features:
+      enable_cache: false
+    requires:
+      runtime: ">=1.0"
+      api: ">=1"
+    environments:
+      default: { enabled: true }
+
+  - id: no-data-rule
+    class: NoDataRule
+    module: core.decision_engine
+    type: DECISION_RULE
+    version: 1.0
+    api_version: 1
+    enabled: true
+    priority: 5
+    singleton: true
+    dependencies:
+      requires: []
+    features:
+      enable_cache: false
+    requires:
+      runtime: ">=1.0"
+      api: ">=1"
+    environments:
+      default: { enabled: true }
+
+  # ── Fusion Strategies ──────────────────────────────────
+  - id: max-probability-fusion
+    class: MaxProbabilityFusion
+    module: core.fusion_strategy
+    type: FUSION_STRATEGY
+    version: 1.0
+    api_version: 1
+    enabled: true
+    priority: 10
+    singleton: true
+    dependencies:
+      requires: []
+    features:
+      enable_cache: false
+    requires:
+      runtime: ">=1.0"
+      api: ">=1"
+    environments:
+      default: { enabled: true }
+
+  - id: weighted-average-fusion
+    class: WeightedAverageFusion
+    module: core.fusion_strategy
+    type: FUSION_STRATEGY
+    version: 1.0
+    api_version: 1
+    enabled: true
+    priority: 20
+    singleton: true
+    dependencies:
+      requires: []
+    features:
+      enable_cache: false
+    requires:
+      runtime: ">=1.0"
+      api: ">=1"
+    environments:
+      default: { enabled: true }
+
+# ── Global Features ─────────────────────────────────────
+features:
+  enable_cache: true
+  enable_event: true
+  enable_metrics: false
+  enable_explanation: true

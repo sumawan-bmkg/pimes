@@ -1,0 +1,10 @@
+[Unit]
+Description=PIMES V9.5-R Daily Automated Cycle Timer (STATE_4A)
+
+[Timer]
+OnCalendar=*-*-* 00:05:00
+Persistent=true
+RandomizedDelaySec=60s
+
+[Install]
+WantedBy=timers.target

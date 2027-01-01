@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Decisions{% endblock %}
+{% block content %}
+<div class="disclaimer">{{ disclaimer }}</div>
+<h1 style="font-size:1.5rem;margin-bottom:1rem;">Decision Explorer</h1>
+<div class="filters">
+  <label>Level:</label><select id="fLevel"><option value="">All</option><option>CLEAR</option><option>ANOMALOUS</option><option>WARNING</option><option>CRITICAL</option></select>
+  <label>Station:</label><select id="fStation"><option value="">All</option></select>
+  <button class="btn-primary btn" onclick="loadDecisions(1)">Filter</button>
+</div>
+<div id="decTable" style="min-height:200px;">Loading…</div>
+<div id="decPag" class="pagination"></div>
+<div class="data-source"><span>Source: Production PostgreSQL (pocc) — READ-ONLY</span><span id="decMeta"></span></div>
+{% endblock %}
+{% block scripts %}
+<script>
+async function initDec(){const d=await PIMES.api('/api/stations');if(d&&d.data){const s=document.getElementById('fStation');d.data.forEach(x=>{const o=document.createElement('option');o.value=x.station;o.textContent=x.station;s.appendChild(o)});}}
+async function loadDecisions(page=1){
+  const lv=document.getElementById('fLevel').value,st=document.getElementById('fStation').value;
+  let url='/api/decisions?page='+page+'&page_size=50';
+  if(lv)url+='&level='+lv; if(st)url+='&station='+st;
+  document.getElementById('decTable').innerHTML=PIMES.loadingState();
+  const data=await PIMES.api(url);
+  if(!data||!data.data){document.getElementById('decTable').innerHTML=PIMES.emptyState('Unable to load decisions.');return;}
+  if(!data.data.length){document.getElementById('decTable').innerHTML=PIMES.emptyState('No decisions match filters.');return;}
+  let h='<div class="table-wrap"><table><thead><tr><th>Decision ID</th><th>Prediction ID</th><th>Station</th><th>Timestamp</th><th>Probability</th><th>Level</th><th>Reasons</th></tr></thead><tbody>';
+  data.data.forEach(d=>{
+    const lvCls=d.level==='CLEAR'?'green':d.level==='WARNING'||d.level==='CRITICAL'?'red':'yellow';
+    h+='<tr><td title="'+d.decision_id+'">'+PIMES.truncate(d.decision_id,12)+'</td>';
+    h+='<td title="'+d.prediction_uuid+'">'+PIMES.truncate(d.prediction_uuid,10)+'</td>';
+    h+='<td><strong>'+(d.station||'—')+'</strong></td>';
+    h+='<td>'+PIMES.formatDate(d.timestamp)+'</td>';
+    h+='<td>'+PIMES.probBadge(d.probability)+'</td>';
+    h+='<td><span class="badge badge-'+lvCls+'">'+(d.level||'—')+'</span></td>';
+    h+='<td style="font-size:0.8rem;color:var(--fg3);max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="'+(d.reasons||'')+'">'+PIMES.truncate(d.reasons||'—',60)+'</td></tr>';
+  });
+  h+='</tbody></table></div>';
+  document.getElementById('decTable').innerHTML=h;
+  PIMES.renderPagination('decPag',data,loadDecisions);
+  document.getElementById('decMeta').textContent='Records: '+data.total+' | Page: '+data.page+'/'+data.total_pages;
+}
+initDec();loadDecisions(1);
+</script>
+{% endblock %}

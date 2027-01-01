@@ -1,0 +1,18 @@
+[Unit]
+Description=PIMES Live Daily 24-Station Orchestrator
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=bmkg
+Group=bmkg
+WorkingDirectory=/opt/pimes
+EnvironmentFile=-/opt/pimes/.env
+ExecStart=/opt/pimes/laws/runtime/.venv/bin/python /opt/pimes/pimes_live_daily_orchestrator.py
+TimeoutStartSec=1800
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

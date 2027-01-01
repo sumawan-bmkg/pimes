@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}Evaluasi Ilmiah{% endblock %}
+{% block content %}
+<div class="disclaimer">{{ disclaimer }}</div>
+<h1 style="font-size:1.5rem;margin-bottom:0.5rem;">Evaluasi Ilmiah</h1>
+<p style="color:var(--fg3);font-size:0.85rem;margin-bottom:1rem;">Mode evaluasi untuk supervisor, promotor, dan penguji disertasi. Filter berdasarkan rentang tanggal, stasiun, model, dan probabilitas.</p>
+
+<div class="filters">
+  <label>From:</label><input type="date" id="evFrom">
+  <label>To:</label><input type="date" id="evTo">
+  <label>Station:</label><select id="evStation"><option value="">All</option></select>
+  <label>Model:</label><select id="evModel"><option value="">All</option></select>
+  <label>Min Prob:</label><input type="number" id="evMinP" step="0.01" min="0" max="1" placeholder="0.0">
+  <label>Max Prob:</label><input type="number" id="evMaxP" step="0.01" min="0" max="1" placeholder="1.0">
+  <button class="btn-primary btn" onclick="loadEval(1)">Evaluate</button>
+  <button class="btn" onclick="resetEval()">Reset</button>
+</div>
+
+<!-- Summary Statistics -->
+<div class="grid grid-4" style="margin-bottom:1rem;">
+  <div class="card"><div class="card-title">Total Predictions</div><div class="card-value blue" id="evTotalP">—</div></div>
+  <div class="card"><div class="card-title">Avg Probability</div><div class="card-value" id="evAvgP">—</div></div>
+  <div class="card"><div class="card-title">Max Probability</div><div class="card-value red" id="evMaxPVal">—</div></div>
+  <div class="card"><div class="card-title">Stations Active</div><div class="card-value green" id="evStations">—</div></div>
+</div>
+
+<!-- Decision Distribution -->
+<div class="grid grid-2" style="margin-bottom:1rem;">
+  <div class="card">
+    <div class="card-title">Decision Distribution</div>
+    <div id="evDecisionDist"></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Probability Distribution</div>
+    <div id="evProbDist"></div>
+  </div>
+</div>
+
+<!-- Evidence Table -->
+<div id="evTable" style="min-height:200px;"></div>
+<div id="evPag" class="pagination"></div>
+<div class="data-source"><span>Source: Production PostgreSQL (pocc) — READ-ONLY</span><span id="evMetaInfo"></span></div>
+{% endblock %}
+{% block scripts %}
+<script>
+async function initEval(){
+  const [stations,stats]=await Promise.all([PIMES.api('/api/stations'),PIMES.api('/api/statistics')]);
+  if(stations&&stations.data){const s=document.getElementById('evStation');stations.data.forEach(x=>{const o=document.createElement('option');o.value=x.station;o.textContent=x.station+' ('+x.name+')';s.appendChild(o)});}
+  if(stats&&stats.predictions_by_model){const m=document.getElementById('evModel');stats.predictions_by_model.forEach(x=>{const o=document.createElement('option');o.value=x.model_version;o.textContent=x.model_version+' ('+x.cnt+')';m.appendChild(o)});}
+}
+function resetEval(){
+  document.getElementById('evFrom').value='';document.getElementById('evTo').value='';
+  document.getElementById('evStation').value='';document.getElementById('evModel').value='';
+  document.getElementById('evMinP').value='';document.getElementById('evMaxP').value='';
+  loadEval(1);
+}
+async function loadEval(page=1){
+  let url='/api/predictions?page='+page+'&page_size=50';
+  const df=document.getElementById('evFrom').value;
+  const dt=document.getElementById('evTo').value;
+  const st=document.getElementById('evStation').value;
+  const md=document.getElementById('evModel').value;
+  const mn=document.getElementById('evMinP').value;
+  const mx=document.getElementById('evMaxP').value;
+  if(df)url+='&date_from='+df; if(dt)url+='&date_to='+dt;
+  if(st)url+='&station='+st; if(md)url+='&model='+md;
+  if(mn)url+='&min_p='+mn; if(mx)url+='&max_p='+mx;
+  document.getElementById('evTable').innerHTML=PIMES.loadingState();
+  const data=await PIMES.api(url);
+  if(!data||!data.data){document.getElementById('evTable').innerHTML=PIMES.emptyState('Unable to load evaluation data.');return;}
+  if(!data.data.length){document.getElementById('evTable').innerHTML=PIMES.emptyState('No data matches evaluation filters.');return;}
+  // Stats
+  const probs=data.data.map(p=>p.probability).filter(p=>p!=null);
+  document.getElementById('evTotalP').textContent=data.total;
+  document.getElementById('evAvgP').textContent=probs.length?(probs.reduce((a,b)=>a+b,0)/probs.length*100).toFixed(1)+'%':'—';
+  document.getElementById('evMaxPVal').textContent=probs.length?(Math.max(...probs)*100).toFixed(1)+'%':'—';
+  const uniqueStations=[...new Set(data.data.map(p=>p.station).filter(Boolean))];
+  document.getElementById('evStations').textContent=uniqueStations.length;
+  // Prob distribution
+  const ranges=[{label:'<40%',min:0,max:0.4,color:'green'},{label:'40-70%',min:0.4,max:0.7,color:'yellow'},{label:'70-90%',min:0.7,max:0.9,color:'#f59e0b'},{label:'≥90%',min:0.9,max:1.01,color:'red'}];
+  let distH='';
+  ranges.forEach(r=>{const cnt=probs.filter(p=>p>=r.min&&p<r.max).length;const pct=probs.length?(cnt/probs.length*100):0;
+    distH+='<div style="display:flex;align-items:center;gap:8px;margin:4px 0;"><span style="width:60px;font-size:0.8rem;color:var(--fg3);">'+r.label+'</span><div class="prob-bar" style="flex:1;min-width:0;"><div class="prob-fill" style="width:'+pct+'%;background:'+r.color+';"></div></div><span style="width:50px;font-size:0.8rem;text-align:right;">'+cnt+' ('+pct.toFixed(1)+'%)</span></div>';});
+  document.getElementById('evProbDist').innerHTML=distH;
+  // Decision dist
+  document.getElementById('evDecisionDist').innerHTML='<p style="color:var(--fg3);font-size:0.85rem;padding:0.5rem;">Decision distribution requires joining with decisions table. Visit <a href="/decisions">/decisions</a> for full analysis.</p>';
+  // Table
+  let h='<div class="table-wrap"><table><thead><tr><th>Prediction ID</th><th>Station</th><th>Timestamp</th><th>Probability</th><th>Confidence</th><th>Uncertainty</th><th>Model</th><th>Evidence</th></tr></thead><tbody>';
+  data.data.forEach(p=>{
+    h+='<tr><td title="'+p.prediction_uuid+'">'+PIMES.truncate(p.prediction_uuid,12)+'</td>';
+    h+='<td><strong>'+(p.station||'—')+'</strong></td>';
+    h+='<td>'+PIMES.formatDate(p.timestamp)+'</td>';
+    h+='<td>'+PIMES.probBadge(p.probability)+'</td>';
+    h+='<td>'+(p.confidence!=null?p.confidence:'—')+'</td>';
+    h+='<td>'+(p.uncertainty!=null?p.uncertainty:'—')+'</td>';
+    h+='<td><span class="badge badge-blue">'+(p.model_version||'—')+'</span></td>';
+    h+='<td><a href="/evidence?prediction_id='+encodeURIComponent(p.prediction_uuid)+'" class="btn" style="font-size:0.75rem;padding:2px 6px;">Trace</a></td></tr>';
+  });
+  h+='</tbody></table></div>';
+  document.getElementById('evTable').innerHTML=h;
+  PIMES.renderPagination('evPag',data,loadEval);
+  document.getElementById('evMetaInfo').textContent='Records: '+data.total+' | Page: '+data.page+'/'+data.total_pages;
+}
+initEval();loadEval(1);
+</script>
+{% endblock %}

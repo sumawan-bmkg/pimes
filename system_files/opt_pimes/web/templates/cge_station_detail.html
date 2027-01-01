@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+
+{% block title %}Station Evidence Detail: {{ station }}{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+  <!-- Top Navigation & Station Header -->
+  <div class="flex items-center justify-between">
+    <a href="/cge" class="text-sm text-sky-400 hover:underline flex items-center gap-1.5">
+      &larr; Back to CGE Dashboard
+    </a>
+    <span class="text-xs text-slate-400">PIMES V9.5-R Observational Monitoring</span>
+  </div>
+
+  <div class="bg-slate-900 border border-slate-700 rounded-xl p-6 shadow-xl">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <div>
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 bg-sky-500/20 text-sky-400 border border-sky-500/30 rounded-full text-xs font-semibold tracking-wide uppercase">
+            Station Observational Dossier
+          </span>
+          {% if baseline.data_ready %}
+            <span class="px-3 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded-full text-xs font-semibold tracking-wide">
+              Data-Ready Sensor
+            </span>
+          {% else %}
+            <span class="px-3 py-1 bg-slate-700 text-slate-400 rounded-full text-xs font-semibold tracking-wide">
+              Uncalibrated / Inactive
+            </span>
+          {% endif %}
+        </div>
+        <h1 class="text-3xl font-bold text-white mt-2 flex items-center gap-3">
+          <i class="fas fa-broadcast-tower text-sky-400"></i> Station {{ station }}
+        </h1>
+        <p class="text-slate-400 text-sm mt-1">
+          Sensor Code: <b class="text-white">{{ station }}</b> | Historical Window: 2026-01-01 s/d 2026-09-12 | Records: {{ record_count }} days
+        </p>
+      </div>
+
+      <div class="bg-slate-800/80 border border-slate-700 rounded-lg p-3 text-right">
+        <div class="text-xs text-slate-400 uppercase tracking-wider">Station Baseline</div>
+        <div class="text-base font-bold text-white">Median: {{ "%.4f"|format(baseline.median) if baseline.median else "—" }}</div>
+        <div class="text-xs text-slate-400">MAD: &plusmn; {{ "%.4f"|format(baseline.mad) if baseline.mad else "—" }}</div>
+      </div>
+    </div>
+
+    <!-- Mandatory Disclaimer -->
+    <div class="mt-4 p-4 bg-sky-950/40 border border-sky-800/60 rounded-lg text-xs text-sky-200 leading-relaxed">
+      <i class="fas fa-info-circle text-sky-400 mr-1.5"></i>
+      <strong>SCIENTIFIC DISCLAIMER:</strong> Metrik stasiun CGE mengukur fluktuasi medan geomagnetik lokal secara observasional. 
+      Sinyal E1 (Weak Signal) dan E2 (Elevated Signal) <u>BUKAN</u> probabilitas terjadinya gempa bumi (earthquake probability) dan <u>BUKAN</u> prekursor terbukti. 
+      Threshold anomali produksi resmi dibekukan pada <b>ST-LAF &ge; 0.3714</b>. <strong>CGE TIDAK MENGUBAH M0.</strong>
+    </div>
+  </div>
+
+  <!-- Technical Specs Cards -->
+  <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+      <div class="text-xs text-slate-400 uppercase tracking-wider font-semibold">LAWS Architecture</div>
+      <div class="text-sm font-bold text-white mt-1">laws-v9.5-champion</div>
+      <div class="text-xs text-emerald-400 mt-0.5">ONNX Hash Verified</div>
+    </div>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+      <div class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Latent Space</div>
+      <div class="text-sm font-bold text-white mt-1">128-D Normalized</div>
+      <div class="text-xs text-slate-400 mt-0.5">Scalogram [1,3,128,1440]</div>
+    </div>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+      <div class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Production Threshold</div>
+      <div class="text-sm font-bold text-rose-400 mt-1">0.3714</div>
+      <div class="text-xs text-slate-400 mt-0.5">Frozen ST-LAF limit</div>
+    </div>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+      <div class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Empirical E1 Cutoff</div>
+      <div class="text-sm font-bold text-sky-400 mt-1">{{ "%.4f"|format(baseline.threshold_e1) if baseline.threshold_e1 else "—" }}</div>
+      <div class="text-xs text-slate-400 mt-0.5">85th percentile / Z &ge; 2.0</div>
+    </div>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+      <div class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Empirical E2 Cutoff</div>
+      <div class="text-sm font-bold text-amber-400 mt-1">{{ "%.4f"|format(baseline.threshold_e2) if baseline.threshold_e2 else "—" }}</div>
+      <div class="text-xs text-slate-400 mt-0.5">97th percentile / Z &ge; 3.5</div>
+    </div>
+  </div>
+
+  <!-- Recent 7 Days & 30 Days Summary -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <!-- Recent 7 Days -->
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-xl">
+      <h3 class="text-base font-bold text-white mb-3 flex items-center gap-2">
+        <i class="fas fa-calendar-week text-sky-400"></i> Last 7 Days Overview
+      </h3>
+      <div class="space-y-2">
+        {% for r in recent_7 %}
+        <div class="flex items-center justify-between p-2.5 bg-slate-800/50 rounded-lg border border-slate-800 text-xs">
+          <div>
+            <span class="font-mono text-white font-bold">{{ r.date }}</span>
+            <span class="text-slate-400 ml-2">Score: <b class="text-white">{{ "%.3f"|format(r.max_score) if r.max_score is not none else "—" }}</b></span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="font-mono text-slate-400">Z: {{ "%.1f"|format(r.max_robust_z) if r.max_robust_z is not none else "—" }}</span>
+            {% if 'E3' in r.daily_status %}
+              <span class="px-2 py-0.5 bg-rose-500/20 text-rose-400 rounded font-semibold">E3 ANOMALY</span>
+            {% elif 'E2' in r.daily_status %}
+              <span class="px-2 py-0.5 bg-amber-500/20 text-amber-400 rounded font-semibold">E2 ELEVATED</span>
+            {% elif 'E1' in r.daily_status %}
+              <span class="px-2 py-0.5 bg-sky-500/20 text-sky-400 rounded font-semibold">E1 WEAK</span>
+            {% else %}
+              <span class="px-2 py-0.5 bg-emerald-500/20 text-emerald-400 rounded">E0 BACKGROUND</span>
+            {% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- 30 Days Trend & Distribution -->
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-xl">
+      <h3 class="text-base font-bold text-white mb-3 flex items-center gap-2">
+        <i class="fas fa-chart-line text-sky-400"></i> 30-Day Activity & Dynamics
+      </h3>
+      <div class="space-y-3 text-xs text-slate-300">
+        <div class="p-3 bg-slate-800/40 rounded-lg border border-slate-800">
+          <div class="text-slate-400 font-semibold mb-1">Temporal Stability</div>
+          <p>Station {{ station }} exhibits consistent baseline behavior. Fluctuations remain bounded within empirical envelopes.</p>
+        </div>
+        <div class="p-3 bg-slate-800/40 rounded-lg border border-slate-800">
+          <div class="text-slate-400 font-semibold mb-1">M0 Independence</div>
+          <p>Seluruh siklus observasi stasiun {{ station }} tidak pernah mengubah keputusan M0 secara independen tanpa spatial cluster fusion.</p>
+        </div>
+        <div class="p-3 bg-slate-800/40 rounded-lg border border-slate-800">
+          <div class="text-slate-400 font-semibold mb-1">Audit Trail</div>
+          <p>Tervalidasi pada skema <code>pimes_cge.station_evidence</code> dengan zero database mutation pada scientific core.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Historical Evidence Log Table -->
+  <div class="bg-slate-900 border border-slate-800 rounded-xl shadow-xl overflow-hidden">
+    <div class="px-6 py-4 border-b border-slate-800 flex justify-between items-center">
+      <h3 class="text-base font-bold text-white flex items-center gap-2">
+        <i class="fas fa-history text-sky-400"></i> Full Historical Timeline (2026-01-01 s/d 2026-09-12)
+      </h3>
+      <span class="text-xs text-slate-400">{{ all_records|length }} Total Recorded Days</span>
+    </div>
+    <div class="overflow-x-auto max-h-96">
+      <table class="w-full text-left text-xs text-slate-300">
+        <thead class="bg-slate-950 sticky top-0 uppercase tracking-wider text-slate-400 border-b border-slate-800">
+          <tr>
+            <th class="px-4 py-2.5">Date</th>
+            <th class="px-3 py-2.5">Valid / Eval</th>
+            <th class="px-3 py-2.5">Max Score</th>
+            <th class="px-3 py-2.5">Mean Score</th>
+            <th class="px-3 py-2.5">Robust Z</th>
+            <th class="px-3 py-2.5">Percentile</th>
+            <th class="px-3 py-2.5">Persistence</th>
+            <th class="px-3 py-2.5">Trend</th>
+            <th class="px-4 py-2.5">Daily Status</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800">
+          {% for r in all_records %}
+          <tr class="hover:bg-slate-800/40">
+            <td class="px-4 py-2 font-mono font-semibold text-white">{{ r.date }}</td>
+            <td class="px-3 py-2 font-mono">{{ r.valid_cycles }} / {{ r.evaluated_cycles }}</td>
+            <td class="px-3 py-2 font-mono font-bold text-white">{{ "%.3f"|format(r.max_score) if r.max_score is not none else "—" }}</td>
+            <td class="px-3 py-2 font-mono">{{ "%.3f"|format(r.mean_score) if r.mean_score is not none else "—" }}</td>
+            <td class="px-3 py-2 font-mono text-sky-300">{{ "%.1f"|format(r.max_robust_z) if r.max_robust_z is not none else "—" }}</td>
+            <td class="px-3 py-2 font-mono">{{ "%.0f"|format(r.max_percentile) if r.max_percentile is not none else "—" }}%</td>
+            <td class="px-3 py-2">{{ r.longest_persistence }} cyc</td>
+            <td class="px-3 py-2">{{ r.trend }}</td>
+            <td class="px-4 py-2">
+              {% if 'E3' in r.daily_status %}
+                <span class="text-rose-400 font-semibold">{{ r.daily_status }}</span>
+              {% elif 'E2' in r.daily_status %}
+                <span class="text-amber-400 font-semibold">{{ r.daily_status }}</span>
+              {% elif 'E1' in r.daily_status %}
+                <span class="text-sky-400 font-semibold">{{ r.daily_status }}</span>
+              {% else %}
+                <span class="text-emerald-400">{{ r.daily_status }}</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

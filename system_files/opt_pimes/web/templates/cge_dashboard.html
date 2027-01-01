@@ -1,0 +1,273 @@
+{% extends "base.html" %}
+
+{% block title %}Continuous Geomagnetic Evidence (CGE){% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+  <!-- Top Banner & Scientific Disclaimer -->
+  <div class="bg-slate-900 border border-slate-700 rounded-xl p-6 shadow-xl">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <div>
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 bg-sky-500/20 text-sky-400 border border-sky-500/30 rounded-full text-xs font-semibold tracking-wide uppercase">
+            Observational Shadow Layer
+          </span>
+          <span class="px-3 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded-full text-xs font-semibold tracking-wide">
+            Non-Authoritative to M0
+          </span>
+        </div>
+        <h1 class="text-2xl md:text-3xl font-bold text-white mt-2 flex items-center gap-3">
+          <i class="fas fa-wave-square text-sky-400"></i> Continuous Geomagnetic Evidence (CGE)
+        </h1>
+        <p class="text-slate-400 text-sm mt-1">
+          Lapisan observasi kontinu untuk memantau fluktuasi geomagnetik level stasiun, mendokumentasikan sinyal lemah, dan menyediakan baseline robust untuk audit forensik.
+        </p>
+      </div>
+      <div class="bg-slate-800/80 border border-slate-700 rounded-lg p-3 text-right">
+        <div class="text-xs text-slate-400 uppercase tracking-wider">Evaluation Window</div>
+        <div class="text-sm font-semibold text-white">2026-01-01 s/d {{ latest_date }}</div>
+        <div class="text-xs text-emerald-400 mt-0.5"><i class="fas fa-check-circle"></i> 255 Days Historical Backfill</div>
+      </div>
+    </div>
+
+    <!-- Mandatory Disclaimer Box -->
+    <div class="mt-4 p-4 bg-sky-950/40 border border-sky-800/60 rounded-lg text-xs text-sky-200 leading-relaxed">
+      <i class="fas fa-info-circle text-sky-400 mr-1.5"></i>
+      <strong>SCIENTIFIC DISCLAIMER:</strong> CGE adalah lapisan observasi/evidence dan tidak memiliki kewenangan mengubah keputusan M0. 
+      Formal Warning merupakan level keputusan tertinggi dan bukan satu-satunya keluaran sistem. 
+      Evidence level bawah (E0 Background, E1 Weak Signal, E2 Elevated Signal) tetap penting untuk membangun rekam temporal dan spatial yang diperlukan untuk validasi prospektif. 
+      <strong>CGE TIDAK MENGUBAH M0.</strong>
+    </div>
+  </div>
+
+  <!-- CGE Operational Activation Card (Phase 23) -->
+  <div class="bg-gradient-to-r from-slate-900 via-slate-850 to-slate-900 border border-sky-800/50 rounded-xl p-5 shadow-xl">
+    <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-xl bg-sky-500/10 border border-sky-500/30 flex items-center justify-center text-2xl text-sky-400">
+          <i class="fas fa-microchip"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs uppercase tracking-wider font-bold text-slate-400">CGE Operational Status</span>
+            <span class="px-2 py-0.5 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-bold rounded-full flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> ACTIVE
+            </span>
+          </div>
+          <div class="text-lg font-bold text-white mt-0.5">
+            Observational Evidence Engine <span class="text-xs font-mono text-sky-300">V9.5-R-CGE-1.0</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
+        <div class="bg-slate-950/60 border border-slate-800 rounded-lg p-2.5">
+          <div class="text-slate-500 uppercase tracking-wider">Scheduled Timers</div>
+          <div class="text-sm font-semibold text-emerald-400 mt-0.5 flex items-center gap-1">
+            <i class="fas fa-clock text-xs"></i> 00:15 / HH:05 UTC
+          </div>
+        </div>
+        <div class="bg-slate-950/60 border border-slate-800 rounded-lg p-2.5">
+          <div class="text-slate-500 uppercase tracking-wider">Station Readiness</div>
+          <div class="text-sm font-semibold text-white mt-0.5">13/24 Data-Ready</div>
+        </div>
+        <div class="bg-slate-950/60 border border-slate-800 rounded-lg p-2.5">
+          <div class="text-slate-500 uppercase tracking-wider">Unavailable</div>
+          <div class="text-sm font-semibold text-amber-400 mt-0.5">11 Canonical</div>
+        </div>
+        <div class="bg-slate-950/60 border border-slate-800 rounded-lg p-2.5">
+          <div class="text-slate-500 uppercase tracking-wider">M0 Decision Authority</div>
+          <div class="text-sm font-semibold text-emerald-400 mt-0.5">NOMINAL (ISOLATED)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Key Metrics Cards -->
+  <div class="grid grid-cols-2 md:grid-cols-6 gap-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+      <div class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Network Sensors</div>
+      <div class="text-2xl font-bold text-white mt-1">24 <span class="text-xs font-normal text-slate-500">canonical</span></div>
+      <div class="text-xs text-sky-400 mt-1">13/24 data-ready</div>
+    </div>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+      <div class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Evaluated Today</div>
+      <div class="text-2xl font-bold text-white mt-1">{{ latest_net.evaluated | default(13) }} / 13</div>
+      <div class="text-xs text-slate-400 mt-1">Date: {{ latest_date }}</div>
+    </div>
+    <div class="bg-slate-900 border border-emerald-900/50 rounded-xl p-4">
+      <div class="text-xs text-emerald-400 uppercase tracking-wider font-semibold">E0 Background</div>
+      <div class="text-2xl font-bold text-emerald-400 mt-1">{{ latest_net.background_stations | default(0) }}</div>
+      <div class="text-xs text-slate-400 mt-1">Nominal baseline</div>
+    </div>
+    <div class="bg-slate-900 border border-sky-900/50 rounded-xl p-4">
+      <div class="text-xs text-sky-400 uppercase tracking-wider font-semibold">E1 Weak Signal</div>
+      <div class="text-2xl font-bold text-sky-400 mt-1">{{ latest_net.weak_signal_stations | default(0) }}</div>
+      <div class="text-xs text-slate-400 mt-1">Z &ge; 2.0 / Pct &ge; 85%</div>
+    </div>
+    <div class="bg-slate-900 border border-amber-900/50 rounded-xl p-4">
+      <div class="text-xs text-amber-400 uppercase tracking-wider font-semibold">E2 Elevated</div>
+      <div class="text-2xl font-bold text-amber-400 mt-1">{{ latest_net.elevated_signal_stations | default(0) }}</div>
+      <div class="text-xs text-slate-400 mt-1">Z &ge; 3.5 / Pct &ge; 97%</div>
+    </div>
+    <div class="bg-slate-900 border border-rose-900/50 rounded-xl p-4">
+      <div class="text-xs text-rose-400 uppercase tracking-wider font-semibold">E3 Prod Anomaly</div>
+      <div class="text-2xl font-bold text-rose-400 mt-1">{{ latest_net.production_anomaly_stations | default(0) }}</div>
+      <div class="text-xs text-slate-400 mt-1">ST-LAF &ge; 0.3714</div>
+    </div>
+  </div>
+
+  <!-- Decision Gate Status -->
+  <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 flex flex-col md:flex-row items-center justify-between gap-4">
+    <div class="flex items-center gap-4">
+      <div class="w-12 h-12 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-xl text-sky-400">
+        <i class="fas fa-shield-alt"></i>
+      </div>
+      <div>
+        <div class="text-xs text-slate-400 uppercase tracking-wider font-semibold">M0 Production Decision Authority</div>
+        <div class="text-lg font-bold text-white flex items-center gap-2">
+          State: <span class="text-emerald-400">{{ latest_net.m0_state | default('BACKGROUND') }}</span>
+          <span class="text-xs px-2 py-0.5 bg-slate-800 rounded text-slate-400 font-normal">Sole Warning Gate</span>
+        </div>
+      </div>
+    </div>
+    <div class="flex items-center gap-6 text-sm">
+      <div>
+        <span class="text-slate-400">Formal Warning:</span>
+        <span class="font-bold text-white ml-1">{{ latest_net.formal_warning_count | default(0) }}</span>
+      </div>
+      <div>
+        <span class="text-slate-400">Spatial P_peak:</span>
+        <span class="font-mono text-white ml-1">{{ latest_net.max_p_peak | default('—') }}</span>
+      </div>
+      <div>
+        <span class="text-slate-400">Spatial P_fused:</span>
+        <span class="font-mono text-white ml-1">{{ latest_net.max_p_fused | default('—') }}</span>
+      </div>
+      <div>
+        <span class="text-slate-400">Quorum:</span>
+        <span class="font-mono text-white ml-1">{{ latest_net.max_quorum | default('—') }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Today Station Evidence Table -->
+  <div class="bg-slate-900 border border-slate-800 rounded-xl shadow-xl overflow-hidden">
+    <div class="px-6 py-4 border-b border-slate-800 flex justify-between items-center">
+      <div>
+        <h2 class="text-lg font-bold text-white flex items-center gap-2">
+          <i class="fas fa-satellite-dish text-sky-400"></i> Station Evidence Matrix (Date: {{ latest_date }})
+        </h2>
+        <p class="text-xs text-slate-400 mt-0.5">Observational records for all 24 canonical stations.</p>
+      </div>
+      <div class="flex gap-2">
+        <span class="px-2 py-1 bg-emerald-950/60 border border-emerald-800 text-emerald-300 text-xs rounded">E0 Background</span>
+        <span class="px-2 py-1 bg-sky-950/60 border border-sky-800 text-sky-300 text-xs rounded">E1 Weak</span>
+        <span class="px-2 py-1 bg-amber-950/60 border border-amber-800 text-amber-300 text-xs rounded">E2 Elevated</span>
+        <span class="px-2 py-1 bg-rose-950/60 border border-rose-800 text-rose-300 text-xs rounded">E3 Anomaly</span>
+      </div>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-sm text-slate-300">
+        <thead class="bg-slate-950 text-xs uppercase tracking-wider text-slate-400 border-b border-slate-800">
+          <tr>
+            <th class="px-6 py-3">Station</th>
+            <th class="px-4 py-3">Availability</th>
+            <th class="px-4 py-3">Cycles (Valid/Eval)</th>
+            <th class="px-4 py-3">ST-LAF (Max / Mean)</th>
+            <th class="px-4 py-3">Baseline (Med ± MAD)</th>
+            <th class="px-4 py-3">Robust Z / Pct</th>
+            <th class="px-4 py-3">Persistence</th>
+            <th class="px-4 py-3">Trend</th>
+            <th class="px-4 py-3">Evidence Level</th>
+            <th class="px-6 py-3 text-right">Action</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800">
+          {% for r in today_stations %}
+          <tr class="hover:bg-slate-800/40 transition">
+            <td class="px-6 py-3 font-semibold text-white">
+              <a href="/cge/station/{{ r.station }}" class="text-sky-400 hover:underline flex items-center gap-1.5">
+                <i class="fas fa-broadcast-tower text-xs"></i> {{ r.station }}
+              </a>
+            </td>
+            <td class="px-4 py-3">
+              {% if r.availability == 'AVAILABLE' %}
+                <span class="text-emerald-400 text-xs"><i class="fas fa-circle text-[8px] mr-1"></i> Data-Ready</span>
+              {% else %}
+                <span class="text-slate-500 text-xs"><i class="fas fa-circle text-[8px] mr-1"></i> {{ r.availability }}</span>
+              {% endif %}
+            </td>
+            <td class="px-4 py-3 text-xs font-mono">
+              {% if r.availability == 'AVAILABLE' %}
+                {{ r.valid_cycles }} / {{ r.evaluated_cycles }}
+              {% else %}
+                —
+              {% endif %}
+            </td>
+            <td class="px-4 py-3 text-xs font-mono">
+              {% if r.availability == 'AVAILABLE' and r.max_score is not none %}
+                <span class="font-bold text-white">{{ "%.3f"|format(r.max_score or 0.0) }}</span> / {{ "%.3f"|format(r.mean_score or r.avg_score or 0.0) }}
+              {% else %}
+                —
+              {% endif %}
+            </td>
+            <td class="px-4 py-3 text-xs font-mono text-slate-400">
+              {% if r.baseline_median is not none %}
+                {{ "%.3f"|format((r.baseline_median if r.baseline_median is defined and r.baseline_median is not none else 0.0)) }} &plusmn; {{ "%.3f"|format((r.baseline_mad if r.baseline_mad is defined and r.baseline_mad is not none else 0.0)) }}
+              {% else %}
+                —
+              {% endif %}
+            </td>
+            <td class="px-4 py-3 text-xs font-mono">
+              {% if r.availability == 'AVAILABLE' and r.max_robust_z is not none %}
+                <span class="text-sky-300">{{ "%.1f"|format((r.max_robust_z if r.max_robust_z is defined and r.max_robust_z is not none else 0.0)) }}</span> / {{ "%.0f"|format((r.max_percentile if r.max_percentile is defined and r.max_percentile is not none else 0.0)) }}%
+              {% else %}
+                —
+              {% endif %}
+            </td>
+            <td class="px-4 py-3 text-xs">
+              {% if r.availability == 'AVAILABLE' and r.longest_persistence is not none %}
+                {{ r.longest_persistence }} cyc
+              {% else %}
+                —
+              {% endif %}
+            </td>
+            <td class="px-4 py-3 text-xs">
+              {% if r.trend == 'RISING' %}
+                <span class="text-amber-400"><i class="fas fa-arrow-trend-up"></i> RISING</span>
+              {% elif r.trend == 'FALLING' %}
+                <span class="text-sky-400"><i class="fas fa-arrow-trend-down"></i> FALLING</span>
+              {% elif r.trend == 'STABLE' %}
+                <span class="text-slate-400"><i class="fas fa-minus"></i> STABLE</span>
+              {% else %}
+                <span class="text-slate-500">—</span>
+              {% endif %}
+            </td>
+            <td class="px-4 py-3">
+              {% if 'E3' in r.daily_status %}
+                <span class="px-2 py-0.5 bg-rose-500/20 border border-rose-500/40 text-rose-400 text-xs font-semibold rounded">E3 ANOMALY</span>
+              {% elif 'E2' in r.daily_status %}
+                <span class="px-2 py-0.5 bg-amber-500/20 border border-amber-500/40 text-amber-400 text-xs font-semibold rounded">E2 ELEVATED</span>
+              {% elif 'E1' in r.daily_status %}
+                <span class="px-2 py-0.5 bg-sky-500/20 border border-sky-500/40 text-sky-400 text-xs font-semibold rounded">E1 WEAK</span>
+              {% elif 'E0' in r.daily_status %}
+                <span class="px-2 py-0.5 bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 text-xs font-semibold rounded">E0 BACKGROUND</span>
+              {% else %}
+                <span class="text-slate-500 text-xs">{{ r.daily_status }}</span>
+              {% endif %}
+            </td>
+            <td class="px-6 py-3 text-right">
+              <a href="/cge/station/{{ r.station }}" class="text-xs px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded border border-slate-700 transition">
+                Details &rarr;
+              </a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

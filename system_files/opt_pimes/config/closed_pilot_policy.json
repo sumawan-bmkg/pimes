@@ -1,0 +1,28 @@
+{
+  "policy_name": "PIMES_EEWS_V9.5_CLOSED_PILOT_POLICY",
+  "status": "DISARMED_PENDING_PROSPECTIVE_MATURATION",
+  "dissemination_rules": {
+    "audience": "RESTRICTED_INTERNAL_OPERATIONAL_ALLOWLIST",
+    "mass_broadcast": "STRICTLY_PROHIBITED",
+    "max_messages_per_day": 1,
+    "cooldown_period_hours": 24,
+    "human_multi_sig_required": true,
+    "required_signatures": [
+      "SCIENTIFIC_REVIEWER",
+      "OPERATIONAL_DUTY_OFFICER",
+      "RELEASE_AUTHORITY"
+    ],
+    "kill_switches": [
+      "KILL_A_CONFIG_ARM",
+      "KILL_B_SYSTEMD_SERVICE",
+      "KILL_C_IPTABLES_FIREWALL"
+    ],
+    "append_only_dispatch_log": true,
+    "idempotency_enforced": true
+  },
+  "scientific_disclaimers": {
+    "deterministic_claims": "FORBIDDEN",
+    "probabilistic_framing": "MANDATORY",
+    "spatial_representation": "NON_POINT_CONTOUR_ONLY"
+  }
+}

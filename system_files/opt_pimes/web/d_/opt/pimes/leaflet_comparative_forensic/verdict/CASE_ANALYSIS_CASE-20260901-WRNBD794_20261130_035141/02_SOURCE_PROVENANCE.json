@@ -1,0 +1,14 @@
+{
+  "laws_sha256": "57085b6850a87d74361177d1142e3d4f6865d5c835e27b9e9776292e7b8da818",
+  "stlaf_sha256": "4b28193b21be66745344f1d1cbd10258fcc079996b811432cd2ee61db52389e9",
+  "station_registry_sha256": "a5c7fdc56608527c446b16844b5afcc261dec8284d6cd4611d3c5fef65ed3324",
+  "station_registry_hash": "a5c7fdc56608527c446b16844b5afcc261dec8284d6cd4611d3c5fef65ed3324",
+  "priors_sha256": "2dfd6133086a93f322db1a396fe1566d1771e4a5bed972ad5090db8b1ad89015",
+  "registry_valid": true,
+  "analysis_version": "PIMES_V9.5-R_CASE_ANALYSIS_V1",
+  "active_physical_stations_count": 13,
+  "forensic_controls": [
+    "SRG",
+    "KPY"
+  ]
+}

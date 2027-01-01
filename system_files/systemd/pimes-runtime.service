@@ -1,0 +1,25 @@
+[Unit]
+Description=PIMES V9.5 Runtime Service
+After=network.target
+
+[Service]
+Type=simple
+
+User=bmkg
+Group=bmkg
+
+WorkingDirectory=/opt/pimes/laws/runtime
+
+Environment=PYTHONUNBUFFERED=1
+
+ExecStart=/home/bmkg/miniconda3/envs/pimes-prod/bin/python scheduler.py
+
+Restart=always
+RestartSec=10
+
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
+

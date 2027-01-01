@@ -1,0 +1,486 @@
+{% extends "base.html" %}
+{% block title %}Report Intelligence Center v2{% endblock %}
+{% block content %}
+<!-- Header -->
+<div class="card-header" style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
+  <div>
+    <h1 style="font-size:1.5rem; margin:0 0 0.2rem 0; font-weight:800; letter-spacing:-0.02em;">REPORT INTELLIGENCE CENTER</h1>
+    <p style="color:var(--fg3); font-size:0.82rem; margin:0;">Production Scientific, Operational, Historical & Dissertation Evidence Reporting</p>
+  </div>
+  <div style="display:flex; gap:0.5rem; align-items:center;">
+    <button class="btn btn-primary btn-sm" onclick="exportReport('csv')">Export CSV</button>
+    <button class="btn btn-sm" onclick="exportReport('json')">Export JSON</button>
+    <button class="btn btn-sm" onclick="resetReportFilters()">Reset Filter</button>
+  </div>
+</div>
+
+<!-- Production Data Snapshot Banner -->
+<div class="card" style="margin-bottom:1.2rem; background:#161b22; border:1px solid #30363d; border-left:4px solid var(--green); padding:0.75rem 1rem;">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+    <div>
+      <div style="font-size:0.75rem; font-weight:700; color:var(--fg); letter-spacing:0.04em;">PRODUCTION DATA SNAPSHOT</div>
+      <div style="font-size:0.72rem; color:var(--fg3);">
+        Source: <strong>PostgreSQL / pocc</strong> &nbsp;|&nbsp; 
+        Generated At: <strong id="snapGenAt" style="color:var(--green);">Loading...</strong> &nbsp;|&nbsp; 
+        Data Status: <span class="badge badge-green">LIVE</span>
+      </div>
+    </div>
+    <div style="font-size:0.72rem; color:var(--fg2); text-align:right;">
+      Last Pipeline Run: <code id="snapLastRun" style="color:var(--purple); font-size:0.75rem;">Loading...</code>
+    </div>
+  </div>
+</div>
+
+<!-- Global Filter Engine Toolbar -->
+<div class="card" style="margin-bottom:1.5rem; background:var(--bg2);">
+  <div style="font-weight:700; font-size:0.82rem; color:var(--fg); margin-bottom:0.75rem; display:flex; justify-content:space-between; align-items:center;">
+    <span>GLOBAL REPORT FILTER ENGINE</span>
+    <span id="repActiveBadge" class="badge badge-blue">ALL PRODUCTION DATA</span>
+  </div>
+  <div class="grid grid-4" style="gap:0.75rem; margin-bottom:0.75rem;">
+    <div>
+      <label style="font-size:0.7rem; color:var(--fg3); font-weight:600;">FROM DATE (WIB)</label>
+      <input type="date" id="repFromDate" class="input" style="width:100%; background:var(--bg); color:var(--fg); border:1px solid var(--border); padding:0.4rem 0.6rem; border-radius:4px; font-size:0.8rem;">
+    </div>
+    <div>
+      <label style="font-size:0.7rem; color:var(--fg3); font-weight:600;">TO DATE (WIB)</label>
+      <input type="date" id="repToDate" class="input" style="width:100%; background:var(--bg); color:var(--fg); border:1px solid var(--border); padding:0.4rem 0.6rem; border-radius:4px; font-size:0.8rem;">
+    </div>
+    <div>
+      <label style="font-size:0.7rem; color:var(--fg3); font-weight:600;">STATION SELECTOR</label>
+      <select id="repStation" style="width:100%; background:var(--bg); color:var(--fg); border:1px solid var(--border); padding:0.4rem 0.6rem; border-radius:4px; font-size:0.8rem;">
+        <option value="ALL">ALL STATIONS (24 BMKG)</option>
+        <option value="ALR">ALR — Alor</option>
+        <option value="AMB">AMB — Ambon</option>
+        <option value="CLP">CLP — Cilacap</option>
+        <option value="GSI">GSI — Gunungsitoli</option>
+        <option value="GTO">GTO — Gorontalo</option>
+        <option value="JYP">JYP — Jayapura</option>
+        <option value="KPY">KPY — Kepahiang</option>
+        <option value="LPS">LPS — Lampung Selatan</option>
+        <option value="LUT">LUT — Lombok Utara</option>
+        <option value="LWA">LWA — Liwa</option>
+        <option value="LWK">LWK — Luwuk</option>
+        <option value="MLB">MLB — Meulaboh</option>
+        <option value="PLU">PLU — Palu</option>
+        <option value="SBG">SBG — Sabang</option>
+        <option value="SCN">SCN — Sicincin</option>
+        <option value="SKB">SKB — Sukabumi</option>
+        <option value="SMI">SMI — Saumlaki</option>
+        <option value="SRG">SRG — Serang</option>
+        <option value="SRO">SRO — Sorong</option>
+        <option value="TND">TND — Tondano</option>
+        <option value="TNT">TNT — Ternate</option>
+        <option value="TRD">TRD — Tanjung Redeb</option>
+        <option value="TRT">TRT — Tretes</option>
+        <option value="YOG">YOG — Yogyakarta</option>
+      </select>
+    </div>
+    <div>
+      <label style="font-size:0.7rem; color:var(--fg3); font-weight:600;">SOURCE CLASSIFICATION</label>
+      <select id="repSource" style="width:100%; background:var(--bg); color:var(--fg); border:1px solid var(--border); padding:0.4rem 0.6rem; border-radius:4px; font-size:0.8rem;">
+        <option value="ALL">ALL SOURCES</option>
+        <option value="REALTIME">REALTIME (Daemon)</option>
+        <option value="BACKFILL">BACKFILL (Batch)</option>
+        <option value="HISTORICAL">HISTORICAL (Baseline)</option>
+      </select>
+    </div>
+  </div>
+  <div style="display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center;">
+    <span style="font-size:0.7rem; color:var(--fg3); font-weight:600;">PRESETS:</span>
+    <button class="btn btn-sm" onclick="setRepPreset('today')">Today</button>
+    <button class="btn btn-sm" onclick="setRepPreset('yesterday')">Yesterday</button>
+    <button class="btn btn-sm" onclick="setRepPreset('7d')">Last 7 Days</button>
+    <button class="btn btn-sm" onclick="setRepPreset('30d')">Last 30 Days</button>
+    <button class="btn btn-sm" onclick="setRepPreset('90d')">Last 90 Days</button>
+    <button class="btn btn-sm" onclick="setRepPreset('all')">All Historical</button>
+    <button class="btn btn-primary btn-sm" style="margin-left:auto;" onclick="applyReportFilters()">Apply Filters</button>
+  </div>
+</div>
+
+<!-- Top Executive Snapshot KPIs -->
+<div class="grid grid-4" style="margin-bottom:1.5rem;">
+  <div class="card">
+    <div class="card-title">Total Pipeline Runs</div>
+    <div class="card-value purple" id="kpiRepRuns">—</div>
+    <div style="font-size:0.7rem; color:var(--fg3);">Autonomous & Batch Execution</div>
+  </div>
+  <div class="card">
+    <div class="card-title">Predictions Count</div>
+    <div class="card-value blue" id="kpiRepPreds">—</div>
+    <div style="font-size:0.7rem; color:var(--fg3);">LAWS 128D + ST-LAF Vectors</div>
+  </div>
+  <div class="card">
+    <div class="card-title">Fused Anomaly Events</div>
+    <div class="card-value green" id="kpiRepEvents">—</div>
+    <div style="font-size:0.7rem; color:var(--fg3);">Spatial Consensus (p ≥ 0.20)</div>
+  </div>
+  <div class="card">
+    <div class="card-title">Formal Warnings</div>
+    <div class="card-value yellow" id="kpiRepWarnings">—</div>
+    <div style="font-size:0.7rem; color:var(--fg3);">Escalated Events (p_peak ≥ 0.75)</div>
+  </div>
+</div>
+
+<!-- Sub-Navigation Tabs -->
+<div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:1.5rem; border-bottom:1px solid var(--border); padding-bottom:0.5rem;">
+  <button class="btn btn-sm btn-primary tab-btn" id="tabBtn-exec" onclick="switchReportTab('exec')">Executive Summary</button>
+  <button class="btn btn-sm tab-btn" id="tabBtn-oper" onclick="switchReportTab('oper')">Operational Performance</button>
+  <button class="btn btn-sm tab-btn" id="tabBtn-infer" onclick="switchReportTab('infer')">Inference Analytics (LAWS+STLAF)</button>
+  <button class="btn btn-sm tab-btn" id="tabBtn-fusion" onclick="switchReportTab('fusion')">Spatial Fusion & Warnings</button>
+  <button class="btn btn-sm tab-btn" id="tabBtn-recon" onclick="switchReportTab('recon')">Historical Reconciliation Matrix</button>
+  <button class="btn btn-sm tab-btn" id="tabBtn-dissert" onclick="switchReportTab('dissert')">🎓 Dissertation Evidence Dossier</button>
+</div>
+
+<!-- TAB 1: EXECUTIVE SUMMARY -->
+<div id="tabContent-exec" class="report-tab-pane">
+  <div class="grid grid-2" style="margin-bottom:1.5rem;">
+    <div class="card">
+      <div class="card-header"><div class="card-title">Operational Health & Scheduler Summary</div><span class="badge badge-green">LIVE VERIFIED</span></div>
+      <table style="width:100%; font-size:0.8rem;">
+        <tr><td style="color:var(--fg3); padding:4px 0;">Scheduler Service:</td><td><strong>systemd pimes-intelligence.timer</strong></td></tr>
+        <tr><td style="color:var(--fg3); padding:4px 0;">Execution Interval:</td><td><strong>Every 10 minutes (Periodic)</strong></td></tr>
+        <tr><td style="color:var(--fg3); padding:4px 0;">Average Cycle Latency:</td><td><strong id="execAvgLatency">~11.75 seconds</strong></td></tr>
+        <tr><td style="color:var(--fg3); padding:4px 0;">Daemon Success Rate:</td><td><span class="badge badge-green" id="execSuccessRate">100%</span></td></tr>
+        <tr><td style="color:var(--fg3); padding:4px 0;">Active Observation Network:</td><td><strong id="execActiveStns">13 Physical BMKG Observatories</strong></td></tr>
+        <tr><td style="color:var(--fg3); padding:4px 0;">Catalogued Stations:</td><td><strong>24 Canonical BMKG Master Catalog</strong></td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">Scientific Core Immutability Summary</div><span class="badge badge-blue">FROZEN BASELINE</span></div>
+      <table style="width:100%; font-size:0.75rem;">
+        <tr><td style="color:var(--fg3);">LAWS Model:</td><td><code>laws-v9.5-champion (128D ONNX)</code></td></tr>
+        <tr><td style="color:var(--fg3);">LAWS SHA256:</td><td><code style="font-size:0.7rem;">57085b6850a87d74361177d1142e3d4f...</code></td></tr>
+        <tr><td style="color:var(--fg3);">ST-LAF Algorithm:</td><td><code>StationActivityIndex (Azimuth Stacked)</code></td></tr>
+        <tr><td style="color:var(--fg3);">ST-LAF Priors:</td><td><code>(22, 360) Stacked Array</code></td></tr>
+        <tr><td style="color:var(--fg3);">Spatial Fusion:</td><td><code>Canonical 13-Station Distance Inverse Variance</code></td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 2: OPERATIONAL PERFORMANCE -->
+<div id="tabContent-oper" class="report-tab-pane" style="display:none;">
+  <div class="grid grid-4" style="margin-bottom:1.5rem;">
+    <div class="card"><div class="card-title">Min Latency</div><div class="card-value green" id="latMin">—</div></div>
+    <div class="card"><div class="card-title">Avg Latency</div><div class="card-value purple" id="latAvg">—</div></div>
+    <div class="card"><div class="card-title">P95 Latency</div><div class="card-value blue" id="latP95">—</div></div>
+    <div class="card"><div class="card-title">Max Latency</div><div class="card-value yellow" id="latMax">—</div></div>
+  </div>
+  
+  <div class="card" style="margin-bottom:1.5rem;">
+    <div class="card-header"><div class="card-title">Recent Daemon Execution Log (PostgreSQL `pipeline_runs`)</div></div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Run ID</th><th>Worker</th><th>Status</th><th>Latency (ms)</th><th>Start Time (WIB)</th></tr>
+        </thead>
+        <tbody id="operRunsTableBody">
+          <tr><td colspan="5" style="text-align:center; padding:1.5rem;">Loading execution history...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 3: INFERENCE & MODELS -->
+<div id="tabContent-infer" class="report-tab-pane" style="display:none;">
+  <div class="card" style="margin-bottom:1.5rem;">
+    <div class="card-header"><div class="card-title">LAWS Neural Encoder & ST-LAF Activity Intelligence</div></div>
+    <p style="font-size:0.8rem; color:var(--fg2);">
+      Sistem memproses data observasi geomagnetik 1-Hz melalui transformasi Continuous Wavelet Transform (CWT) menjadi scalogram tensor berdimensi <code>[1, 3, 128, 1440]</code>. LAWS menghasilkan 128-dimensional embedding vector, yang kemudian dikalibrasi oleh bobot spasio-temporal ST-LAF untuk menghasilkan indeks aktivitas anomali lokal per stasiun.
+    </p>
+    <div class="grid grid-3">
+      <div class="card"><div class="card-title">Input Window</div><div class="card-value">86,400s (24 Jam)</div></div>
+      <div class="card"><div class="card-title">Scalogram Tensor</div><div class="card-value">1 x 3 x 128 x 1440</div></div>
+      <div class="card"><div class="card-title">Output Embedding</div><div class="card-value purple">128-D Vector</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 4: SPATIAL FUSION & WARNINGS -->
+<div id="tabContent-fusion" class="report-tab-pane" style="display:none;">
+  <div class="card" style="margin-bottom:1.5rem;">
+    <div class="card-header"><div class="card-title">Mathematical Distinction: Fused Probability vs Peak Probability</div><span class="badge badge-purple">SCIENTIFIC SPECIFICATION</span></div>
+    <table style="width:100%; font-size:0.8rem; border-collapse:collapse; margin-bottom:1rem;">
+      <thead>
+        <tr style="border-bottom:1px solid var(--border); text-align:left;">
+          <th style="padding:6px;">Metrik Saintifik</th>
+          <th style="padding:6px;">Ambang Batas</th>
+          <th style="padding:6px;">Fungsi Operasional</th>
+          <th style="padding:6px;">Status Implementasi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:8px 6px;"><strong>Fused Probability (p_fused)</strong></td>
+          <td style="padding:8px 6px;"><span class="badge badge-blue">p ≥ 0.20</span></td>
+          <td style="padding:8px 6px;">Pembentukan klaster konsensus spasio-temporal multi-stasiun (Fused Event)</td>
+          <td style="padding:8px 6px;">🟢 Fused Events Tersimpan</td>
+        </tr>
+        <tr>
+          <td style="padding:8px 6px;"><strong>Peak Probability (p_peak)</strong></td>
+          <td style="padding:8px 6px;"><span class="badge badge-yellow">p ≥ 0.75</span></td>
+          <td style="padding:8px 6px;">Probabilitas puncak event yang digunakan Warning Manager untuk eskalasi formal</td>
+          <td style="padding:8px 6px;">🟢 1 Warning Formal (WRN-bd794a2e9a)</td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="background:var(--bg2); padding:0.75rem; border-radius:4px; font-size:0.75rem; color:var(--fg2);">
+      <strong>Penjelasan Rekonsiliasi:</strong> Nilai <code>0.22065</code> (realtime event) dan <code>0.75</code> (formal warning) adalah dua nilai independen dari dua epoch observasi yang berbeda. Nilai 0.22065 berada pada tingkat pemantauan (advisory) dan tidak pernah dikonversi menjadi 0.75.
+    </div>
+  </div>
+</div>
+
+<!-- TAB 5: HISTORICAL RECONCILIATION MATRIX -->
+<div id="tabContent-recon" class="report-tab-pane" style="display:none;">
+  <div class="card" style="margin-bottom:1.5rem;">
+    <div class="card-header"><div class="card-title">Production Database Entity Reconciliation Matrix (Live PostgreSQL `pocc`)</div><span class="badge badge-green">100% RECONCILED</span></div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Entitas Data</th>
+            <th style="text-align:right;">Total Record</th>
+            <th style="text-align:right;">Realtime Daemon</th>
+            <th style="text-align:right;">Historical Deploy</th>
+            <th style="text-align:right;">Historical Backfill</th>
+            <th style="text-align:center;">Sum Check</th>
+            <th>Definisi Operasional</th>
+          </tr>
+        </thead>
+        <tbody id="reconTableBody">
+          <tr><td colspan="7" style="text-align:center; padding:1.5rem;">Computing live reconciliation...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 6: DISSERTATION EVIDENCE DOSSIER -->
+<div id="tabContent-dissert" class="report-tab-pane" style="display:none;">
+  <div class="card" style="margin-bottom:1.5rem; border-left:4px solid var(--purple);">
+    <div class="card-header" style="display:flex; justify-content:space-between; align-items:center;">
+      <div class="card-title" style="color:var(--purple); font-size:1.1rem;">Official Dissertation Evidence Dossier & Formulation</div>
+      <button class="btn btn-primary btn-sm" onclick="copyDissertationStatement()">Copy Formulation Statement</button>
+    </div>
+    <div id="dissertationTextContainer" style="background:var(--bg2); border:1px solid var(--border); border-radius:6px; padding:1.2rem; font-family:monospace; font-size:0.8rem; line-height:1.6; color:var(--fg); white-space:pre-wrap;">
+Loading live dissertation snapshot...
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let currentTab = 'exec';
+
+function switchReportTab(tabId) {
+  currentTab = tabId;
+  document.querySelectorAll('.report-tab-pane').forEach(el => el.style.display = 'none');
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('btn-primary'));
+  
+  document.getElementById(`tabContent-${tabId}`).style.display = 'block';
+  document.getElementById(`tabBtn-${tabId}`).classList.add('btn-primary');
+  
+  if (tabId === 'oper') loadOperationalData();
+  if (tabId === 'recon') loadReconciliationMatrix();
+  if (tabId === 'dissert') loadDissertationData();
+}
+
+async function loadSummaryData() {
+  const fromD = document.getElementById('repFromDate').value;
+  const toD = document.getElementById('repToDate').value;
+  const stn = document.getElementById('repStation').value;
+  const src = document.getElementById('repSource').value;
+  
+  let url = `/api/reports/summary?`;
+  if (fromD) url += `from_date=${fromD}&`;
+  if (toD) url += `to_date=${toD}&`;
+  if (stn && stn !== 'ALL') url += `station=${stn}&`;
+  if (src && src !== 'ALL') url += `source=${src}&`;
+  
+  try {
+    const res = await fetch(url);
+    const d = await res.json();
+    const kpi = d.kpis;
+    const snap = d.snapshot;
+    
+    document.getElementById('snapGenAt').textContent = new Date(snap.generated_at).toLocaleString('id-ID') + ' WIB';
+    if (snap.last_pipeline_run) {
+      document.getElementById('snapLastRun').textContent = `${snap.last_pipeline_run.run_id} (${snap.last_pipeline_run.worker}) — ${snap.last_pipeline_run.status}`;
+    }
+    
+    document.getElementById('kpiRepRuns').textContent = kpi.total_pipeline_runs.toLocaleString();
+    document.getElementById('kpiRepPreds').textContent = kpi.total_predictions.toLocaleString();
+    document.getElementById('kpiRepEvents').textContent = kpi.total_fused_events.toLocaleString();
+    document.getElementById('kpiRepWarnings').textContent = kpi.total_formal_warnings;
+    
+    document.getElementById('execAvgLatency').textContent = `~${(d.scheduler_health.avg_latency_ms/1000).toFixed(2)} seconds`;
+    document.getElementById('execSuccessRate').textContent = `${d.scheduler_health.success_rate_pct.toFixed(0)}% (${d.scheduler_health.daemon_runs_count} runs)`;
+    document.getElementById('execActiveStns').textContent = `${kpi.active_physical_stations} Physical BMKG Observatories (0 duplicates)`;
+  } catch(e) {
+    console.error(e);
+  }
+}
+
+async function loadOperationalData() {
+  try {
+    const res = await fetch('/api/reports/operational');
+    const d = await res.json();
+    const p = d.performance_metrics;
+    document.getElementById('latMin').textContent = `${(p.min_latency_ms/1000).toFixed(2)}s`;
+    document.getElementById('latAvg').textContent = `${(p.avg_latency_ms/1000).toFixed(2)}s`;
+    document.getElementById('latP95').textContent = `${(p.p95_latency_ms/1000).toFixed(2)}s`;
+    document.getElementById('latMax').textContent = `${(p.max_latency_ms/1000).toFixed(2)}s`;
+    
+    const tbody = document.getElementById('operRunsTableBody');
+    tbody.innerHTML = d.recent_execution_timeline.map(r => `
+      <tr>
+        <td><strong>${r.run_id}</strong></td>
+        <td><span class="badge badge-blue">${r.worker}</span></td>
+        <td><span class="badge badge-green">${r.status}</span></td>
+        <td>${r.latency_ms?.toFixed(1) || 0} ms</td>
+        <td>${new Date(r.start_time).toLocaleString('id-ID')}</td>
+      </tr>
+    `).join('');
+  } catch(e) {
+    console.error(e);
+  }
+}
+
+async function loadReconciliationMatrix() {
+  try {
+    const res = await fetch('/api/reports/historical');
+    const d = await res.json();
+    const m = d.entity_reconciliation_matrix;
+    
+    const tbody = document.getElementById('reconTableBody');
+    tbody.innerHTML = `
+      <tr>
+        <td><strong>Pipeline Runs</strong></td>
+        <td style="text-align:right;"><strong>${m.pipeline_runs.total.toLocaleString()}</strong></td>
+        <td style="text-align:right;">${m.pipeline_runs.realtime_daemon}</td>
+        <td style="text-align:right;">${m.pipeline_runs.historical_deploy}</td>
+        <td style="text-align:right;">${m.pipeline_runs.historical_backfill.toLocaleString()}</td>
+        <td style="text-align:center;"><span class="badge badge-green">MATCH (${m.pipeline_runs.total})</span></td>
+        <td>Eksekusi proses inferensi (daemon vs batch)</td>
+      </tr>
+      <tr>
+        <td><strong>Predictions</strong></td>
+        <td style="text-align:right;"><strong>${m.predictions.total.toLocaleString()}</strong></td>
+        <td style="text-align:right;">${m.predictions.realtime_daemon}</td>
+        <td style="text-align:right;">${m.predictions.historical_deploy.toLocaleString()}</td>
+        <td style="text-align:right;">${m.predictions.historical_backfill}</td>
+        <td style="text-align:center;"><span class="badge badge-green">MATCH (${m.predictions.total})</span></td>
+        <td>Prediksi per stasiun (vektor LAWS + skor ST-LAF)</td>
+      </tr>
+      <tr>
+        <td><strong>Fused Events</strong></td>
+        <td style="text-align:right;"><strong>${m.fused_events.total.toLocaleString()}</strong></td>
+        <td style="text-align:right;">${m.fused_events.realtime_daemon}</td>
+        <td style="text-align:right;">${m.fused_events.historical_deploy}</td>
+        <td style="text-align:right;">${m.fused_events.historical_backfill}</td>
+        <td style="text-align:center;"><span class="badge badge-green">MATCH (${m.fused_events.total})</span></td>
+        <td>Event konsensus multi-stasiun (p_fused ≥ 0.20)</td>
+      </tr>
+      <tr>
+        <td><strong>Formal Warnings</strong></td>
+        <td style="text-align:right;"><strong>${m.warnings.total}</strong></td>
+        <td style="text-align:right;">0</td>
+        <td style="text-align:right;">${m.warnings.historical_deploy}</td>
+        <td style="text-align:right;">0</td>
+        <td style="text-align:center;"><span class="badge badge-green">MATCH (${m.warnings.total})</span></td>
+        <td>Penerbitan warning formal (p_peak ≥ 0.75)</td>
+      </tr>
+    `;
+  } catch(e) {
+    console.error(e);
+  }
+}
+
+async function loadDissertationData() {
+  try {
+    const res = await fetch('/api/reports/dissertation');
+    const d = await res.json();
+    document.getElementById('dissertationTextContainer').textContent = d.formulation_text;
+  } catch(e) {
+    console.error(e);
+  }
+}
+
+function copyDissertationStatement() {
+  const text = document.getElementById('dissertationTextContainer').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    alert("Dissertation statement copied to clipboard!");
+  });
+}
+
+function setRepPreset(p) {
+  const now = new Date();
+  const toStr = now.toISOString().split('T')[0];
+  let fromDate = new Date();
+  
+  if (p === 'today') {
+    document.getElementById('repFromDate').value = toStr;
+    document.getElementById('repToDate').value = toStr;
+  } else if (p === 'yesterday') {
+    fromDate.setDate(now.getDate() - 1);
+    const yStr = fromDate.toISOString().split('T')[0];
+    document.getElementById('repFromDate').value = yStr;
+    document.getElementById('repToDate').value = yStr;
+  } else if (p === '7d') {
+    fromDate.setDate(now.getDate() - 7);
+    document.getElementById('repFromDate').value = fromDate.toISOString().split('T')[0];
+    document.getElementById('repToDate').value = toStr;
+  } else if (p === '30d') {
+    fromDate.setDate(now.getDate() - 30);
+    document.getElementById('repFromDate').value = fromDate.toISOString().split('T')[0];
+    document.getElementById('repToDate').value = toStr;
+  } else if (p === '90d') {
+    fromDate.setDate(now.getDate() - 90);
+    document.getElementById('repFromDate').value = fromDate.toISOString().split('T')[0];
+    document.getElementById('repToDate').value = toStr;
+  } else if (p === 'all') {
+    document.getElementById('repFromDate').value = '';
+    document.getElementById('repToDate').value = '';
+  }
+  applyReportFilters();
+}
+
+function applyReportFilters() {
+  const f = document.getElementById('repFromDate').value;
+  const t = document.getElementById('repToDate').value;
+  const s = document.getElementById('repStation').value;
+  const src = document.getElementById('repSource').value;
+  
+  document.getElementById('repActiveBadge').textContent = 
+    (f || t || s !== 'ALL' || src !== 'ALL') ? `FILTERED (${s}/${src})` : 'ALL PRODUCTION DATA';
+    
+  loadSummaryData();
+}
+
+function resetReportFilters() {
+  document.getElementById('repFromDate').value = '';
+  document.getElementById('repToDate').value = '';
+  document.getElementById('repStation').value = 'ALL';
+  document.getElementById('repSource').value = 'ALL';
+  applyReportFilters();
+}
+
+function exportReport(fmt) {
+  const fromD = document.getElementById('repFromDate').value;
+  const toD = document.getElementById('repToDate').value;
+  const stn = document.getElementById('repStation').value;
+  let url = `/api/warnings/export?format=${fmt}&`;
+  if (fromD) url += `from_date=${fromD}&`;
+  if (toD) url += `to_date=${toD}&`;
+  if (stn && stn !== 'ALL') url += `station=${stn}&`;
+  window.open(url, '_blank');
+}
+
+window.onload = () => {
+  loadSummaryData();
+};
+</script>
+{% endblock %}

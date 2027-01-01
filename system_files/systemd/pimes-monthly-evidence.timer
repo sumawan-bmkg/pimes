@@ -1,0 +1,10 @@
+[Unit]
+Description=Run PIMES Monthly Scientific Evidence Reporter on 1st of month at 01:00 WIB
+Ref=pimes-monthly-evidence.service
+
+[Timer]
+OnCalendar=*-*-01 01:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

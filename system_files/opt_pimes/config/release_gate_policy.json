@@ -1,0 +1,5 @@
+{
+  "mandatory_gates": 21,
+  "quorum_required": 3,
+  "fail_closed": true
+}

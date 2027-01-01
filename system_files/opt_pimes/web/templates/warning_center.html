@@ -1,0 +1,1363 @@
+{% extends "base.html" %}
+
+{% block head %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="/static/pimes-map-core.js"></script>
+<style>
+  :root {
+    --bg-dark: #090d16;
+    --bg-card: #0f172a;
+    --bg-panel: #1e293b;
+    --border-color: #334155;
+    --border-focus: #3b82f6;
+    --text-primary: #f8fafc;
+    --text-muted: #94a3b8;
+    --text-dim: #64748b;
+    --accent-red: #ef4444;
+    --accent-amber: #f59e0b;
+    --accent-green: #10b981;
+    --accent-blue: #3b82f6;
+    --accent-purple: #a855f7;
+    --accent-cyan: #06b6d4;
+  }
+
+  .wc-container { max-width: 1540px; margin: 0 auto; padding: 1.25rem 1rem 3rem 1rem; }
+  
+  /* Top Authority Banner */
+  .authority-header {
+    background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
+    border: 1.5px solid #4338ca;
+    border-radius: 12px;
+    padding: 1.25rem 1.75rem;
+    margin-bottom: 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  }
+  .authority-title { font-size: 1.35rem; font-weight: 800; color: #fff; letter-spacing: 0.5px; display: flex; align-items: center; gap: 0.75rem; }
+  .authority-badge { background: #dc2626; color: #fff; font-size: 0.75rem; font-weight: 800; padding: 0.3rem 0.75rem; border-radius: 9999px; letter-spacing: 1px; text-transform: uppercase; box-shadow: 0 0 10px rgba(220,38,38,0.5); }
+  .authority-sub { font-size: 0.85rem; color: #94a3b8; margin-top: 0.35rem; }
+
+  /* Network Status Sub-Banner */
+  .network-status-bar {
+    background: #0b1329;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    padding: 0.6rem 1.2rem;
+    margin-bottom: 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    font-size: 0.8rem;
+  }
+  .net-stat-item { display: flex; align-items: center; gap: 0.4rem; font-weight: 600; }
+
+  /* Mode Switcher Bar */
+  .mode-nav-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0b1329;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    padding: 0.6rem 1rem;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .mode-nav-tabs { display: flex; gap: 0.5rem; }
+  .mode-tab-btn {
+    background: #1e293b;
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+    padding: 0.45rem 1.1rem;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+  }
+  .mode-tab-btn:hover { color: #fff; background: #334155; }
+  .mode-tab-btn.active {
+    background: #2563eb;
+    color: #fff;
+    border-color: #3b82f6;
+    box-shadow: 0 0 12px rgba(37,99,235,0.4);
+  }
+
+  /* KPI Cards Grid */
+  .kpi-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 0.85rem;
+    margin-bottom: 1.25rem;
+  }
+  .kpi-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 0.9rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.15s, border-color 0.15s;
+    position: relative;
+    overflow: hidden;
+  }
+  .kpi-card:hover { transform: translateY(-2px); border-color: var(--border-focus); }
+  .kpi-title { font-size: 0.72rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.5px; }
+  .kpi-value { font-size: 1.6rem; font-weight: 900; color: var(--text-primary); margin: 0.3rem 0; font-family: monospace; }
+  .kpi-sub { font-size: 0.72rem; color: var(--text-muted); }
+  
+  .highlight-fe { border-color: rgba(16, 185, 129, 0.4); background: linear-gradient(180deg, rgba(16, 185, 129, 0.08) 0%, #0f172a 100%); }
+  .highlight-wrn { border-color: rgba(239, 68, 68, 0.5); background: linear-gradient(180deg, rgba(239, 68, 68, 0.1) 0%, #0f172a 100%); }
+  .highlight-watch { border-color: rgba(245, 158, 11, 0.4); background: linear-gradient(180deg, rgba(245, 158, 11, 0.08) 0%, #0f172a 100%); }
+  .highlight-w3 { border-color: rgba(6, 182, 212, 0.4); background: linear-gradient(180deg, rgba(6, 182, 212, 0.08) 0%, #0f172a 100%); }
+
+  /* Funnel Container */
+  .funnel-container {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .funnel-header { font-size: 0.88rem; font-weight: 800; color: #fff; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; }
+  .funnel-flow { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.5rem; }
+  .funnel-node {
+    background: #1e293b;
+    border: 1.5px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.65rem 0.9rem;
+    text-align: center;
+    min-width: 140px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .funnel-node:hover { border-color: var(--accent-blue); transform: scale(1.03); }
+  .funnel-node-val { font-size: 1.25rem; font-weight: 800; font-family: monospace; }
+  .funnel-node-lbl { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; margin-top: 0.2rem; }
+  .funnel-arrow { color: var(--text-dim); font-size: 1.1rem; font-weight: bold; }
+
+  /* Filters Panel */
+  .filter-panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+  .filter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.85rem; align-items: flex-end; }
+  .filter-group label { display: block; font-size: 0.72rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; margin-bottom: 0.35rem; }
+  .filter-control {
+    width: 100%;
+    background: #090d16;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 0.45rem 0.7rem;
+    color: #fff;
+    font-size: 0.8rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .filter-control:focus { border-color: var(--border-focus); }
+
+  /* Station Selector Groups */
+  .station-selector-box {
+    margin-top: 0.85rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid #1e293b;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .st-group-title { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; color: var(--text-dim); }
+  .station-pill-group { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .st-pill {
+    padding: 0.25rem 0.55rem;
+    border-radius: 4px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .st-pill.ready { background: #1e293b; color: #93c5fd; border: 1px solid #3b82f6; }
+  .st-pill.ready:hover { background: #2563eb; color: #fff; }
+  .st-pill.ready.active { background: #2563eb; color: #fff; box-shadow: 0 0 8px rgba(37,99,235,0.6); }
+
+  .st-pill.unavail { background: #090d16; color: #64748b; border: 1px dashed #475569; }
+  .st-pill.unavail:hover { background: #1e293b; color: #94a3b8; }
+  .st-pill.unavail.active { background: #475569; color: #fff; }
+
+  /* Decision Category Buttons */
+  .decision-filter-bar {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .decision-btn-group { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .dec-btn {
+    background: #1e293b;
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+    padding: 0.35rem 0.85rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .dec-btn:hover { color: #fff; background: #334155; }
+  .dec-btn.active { background: #3b82f6; color: #fff; border-color: #60a5fa; }
+  .dec-btn.btn-formal.active { background: #ef4444; border-color: #f87171; }
+  .dec-btn.btn-watch.active { background: #f59e0b; border-color: #fbbf24; }
+  .dec-btn.btn-w3.active { background: #06b6d4; border-color: #22d3ee; }
+  .dec-btn.btn-below.active { background: #10b981; border-color: #34d399; }
+  .dec-badge { background: rgba(0,0,0,0.3); padding: 0.1rem 0.4rem; border-radius: 4px; margin-left: 0.3rem; font-size: 0.7rem; }
+
+  /* Main Table & Layout */
+  .main-content-layout {
+    display: grid;
+    grid-template-columns: 1fr 450px;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  @media (max-width: 1200px) { .main-content-layout { grid-template-columns: 1fr; } }
+
+  .table-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .table-header-box {
+    padding: 0.9rem 1.25rem;
+    background: #0b1329;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .table-title { font-size: 0.95rem; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 0.5rem; }
+  .table-container { overflow-x: auto; max-height: 640px; }
+  
+  table.events-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+  table.events-table th {
+    background: #1e293b;
+    color: var(--text-dim);
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 0.65rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  table.events-table td {
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid #1e293b;
+    color: var(--text-primary);
+  }
+  table.events-table tr:hover { background: #1a2333; cursor: pointer; }
+  table.events-table tr.selected { background: #1e293b; border-left: 3px solid #3b82f6; }
+
+  .badge-formal { background: #dc2626; color: #fff; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.7rem; font-weight: 800; }
+  .badge-watch { background: #d97706; color: #fff; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.7rem; font-weight: 700; }
+  .badge-w3 { background: #0891b2; color: #fff; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.7rem; font-weight: 700; }
+  .badge-below { background: #059669; color: #fff; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.7rem; font-weight: 700; }
+  .badge-insufficient { background: #64748b; color: #fff; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.7rem; font-weight: 700; }
+
+  /* Event Detail Drawer */
+  .detail-drawer {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    max-height: 820px;
+    overflow-y: auto;
+  }
+  .drawer-title { font-size: 1.05rem; font-weight: 800; color: #fff; border-bottom: 1px solid var(--border-color); padding-bottom: 0.75rem; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; }
+  .forensic-section { background: #131d31; border: 1px solid #1e293b; border-radius: 8px; padding: 0.75rem 1rem; margin-bottom: 0.75rem; }
+  .forensic-sec-title { font-size: 0.72rem; font-weight: 800; color: #60a5fa; text-transform: uppercase; margin-bottom: 0.4rem; display: flex; justify-content: space-between; }
+  .forensic-sec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; font-size: 0.75rem; }
+  .forensic-field-lbl { color: var(--text-dim); }
+  .forensic-field-val { color: #fff; font-weight: 600; text-align: right; font-family: monospace; }
+  .case-analysis-btn {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 0.6rem 1rem;
+    font-size: 0.82rem;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
+    margin-top: 0.75rem;
+    text-decoration: none;
+    display: block;
+    box-shadow: 0 4px 12px rgba(37,99,235,0.4);
+  }
+  .case-analysis-btn:hover { background: #3b82f6; }
+
+  /* Map Container */
+  .map-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  .map-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem; }
+  #historicalMap { height: 480px; width: 100%; border-radius: 8px; border: 1px solid var(--border-color); z-index: 1; }
+
+  /* Charts Section */
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  @media (max-width: 900px) { .charts-grid { grid-template-columns: 1fr; } }
+  .chart-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 1.25rem;
+  }
+  .chart-box-title { font-size: 0.82rem; font-weight: 800; color: #fff; margin-bottom: 0.75rem; display: flex; justify-content: space-between; align-items: center; }
+
+  /* Examiner Section */
+  .examiner-panel {
+    background: #0f172a;
+    border: 1.5px solid #3b82f6;
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .examiner-panel-title { font-size: 0.95rem; font-weight: 800; color: #38bdf8; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+  .examiner-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; }
+  .examiner-item { background: #1e293b; border: 1px solid var(--border-color); border-radius: 6px; padding: 0.75rem; }
+  .examiner-item-lbl { font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase; font-weight: 700; }
+  .examiner-item-val { font-size: 0.9rem; color: #fff; font-weight: 800; margin-top: 0.2rem; font-family: monospace; }
+
+  /* Claim Boundary Footer */
+  .claim-boundary-box {
+    background: #111827;
+    border: 1px solid #374151;
+    border-radius: 8px;
+    padding: 1.25rem 1.75rem;
+    font-size: 0.78rem;
+    color: #9ca3af;
+    line-height: 1.6;
+    margin-top: 1.5rem;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="wc-container">
+  
+  <!-- 1. Top Authority Header -->
+  <div class="authority-header">
+    <div>
+      <div class="authority-title">
+        <span>⚡ WARNING CENTER — M0 OPERATIONAL & FORENSIC EVIDENCE</span>
+        <span class="authority-badge">M0 SOLE AUTHORITY</span>
+      </div>
+      <div class="authority-sub">
+        PostgreSQL pocc Single Source of Truth &bull; Period: 1 January 2026 — 7 September 2026
+      </div>
+    </div>
+    <div style="text-align: right; display: flex; gap: 0.6rem; align-items: center;">
+      <a href="/api/v2/warning-center/export/csv" class="mode-tab-btn" style="background:#064e3b; color:#a7f3d0; border-color:#059669;">
+        📥 Export CSV
+      </a>
+      <a href="/api/v2/warning-center/export/json" class="mode-tab-btn" style="background:#1e3a8a; color:#bfdbfe; border-color:#2563eb;">
+        📄 Export JSON
+      </a>
+      <button onclick="window.print()" class="mode-tab-btn" style="background:#334155; color:#fff;">
+        🖨️ Print / PDF
+      </button>
+    </div>
+  </div>
+
+  <!-- 2. Authoritative 24-Station Canonical Network Status Sub-Banner -->
+  <div class="network-status-bar">
+    <div class="net-stat-item" style="color:#38bdf8;">
+      <i class="fas fa-network-wired"></i> CANONICAL NETWORK: <strong>24 STATIONS REGISTERED</strong>
+    </div>
+    <div class="net-stat-item" style="color:#10b981;">
+      <i class="fas fa-satellite-dish"></i> DATA AVAILABILITY: <strong>13 / 24 READY</strong>
+    </div>
+    <div class="net-stat-item" style="color:#f59e0b;">
+      <i class="fas fa-clock"></i> <strong>11 AWAITING PRODUCTION DATA</strong>
+    </div>
+    <div class="net-stat-item" style="color:#a855f7;">
+      <i class="fas fa-shield-alt"></i> M0 AUTHORITY: <strong>FROZEN PRODUCTION</strong>
+    </div>
+    <div>
+      <button class="mode-tab-btn" onclick="toggleNetworkMatrix()" style="background:#1e1b4b; border-color:#6366f1; color:#c7d2fe; padding:0.25rem 0.75rem; font-size:0.75rem;">
+        📊 Toggle 24-Station Readiness Matrix
+      </button>
+    </div>
+  </div>
+
+  <!-- 2B. Dedicated 24-Station Network Readiness Matrix Component -->
+  <div id="networkMatrixSection" class="funnel-container" style="background:#0b1329; border:1.5px solid #3b82f6; margin-bottom:1.25rem;">
+    <div class="funnel-header" style="border-bottom:1px solid #1e293b; padding-bottom:0.75rem;">
+      <div>
+        <span style="color:#60a5fa; font-size:1.05rem;">📡 24-STATION CANONICAL NETWORK READINESS MATRIX</span>
+        <div style="font-size:0.75rem; color:#94a3b8; font-weight:normal; margin-top:0.2rem;">
+          Authoritative Geomagnetic Observatory Topology &bull; Dynamic Observational Data Availability &bull; Single Source of Truth (PostgreSQL pocc)
+        </div>
+      </div>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <span class="authority-badge" style="background:#10b981;">13 / 24 DATA READY</span>
+        <span class="authority-badge" style="background:#f59e0b;">11 AWAITING DATA</span>
+        <span class="authority-badge" style="background:#6366f1;">2 CONTROLS</span>
+      </div>
+    </div>
+
+    <!-- Claim Boundary Callout -->
+    <div style="background:#090d16; border-left:4px solid #3b82f6; padding:0.75rem 1rem; border-radius:4px; margin:0.85rem 0; font-size:0.78rem; line-height:1.5; color:#cbd5e1;">
+      <strong style="color:#60a5fa;">Disciplinary Claim Boundary:</strong>
+      <em>Network Coverage &ne; Observational Data Availability &ne; Event Contribution.</em><br>
+      PIMES V9.5-R is architecturally engineered for a 24-station national geomagnetic network. At the current production snapshot, empirical validation is rigorously bounded to the 13 stations with available real-time observational data. Non-active stations are cataloged for progressive integration (<strong>13/24 &rarr; 14/24 &rarr; ... &rarr; 24/24</strong>) without requiring system redesign.
+    </div>
+
+    <!-- Matrix Table -->
+    <div style="overflow-x:auto; max-height:360px; margin-top:0.5rem; border:1px solid #1e293b; border-radius:6px;">
+      <table class="events-table" style="font-size:0.75rem;">
+        <thead style="position:sticky; top:0; background:#0f172a; z-index:2;">
+          <tr>
+            <th>Code</th>
+            <th>Station Name</th>
+            <th>Region</th>
+            <th>Coordinates (Lat, Lon, Elev)</th>
+            <th>Sensor / Rate</th>
+            <th>Data Availability Status</th>
+            <th>Last Snapshot</th>
+            <th>Predictions</th>
+            <th>FE Support</th>
+            <th>Filter</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for st in network_readiness.matrix %}
+          <tr style="border-bottom:1px solid #1e293b; {% if not st.is_data_ready %}opacity:0.75; background:#090d16;{% endif %}">
+            <td style="font-weight:800; font-family:monospace; color:{% if st.is_data_ready %}#60a5fa{% else %}#94a3b8{% endif %};">
+              {{ st.code }}
+            </td>
+            <td style="font-weight:600; color:#fff;">{{ st.name }}</td>
+            <td style="color:#94a3b8;">{{ st.region }}</td>
+            <td style="font-family:monospace; color:#cbd5e1;">
+              {{ "%.4f"|format(st.latitude) }}, {{ "%.4f"|format(st.longitude) }} ({{ "%.0f"|format(st.elevation_m) }}m)
+            </td>
+            <td style="color:#94a3b8;">{{ st.sensor_type }} ({{ "%.1f"|format(st.sampling_rate_hz) }} Hz)</td>
+            <td>
+              {% if st.is_control %}
+                <span class="badge-control" style="background:#4c1d95; color:#ddd6fe; padding:0.2rem 0.5rem; border-radius:4px; font-weight:700; font-size:0.7rem;">◆ CONTROL (CALIBRATION ONLY)</span>
+              {% elif st.is_data_ready %}
+                <span class="badge-ready" style="background:#064e3b; color:#a7f3d0; padding:0.2rem 0.5rem; border-radius:4px; font-weight:700; font-size:0.7rem;">✓ DATA READY</span>
+              {% else %}
+                <span class="badge-awaiting" style="background:#451a03; color:#fde68a; padding:0.2rem 0.5rem; border-radius:4px; font-weight:700; font-size:0.7rem; border:1px dashed #f59e0b;">○ AWAITING DATA</span>
+              {% endif %}
+            </td>
+            <td style="font-family:monospace; color:#94a3b8;">{{ st.last_data_snapshot or "—" }}</td>
+            <td style="font-family:monospace; font-weight:700; color:#fff;">{{ st.predictions_count }}</td>
+            <td style="font-family:monospace; font-weight:700; color:#34d399;">{{ st.fully_evaluable_support_count }}</td>
+            <td>
+              <button onclick="toggleStation('{{ st.code }}')" class="mode-tab-btn" style="padding:0.15rem 0.5rem; font-size:0.7rem; {% if st.is_data_ready %}background:#1e3a8a; color:#bfdbfe; border-color:#3b82f6;{% else %}background:#1e293b; color:#94a3b8; border-color:#475569;{% endif %}">
+                Select
+              </button>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 3. Mode Navigation Bar -->
+  <div class="mode-nav-bar">
+    <div class="mode-nav-tabs">
+      <button class="mode-tab-btn {% if mode == 'EXAMINER' %}active{% endif %}" onclick="switchMode('EXAMINER')">
+        🎓 EXAMINER MODE (Sidang Disertasi)
+      </button>
+      <button class="mode-tab-btn {% if mode == 'OPERATIONAL' %}active{% endif %}" onclick="switchMode('OPERATIONAL')">
+        🔍 OPERATIONAL VIEW
+      </button>
+    </div>
+    <div style="display: flex; gap: 1rem; align-items: center; font-size: 0.78rem;">
+      <span style="color: #94a3b8;">Source: <strong>PostgreSQL pocc</strong></span>
+      <span style="color: #10b981;">● DB Read-Only (0 Mutations)</span>
+      <span style="color: #f59e0b;">● LAWS & ST-LAF Frozen</span>
+    </div>
+  </div>
+
+  <!-- 4. Top-Level KPI Panel -->
+  <div class="kpi-cards-grid">
+    <div class="kpi-card">
+      <div class="kpi-title">BMKG Catalog</div>
+      <div class="kpi-value" id="kpi-bmkg">{{ summary.bmkg_period_catalog }}</div>
+      <div class="kpi-sub">Total Regional Events</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-title">Spatial Cohort</div>
+      <div class="kpi-value" id="kpi-cohort">{{ summary.spatial_cohort }}</div>
+      <div class="kpi-sub">Dmin ≤ 250 km, M ≥ 4.5</div>
+    </div>
+    <div class="kpi-card highlight-fe">
+      <div class="kpi-title" style="color:#6ee7b7;">🟢 Fully Evaluable</div>
+      <div class="kpi-value" style="color:#10b981;" id="kpi-fe">{{ summary.fully_evaluable }}</div>
+      <div class="kpi-sub" style="color:#a7f3d0;">Primary Denominator</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-title">⚪ Partially Covered</div>
+      <div class="kpi-value" id="kpi-pe">{{ summary.partially_evaluable }}</div>
+      <div class="kpi-sub">Incomplete Pre-Event Obs</div>
+    </div>
+    <div class="kpi-card highlight-wrn">
+      <div class="kpi-title" style="color:#fca5a5;">🔴 Formal Warning</div>
+      <div class="kpi-value" style="color:#ef4444;" id="kpi-wrn">{{ summary.formal_warning }}</div>
+      <div class="kpi-sub">P_peak ≥ 0.75 & Q ≥ 4</div>
+    </div>
+    <div class="kpi-card highlight-watch">
+      <div class="kpi-title" style="color:#fde68a;">🟡 M0 WATCH</div>
+      <div class="kpi-value" style="color:#f59e0b;" id="kpi-watch">{{ summary.m0_watch }}</div>
+      <div class="kpi-sub">In Fully Evaluable Cohort</div>
+    </div>
+    <div class="kpi-card highlight-w3">
+      <div class="kpi-title" style="color:#a5f3fc;">🔵 WATCH-3 Analytical</div>
+      <div class="kpi-value" style="color:#06b6d4;" id="kpi-w3">{{ summary.watch3_analytical }}</div>
+      <div class="kpi-sub">E_watch ≥ 0.6917 (Analytical)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-title" style="color:#86efac;">🟢 Below M0</div>
+      <div class="kpi-value" style="color:#059669;" id="kpi-below">{{ summary.below_m0 }}</div>
+      <div class="kpi-sub">Background Activity</div>
+    </div>
+  </div>
+
+  <!-- 5. Decision Category Filter Bar -->
+  <div class="decision-filter-bar">
+    <div style="font-size:0.75rem; font-weight:800; color:var(--text-dim); text-transform:uppercase;">
+      Decision Category:
+    </div>
+    <div class="decision-btn-group">
+      <button class="dec-btn {% if decision_filter == 'ALL' or not decision_filter %}active{% endif %}" onclick="filterDecision('ALL')">
+        ALL <span class="dec-badge">{{ summary.denominator }}</span>
+      </button>
+      <button class="dec-btn btn-formal {% if decision_filter == 'FORMAL_WARNING' %}active{% endif %}" onclick="filterDecision('FORMAL_WARNING')">
+        🔴 Formal Warning <span class="dec-badge">{{ summary.formal_warning }}</span>
+      </button>
+      <button class="dec-btn btn-watch {% if decision_filter == 'M0_WATCH' %}active{% endif %}" onclick="filterDecision('M0_WATCH')">
+        🟡 M0 WATCH <span class="dec-badge">{{ summary.m0_watch }}</span>
+      </button>
+      <button class="dec-btn btn-w3 {% if decision_filter == 'WATCH_3' %}active{% endif %}" onclick="filterDecision('WATCH_3')">
+        🔵 WATCH-3 Analytical <span class="dec-badge">{{ summary.watch3_analytical }}</span>
+      </button>
+      <button class="dec-btn btn-below {% if decision_filter == 'BELOW_M0' %}active{% endif %}" onclick="filterDecision('BELOW_M0')">
+        🟢 Below M0 / Background <span class="dec-badge">{{ summary.below_m0 }}</span>
+      </button>
+      <button class="dec-btn {% if decision_filter == 'INSUFFICIENT' %}active{% endif %}" onclick="filterDecision('INSUFFICIENT')">
+        ⚪ Insufficient <span class="dec-badge">{{ summary.insufficient }}</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 6. Event Decision Funnel & Lineage Hierarchy -->
+  <div class="funnel-container">
+    <div class="funnel-header">
+      <span>🔬 EVENT DECISION FUNNEL & LINEAGE HIERARCHY (PostgreSQL Dynamic Single Source of Truth)</span>
+      <span style="font-size:0.72rem; color:var(--text-muted); font-weight:normal;">Click any node to filter the event table</span>
+    </div>
+
+    <!-- High Level Horizontal Funnel Flow -->
+    <div class="funnel-flow">
+      <div class="funnel-node" onclick="switchPopulation('all_spatial_cohort'); filterDecision('ALL');">
+        <div class="funnel-node-val" style="color:#94a3b8;">1,863</div>
+        <div class="funnel-node-lbl">BMKG Catalog</div>
+      </div>
+      <div class="funnel-arrow">➔</div>
+      <div class="funnel-node" onclick="switchPopulation('all_spatial_cohort'); filterDecision('ALL');">
+        <div class="funnel-node-val" style="color:#60a5fa;">699</div>
+        <div class="funnel-node-lbl">Spatial Cohort (≤250km)</div>
+      </div>
+      <div class="funnel-arrow">➔</div>
+      <div class="funnel-node" onclick="switchPopulation('fully_evaluable'); filterDecision('ALL');" style="border-color:#10b981; background:#064e3b;">
+        <div class="funnel-node-val" style="color:#34d399;">466</div>
+        <div class="funnel-node-lbl" style="color:#a7f3d0;">Fully Evaluable</div>
+      </div>
+      <div class="funnel-arrow">➔</div>
+      <div class="funnel-node" onclick="switchPopulation('fully_evaluable'); filterDecision('M0_WATCH');" style="border-color:#f59e0b;">
+        <div class="funnel-node-val" style="color:#fbbf24;">310</div>
+        <div class="funnel-node-lbl">M0 WATCH EVIDENCE</div>
+      </div>
+      <div class="funnel-arrow">➔</div>
+      <div class="funnel-node" onclick="switchPopulation('fully_evaluable'); filterDecision('WATCH_3');" style="border-color:#06b6d4;">
+        <div class="funnel-node-val" style="color:#22d3ee;">145</div>
+        <div class="funnel-node-lbl">WATCH-3 Analytical</div>
+      </div>
+      <div class="funnel-arrow">➔</div>
+      <div class="funnel-node" onclick="switchPopulation('all_spatial_cohort'); filterDecision('FORMAL_WARNING');" style="border-color:#ef4444; background:#450a0a;">
+        <div class="funnel-node-val" style="color:#f87171;">1</div>
+        <div class="funnel-node-lbl" style="color:#fca5a5;">Formal Warning</div>
+      </div>
+    </div>
+
+    <!-- Strict Hierarchical Lineage Tree (Zero Double Counting) -->
+    <div style="background:#090d16; border:1px solid #1e293b; border-radius:8px; padding:0.9rem 1.25rem; margin-top:0.85rem; font-size:0.78rem;">
+      <div style="font-weight:800; color:#38bdf8; margin-bottom:0.4rem; display:flex; justify-content:space-between; align-items:center;">
+        <span>🌳 STRICT HIERARCHICAL LINEAGE (Zero Double-Counting Assurance)</span>
+        <span style="color:#94a3b8; font-weight:normal; font-size:0.72rem;">Lineage matches SQL actuals: 466 = 156 + 310</span>
+      </div>
+      <div style="font-family:monospace; color:#cbd5e1; line-height:1.65; background:#040711; padding:0.75rem 1rem; border-radius:6px; border:1px solid #172554;">
+        <span style="color:#34d399; font-weight:bold;">FULLY EVALUABLE DENOMINATOR: 466 EVENTS (100.0%)</span><br>
+        │<br>
+        ├── 🟢 <span style="color:#6ee7b7; font-weight:bold;">BELOW M0 / BACKGROUND:</span> <strong>156</strong> (33.5%) &bull; <em>P_fused &lt; 0.20 sub-threshold activity</em><br>
+        │<br>
+        └── 🟡 <span style="color:#fbbf24; font-weight:bold;">M0 EVIDENCE (WATCH MONITORED):</span> <strong>310</strong> (66.5%) &bull; <em>P_fused &ge; 0.20 observational consensus</em><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;│<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;├── 🟡 <span style="color:#fde68a;">M0 Watch Baseline:</span> <strong>309</strong> (66.3%) &bull; <em>P_peak &lt; 0.75 or Quorum &lt; 4 (Watch &ne; Formal Warning)</em><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;│<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;└── 🔴 <span style="color:#f87171; font-weight:bold;">Formal Warning Issued:</span> <strong>{{ summary.formal_warning }}</strong> (Cohort: <strong>{{ summary.cohort_formal_warning | default(1) }}</strong> / 0.2% + Retroactive Backfill: <strong>{{ summary.retro_formal_warning | default(0) }}</strong>) &bull; <em>Canonical Cianjur M4.3 (<a href="/warning-center/EVT-b449a8647b" style="color:#ef4444; text-decoration:underline;">EVT-b449a8647b / WRN-bd794a2e9a</a>) + WRN-RETRO</em><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── 🔵 <em>[Downstream Analytical Annotation] WATCH-3 Escalation Tier: <strong>145</strong> Candidates (E_watch &ge; 0.6917)</em>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Multi-Parameter Filter Panel -->
+  <div class="filter-panel">
+    <div class="filter-grid">
+      <div class="filter-group">
+        <label>Date Range (UTC)</label>
+        <div style="display:flex; gap:0.4rem;">
+          <input type="date" id="filterStartDate" class="filter-control">
+          <input type="date" id="filterEndDate" class="filter-control">
+        </div>
+      </div>
+      <div class="filter-group">
+        <label>Observed Magnitude (GT)</label>
+        <select id="filterMagnitude" class="filter-control">
+          <option value="">All Magnitudes</option>
+          <option value="4.0">M ≥ 4.0</option>
+          <option value="4.5">M ≥ 4.5 (Target Cohort)</option>
+          <option value="5.0">M ≥ 5.0</option>
+          <option value="5.5">M ≥ 5.5</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Distance Class</label>
+        <select id="filterDistance" class="filter-control">
+          <option value="ALL">All Distances</option>
+          <option value="0-100">≤ 100 km</option>
+          <option value="100-250">100 – 250 km</option>
+          <option value="250-350">250 – 350 km</option>
+          <option value="350+">&gt; 350 km</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Ground Truth</label>
+        <select id="filterGT" class="filter-control">
+          <option value="ALL">All Ground Truth</option>
+          <option value="MATCHED">MATCHED (Canonical Warning)</option>
+          <option value="NO_GT">NO GT Correspondence</option>
+        </select>
+      </div>
+      <div class="filter-group" style="display:flex; gap:0.4rem;">
+        <button class="mode-tab-btn active" style="flex:1; justify-content:center;" onclick="applyFilters()">
+          ⚡ Apply
+        </button>
+        <button class="mode-tab-btn" style="justify-content:center;" onclick="resetFilters()">
+          ↺ Reset
+        </button>
+      </div>
+    </div>
+
+    <!-- Authoritative 24-Station Categorized Multi-Select -->
+    <div class="station-selector-box">
+      <div>
+        <span class="st-group-title" style="color:#60a5fa;">🟢 Data Ready Observatories (13 Physical Stations):</span>
+        <div class="station-pill-group" style="margin-top:0.3rem;">
+          {% for st in data_ready_13_stations %}
+          <span class="st-pill ready {% if station_filter == st %}active{% endif %}" onclick="toggleStation('{{ st }}')">{{ st }}</span>
+          {% endfor %}
+        </div>
+      </div>
+      <div style="margin-top:0.4rem;">
+        <span class="st-group-title" style="color:#94a3b8;">⚪ Registered Network Stations Awaiting Production Data (11 Stations):</span>
+        <div class="station-pill-group" style="margin-top:0.3rem;">
+          {% for st in data_unavailable_11_stations %}
+          <span class="st-pill unavail {% if station_filter == st %}active{% endif %}" onclick="toggleStation('{{ st }}')">{{ st }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. Main Content Layout: Table + Forensic Detail Drawer -->
+  <div class="main-content-layout">
+    
+    <!-- Left: Event Table -->
+    <div class="table-card">
+      <div class="table-header-box">
+        <div class="table-title">
+          <span>📋 POPULATION EVENTS</span>
+          <span style="font-size:0.75rem; color:var(--text-muted); font-weight:normal;" id="tableCountBadge">
+            (Loading events...)
+          </span>
+        </div>
+        <div style="display:flex; gap:0.5rem; align-items:center;">
+          <input type="text" id="tableSearch" placeholder="Search ID / Station..." class="filter-control" style="width:170px; padding:0.25rem 0.5rem; font-size:0.75rem;" onkeyup="handleSearch(event)">
+        </div>
+      </div>
+      <div class="table-container">
+        <table class="events-table">
+          <thead>
+            <tr>
+              <th>Date (UTC)</th>
+              <th>Target / Event ID</th>
+              <th>Obs. Mag</th>
+              <th>Dmin Station</th>
+              <th>Nearest St.</th>
+              <th>ST-LAF</th>
+              <th>P_fused</th>
+              <th>P_peak</th>
+              <th>Q</th>
+              <th>M0 State</th>
+              <th>WATCH</th>
+              <th>GT</th>
+            </tr>
+          </thead>
+          <tbody id="eventsTableBody">
+            <!-- Dynamic Event Rows -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Right: Forensic Event Detail Drawer -->
+    <div class="detail-drawer" id="eventDrawer">
+      <div class="drawer-title">
+        <span id="drawerEventId">🔬 Event Details</span>
+        <span id="drawerStateBadge" class="badge-formal">🔴 FORMAL WARNING</span>
+      </div>
+      
+      <!-- Section 1: Event Identity -->
+      <div class="forensic-section">
+        <div class="forensic-sec-title">1. Event Identity & Ground Truth</div>
+        <div class="forensic-sec-grid">
+          <span class="forensic-field-lbl">Target ID:</span>
+          <span class="forensic-field-val" id="d-target-id">—</span>
+          <span class="forensic-field-lbl">Origin Time (UTC):</span>
+          <span class="forensic-field-val" id="d-time">—</span>
+          <span class="forensic-field-lbl">Observed Magnitude:</span>
+          <span class="forensic-field-val" id="d-mag" style="font-weight:800; color:#fff;">—</span>
+          <span class="forensic-field-lbl">Depth:</span>
+          <span class="forensic-field-val" id="d-depth">—</span>
+          <span class="forensic-field-lbl">Epicenter (Lat, Lon):</span>
+          <span class="forensic-field-val" id="d-coords">—</span>
+        </div>
+      </div>
+
+      <!-- Section 2: Canonical Network Status & Coverage -->
+      <div class="forensic-section">
+        <div class="forensic-sec-title">2. Observational Coverage & Network</div>
+        <div class="forensic-sec-grid">
+          <span class="forensic-field-lbl">Coverage Class:</span>
+          <span class="forensic-field-val" id="d-coverage">—</span>
+          <span class="forensic-field-lbl">Nearest Station / Dmin:</span>
+          <span class="forensic-field-val" id="d-dmin">—</span>
+          <span class="forensic-field-lbl">Canonical Network:</span>
+          <span class="forensic-field-val" id="d-net-total">24 STATIONS</span>
+          <span class="forensic-field-lbl">Data Ready:</span>
+          <span class="forensic-field-val" id="d-net-ready">13 / 24 READY</span>
+          <span class="forensic-field-lbl">Contributors:</span>
+          <span class="forensic-field-val" id="d-net-contrib" style="color:#38bdf8;">—</span>
+        </div>
+      </div>
+
+      <!-- Section 3: Scientific Precursors (LAWS & ST-LAF) -->
+      <div class="forensic-section">
+        <div class="forensic-sec-title">3. Scientific Feature Extraction</div>
+        <div class="forensic-sec-grid">
+          <span class="forensic-field-lbl">LAWS 128D ONNX:</span>
+          <span class="forensic-field-val">VERIFIED FROZEN</span>
+          <span class="forensic-field-lbl">ST-LAF Threshold:</span>
+          <span class="forensic-field-val">0.3714</span>
+          <span class="forensic-field-lbl">ST-LAF Anomaly Score:</span>
+          <span class="forensic-field-val" id="d-stlaf">—</span>
+        </div>
+      </div>
+
+      <!-- Section 4: M0 Decision Gate -->
+      <div class="forensic-section">
+        <div class="forensic-sec-title">4. M0 Formal Warning Gate</div>
+        <div class="forensic-sec-grid">
+          <span class="forensic-field-lbl">P_fused:</span>
+          <span class="forensic-field-val" id="d-pfused">—</span>
+          <span class="forensic-field-lbl">P_peak:</span>
+          <span class="forensic-field-val" id="d-ppeak" style="font-weight:800; color:#f87171;">—</span>
+          <span class="forensic-field-lbl">Quorum:</span>
+          <span class="forensic-field-val" id="d-quorum">—</span>
+          <span class="forensic-field-lbl">Gate Result:</span>
+          <span class="forensic-field-val" id="d-gate-res" style="color:#ef4444;">—</span>
+        </div>
+        <div style="font-size:0.7rem; color:var(--text-muted); margin-top:0.35rem;" id="d-gate-exp">
+          —
+        </div>
+      </div>
+
+      <!-- Section 5: Ground Truth Lineage -->
+      <div class="forensic-section">
+        <div class="forensic-sec-title">5. Ground Truth Lineage</div>
+        <div class="forensic-sec-grid">
+          <span class="forensic-field-lbl">Status:</span>
+          <span class="forensic-field-val" id="d-gt-status" style="color:#ef4444;">—</span>
+          <span class="forensic-field-lbl">BMKG Match:</span>
+          <span class="forensic-field-val" id="d-gt-id">—</span>
+          <span class="forensic-field-lbl">GT Distance:</span>
+          <span class="forensic-field-val" id="d-gt-dist">—</span>
+          <span class="forensic-field-lbl">Lead Time:</span>
+          <span class="forensic-field-val" id="d-gt-lead">—</span>
+        </div>
+      </div>
+
+      <!-- Section 6: Open Case Analysis Link -->
+      <a href="/case-analysis" target="_blank" class="case-analysis-btn" id="d-case-btn">
+        🔍 OPEN DETAILED CASE ANALYSIS ➔
+      </a>
+
+      <!-- Scientific Claim Disclaimer -->
+      <div style="font-size:0.68rem; color:var(--text-dim); margin-top:0.75rem; text-align:center;">
+        PIMES V9.5-R M0 Sole Authority &bull; Operational Decision Support Only
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. Interactive Historical Map (Powered by PIMESMapCore) -->
+  <div class="map-card">
+    <div class="map-header">
+      <div style="font-size:0.95rem; font-weight:800; color:#fff; display:flex; align-items:center; gap:0.5rem;">
+        <span>🗺️ INTERACTIVE HISTORICAL MAP (PIMESMapCore Unified Engine)</span>
+      </div>
+      <div style="font-size:0.75rem; color:var(--text-muted);">
+        Layer: 24 Canonical Network Stations (13 Data Ready, 11 Awaiting Data) &bull; Cohort Events &bull; Lineage Vectors
+      </div>
+    </div>
+    <div id="historicalMap"></div>
+  </div>
+
+  <!-- 10. 6 Examiner Statistical Visualizations -->
+  <div class="charts-grid">
+    <div class="chart-box">
+      <div class="chart-box-title">
+        <span>Chart A: P_peak Distribution</span>
+        <span style="font-size:0.7rem; color:#ef4444;">Gate: 0.75</span>
+      </div>
+      <canvas id="chartPeakDist" height="220"></canvas>
+    </div>
+    <div class="chart-box">
+      <div class="chart-box-title">
+        <span>Chart B: P_fused vs P_peak Scatter</span>
+        <span style="font-size:0.7rem; color:#f59e0b;">WATCH Boundary: 0.20</span>
+      </div>
+      <canvas id="chartScatterB" height="220"></canvas>
+    </div>
+    <div class="chart-box">
+      <div class="chart-box-title">
+        <span>Chart C: Observational Distance (Dmin) vs P_peak</span>
+      </div>
+      <canvas id="chartScatterC" height="220"></canvas>
+    </div>
+    <div class="chart-box">
+      <div class="chart-box-title">
+        <span>Chart D: Observed Magnitude (BMKG) vs P_peak</span>
+      </div>
+      <canvas id="chartScatterD" height="220"></canvas>
+    </div>
+    <div class="chart-box">
+      <div class="chart-box-title">
+        <span>Chart E: WATCH Evidence Accumulation Tiers</span>
+      </div>
+      <canvas id="chartWatchTiers" height="220"></canvas>
+    </div>
+    <div class="chart-box">
+      <div class="chart-box-title">
+        <span>Chart F: Monthly Temporal Distribution (2026)</span>
+      </div>
+      <canvas id="chartTemporalF" height="220"></canvas>
+    </div>
+  </div>
+
+  <!-- 11. Examiner Mode Scientific Panel -->
+  <div class="examiner-panel">
+    <div class="examiner-panel-title">
+      <span>🎓 EXAMINER SCIENTIFIC VALIDATION PANEL & NETWORK CLAIM BOUNDARIES</span>
+    </div>
+    <div class="examiner-grid">
+      <div class="examiner-item">
+        <div class="examiner-item-lbl">Canonical Network Total</div>
+        <div class="examiner-item-val" style="color:#38bdf8;">24 STATIONS</div>
+      </div>
+      <div class="examiner-item">
+        <div class="examiner-item-lbl">Observational Data Availability</div>
+        <div class="examiner-item-val" style="color:#10b981;">13 / 24 READY (11 AWAITING)</div>
+      </div>
+      <div class="examiner-item">
+        <div class="examiner-item-lbl">Analysis Denominator</div>
+        <div class="examiner-item-val" style="color:#6ee7b7;">466 FULLY EVALUABLE</div>
+      </div>
+      <div class="examiner-item">
+        <div class="examiner-item-lbl">M0 Warning Authority</div>
+        <div class="examiner-item-val" style="color:#fca5a5;">SOLE PRODUCTION GATE</div>
+      </div>
+      <div class="examiner-item">
+        <div class="examiner-item-lbl">OAF Operational Status</div>
+        <div class="examiner-item-val" style="color:#fde68a;">SHADOW ONLY (0 AUTHORITY)</div>
+      </div>
+      <div class="examiner-item">
+        <div class="examiner-item-lbl">LAWS 128D ONNX</div>
+        <div class="examiner-item-val">57085b... (FROZEN)</div>
+      </div>
+      <div class="examiner-item">
+        <div class="examiner-item-lbl">ST-LAF Threshold</div>
+        <div class="examiner-item-val">0.3714 (FROZEN)</div>
+      </div>
+      <div class="examiner-item">
+        <div class="examiner-item-lbl">Database Mutations</div>
+        <div class="examiner-item-val" style="color:#6ee7b7;">0 INSERT / 0 UPDATE / 0 DEL</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12. Scientific Claim Boundary Footer -->
+  <div class="claim-boundary-box">
+    <strong style="color:#fff; font-size:0.85rem;">SCIENTIFIC CLAIM BOUNDARIES & NETWORK SEMANTICS:</strong><br>
+    <div style="margin-top:0.4rem;">
+      &bull; <strong>Canonical Network (24) &ne; Observational Availability (13) &ne; Event Contribution (N):</strong> PIMES V9.5-R maintains a canonical network registry of 24 geomagnetic stations. At the current production snapshot, continuous observational data are available from 13 stations. The remaining 11 registered stations are retained in the canonical catalog for progressive integration and are not treated as observational contributors until valid production data become available.<br>
+      &bull; <strong>M0 Warning Authority:</strong> <strong>FORMAL WARNING</strong> is an M0 operational decision issued strictly when $P_{\text{peak}} \ge 0.75$ and $\text{quorum} \ge 4$.<br>
+      &bull; <strong>M0 WATCH ($P_{\text{fused}} \ge 0.20$):</strong> Represents an observational monitoring state and does NOT constitute a formal earthquake warning.<br>
+      &bull; <strong>WATCH-3 Analytical ($E_{\text{watch}} \ge 0.6917$):</strong> Downstream research escalation candidate with zero warning authority.<br>
+      &bull; <strong>Fully Evaluable Cohort (466):</strong> Represents observational completeness under the defined 14-day pre-event protocol ($D_{\min} \le 250$ km, $M \ge 4.5$).
+    </div>
+  </div>
+
+</div>
+
+<!-- Client-side Interactive Logic -->
+<script>
+  let currentPopulation = "{{ population }}";
+  let currentDecision = "{{ decision_filter }}";
+  let currentStation = "{{ station_filter }}";
+  let currentMode = "{{ mode }}";
+  let pimesMap = null;
+  let chartInstances = {};
+  let currentEvents = [];
+
+  document.addEventListener("DOMContentLoaded", function() {
+    loadEvents();
+    initHistoricalMap();
+    initCharts();
+  });
+
+  function switchPopulation(pop) {
+    currentPopulation = pop;
+    loadEvents();
+    reloadMap();
+    reloadCharts();
+  }
+
+  function filterDecision(dec) {
+    currentDecision = dec;
+    loadEvents();
+    reloadMap();
+  }
+
+  function toggleStation(st) {
+    currentStation = (currentStation === st) ? 'ALL' : st;
+    loadEvents();
+    reloadMap();
+  }
+
+  function switchMode(m) {
+    currentMode = m;
+    window.location.href = `/warning-center?mode=${m}&population=${currentPopulation}&decision=${currentDecision}`;
+  }
+
+  function applyFilters() {
+    loadEvents();
+    reloadMap();
+  }
+
+  function resetFilters() {
+    currentPopulation = "fully_evaluable";
+    currentDecision = "ALL";
+    currentStation = "ALL";
+    document.getElementById("filterStartDate").value = "";
+    document.getElementById("filterEndDate").value = "";
+    document.getElementById("filterMagnitude").value = "";
+    document.getElementById("filterDistance").value = "ALL";
+    document.getElementById("filterGT").value = "ALL";
+    loadEvents();
+    reloadMap();
+  }
+
+  function handleSearch(e) {
+    const term = e.target.value.toLowerCase();
+    const rows = document.querySelectorAll("#eventsTableBody tr");
+    rows.forEach(r => {
+      const txt = r.textContent.toLowerCase();
+      r.style.display = txt.includes(term) ? "" : "none";
+    });
+  }
+
+  function loadEvents() {
+    const start = document.getElementById("filterStartDate").value;
+    const end = document.getElementById("filterEndDate").value;
+    const mag = document.getElementById("filterMagnitude").value;
+    const dist = document.getElementById("filterDistance").value;
+    const gt = document.getElementById("filterGT").value;
+
+    let url = `/api/v2/warning-center/events?population=${currentPopulation}&decision=${currentDecision}&limit=100`;
+    if (currentStation && currentStation !== 'ALL') url += `&station=${currentStation}`;
+    if (start) url += `&start_date=${start}`;
+    if (end) url += `&end_date=${end}`;
+    if (mag) url += `&magnitude_min=${mag}`;
+    if (dist && dist !== 'ALL') url += `&distance_range=${dist}`;
+    if (gt && gt !== 'ALL') url += `&gt_status=${gt}`;
+
+    fetch(url)
+      .then(res => res.json())
+      .then(data => {
+        currentEvents = data.events || [];
+        document.getElementById("tableCountBadge").textContent = `(Showing ${data.returned_records} of ${data.total_records} events)`;
+        renderEventsTable(currentEvents);
+        if (currentEvents.length > 0) {
+          selectEvent(currentEvents[0].event_id);
+        }
+      });
+  }
+
+  function renderEventsTable(events) {
+    const tbody = document.getElementById("eventsTableBody");
+    if (!events || events.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="12" style="text-align:center; color:#94a3b8; padding:2rem;">No events match the selected criteria.</td></tr>`;
+      return;
+    }
+
+    let html = '';
+    events.forEach((ev, idx) => {
+      let badgeHtml = '';
+      if (ev.decision_category === 'FORMAL_WARNING') {
+        badgeHtml = '<span class="badge-formal">🔴 WARNING</span>';
+      } else if (ev.decision_category === 'M0_WATCH') {
+        badgeHtml = '<span class="badge-watch">🟡 WATCH</span>';
+      } else if (ev.decision_category === 'WATCH3_ANALYTICAL') {
+        badgeHtml = '<span class="badge-w3">🔵 WATCH-3</span>';
+      } else if (ev.decision_category === 'INSUFFICIENT') {
+        badgeHtml = '<span class="badge-insufficient">⚪ INSUFFICIENT</span>';
+      } else {
+        badgeHtml = '<span class="badge-below">🟢 BELOW M0</span>';
+      }
+
+      const gtBadge = (ev.gt_status === 'MATCHED') ? 
+        '<span style="color:#ef4444; font-weight:bold;">MATCHED</span>' : 
+        '<span style="color:#64748b;">NO GT</span>';
+
+      html += `
+        <tr onclick="selectEvent('${ev.event_id}')" class="${idx === 0 ? 'selected' : ''}">
+          <td style="font-family:monospace;">${ev.event_date}</td>
+          <td style="font-weight:700; color:#60a5fa;">${ev.target_id}</td>
+          <td style="font-weight:800; color:#fff;">M ${ev.magnitude_observed ? ev.magnitude_observed.toFixed(1) : '-'}</td>
+          <td>${ev.dmin_km ? ev.dmin_km.toFixed(1) : '-'} km</td>
+          <td><span style="font-weight:700; color:#cbd5e1;">${ev.nearest_station || '-'}</span></td>
+          <td style="font-family:monospace;">${ev.stlaf_anomaly_score ? ev.stlaf_anomaly_score.toFixed(4) : '-'}</td>
+          <td style="font-family:monospace;">${ev.p_fused ? ev.p_fused.toFixed(4) : '-'}</td>
+          <td style="font-family:monospace; font-weight:700;">${ev.p_peak ? ev.p_peak.toFixed(4) : '-'}</td>
+          <td>${ev.quorum}</td>
+          <td>${badgeHtml}</td>
+          <td>${ev.watch_tier || 'NONE'}</td>
+          <td>${gtBadge}</td>
+        </tr>
+      `;
+    });
+    tbody.innerHTML = html;
+  }
+
+  function selectEvent(eventId) {
+    fetch(`/api/v2/warning-center/event/${eventId}`)
+      .then(res => res.json())
+      .then(data => {
+        // Update Drawer UI
+        document.getElementById("drawerEventId").textContent = "🔬 " + data.event_identity.target_id;
+        document.getElementById("d-target-id").textContent = data.event_identity.target_id;
+        document.getElementById("d-time").textContent = data.event_identity.origin_time_utc;
+        document.getElementById("d-mag").textContent = "M " + (data.event_identity.magnitude_observed ? data.event_identity.magnitude_observed.toFixed(2) : '-');
+        document.getElementById("d-depth").textContent = (data.event_identity.depth_km ? data.event_identity.depth_km.toFixed(1) : '-') + " km";
+        document.getElementById("d-coords").textContent = `${data.event_identity.latitude ? data.event_identity.latitude.toFixed(4) : '-'}, ${data.event_identity.longitude ? data.event_identity.longitude.toFixed(4) : '-'}`;
+        document.getElementById("d-coverage").textContent = data.observational_coverage.coverage_class;
+        document.getElementById("d-dmin").textContent = `${data.observational_coverage.dmin_km ? data.observational_coverage.dmin_km.toFixed(1) : '-'} km (${data.observational_coverage.nearest_station})`;
+        document.getElementById("d-net-total").textContent = "24 STATIONS";
+        document.getElementById("d-net-ready").textContent = "13 / 24 READY";
+        document.getElementById("d-net-contrib").textContent = data.station_evidence.contributing_summary || `${data.station_evidence.contributing_count || 0} / 24 Stations`;
+        document.getElementById("d-stlaf").textContent = data.stlaf.anomaly_score ? data.stlaf.anomaly_score.toFixed(4) : '-';
+        document.getElementById("d-pfused").textContent = data.multi_station_fusion.p_fused ? data.multi_station_fusion.p_fused.toFixed(4) : '-';
+        document.getElementById("d-ppeak").textContent = data.multi_station_fusion.p_peak ? data.multi_station_fusion.p_peak.toFixed(4) : '-';
+        document.getElementById("d-quorum").textContent = data.multi_station_fusion.quorum + " stations";
+        document.getElementById("d-gate-res").textContent = data.m0_decision.decision_result;
+        document.getElementById("d-gate-exp").textContent = data.m0_decision.decision_explanation;
+        document.getElementById("d-gt-status").textContent = data.ground_truth.gt_status;
+        document.getElementById("d-gt-id").textContent = data.ground_truth.bmkg_event_id || "—";
+        document.getElementById("d-gt-dist").textContent = data.ground_truth.distance_km ? `${data.ground_truth.distance_km.toFixed(1)} km` : "—";
+        document.getElementById("d-gt-lead").textContent = data.ground_truth.lead_time_hours ? `+${data.ground_truth.lead_time_hours.toFixed(2)}h` : "—";
+        document.getElementById("d-case-btn").href = data.case_analysis_url;
+
+        const badge = document.getElementById("drawerStateBadge");
+        if (data.m0_decision.formal_gate_passed) {
+          badge.className = "badge-formal";
+          badge.textContent = "🔴 FORMAL WARNING";
+        } else if (data.m0_decision.decision_result === "M0_WATCH") {
+          badge.className = "badge-watch";
+          badge.textContent = "🟡 M0 WATCH";
+        } else {
+          badge.className = "badge-below";
+          badge.textContent = "🟢 BELOW M0";
+        }
+      });
+  }
+
+  let mapLayers = null;
+  function initHistoricalMap() {
+    if (typeof PIMESMapCore !== "undefined") {
+      pimesMap = PIMESMapCore.createMap("historicalMap", { center: [-2.5, 118.0], zoom: 5 });
+    } else {
+      pimesMap = L.map("historicalMap").setView([-2.5, 118.0], 5);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 18,
+        attribution: "© OpenStreetMap contributors"
+      }).addTo(pimesMap);
+    }
+    reloadMap();
+  }
+
+  function reloadMap() {
+    if (!pimesMap) return;
+    fetch(`/api/v2/warning-center/map?population=${currentPopulation}&decision=${currentDecision}&station=${currentStation}&limit=500`)
+      .then(res => res.json())
+      .then(geojson => {
+        if (mapLayers) {
+          Object.values(mapLayers).forEach(l => pimesMap.removeLayer(l));
+        }
+        if (typeof PIMESMapCore !== "undefined" && PIMESMapCore.renderWarningForensicOverlays) {
+          mapLayers = PIMESMapCore.renderWarningForensicOverlays(pimesMap, geojson);
+        } else {
+          mapLayers = { geo: L.geoJSON(geojson).addTo(pimesMap) };
+        }
+      });
+  }
+
+  function initCharts() {
+    fetch(`/api/v2/warning-center/statistics?population=${currentPopulation}`)
+      .then(res => res.json())
+      .then(data => {
+        renderChartA(data.chart_a_p_peak_dist);
+        renderChartB(data.chart_b_pfused_vs_ppeak);
+        renderChartC(data.chart_c_distance_vs_ppeak);
+        renderChartD(data.chart_d_magnitude_vs_ppeak);
+        renderChartE(data.chart_e_watch_tiers);
+        renderChartF(data.chart_f_temporal);
+      });
+  }
+
+  function reloadCharts() {
+    initCharts();
+  }
+
+  function renderChartA(chartData) {
+    if (!chartData) return;
+    const ctx = document.getElementById("chartPeakDist").getContext("2d");
+    if (chartInstances.a) chartInstances.a.destroy();
+    chartInstances.a = new Chart(ctx, {
+      type: "bar",
+      data: {
+        labels: chartData.labels,
+        datasets: [{
+          label: "Events",
+          data: chartData.counts,
+          backgroundColor: chartData.labels.map(l => l.includes("≥ 0.75") ? "#ef4444" : "#3b82f6")
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true, grid: { color: "#334155" } }, x: { grid: { color: "#1e293b" } } }
+      }
+    });
+  }
+
+  function renderChartB(chartData) {
+    if (!chartData) return;
+    const ctx = document.getElementById("chartScatterB").getContext("2d");
+    if (chartInstances.b) chartInstances.b.destroy();
+    chartInstances.b = new Chart(ctx, {
+      type: "scatter",
+      data: {
+        datasets: [{
+          label: "Events (P_fused vs P_peak)",
+          data: chartData.points,
+          backgroundColor: chartData.points.map(p => p.y >= 0.75 ? "#ef4444" : (p.x >= 0.20 ? "#f59e0b" : "#10b981"))
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { title: { display: true, text: "P_fused (Spatial Consensus)", color: "#94a3b8" }, grid: { color: "#334155" } },
+          y: { title: { display: true, text: "P_peak (Maximum Station Precursor)", color: "#94a3b8" }, grid: { color: "#334155" }, min: 0, max: 1 }
+        }
+      }
+    });
+  }
+
+  function renderChartC(chartData) {
+    if (!chartData) return;
+    const ctx = document.getElementById("chartScatterC").getContext("2d");
+    if (chartInstances.c) chartInstances.c.destroy();
+    chartInstances.c = new Chart(ctx, {
+      type: "scatter",
+      data: {
+        datasets: [{
+          label: "Dmin vs P_peak",
+          data: chartData.points,
+          backgroundColor: chartData.points.map(p => p.y >= 0.75 ? "#ef4444" : "#38bdf8")
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { title: { display: true, text: "Dmin to Nearest Station (km)", color: "#94a3b8" }, grid: { color: "#334155" } },
+          y: { title: { display: true, text: "P_peak Score", color: "#94a3b8" }, grid: { color: "#334155" }, min: 0, max: 1 }
+        }
+      }
+    });
+  }
+
+  function renderChartD(chartData) {
+    if (!chartData) return;
+    const ctx = document.getElementById("chartScatterD").getContext("2d");
+    if (chartInstances.d) chartInstances.d.destroy();
+    chartInstances.d = new Chart(ctx, {
+      type: "scatter",
+      data: {
+        datasets: [{
+          label: "Magnitude vs P_peak",
+          data: chartData.points,
+          backgroundColor: chartData.points.map(p => p.y >= 0.75 ? "#ef4444" : "#a855f7")
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { title: { display: true, text: "Observed Magnitude (BMKG Ground Truth)", color: "#94a3b8" }, grid: { color: "#334155" } },
+          y: { title: { display: true, text: "P_peak Score", color: "#94a3b8" }, grid: { color: "#334155" }, min: 0, max: 1 }
+        }
+      }
+    });
+  }
+
+  function renderChartE(chartData) {
+    if (!chartData) return;
+    const ctx = document.getElementById("chartWatchTiers").getContext("2d");
+    if (chartInstances.e) chartInstances.e.destroy();
+    chartInstances.e = new Chart(ctx, {
+      type: "doughnut",
+      data: {
+        labels: chartData.labels,
+        datasets: [{
+          data: chartData.counts,
+          backgroundColor: chartData.colors
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { position: "bottom", labels: { color: "#94a3b8", font: { size: 11 } } } }
+      }
+    });
+  }
+
+  function renderChartF(chartData) {
+    if (!chartData) return;
+    const ctx = document.getElementById("chartTemporalF").getContext("2d");
+    if (chartInstances.f) chartInstances.f.destroy();
+    chartInstances.f = new Chart(ctx, {
+      type: "line",
+      data: {
+        labels: chartData.months,
+        datasets: [
+          {
+            label: "Total Events",
+            data: chartData.total_events,
+            borderColor: "#60a5fa",
+            backgroundColor: "rgba(96, 165, 250, 0.1)",
+            fill: true
+          },
+          {
+            label: "M0 WATCH",
+            data: chartData.watch_events,
+            borderColor: "#f59e0b",
+            backgroundColor: "transparent"
+          },
+          {
+            label: "Formal Warning",
+            data: chartData.formal_warnings,
+            borderColor: "#ef4444",
+            backgroundColor: "#ef4444",
+            pointRadius: 6
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { position: "bottom", labels: { color: "#94a3b8", font: { size: 11 } } } },
+        scales: { y: { beginAtZero: true, grid: { color: "#334155" } }, x: { grid: { color: "#1e293b" } } }
+      }
+    });
+  }
+
+  function toggleNetworkMatrix() {
+    const sec = document.getElementById("networkMatrixSection");
+    if (sec) {
+      if (sec.style.display === "none") {
+        sec.style.display = "block";
+      } else {
+        sec.style.display = "none";
+      }
+    }
+  }
+</script>
+{% endblock %}

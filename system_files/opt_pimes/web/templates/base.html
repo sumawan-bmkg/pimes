@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}PIMES V9.5-R{% endblock %} — Operational Intelligence Platform</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg: #0d1117; --bg2: #161b22; --bg3: #21262d; --border: #30363d;
+      --fg: #c9d1d9; --fg2: #8b949e; --fg3: #6e7681;
+      --blue: #58a6ff; --green: #3fb950; --yellow: #d29922; --red: #f85149; --purple: #d2a8ff;
+      --teal: #38bdf8; --rose: #f43f5e; --amber: #f59e0b; --emerald: #10b981;
+    }
+    body { background: var(--bg); color: var(--fg); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; margin: 0; padding: 0; }
+    .navbar { display: flex; justify-content: space-between; align-items: center; background: var(--bg2); border-bottom: 1px solid var(--border); padding: 0.6rem 1.5rem; flex-wrap: wrap; gap: 0.5rem; }
+    .nav-brand { font-size: 1.15rem; font-weight: 800; color: var(--fg); display: flex; align-items: center; gap: 0.5rem; text-decoration: none; }
+    .nav-brand span { color: var(--blue); }
+    .nav-links { display: flex; gap: 0.35rem; flex-wrap: wrap; align-items: center; }
+    .nav-links a { color: var(--fg2); text-decoration: none; padding: 0.35rem 0.65rem; border-radius: 4px; font-size: 0.82rem; font-weight: 500; transition: all 0.15s; }
+    .nav-links a:hover, .nav-links a.active { background: rgba(88,166,255,0.15); color: var(--blue); font-weight: 600; }
+    .nav-status { font-size: 0.75rem; color: var(--green); display: flex; align-items: center; gap: 0.4rem; font-weight: 600; }
+    .nav-pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); animation: pulse 2s infinite; }
+    @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
+    
+    .guardrail-banner { background: rgba(210,153,34,0.12); border: 1px solid rgba(210,153,34,0.35); color: #e3b341; padding: 0.5rem 1rem; border-radius: 6px; font-size: 0.78rem; margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.6rem; line-height: 1.4; }
+    .guardrail-banner strong { color: #f0883e; }
+    
+    .footer-disclaimer { margin-top: 3rem; padding: 1.5rem 0; border-top: 1px solid var(--border); color: var(--fg3); font-size: 0.78rem; text-align: center; }
+    .footer-disclaimer a { color: var(--blue); text-decoration: none; margin: 0 0.5rem; }
+    .footer-disclaimer a:hover { text-decoration: underline; }
+  </style>
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="nav-brand"><span>PIMES</span> V9.5-R <small style="font-size:0.65rem; background:var(--border); padding:2px 5px; border-radius:3px; color:var(--fg3);">OPERATIONAL INTELLIGENCE</small></a>
+    <div class="nav-links">
+      <a href="/"><i class="fas fa-home mr-1"></i> Home</a>
+      <a href="/soh"><i class="fas fa-heartbeat mr-1"></i> Live Status</a>
+      <a href="/anomalies"><i class="fas fa-microchip mr-1"></i> Anomaly Explorer</a>
+      <a href="/case-analysis" class="text-sky-400 font-semibold"><i class="fas fa-microscope mr-1"></i> Case Analysis</a>
+      <a href="/warning-center"><i class="fas fa-bell mr-1"></i> Warning Center</a>
+      <a href="/watch-intelligence"><i class="fas fa-eye mr-1"></i> WATCH Intelligence</a>
+      <a href="/cge" class="text-sky-300 font-semibold"><i class="fas fa-wave-square mr-1"></i> CGE Evidence</a>
+      <a href="/smart-map"><i class="fas fa-map-marked-alt mr-1"></i> Smart Map</a>
+      <a href="/pipeline"><i class="fas fa-tasks mr-1"></i> Pipeline</a>
+      <a href="/scientific-method"><i class="fas fa-book mr-1"></i> Scientific Method</a>
+      <a href="/space-weather"><i class="fas fa-sun mr-1"></i> Space Weather</a>
+      <a href="/evidence"><i class="fas fa-folder-open mr-1"></i> Evidence</a>
+      <a href="/audit"><i class="fas fa-clipboard-check mr-1"></i> Audit</a>
+      <a href="/help"><i class="fas fa-question-circle mr-1"></i> Help</a>
+    </div>
+    <div class="nav-status"><span class="nav-pulse"></span> <span id="dbStatus">&#9679; LIVE POSTGRESQL (POCC)</span></div>
+  </nav>
+  <div class="container" style="max-width:1480px; margin:1rem auto; padding:0 1rem;">
+    <div class="guardrail-banner">
+      <i class="fas fa-shield-alt text-amber-400 text-base"></i>
+      <div>
+        <strong>SCIENTIFIC GUARDRAIL & CLAIM BOUNDARY:</strong> PIMES V9.5-R mengukur sinyal anomali geomagnetik prekursori berbasis observasi multi-stasiun (LAWS + ST-LAF). <strong>BUKAN</strong> prediksi deterministik gempa bumi. M0 merupakan satu-satunya otoritas formal warning produksi (<code style="color:#fff;">P_peak &ge; 0.75, quorum &ge; 4</code>). OAF berstatus <em>SHADOW_ONLY</em>.
+      </div>
+    </div>
+    {% block content %}{% endblock %}
+    <div class="footer-disclaimer">
+      PIMES V9.5-R &bull; Automated Precursor Intelligence System &bull; PostgreSQL Production Instance (<code>pocc</code>) &bull; Snapshot Version: <code>WATCH-EA-V1</code><br>
+      <div style="margin-top:0.5rem;">
+        <a href="/">Home</a> |
+        <a href="/watch-intelligence">WATCH Intelligence</a> |
+        <a href="/anomalies">Anomaly Explorer</a> |
+        <a href="/warning-center">Warning Center</a> |
+        <a href="/scientific-method">Scientific Method</a> |
+        <a href="/help">Help Center</a> |
+        <a href="/audit">Audit & Lineage</a>
+      </div>
+    </div>
+  </div>
+  <script src="/static/app.js"></script>
+  {% block scripts %}{% endblock %}
+  <script>
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      if (a.pathname === location.pathname || (location.pathname !== '/' && a.pathname !== '/' && location.pathname.startsWith(a.pathname))) {
+        a.classList.add('active');
+      }
+    });
+  </script>
+
+<!-- PIMES_PRIO12_UI_BANNER -->
+<style>
+  #pimes-freshness-banner {
+    display: none;
+    background: linear-gradient(90deg, #1e293b 0%, #334155 100%);
+    border-bottom: 1px solid #f59e0b;
+    color: #fef3c7;
+    padding: 8px 18px;
+    font-size: 0.85rem;
+    font-family: system-ui, -apple-system, sans-serif;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    z-index: 9999;
+  }
+  .badge-epoch-live {
+    display: inline-block; padding: 2px 8px; border-radius: 999px;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.03em;
+    background: #065f46; color: #6ee7b7; border: 1px solid #10b981;
+  }
+  .badge-epoch-retro {
+    display: inline-block; padding: 2px 8px; border-radius: 999px;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.03em;
+    background: #1e3a8a; color: #93c5fd; border: 1px solid #3b82f6;
+  }
+</style>
+<script>
+(function() {
+  async function loadStationFreshnessBanner() {
+    try {
+      const resp = await fetch('/api/v2/stations/freshness');
+      if (!resp.ok) return;
+      const data = await resp.json();
+      const target = document.querySelector('main') || document.body;
+      let banner = document.getElementById('pimes-freshness-banner');
+      if (!banner) {
+        banner = document.createElement('div');
+        banner.id = 'pimes-freshness-banner';
+        target.prepend(banner);
+      }
+      const offList = (data.offline_stations || []).map(s => {
+        const ageTxt = s.age_hours !== null ? `${s.age_hours}j lalu (${s.last_wib} WIB)` : 'belum ada data valid';
+        return `<strong>${s.station}</strong> [${ageTxt}]`;
+      });
+      if (offList.length > 0) {
+        banner.style.display = 'flex';
+        banner.innerHTML = `
+          <div>
+            <span style="background:#b45309;color:#fff;padding:2px 7px;border-radius:4px;font-weight:700;margin-right:8px;">
+              GUARD 48 JAM AKTIF
+            </span>
+            Stasiun Aktif: <strong>${data.online_count}/${data.total_stations}</strong> &nbsp;|&nbsp;
+            Stasiun Offline / Data Usang (&gt;48j, dikecualikan otomatis): ${offList.join(', ')}
+          </div>
+          <span style="opacity:0.8;font-size:0.78rem;">PIMES V9.5-R Telemetry Guard</span>
+        `;
+      }
+    } catch (e) { /* silent */ }
+  }
+
+  function decorateWarningEpochBadges() {
+    document.querySelectorAll('td, span, div, a').forEach(el => {
+      if (el.children.length === 0) {
+        const t = (el.textContent || '').trim();
+        if ((t.startsWith('WRN-RETRO-') || t.startsWith('WRN_HIST_')) && !el.dataset.epochTagged) {
+          el.dataset.epochTagged = '1';
+          const badge = document.createElement('span');
+          badge.className = 'badge-epoch-retro';
+          badge.style.marginLeft = '6px';
+          badge.textContent = 'RETRO BACKFILL';
+          el.insertAdjacentElement('afterend', badge);
+        } else if (t.startsWith('WRN-') && !t.startsWith('WRN-RETRO-') && !el.dataset.epochTagged) {
+          el.dataset.epochTagged = '1';
+          const badge = document.createElement('span');
+          badge.className = 'badge-epoch-live';
+          badge.style.marginLeft = '6px';
+          badge.textContent = 'LIVE';
+          el.insertAdjacentElement('afterend', badge);
+        }
+      }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    loadStationFreshnessBanner();
+    decorateWarningEpochBadges();
+    const obs = new MutationObserver(() => decorateWarningEpochBadges());
+    obs.observe(document.body, { childList: true, subtree: true });
+  });
+})();
+</script>
+</body>
+</html>

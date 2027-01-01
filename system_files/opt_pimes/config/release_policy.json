@@ -1,0 +1,12 @@
+{
+    "policy_version": "H45-RELEASE-POLICY-V1",
+    "minimum_N_eff_for_look1": 10,
+    "minimum_N_eff_for_mature_release": 30,
+    "require_estimable_pod": true,
+    "require_estimable_far": true,
+    "require_estimable_csi": true,
+    "require_independent_events_only": true,
+    "require_prospective_events_only": true,
+    "automatic_public_release": false,
+    "max_authorization_age_minutes": 30
+}
