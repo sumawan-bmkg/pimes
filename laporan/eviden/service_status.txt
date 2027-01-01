@@ -1,0 +1,7 @@
+[FAKTA TERVERIFIKASI] Service Status (2026-12-01 10:53:20+07:00)
+active
+MainPID=1207374
+ActiveState=active
+SubState=running
+FragmentPath=/etc/systemd/system/pimes-web.service
+UnitFileState=enabled

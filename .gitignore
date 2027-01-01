@@ -18,14 +18,18 @@ logs/
 # Security & DB dumps (NEVER COMMIT)
 .pgpass
 .env*
+!.env.example
 *.sql
 *.dump
 *.bak
+*.enc
+*.tar.zst
 *.pem
 *.key
 *id_rsa*
 *id_ed25519*
 *credentials*
+secrets/
 scratch/
 
 # Runtime state files

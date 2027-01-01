@@ -1,0 +1,9 @@
+# Sweep ambang p_peak dengan quorum >= 4 pada public.v_formal_warning_candidates & public.anomaly_registry
+# Collected at: 2026-12-01 10:53:20+07:00
+# Format: p_peak_threshold	total_candidates	CANONICAL_BMKG_GT	MATCHED_CONFIRMED	UNMATCHED
+0.75	3	2	1	0
+0.72	3	2	1	0
+0.70	3	2	1	0
+0.65	85	67	1	17
+0.60	537	445	4	88
+0.50	537	445	4	88

@@ -1,0 +1,4 @@
+state,row_count,min_n_stations,max_n_stations,avg_peak_probability,avg_fused_probability,collected_at_wib
+CLOSED,2278,0,5,0.4726,0.4729,2026-12-01 10:53:20+07:00
+HISTORICAL,53,4,36,0.6491,0.6491,2026-12-01 10:53:20+07:00
+NEW,157,0,0,0.4550,0.4546,2026-12-01 10:53:20+07:00

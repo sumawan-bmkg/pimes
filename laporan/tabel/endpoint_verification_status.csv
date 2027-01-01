@@ -1,0 +1,13 @@
+base_url,endpoint,http_status,api_status,record_count_or_markers,zero_mutation_verified,checked_at_wib
+http://127.0.0.1:8080,/case-analysis,200,html,markers=7/7,true,2026-12-01 10:53:20+07:00
+http://127.0.0.1:8080,/api/v2/case-analysis/dates,200,success,335,true,2026-12-01 10:53:20+07:00
+http://127.0.0.1:8080,/api/v2/case-analysis/cases?date=2026-11-30,200,success,53,true,2026-12-01 10:53:20+07:00
+http://127.0.0.1:8080,/api/v2/case-analysis/CASE-20260905-KRAKATAU,200,success,3,True,2026-12-01 10:53:20+07:00
+http://127.0.0.1:8080,/api/v2/case-analysis/CASE-20260905-KRAKATAU/map,200,FeatureCollection,10,true,2026-12-01 10:53:20+07:00
+http://127.0.0.1:8080,/api/formal-candidate-stats,200,ok,3,true,2026-12-01 10:53:20+07:00
+https://pimes.online,/case-analysis,200,html,markers=7/7,true,2026-12-01 10:53:20+07:00
+https://pimes.online,/api/v2/case-analysis/dates,200,success,335,true,2026-12-01 10:53:20+07:00
+https://pimes.online,/api/v2/case-analysis/cases?date=2026-11-30,200,success,53,true,2026-12-01 10:53:20+07:00
+https://pimes.online,/api/v2/case-analysis/CASE-20260905-KRAKATAU,200,success,3,True,2026-12-01 10:53:20+07:00
+https://pimes.online,/api/v2/case-analysis/CASE-20260905-KRAKATAU/map,200,FeatureCollection,10,true,2026-12-01 10:53:20+07:00
+https://pimes.online,/api/formal-candidate-stats,200,ok,3,true,2026-12-01 10:53:20+07:00

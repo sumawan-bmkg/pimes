@@ -1,0 +1,65 @@
+[FAKTA TERVERIFIKASI] Sanitized pimes-web.service Logs (Active PID=1207374, Captured=2026-12-01 10:53:20+07:00)
+Dec 01 10:41:48 precursor python[1207374]: INFO:     Application startup complete.
+Dec 01 10:41:48 precursor python[1207374]: INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)
+Dec 01 10:41:49 precursor python[1207374]: 2026-12-01 10:41:49,532 [INFO] Optional module web.oaf_routes not present; using built-in /oaf routes
+Dec 01 10:41:49 precursor python[1207374]: 2026-12-01 10:41:49,533 [INFO] Optional module core.reporting.oaf_explorer_engine not present; using OAF shadow fallback
+Dec 01 10:41:49 precursor python[1207374]: 2026-12-01 10:41:49,534 [INFO] Optional legacy core.reporting.warning_explorer_engine symbols unavailable (cannot import name 'browse_warnings' from 'core.reporting.warning_explorer_engine' (/opt/pimes/core/reporting/warning_explorer_engine.py)); active warning routes served by web.warning_center_routes
+Dec 01 10:41:49 precursor python[1207374]: 2026-12-01 10:41:49,535 [INFO] Case Analysis Center router successfully mounted at /case-analysis and /api/v2/case-analysis/*
+Dec 01 10:41:49 precursor python[1207374]: 2026-12-01 10:41:49,535 [INFO] M0 Warning Center router successfully mounted at /warning-center and /api/v2/warnings/*
+Dec 01 10:41:49 precursor python[1207374]: INFO:     127.0.0.1:41058 - "GET /api/v2/case-analysis/dates HTTP/1.1" 200 OK
+Dec 01 10:41:49 precursor python[1207374]: INFO:     127.0.0.1:41066 - "GET /api/v2/case-analysis/dates HTTP/1.1" 200 OK
+Dec 01 10:41:49 precursor python[1207374]: INFO:     127.0.0.1:41076 - "GET /api/v2/case-analysis/cases?date=2026-11-30 HTTP/1.1" 200 OK
+Dec 01 10:41:50 precursor python[1207374]: INFO:     127.0.0.1:41084 - "GET /api/v2/case-analysis/CASE-20260905-KRAKATAU?date=2026-09-05&scope=SINGLE_STATION&stations=LPS&anomaly_id=ANM-FUS-EVTa24cb6ac HTTP/1.1" 200 OK
+Dec 01 10:41:50 precursor python[1207374]: INFO:     127.0.0.1:41090 - "GET /case-analysis HTTP/1.1" 200 OK
+Dec 01 10:41:51 precursor python[1207374]: INFO:     202.90.198.94:0 - "GET /api/v2/case-analysis/dates HTTP/1.1" 200 OK
+Dec 01 10:41:51 precursor python[1207374]: INFO:     202.90.198.94:0 - "GET /api/v2/case-analysis/cases?date=2026-11-30 HTTP/1.1" 200 OK
+Dec 01 10:41:51 precursor python[1207374]: INFO:     202.90.198.94:0 - "GET /api/v2/case-analysis/CASE-20260905-KRAKATAU?date=2026-09-05&scope=SINGLE_STATION&stations=LPS&anomaly_id=ANM-FUS-EVTa24cb6ac HTTP/1.1" 200 OK
+Dec 01 10:41:52 precursor python[1207374]: INFO:     202.90.198.94:0 - "GET /case-analysis HTTP/1.1" 200 OK
+Dec 01 10:41:52 precursor python[1207374]: INFO:     127.0.0.1:41110 - "GET /api/v2/case-analysis/CASE-WRN-EQ-2026-00491?date=2026-11-30&scope=SINGLE_STATION&stations=LPS&anomaly_id=WRN-EQ-2026-00491 HTTP/1.1" 200 OK
+Dec 01 10:41:52 precursor python[1207374]: INFO:     127.0.0.1:41122 - "GET /api/v2/case-analysis/CASE-20260901-ANMBD794?date=2026-09-01&scope=SINGLE_STATION&stations=LPS&anomaly_id=ANM-bd794a2e9a HTTP/1.1" 200 OK
+Dec 01 10:41:52 precursor python[1207374]: INFO:     127.0.0.1:41126 - "GET /api/v2/case-analysis/CASE-WRN-EQ-2026-00491/map?date_param=2026-11-30&stations=LPS&anomaly_id=WRN-EQ-2026-00491 HTTP/1.1" 200 OK
+Dec 01 10:42:07 precursor python[1207374]: INFO:     202.90.198.63:0 - "GET /api/system/freshness HTTP/1.1" 200 OK
+Dec 01 10:43:07 precursor python[1207374]: INFO:     202.90.198.63:0 - "GET /api/system/freshness HTTP/1.1" 200 OK
+Dec 01 10:43:57 precursor python[1207374]: INFO:     202.90.198.63:0 - "GET /api/system/freshness HTTP/1.1" 200 OK
+Dec 01 10:43:59 precursor python[1207374]: INFO:     202.90.198.63:0 - "GET /case-analysis HTTP/1.1" 200 OK
+Dec 01 10:44:00 precursor python[1207374]: INFO:     202.90.198.63:0 - "GET /api/v2/case-analysis/dates HTTP/1.1" 200 OK
+Dec 01 10:44:00 precursor python[1207374]: INFO:     202.90.198.63:0 - "GET /api/system/freshness HTTP/1.1" 200 OK
+Dec 01 10:44:00 precursor python[1207374]: INFO:     202.90.198.63:0 - "GET /api/v2/stations/freshness HTTP/1.1" 200 OK
+Dec 01 10:44:00 precursor python[1207374]: INFO:     202.90.198.63:0 - "GET /api/v2/case-analysis/cases?date=2026-09-05 HTTP/1.1" 200 OK
+Dec 01 10:44:01 precursor python[1207374]: INFO:     202.90.198.63:0 - "GET /api/v2/case-analysis/CASE-20260905-KRAKATAU?date=2026-09-05&scope=SINGLE_STATION&stations=LPS&anomaly_id=ANM-FUS-EVTa24cb6ac HTTP/1.1" 200 OK
+Dec 01 10:44:01 precursor python[1207374]: INFO:     202.90.198.63:0 - "GET /api/v2/case-analysis/CASE-20260905-KRAKATAU/map?date_param=2026-09-05&stations=LPS&anomaly_id=ANM-FUS-EVTa24cb6ac HTTP/1.1" 200 OK
+Dec 01 10:44:01 precursor python[1207374]: INFO:     202.90.198.63:0 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+Dec 01 10:44:06 precursor python[1207374]: INFO:     202.90.198.63:0 - "GET /api/v2/case-analysis/CASE-20260905-KRAKATAU?date=2026-09-05&scope=MULTI_STATION&stations=CLP%2CLPS%2CSKB%2CSRG&anomaly_id=ANM-FUS-EVTa24cb6ac HTTP/1.1" 200 OK
+Dec 01 10:44:06 precursor python[1207374]: INFO:     202.90.198.63:0 - "GET /api/v2/case-analysis/CASE-20260905-KRAKATAU/map?date_param=2026-09-05&stations=CLP%2CLPS%2CSKB%2CSRG&anomaly_id=ANM-FUS-EVTa24cb6ac HTTP/1.1" 200 OK
+Dec 01 10:44:10 precursor python[1207374]: INFO:     202.90.198.63:0 - "GET /api/system/freshness HTTP/1.1" 200 OK
+Dec 01 10:44:20 precursor python[1207374]: INFO:     202.90.198.63:0 - "GET /api/system/freshness HTTP/1.1" 200 OK
+Dec 01 10:44:30 precursor python[1207374]: INFO:     202.90.198.63:0 - "GET /api/system/freshness HTTP/1.1" 200 OK
+Dec 01 10:44:40 precursor python[1207374]: INFO:     202.90.198.63:0 - "GET /api/system/freshness HTTP/1.1" 200 OK
+Dec 01 10:44:50 precursor python[1207374]: INFO:     202.90.198.63:0 - "GET /api/system/freshness HTTP/1.1" 200 OK
+Dec 01 10:45:00 precursor python[1207374]: INFO:     202.90.198.63:0 - "GET /api/system/freshness HTTP/1.1" 200 OK
+Dec 01 10:45:10 precursor python[1207374]: INFO:     202.90.198.63:0 - "GET /api/system/freshness HTTP/1.1" 200 OK
+Dec 01 10:46:07 precursor python[1207374]: INFO:     202.90.198.63:0 - "GET /api/system/freshness HTTP/1.1" 200 OK
+Dec 01 10:47:07 precursor python[1207374]: INFO:     202.90.198.63:0 - "GET /api/system/freshness HTTP/1.1" 200 OK
+Dec 01 10:48:07 precursor python[1207374]: INFO:     202.90.198.63:0 - "GET /api/system/freshness HTTP/1.1" 200 OK
+Dec 01 10:49:07 precursor python[1207374]: INFO:     202.90.198.63:0 - "GET /api/system/freshness HTTP/1.1" 200 OK
+Dec 01 10:50:07 precursor python[1207374]: INFO:     202.90.198.63:0 - "GET /api/system/freshness HTTP/1.1" 200 OK
+Dec 01 10:50:08 precursor python[1207374]: INFO:     127.0.0.1:34922 - "GET / HTTP/1.1" 200 OK
+Dec 01 10:50:08 precursor python[1207374]: INFO:     127.0.0.1:34950 - "GET /anomalies HTTP/1.1" 200 OK
+Dec 01 10:50:08 precursor python[1207374]: INFO:     127.0.0.1:34958 - "GET /warning-center HTTP/1.1" 200 OK
+Dec 01 10:50:08 precursor python[1207374]: INFO:     127.0.0.1:34964 - "GET /scientific-method HTTP/1.1" 200 OK
+Dec 01 10:50:08 precursor python[1207374]: INFO:     127.0.0.1:34976 - "GET /smart-map HTTP/1.1" 200 OK
+Dec 01 10:50:08 precursor python[1207374]: INFO:     127.0.0.1:34978 - "GET /pipeline HTTP/1.1" 200 OK
+Dec 01 10:50:08 precursor python[1207374]: INFO:     127.0.0.1:34990 - "GET /audit HTTP/1.1" 200 OK
+Dec 01 10:50:08 precursor python[1207374]: INFO:     127.0.0.1:35006 - "GET /evidence HTTP/1.1" 200 OK
+Dec 01 10:50:08 precursor python[1207374]: INFO:     127.0.0.1:35012 - "GET /help HTTP/1.1" 200 OK
+Dec 01 10:50:08 precursor python[1207374]: INFO:     127.0.0.1:35022 - "GET /badai-magnet HTTP/1.1" 404 Not Found
+Dec 01 10:50:08 precursor python[1207374]: INFO:     127.0.0.1:35030 - "GET /api/v2/badai-magnet/current HTTP/1.1" 404 Not Found
+Dec 01 10:50:08 precursor python[1207374]: INFO:     127.0.0.1:35038 - "GET /api/v2/badai-magnet/trend?days=7 HTTP/1.1" 404 Not Found
+Dec 01 10:50:08 precursor python[1207374]: INFO:     127.0.0.1:35042 - "GET /api/v2/badai-magnet/daily?limit=5 HTTP/1.1" 404 Not Found
+Dec 01 10:51:07 precursor python[1207374]: INFO:     202.90.198.63:0 - "GET /api/system/freshness HTTP/1.1" 200 OK
+Dec 01 10:52:07 precursor python[1207374]: INFO:     202.90.198.63:0 - "GET /api/system/freshness HTTP/1.1" 200 OK
+Dec 01 10:53:07 precursor python[1207374]: INFO:     202.90.198.63:0 - "GET /api/system/freshness HTTP/1.1" 200 OK
+--- Error Counters ---
+ERR_PW_AUTH_CNT=0
+ERR_TITLE_CNT=0
+ERR_DB_CNT=0

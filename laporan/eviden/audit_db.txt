@@ -1,0 +1,42 @@
+[FAKTA TERVERIFIKASI] Database Audit Snapshot pocc (2026-12-01 10:53:20+07:00)
+--- Table Counts & FK Integrity ---
+ total_case_analysis | ca_unique_dates | ca_with_warning_id | ca_without_warning_id | ca_null_date | total_warnings | wrn_hist_cnt | total_events | total_anomaly_registry | total_station_evidence | orphan_ca_event_id | orphan_w_event_id 
+---------------------+-----------------+--------------------+-----------------------+--------------+----------------+--------------+--------------+------------------------+------------------------+--------------------+-------------------
+                  94 |              32 |                 81 |                    13 |            0 |             81 |            0 |         2488 |                  12506 |                 166732 |                  0 |                 0
+(1 row)
+
+--- View Definition: public.v_formal_warning_candidates ---
+                                                               pg_get_viewdef                                                               
+--------------------------------------------------------------------------------------------------------------------------------------------
+  SELECT ar.anomaly_id,                                                                                                                    +
+     ar.p_peak,                                                                                                                            +
+     ar.quorum,                                                                                                                            +
+     COALESCE(ar.contributing_station_codes, we.unique_stations::character varying) AS stations,                                           +
+     ar.anomaly_time,                                                                                                                      +
+     ar.created_at,                                                                                                                        +
+     ar.m0_status,                                                                                                                         +
+     we.evidence_score,                                                                                                                    +
+     we.watch_level,                                                                                                                       +
+     we.watch_tier,                                                                                                                        +
+     COALESCE(NULLIF(current_setting('M0_P_PEAK_THRESHOLD'::text, true), ''::text), '0.75'::text)::double precision AS m0_p_peak_threshold,+
+     GREATEST(4, COALESCE(NULLIF(current_setting('M0_QUORUM_THRESHOLD'::text, true), ''::text), '4'::text)::integer) AS m0_quorum_threshold+
+    FROM anomaly_registry ar                                                                                                               +
+      LEFT JOIN watch_evidence_analysis we ON ar.anomaly_id::text = we.anomaly_id::text;
+(1 row)
+
+--- Warnings Breakdown ---
+  level  |   state    | cnt | min_p  | max_p  
+---------+------------+-----+--------+--------
+ M0      | NEW        |   3 |   0.75 | 0.7725
+ WARNING | HISTORICAL |  77 | 0.6214 | 0.7913
+ WARNING | UPDATED    |   1 |   0.75 |   0.75
+(3 rows)
+
+--- Events Breakdown ---
+   state    | cnt  
+------------+------
+ CLOSED     | 2278
+ HISTORICAL |   53
+ NEW        |  157
+(3 rows)
+

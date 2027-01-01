@@ -1,0 +1,15 @@
+# PIMES Production Environment (Sanitized — ZERO Secrets) — 2026-12-01 10:53:20+07:00
+HOST=bmkg@10.20.229.43
+PGHOST=localhost
+PGPORT=5432
+PGDATABASE=pocc
+PGUSER=bmkg
+PGPASSFILE_STATUS=PRESENT_0600_REDACTED
+PIMES_WEB_DB_AUTH=PGPASS_FALLBACK_NO_HARDCODED_PASSWORD
+MainPID=1207374
+ActiveState=active
+SubState=running
+FragmentPath=/etc/systemd/system/pimes-web.service
+UnitFileState=enabled
+TELEGRAM_PARSE_MODE=HTML
+M0_QUORUM_THRESHOLD=4

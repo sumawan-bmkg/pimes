@@ -1,0 +1,5 @@
+ total_rows | unique_event_dates | min_event_date | max_event_date | unique_analysis_dates | backfill_53_cnt | backfill_min_evt_date | backfill_max_evt_date | backfill_bmkg_exact_match_cnt 
+------------+--------------------+----------------+----------------+-----------------------+-----------------+-----------------------+-----------------------+-------------------------------
+         94 |                 76 | 2026-01-08     | 2026-12-01     |                    32 |              53 | 2026-01-08            | 2026-09-14            |                            53
+(1 row)
+

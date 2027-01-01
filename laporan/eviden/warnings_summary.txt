@@ -1,0 +1,5 @@
+ total_warnings | wrn_hist_cnt | linked_events 
+----------------+--------------+---------------
+             81 |            0 |            81
+(1 row)
+

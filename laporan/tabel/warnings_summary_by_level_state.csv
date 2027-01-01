@@ -1,0 +1,4 @@
+level,state,row_count,min_probability,max_probability,avg_probability,linked_event_count,collected_at_wib
+M0,NEW,3,0.75,0.7725,0.7575,3,2026-12-01 10:53:20+07:00
+WARNING,HISTORICAL,77,0.6214,0.7913,0.6587,77,2026-12-01 10:53:20+07:00
+WARNING,UPDATED,1,0.75,0.75,0.7500,1,2026-12-01 10:53:20+07:00

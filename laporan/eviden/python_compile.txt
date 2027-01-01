@@ -1,0 +1,13 @@
+[FAKTA TERVERIFIKASI] Python Compile & Guardrails (2026-12-01 10:53:20+07:00)
+PY_COMPILE_EXIT=0
+--- notification_dispatcher.py line 48 ---
+    48	            payload = {"chat_id": channel_id, "text": tg_text, "parse_mode": "HTML"}
+--- M0_QUORUM_THRESHOLD references ---
+/opt/pimes/web/case_analysis_engine.py:18:M0_QUORUM_THRESHOLD = 4
+/opt/pimes/web/spatiotemporal_coherence.py:25:M0_QUORUM_THRESHOLD = 4
+--- SHA256 Source & Template Files ---
+97c5777117a8e09a58606467d6a436a2e701f42eadd63b70c93d3ef6fcd1af1f  /opt/pimes/web/app.py
+4cdd5ffd4e13f65b9231594d98f8f0a8fd0b6afdef9e2554c65b5a6c69e189ef  /opt/pimes/web/case_analysis_routes.py
+5de34a540486a8a4df1dcbd9ccf6b0cd76e048a6702da070e77d7dcaed5a6b2b  /opt/pimes/web/spatiotemporal_coherence.py
+5c91ce397b8b6d615cde7513995c2b1fdb37cb9ec7a8abc2789ad069ce2d5c69  /opt/pimes/web/templates/case_analysis.html
+f7ebad6cdce4aeb7bec191ada4ac2871a4030017123f46062042111612306eca  /opt/pimes/laws/runtime/notification_dispatcher.py
