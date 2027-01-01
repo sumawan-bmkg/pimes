@@ -33,7 +33,7 @@
 - **`[TEMUAN/ANOMALI]` Pseudoreplikasi *Many-to-One* & *Cluster Leverage*:** `MATCHED = 129` baris hanya berasal dari **`14` gempa unik**. Dua klaster Desember (`BMKG-20261206060318-b1b078`, M`5.10`, `n = 56`; `BMKG-20261209180121-d3750a`, M`5.30`, `n = 56`) menyumbang `112/129` (`86,8%`). Menghapus `d3750a` saja (LOCO, `n = 73`) membalik `mag` vs `dist_km` dari `ρ = −0,535621` ke `ρ = +0,545705`.
 - **`[TEMUAN/ANOMALI]` Artefak `events.peak_probability = 0.0`:** Terdapat `6` baris (`3` di `b1b078`, `3` di `d3750a`) dengan `events.peak_probability = 0.0` meski `fused_probability` & `warning_probability` positif (`0.6440–0.7725`), memicu uji beda semu (`MWU p = 0.028389*`).
 - **`[TEMUAN/ANOMALI]` Cuaca Antariksa Kosong & Fallback Statis:** `public.geomagnetic_space_weather_daily = 0` baris; `get_latest_cosmic_indices()` di `laws_stlaf_production_runner.py:89–91` mengembalikan nilai statis `(2.7, -12.0)`. Jangan dihapus sebelum *ingest* aktif terverifikasi.
-- **`[BELUM TERVERIFIKASI / PERLU TINDAKAN MANUAL]` Azimuth & *Waveform* 1 Hz:** `waveform_1hz_tables = 0`, `predictions.azimuth != 0` hanya `1,53%–1,56%`, `anomaly_registry.dca_direction_deg` hanya `1` non-null, `oaf_evidence.dca_direction` konstan `"NE"`. Korelasi sirkular azimuth dikunci sebagai analisis sensitivitas.
+- **Azimuth & *Waveform* 1 Hz (Tertunda):** `waveform_1hz_tables = 0`, `predictions.azimuth != 0` hanya `1,53%–1,56%`, `anomaly_registry.dca_direction_deg` hanya `1` non-null, `oaf_evidence.dca_direction` konstan `"NE"`. Korelasi sirkular azimuth dikunci sebagai analisis sensitivitas hingga data terkalibrasi tersedia.
 
 ---
 
@@ -45,6 +45,7 @@
 | **Branch Backup Terenkripsi** | `backup/encrypted-v95r-20270101T081945Z` (`6abb68b2043c0da30830363b10e6ad8a86464174`) | Dump DB `pocc` + workspace lokal terenkripsi AES-256-CBC PBKDF2 (`200.000` iterasi, 2 bagian ≤30 MiB, SHA-256 gabungan `a3f906ef...`). *Keyfile* disimpan offline di luar Git |
 | **Dry-Run Restore PG `16.16`** | `BACKUP_AND_DRYRUN_STATUS.md` | `pg_restore --no-owner --no-acl --exit-on-error`: exit code `0`, `15` detik, `38` tabel dasar & `16` view (`100%` paritas) |
 | **Inventaris Aset Besar** | `large_assets_meta/` | `SHA256SUMS_LARGE_ASSETS.txt` (`61` SHA-256), `model_weights_inventory.txt` (`90` berkas), `venv_inventory.txt` (`5.0G`), `data_170g_transfer_plan.txt` (`170G`) |
+| **Indeks Eviden Terpusat** | `docs/EVIDENCE_INDEX.md` | Pemetaan lengkap SHA-256, paket disertasi, branch terenkripsi, & tag `v9.5-r-sidang-20270101` |
 | **Template & Validator Cutover** | `scripts/restore_secrets_template_check.py`, `config/runtime.yaml.example`, `.env.example`, `RESTORE_RUNBOOK.md` | Validasi kelengkapan `62` berkas sensitif di `system_files/EXCLUDED_BY_SECRET_SCAN.txt` tanpa mencetak secret |
 
 ### Paket Manifes Terverifikasi (`[FAKTA TERVERIFIKASI]`)
@@ -54,7 +55,7 @@
 
 ---
 
-## 5. Checklist Tindakan Manual (`[BELUM TERVERIFIKASI / PERLU TINDAKAN MANUAL]`)
+## 5. Checklist Tindak Lanjut di Luar GitHub (Status: Tertunda)
 
 - [ ] Simpan *keyfile* dekripsi (`D:\backup_pimes_v95r_keys\pimes_v95r_20270101T081945Z.keyfile`) di penyimpanan *offline*/brankas terpisah dari GitHub.
 - [ ] Isi ulang secara aman `62` berkas sensitif dari *vault* (termasuk `laws/runtime/config/runtime.yaml`) saat *cutover*, lalu validasi dengan `python3 scripts/restore_secrets_template_check.py`.

@@ -10,8 +10,9 @@
 
 | Berkas | SHA-256 | Peran |
 |---|---|---|
-| `README.md` | `46e1d7f8071fdef011f04144afa3b01c0ec099639630594eab920b0ed672546d` | Ringkasan sidang & *audit-ready*, pemisahan tegas sintetis vs. operasional |
+| `README.md` | `a5239659b54d573e3b8020803abc44558073a473bc911e32aa83ae9c3eff2607` | Ringkasan sidang & *audit-ready*, pemisahan tegas sintetis vs. operasional |
 | `docs/graphical_abstract_pimes_v95r_300dpi.png` | `994380a9830f0d5e55b54ff3b06dcee6df121d3663c5d7087ad19be1c1f03a1d` | Graphical Abstract 4-tahap horizontal (300 DPI) |
+| `.github/CODEOWNERS` | *(terlacak di `main`)* | Pemilik ulasan & tata kelola repositori (`@sumawan-bmkg`) |
 | `RESTORE_RUNBOOK.md` | *(terlacak di `main`)* | Panduan *restore* PostgreSQL `16.16` & cek guardrail |
 | `BACKUP_AND_DRYRUN_STATUS.md` | *(terlacak di `main`)* | Bukti *dry-run restore* `15` detik (`38` tabel dasar, `16` view, exit code `0`) |
 | `config/runtime.yaml.example` | *(terlacak di `main`)* | Template konfigurasi tanpa secret (`m0_quorum_threshold: 4`, `telegram_parse_mode: "HTML"`) |
