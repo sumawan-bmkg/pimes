@@ -1,0 +1,103 @@
+name: Guardrail & SHA-256 Integrity Check
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  verify-guardrails-and-manifests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Block forbidden tracked files (secrets & raw dumps)
+        shell: bash
+        run: |
+          set -euo pipefail
+          BAD_FILES="$(git ls-files | grep -iE '(\.pgpass$|\.sql$|\.dump$|\.bak$|\.enc$|(^|/)\.env$|\.pem$|\.key$|id_rsa|id_ed25519)' || true)"
+          if [[ -n "$BAD_FILES" ]]; then
+            echo "::error::Forbidden files tracked in Git:"
+            echo "$BAD_FILES"
+            exit 1
+          fi
+          echo "FORBIDDEN_TRACKED_FILES=0"
+
+      - name: Basic secret pattern scan
+        shell: bash
+        run: |
+          set -euo pipefail
+          PATTERN='(ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|BEGIN (RSA|OPENSSH|EC|DSA) PRIVATE KEY|PGPASSWORD=[A-Za-z0-9_!@#$%^&*+-]{6,}|[0-9]{8,10}:[A-Za-z0-9_-]{35})'
+          HITS="$(git grep -nIE "$PATTERN" -- ':!.github/workflows/guardrail-sha256-check.yml' || true)"
+          if [[ -n "$HITS" ]]; then
+            echo "::error::Potential secret pattern detected (values suppressed)."
+            echo "$HITS" | cut -d: -f1,2
+            exit 1
+          fi
+          echo "SECRET_SCAN_HITS=0"
+
+      - name: Compile cutover validator script
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m py_compile scripts/restore_secrets_template_check.py
+          echo "PY_COMPILE_OK=TRUE"
+
+      - name: Verify core guardrail assertions
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -q "m0_quorum_threshold: 4" config/runtime.yaml.example
+          grep -q 'telegram_parse_mode: "HTML"' config/runtime.yaml.example
+          grep -q "M0_QUORUM_THRESHOLD = 4" system_files/opt_pimes/web/case_analysis_engine.py
+          grep -q "M0_QUORUM_THRESHOLD = 4" system_files/opt_pimes/web/spatiotemporal_coherence.py
+          echo "GUARDRAIL_ASSERTIONS=PASS"
+
+      - name: Verify SHA-256 reference manifests (A-D & Synthetic Sandbox)
+        shell: bash
+        run: |
+          set -euo pipefail
+          verify_md_manifest() {
+            local base_dir="$1"
+            local manifest="$2"
+            local expected_manifest_sha="$3"
+            local actual_manifest_sha
+            actual_manifest_sha="$(sha256sum "$base_dir/$manifest" | awk '{print $1}')"
+            if [[ "$actual_manifest_sha" != "$expected_manifest_sha" ]]; then
+              echo "::error::Manifest SHA mismatch for $base_dir/$manifest (got $actual_manifest_sha)"
+              exit 1
+            fi
+            local mis=0
+            while IFS= read -r line; do
+              if [[ "$line" =~ ^\|\ \`([^\`]+)\`\ \|\ \`([0-9]+)\`\ \|\ \`([0-9a-f]{64})\`\ \|$ ]]; then
+                local rel="${BASH_REMATCH[1]}"
+                local expected_sha="${BASH_REMATCH[3]}"
+                local fp="$base_dir/$rel"
+                if [[ ! -f "$fp" ]]; then
+                  echo "::error::Missing file: $fp"
+                  mis=$((mis + 1))
+                else
+                  local actual_sha
+                  actual_sha="$(sha256sum "$fp" | awk '{print $1}')"
+                  if [[ "$actual_sha" != "$expected_sha" ]]; then
+                    echo "::error::SHA mismatch: $fp"
+                    mis=$((mis + 1))
+                  fi
+                fi
+              fi
+            done < "$base_dir/$manifest"
+            if [[ "$mis" -ne 0 ]]; then
+              echo "::error::Total mismatches in $manifest: $mis"
+              exit 1
+            fi
+            echo "MANIFEST_OK=$base_dir/$manifest (MISMATCHES=0)"
+          }
+
+          verify_md_manifest "laporan/paket_uji_penguji_ad_v95r" "MANIFES_UJI_PENGUJI_AD.md" "3bcacbe67dbe0231380ff0a9870eda7dfca0565cfa006aa47843b16310c75e3e"
+          verify_md_manifest "research_synthetic_sandbox" "MANIFES_SANDBOX_SINTETIS.md" "5671caac91e2896795ee65b0610edb5956209ab4355c84c7d51caff09fe4d659"
+          if [[ -f "large_assets_meta/SHA256SUMS_LARGE_ASSETS.txt" ]]; then
+            echo "LARGE_ASSETS_SUMS_LINES=$(wc -l < large_assets_meta/SHA256SUMS_LARGE_ASSETS.txt)"
+          fi
