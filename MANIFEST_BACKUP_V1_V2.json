@@ -1,0 +1,45 @@
+﻿{
+    "backup_branch":  "backup/encrypted-v1-v2-20270101",
+    "created_date":  "2027-01-01",
+    "main_commit_sha":  "8f8687313750a9e7e933143a4372959a3ee12246",
+    "previous_encrypted_backup_branch":  "backup/encrypted-v95r-20270101T081945Z (6abb68b2043c0da30830363b10e6ad8a86464174)",
+    "guardrails":  {
+                       "m0_quorum_threshold":  4,
+                       "telegram_parse_mode":  "HTML",
+                       "wrn_hist_20260901_0901001":  0,
+                       "crnn_active_count":  0
+                   },
+    "wgtm_post_remediation_dump_offline_sha256":  "ef02d4ce0e0b240c81dc8e17d6b091135003104ccf93ddd8874d44c6c646f6d0",
+    "files":  [
+                  {
+                      "path":  "config/releases/v1.0.yaml",
+                      "bytes":  867,
+                      "sha256":  "50341506bb27505e9227b1f32cdecd92778f6a19a1e9786d9a33ca1e131db154"
+                  },
+                  {
+                      "path":  "config/releases/v2.0.yaml",
+                      "bytes":  867,
+                      "sha256":  "0d00e4cd2eac153ad0c216b95161fd531c6404e391775b57a19b967f8ef679e4"
+                  },
+                  {
+                      "path":  "docs/EVIDENCE_INDEX.md",
+                      "bytes":  5292,
+                      "sha256":  "3c4279b27c1b02c1f92370e9212b67eace88253489e3dd6cbba31e10c1f6d931"
+                  },
+                  {
+                      "path":  "laporan/MANIFES_EVIDEN_DISERTASI.md",
+                      "bytes":  10218,
+                      "sha256":  "c52a99db487140caffce0450223b5dfda518d9bf45f3ca52664db95362963ec4"
+                  },
+                  {
+                      "path":  "README.md",
+                      "bytes":  7951,
+                      "sha256":  "5925470d0e6e27a07b77bf46ee7144be8c301cda82608613bfba60450f08d5b3"
+                  },
+                  {
+                      "path":  "RESTORE_V1_V2_PROFILES.md",
+                      "bytes":  817,
+                      "sha256":  "dddbc885b1819a59a631e63fd0bd5efb51a0aaddb87a81de9d40d6b27037a370"
+                  }
+              ]
+}
