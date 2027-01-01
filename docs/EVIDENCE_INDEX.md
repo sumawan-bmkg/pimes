@@ -51,3 +51,61 @@
 - [ ] Backup `pg_dump` + SHA-256 WGTM, deduplikasi `PENDING`/`UNMATCHED`, dan penerapan `UNIQUE NULLS NOT DISTINCT` / indeks parsial `WHERE bmkg_event_id IS NULL` (PostgreSQL `16.16`).
 - [ ] Aktivasi *ingest* `public.geomagnetic_space_weather_daily` (`0` baris) & arsip *waveform* 1 Hz sebelum mencabut fallback statis `(2.7, -12.0)`.
 - [ ] Pengisian ulang aman `62` berkas rahasia saat *cutover* dan evaluasi TSTR pada *holdout* riil.
+
+---
+
+## 6. Verifikasi Data Terbaru & Efektivitas Remediasi WGTM (`2027-01-01T09:31:34Z`)
+
+**Host / Engine:** `bmkg@precursor` (`10.20.229.43`), `PostgreSQL 16.16`, DB `pocc`  
+**Sinkronisasi Terkendali:** `pimes_ground_truth_engine.py` → **`GT_SYNC_EXIT_CODE = 0`** (`Retrieved=31, Inserted=0, Deduplicated=31`, evaluasi `81` peringatan selesai), `SCRATCH_REMAINING = 0`.
+
+### 6.1 Rekap `COUNT(*)` & `MAX(ts)` Pasca-Update (`[FAKTA TERVERIFIKASI]`)
+
+| Tabel | `COUNT(*)` | `MAX(ts)` | Status |
+|---|---:|---|---|
+| `public.bmkg_earthquakes` | `2.213` | `2026-12-31 18:37:02+07` | PASS |
+| `public.events` | `4.253` | `2026-12-08 22:24:22+07` | PASS |
+| `public.warnings` | `81` | `2026-11-30 15:00:12.034202+07` | PASS (`WRN_HIST_20260901_0901001 = 0`) |
+| `public.case_analysis` | `94` | `2026-12-01` | PASS |
+| `public.warning_ground_truth_matches` | **`201`** | `2027-01-01 16:31:36.996399+07` | PASS (`MATCHED = 129 / 14` unik, `PENDING = 61`, `UNMATCHED = 11`, `remaining_null_dupes = 0`, `incoming_fk = 0`, `dependent_views = 0`) |
+| `public.predictions` | `226.887` | `2027-01-01 16:30:28.37534+07` | PASS |
+| `public.geomagnetic_space_weather_daily` | `0` | — | BLOCKED (`[TEMUAN/ANOMALI]`) |
+
+### 6.2 Rekonsiliasi Angka Historis vs. Snapshot `2027-01-01T09:31:34Z`
+- **`[FAKTA TERVERIFIKASI]`** `public.warning_ground_truth_matches` sebelumnya membengkak dari `34.767` → `34.822` → `36.032` → `36.043` akibat kebocoran `NULL != NULL` pada `UNIQUE (warning_id, bmkg_event_id)`. Pasca-remediasi backup-first (`2027-01-01T09:26:40Z`), `35.842` baris duplikat `NULL` dihapus dan diganti constraint **`UNIQUE NULLS NOT DISTINCT (warning_id, bmkg_event_id)`** (`unique_warning_bmkg_event`), sehingga total kini stabil di **`201` baris** dengan `remaining_null_dupes = 0` meski `pimes_ground_truth_engine.py` dijalankan ulang.
+- **`[FAKTA TERVERIFIKASI]`** `public.bmkg_earthquakes` tumbuh normal dari `2.209` (snapshot Bab IV) → `2.213` (snapshot `2027-01-01`).
+
+### 6.3 Status `systemd`, Ruang Disk & Guardrail (`[FAKTA TERVERIFIKASI]`)
+- **Layanan & Disk:** `6` layanan aktif (`pimes-api`, `pimes-dashboard`, `pimes-phase4-shadow`, `pimes-runtime`, `pimes-telegram-worker`, `pimes-web`), `FAILED_SERVICES = 0`, `13` timer aktif, `/dev/sda2` `244G/492G` (`53%`, sisa **`223G`**).
+- **Guardrail Inti:** `M0_QUORUM_THRESHOLD = 4` (`case_analysis_engine.py:18`, `spatiotemporal_coherence.py:25`), `notification_dispatcher.py:48` tetap `parse_mode: "HTML"`, `WRN_HIST_20260901_0901001 = 0`, `CRNN_ACTIVE_COUNT = 0`.
+- **Referensi Profil & Tag Tetap Utuh:** `v9.5-r-sidang-20270101`, `v1.0-peak-0.75` (`peak_threshold: 0.75`), `v2.0-peak-0.60` (`peak_threshold: 0.60`), serta cabang backup `backup/encrypted-v95r-20270101T081945Z` dan `backup/encrypted-v1-v2-20270101`.
+
+### 6.4 Anomali `BLOCKED` & Item Terbuka (`[TEMUAN/ANOMALI]` / `[BELUM TERVERIFIKASI / PERLU TINDAKAN MANUAL]`)
+- `[TEMUAN/ANOMALI]` `geomag_rows = 0` (fallback statis `(2.7, -12.0)` tetap di `laws_stlaf_production_runner.py:89–91`).
+- `[TEMUAN/ANOMALI]` `waveform_1hz = 0` tabel di skema `public`.
+- `[TEMUAN/ANOMALI]` `6` baris `events.peak_probability = 0.0` (`3` pada `b1b078`, `3` pada `d3750a`).
+- `[BELUM TERVERIFIKASI / PERLU TINDAKAN MANUAL]` Aktivasi *ingest* cuaca antariksa & *waveform* 1 Hz, perbaikan *writer* `events.peak_probability`, kalibrasi orientasi H/D/Z, serta evaluasi TSTR pada *holdout* riil.
+
+---
+
+## 7. Audit Forensik *Writer* `events.peak_probability = 0.0` (`2027-01-01T09:36:48Z`)
+
+**Host / Engine:** `bmkg@precursor` (`10.20.229.43`), `PostgreSQL 16.16`, DB `pocc` (**`0` mutasi DB**, **`0` perubahan kode produksi**, **`SCRATCH_REMAINING = 0`**).
+
+### 7.1 Rekonsiliasi `6` Baris `MATCHED` → `2` *Stub Event* `BMKG-*` (`[FAKTA TERVERIFIKASI]`)
+- Dari **`4.253`** baris pada `public.events`: **`4.251`** baris memiliki `peak_probability > 0`, **`0`** baris `NULL`, dan **tepat `2` baris** memiliki `peak_probability = 0` (keduanya juga `fused_probability IS NULL`, `n_stations = 0`, `stations IS NULL`, `state = 'CLOSED'`).
+- Kedua *stub event* tersebut (`BMKG-20260911212356-4d1d54` dan `BMKG-20260901105310-5b2331`) direferensikan oleh `3` baris `public.warnings` (`ANM-bd794a2e9a`, `ANM-HIST_20260901_0901001`, `ANM-RETRO-20261017`; `warnings.probability` masing-masing **`0.75`**, **`0.75`**, **`0.7725`**) yang dipasangkan ke dua klaster Desember (`BMKG-20261206060318-b1b078` dan `BMKG-20261209180121-d3750a`), menghasilkan tepat **`2 × 3 = 6` baris** hasil *join* `warning_ground_truth_matches` × `events`.
+- Sebagai pembanding, dari `10` baris `public.events` berawalan `BMKG-`, `8` baris lainnya memiliki `n_stations` `4–36` dan `peak_probability = fused_probability` di rentang `0.6487–0.6498`.
+
+### 7.2 Skema, Siklus Hidup & Akar Masalah *Writer* (`[TEMUAN/ANOMALI]`)
+- **Skema `public.events`:** kolom `peak_probability` bertipe `real` (*nullable*) dengan **`column_default = 0`** (`0` trigger, `1` constraint `PRIMARY KEY (event_id)`).
+- **Siklus hidup:** kedua *stub event* dan ketiga baris `warnings` terkait tercatat pada `2026-11-29 11:14:39.006439+07`, lalu kedua *event* ditutup otomatis oleh `_housekeeping()` di `pocc/collector/inference_worker.py:264–267` pada `2026-11-30 11:15:13.035794+07` (~24 jam 34 detik kemudian) tanpa mengubah `peak_probability`.
+- **Jalur *writer* aktif:** `/opt/pimes/pocc/collector/db.py:261–278` (`save_event()`) menggunakan `GREATEST(events.peak_probability, EXCLUDED.peak_probability)` dengan fallback ke `event.fused_probability` atau `0` (baris `274`) bila atribut tidak tersedia. Tidak ditemukan referensi kode aktif terhadap `b1b078` atau `d3750a`.
+
+### 7.3 Pemetaan Profil Rilis & Status Rencana Patch (`[FAKTA TERVERIFIKASI]`)
+- Nilai `warnings.probability` (`0.75`, `0.75`, `0.7725`) memenuhi `config/releases/v1.0.yaml` (`peak_threshold: 0.75`) dan `config/releases/v2.0.yaml` (`peak_threshold: 0.60`), tetapi `events.peak_probability = 0` tidak memenuhi keduanya.
+- **Tidak ada patch produksi yang dieksekusi.** Rencana tindak lanjut tetap bersifat non-destruktif (*backup-first* `pg_dump` `public.events` + SHA-256, flag analitik `is_stub_bmkg_event = true` untuk `n_stations = 0 AND fused_probability IS NULL`, serta validasi opsional di `save_event()`).
+
+### 7.4 Guardrail & Item Terbuka (`[BELUM TERVERIFIKASI / PERLU TINDAKAN MANUAL]`)
+- `[FAKTA TERVERIFIKASI]` `M0_QUORUM_THRESHOLD = 4` (`case_analysis_engine.py:18`, `spatiotemporal_coherence.py:25`), `notification_dispatcher.py:48` tetap `parse_mode: "HTML"`, `WRN_HIST_20260901_0901001 = 0`, `CRNN_ACTIVE = 0`, `warnings = 81`.
+- `[BELUM TERVERIFIKASI / PERLU TINDAKAN MANUAL]` `geomag_rows = 0` (fallback `(2.7, -12.0)` di `laws_stlaf_production_runner.py:89–91` dipertahankan), `waveform_1hz = 0`, serta identifikasi skrip asal penyisipan `2026-11-29 11:14:39.006439+07` karena retensi `journalctl` baru dimulai `2026-12-19 15:22:47 WIB`.
