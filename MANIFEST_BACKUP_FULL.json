@@ -1,0 +1,89 @@
+﻿{
+    "backup_id":  "pimes_v95r_full_restore_20270101T081945Z",
+    "created_utc":  "20270101T081945Z",
+    "mode":  "READ_ONLY_BACKUP_FIRST",
+    "github_safe":  false,
+    "guardrails":  {
+                       "m0_quorum_threshold":  4,
+                       "notification_parse_mode":  "HTML",
+                       "wrn_hist_20260901_0901001":  0
+                   },
+    "reference_manifests":  {
+                                "paket_uji_penguji_ad_v95r":  {
+                                                                  "sha256":  "3bcacbe67dbe0231380ff0a9870eda7dfca0565cfa006aa47843b16310c75e3e",
+                                                                  "mismatches":  0
+                                                              },
+                                "research_synthetic_sandbox":  {
+                                                                   "sha256":  "5671caac91e2896795ee65b0610edb5956209ab4355c84c7d51caff09fe4d659",
+                                                                   "mismatches":  0
+                                                               }
+                            },
+    "remote_code_tar_deferred":  {
+                                     "path":  "bmkg:/tmp/pimes_backup_dl_20270101T081945Z/opt_pimes_remote_code.tar.zst",
+                                     "size_approx":  "460M",
+                                     "sha256":  "92f1f84e62eaf2fcdb64aa62cb1b16f94c82de31c20bf589b889160f02a51174",
+                                     "reason":  "VPN bandwidth ~100 KB/s; download on LAN or off-peak"
+                                 },
+    "pocc_row_counts":  {
+                            "timestamp_utc":  "2027-01-01T08:19:48Z",
+                            "bmkg_earthquakes":  2213,
+                            "warnings":  81,
+                            "wrn_hist_20260901_0901001":  0,
+                            "events":  4253,
+                            "case_analysis":  94,
+                            "warning_ground_truth_matches":  36021,
+                            "wgtm_matched":  129,
+                            "wgtm_matched_unique_eq":  14,
+                            "wgtm_pending":  16738,
+                            "wgtm_unmatched":  19154,
+                            "wgtm_incoming_fk":  0,
+                            "wgtm_dependent_views":  0,
+                            "geomagnetic_space_weather_daily":  0,
+                            "waveform_1hz_tables":  0,
+                            "predictions":  226791,
+                            "predictions_azimuth_nonzero":  3472,
+                            "anomaly_registry":  12506
+                        },
+    "files":  [
+                  {
+                      "path":  ".env.example",
+                      "bytes":  401,
+                      "sha256":  "5bd84dfba91eea1b61530ee1f030c68654e1ae31bed986c1c9f73863d1b4ed98"
+                  },
+                  {
+                      "path":  "db/pocc_full_no_owner_acl.dump",
+                      "bytes":  53208742,
+                      "sha256":  "976d1c91c99084791ab0c17c229d4f842601d7dd1b6334bdc0afdc437c868ce3"
+                  },
+                  {
+                      "path":  "db/pocc_priority_tables.dump",
+                      "bytes":  1057614,
+                      "sha256":  "28e7acf2df58626c3fef28da9ca0788c866c86bec5a40dd04c90e3a861a24918"
+                  },
+                  {
+                      "path":  "db/pocc_row_counts.json",
+                      "bytes":  510,
+                      "sha256":  "09b0515cb23495b5b8ac6b1f26b9a579051a727778e23b899115b691cd4105b3"
+                  },
+                  {
+                      "path":  "db/pocc_schema_only.sql",
+                      "bytes":  116308,
+                      "sha256":  "ead521839a06d398b623ff088f7b9e20536d8a5a7b810403274290347e1e5330"
+                  },
+                  {
+                      "path":  "local_workspace/d_opt_pimes_local_portable.tar.gz",
+                      "bytes":  8244950,
+                      "sha256":  "23237b862e8374327d453d14c0537d12f2c26904f4d145ff8ecdb54aa6787d70"
+                  },
+                  {
+                      "path":  "remote_code/REMOTE_CODE_TAR_REFERENCE.txt",
+                      "bytes":  623,
+                      "sha256":  "19ae6e9fc507a3f079ce51e4d0d7fc5bae9f3bf2de939c977865d24e110e253e"
+                  },
+                  {
+                      "path":  "RESTORE_RUNBOOK.md",
+                      "bytes":  2421,
+                      "sha256":  "8451fd12409dad345c69afcd2a5cc6f275f63be0bebde3a7d2088476cbd7775e"
+                  }
+              ]
+}
